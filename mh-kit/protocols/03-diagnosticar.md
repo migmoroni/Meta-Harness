@@ -1,76 +1,19 @@
-# Protocolo `/diagnosticar` — Método Científico / Ciclo OODA (*Root-Cause First*)
+# Protocolo `/diagnosticar` — Descobrir a causa
 
-- **Comando:** `/diagnosticar <sintoma, log bruto de erro ou regressão>`
-- **Modo Ativo:** `MODO DESCOBERTA (Diagnóstico Científico)`
-- **Altitude:** `Nível 3 (Fluxo, Estado e Causa Raiz)`
-- **Trava Absoluta:** **TERMINANTEMENTE PROIBIDO editar código de produção** durante este protocolo. Proibido aplicar remendos no chute (*shotgun debugging*) ou mascarar o sintoma com `try/catch` vazio, `any` ou supressões de linter.
+**Uso:** `/diagnosticar <sintoma>` para falha de código, ferramenta, processo ou documento.
 
----
+1. Registre o sintoma observado, o passo de reprodução e a saída literal disponível. Se faltar informação, inspecione o ambiente antes de pedir ao usuário o que pode ser encontrado localmente.
+2. Formule hipóteses concorrentes que expliquem o sintoma. Use o número necessário; evite fixar três quando a evidência já elimina opções.
+3. Escolha o menor teste que distingue as hipóteses. Pode ser comando, leitura de configuração, reprodução controlada ou inspeção de documento. Registre resultado e interpretação separadamente.
+4. Se a causa estiver suficientemente sustentada, corrija no escopo autorizado e verifique a correção. Se a tarefa pediu somente diagnóstico, entregue o plano de correção sem editar.
+5. Quando duas tentativas no mesmo erro não produzirem informação nova, revise o diagnóstico e registre hipóteses descartadas antes de tentar de novo.
 
-## 1. Regra de Contenção Prévia (*2-Strike Reset*)
+## Registro de hipótese
 
-Antes de diagnosticar, verifique o histórico desta sessão:
-- Se já ocorreram **2 tentativas consecutivas falhas** tentando corrigir este mesmo erro neste chat, **INTERROMPA a investigação aqui** e acione a **Regra do 2-Strike Reset**:
-  1. Entregue um resumo de no máximo **5 linhas** (sintoma bruto + as 2 hipóteses já descartadas + arquivos tocados).
-  2. Solicite ao humano encerrar esta sessão e abrir um chat limpo para evitar envenenamento de contexto (*Context Poisoning*).
+| Hipótese | Fato que explica | Resultado que a descartaria | Menor experimento |
+| :--- | :--- | :--- | :--- |
+| `<mecanismo causal>` | `<evidência observada>` | `<sinal contrário>` | `<comando ou inspeção>` |
 
----
+Essa tabela é útil quando há várias explicações plausíveis. Se a falha já tiver causa direta e reproduzível, registre a evidência e corrija sem inventar hipóteses concorrentes. Um teste de regressão é valioso quando captura o bug real; não precisa reproduzir apenas detalhes da implementação.
 
-## 2. Ciclo OODA de Diagnóstico (4 Passos Obrigatórios)
-
-### Passo 1 — OBSERVAR (Fatos Brutos Sem Interpretação)
-- Separe rigorosamente **o que foi observado** do que foi **interpretado**.
-- Colete: (a) comando ou passo exato de reprodução, (b) mensagem literal de erro / *stack trace* / código de saída e (c) fronteira ou camada onde o sintoma se manifesta.
-- Se o relato humano estiver vago (sem log bruto ou sem como reproduzir), **PARE (Stop & Ask)** e peça o log literal ou execute apenas comandos **somente-leitura** no terminal para coletá-lo.
-
-### Passo 2 — ORIENTAR (Mínimo de 3 Hipóteses Concorrentes)
-- Liste **exatamente 3 hipóteses distintas e concorrentes** que expliquem todos os fatos observados.
-- Evite viés de túnel (apostar na primeira causa plausível): distribua as hipóteses por camadas distintas quando aplicável (ex.: **H1** entrada/contrato/serialização, **H2** estado/lógica interna/concorrência, **H3** ambiente/configuração/dependência/fronteira).
-- Para cada hipótese, declare o que ela **explica** e o que **contradiria** se ela fosse falsa.
-
-### Passo 3 — TESTAR PARA FALSIFICAR (Menor Experimento Discriminador)
-- Projete o **menor experimento determinístico** (comando somente-leitura, inspeção de estado, teste isolado ou 1 log temporário cirúrgico) capaz de **eliminar (falsificar)** o maior número de hipóteses simultaneamente.
-- Declare **antes de rodar** a tabela de interpretação: *"Se o resultado for X → elimina H1 e aponta para H2; se for Y → elimina H2."*
-- Se tiver acesso ao terminal para comando somente-leitura, execute e reporte a saída bruta. Caso exija instrumentação temporária, aguarde autorização antes de alterar qualquer arquivo.
-
-### Passo 4 — CRITÉRIO DE TRANSIÇÃO PARA AÇÃO (`/executar`)
-- Somente quando a causa raiz estiver **comprovada por evidência direta** (não por palpite):
-  1. Proponha o **teste de regressão mínimo** que reproduz o bug (deve falhar antes da correção);
-  2. Descreva a **correção cirúrgica** (sem refatorações oportunistas);
-  3. Indique se o erro deverá disparar `/erro-regra` ao final para imunizar o repositório.
-
----
-
-## 3. Formato Obrigatório de Saída
-
-```markdown
-## [DIAGNÓSTICO OODA] <Resumo Objetivo Sintoma do>
-
-### 1. Fatos Observados (Sem Interpretação)
-- **Reprodução:** `<comando ou sequência exata>`
-- **Evidência Bruta:** `<mensagem literal / código de saída / arquivo:linha>`
-- **Camada / Fronteira Afetada:** `<conforme directory-topology.md>`
-
-### 2. Três Hipóteses Concorrentes
-
-| ID | Hipótese (Mecanismo Causal) | Camada | Evidência a Favor | O que a Falsifica |
-| :-: | :--- | :--- | :--- | :--- |
-| **H1** | `<causa proposta 1>` | `<camada>` | `<fato observado>` | `<condição que prova H1 falsa>` |
-| **H2** | `<causa proposta 2>` | `<camada>` | `<fato observado>` | `<condição que prova H2 falsa>` |
-| **H3** | `<causa proposta 3>` | `<camada>` | `<fato observado>` | `<condição que prova H3 falsa>` |
-
-### 3. Menor Experimento Falsificador
-- **Experimento / Comando (Somente Leitura):**
-  ```bash
-  <comando exato ou inspeção mínima>
-  ```
-- **Critério de Leitura do Resultado:**
-  - Se sair `<A>` → descarta `<H...>` e reforça `<H...>`.
-  - Se sair `<B>` → descarta `<H...>` e reforça `<H...>`.
-
-### 4. Premissas Não Verificadas
-- `<o que ainda não foi inspecionado (ex.: versão de runtime, variáveis de ambiente, estado de cache)>`
-
-### 5. Próxima Ação Autorizada
-- **Estado atual:** `Aguardando execução do experimento` | `Causa raiz comprovada — pronto para /executar [FIX] com teste de regressão`
-```
+**Saída mínima:** fatos, hipótese mais provável, experimento, resultado e próximo passo. Não mascarar a falha para obter verde.

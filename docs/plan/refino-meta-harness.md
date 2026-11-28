@@ -1,6 +1,6 @@
 # Plano em etapas para refinar o MH v2
 
-**Objetivo:** tornar a matriz reutilizável sem apagar suas partes fortes: anéis progressivos, contexto consultável, invariantes locais, verificação externa e aprendizagem com falhas. Este plano organiza o trabalho futuro; a presente etapa produz somente documentação.
+**Objetivo:** tornar a matriz reutilizável sem apagar suas partes fortes: anéis progressivos, contexto consultável, invariantes locais, verificação externa e aprendizagem com falhas. O registro ao final descreve a execução e seus limites.
 
 **Base de decisão:** [teses para um meta-harness reutilizável](../context/teses-meta-harness.md). O resultado procurado é uma instância que herde o método, mas não a arquitetura ou a stack de um produto anterior.
 
@@ -102,8 +102,45 @@
 
 | Etapa | Estado | Próximo marco |
 | :--- | :--- | :--- |
-| 1. Contrato de portabilidade | Pendente | Classificar regras e decidir escopo de projetos sem código |
-| 2. Núcleo e protocolos | Pendente | Definir comportamentos condicionais |
-| 3. Bootstrap e templates | Pendente | Produzir instâncias sem pressupostos herdados |
-| 4. Guardrails e presets | Pendente | Separar motor de política local |
-| 5. Homologação e documentação | Pendente | Demonstrar adoção em projetos contrastantes |
+| 1. Contrato de portabilidade | Concluída | Escopo e matriz registrados |
+| 2. Núcleo e protocolos | Concluída | Regras condicionais implantadas |
+| 3. Bootstrap e templates | Concluída | Moldes neutros e exemplos isolados |
+| 4. Guardrails e presets | Concluída | Motor sem políticas ativas e cobertura declarada |
+| 5. Homologação e documentação | Concluída com limite | Adoção sintética passou; piloto com agentes em projetos reais não foi medido |
+
+## Registro da execução
+
+### Etapa 1 — Contrato
+
+- **Decisão:** manter projetos documentais e de pesquisa no escopo com critérios observáveis, sem exigir runner. O caso principal continua sendo software.
+- **Arquivos:** [contrato de portabilidade](../context/contrato-portabilidade.md) e inventário inicial nele incluído.
+- **Verificação:** quatro cenários principais e dois reservados foram definidos; o estado inicial do núcleo, auditor e validador foi registrado antes das alterações.
+- **Limite:** a classificação é uma decisão de produto do kit, não uma norma externa de meta-harness.
+
+### Etapa 2 — Núcleo e protocolos
+
+- **Decisão:** verificação proporcional à entrega; modos e altitude orientam o trabalho sem separar turnos por obrigação. Duas falhas iguais pedem novo diagnóstico, não parada automática. Revisão independente é opcional conforme risco.
+- **Arquivos:** `mh-kit/core/AGENTS.md`, `mh-kit/core/ide-pointers.md` e os nove arquivos em `mh-kit/protocols/`.
+- **Verificação:** referências dos 11 comandos aos nove protocolos presentes no validador estrutural; revisão dos caminhos de tarefa documental, correção pequena e mudança de contrato.
+- **Limite:** comportamento efetivo de agentes distintos depende de piloto real.
+
+### Etapa 3 — Bootstrap e templates
+
+- **Decisão:** inspeção precede criação; o pedido de bootstrap já autoriza arquivos reversíveis do harness. Anéis 2 e 3 são modulares. Campos obrigatórios dos moldes não impõem stack ou topologia.
+- **Arquivos:** `mh-kit/bootstrap/`, `mh-kit/templates/`, `mh-kit/presets/` e `mh-kit/checklists/ring-promotion-triggers.md`.
+- **Verificação:** leitura cruzada com o contrato; seis instâncias sintéticas do Anel 1 não precisaram remover política herdada; uma ADR foi acrescentada sem mapa de camadas.
+- **Limite:** os templates são prompts e moldes; a suíte não observa sua execução por outro agente.
+
+### Etapa 4 — Guardrails
+
+- **Decisão:** `CONFIG` do auditor de fronteiras começa sem regras; exemplos de domínio puro, headless e estágios vivem em presets opcionais. A checagem estrutural do kit não afirma portabilidade semântica. Orçamentos de contexto são configuráveis ou informativos.
+- **Arquivos:** `mh-kit/guardrails/boundary-audit-spec.md`, `verify-harness-presets.md`, `check-context-hygiene.mjs`, `verify-mh-kit.mjs`, `verify-portability.mjs` e `adversarial-redteam.tpl.md`.
+- **Verificação:** 18 casos sintéticos do motor de fronteiras, incluindo regra ativa, exceção, string/comentário válido, configuração vazia e Python sem cobertura. Checagens de orçamento bloqueante e informativo passaram.
+- **Limite:** o motor usa extração leve e não resolve todos os imports, aliases ou macros; versões de ferramentas externas devem ser conferidas na instância.
+
+### Etapa 5 — Homologação e documentação
+
+- **Decisão:** publicar duas verificações separadas e documentar precisamente o que cada uma demonstra. Preservada a linha `README.md` do mapa interno já corrigida pelo usuário.
+- **Arquivos:** `README.md`, `mh-kit/README.md`, `mh-kit/checklists/` e [registro de homologação](../context/homologacao-portabilidade.md).
+- **Verificação:** inventário 41/41, sintaxe de três scripts, seis cenários de adoção, promoção modular e falhas controladas. Links locais e diff conferidos ao final.
+- **Limite:** descoberta, mudança pequena e fechamento foram revisados nos protocolos, mas não observados em sessões independentes de agente. Tempo de adoção, paradas indevidas e desempenho em projetos reais permanecem sem medida.

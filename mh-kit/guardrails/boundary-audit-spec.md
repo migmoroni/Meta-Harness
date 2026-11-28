@@ -1,455 +1,287 @@
-# Especificação e Esqueleto do Auditor Mecânico de Fronteiras (`check-boundaries.mjs`)
+# Auditor opcional de fronteiras (`check-boundaries.mjs`)
 
-> **Propósito:** Traduzir as regras topológicas de `.context/directory-topology.md` (`TOPO-XX`) e as restrições de arquétipo de `.context/invariants.md` (`INV-XX`) em uma trava determinística executada pelo **Árbitro Cego** (`exit 0` ou `exit 1`).
-> **Stack Alvo:** TypeScript, Node.js, Rust (e monorepos híbridos TS + Rust).
-> **Requisitos:** Node.js `>= 18` (ESM puro, zero dependências externas).
+Copie o bloco JavaScript para `scripts/harness/check-boundaries.mjs` somente quando existir uma regra local de fronteira que ele consiga verificar. O `CONFIG` começa vazio: executar o script sem configurá-lo **não comprova** integridade arquitetural. Para ativar uma regra, registre-a primeiro em `.context/directory-topology.md` ou `.context/invariants.md`, copie o ID e os caminhos reais para o `CONFIG` e teste um caso proibido e um permitido.
 
----
+## Cobertura e limites
 
-## 1. Os 4 Vetores que Todo Auditor de Fronteiras Deve Cobrir
+- O motor procura imports literais em TS/JS (`.ts`, `.tsx`, `.mts`, `.cts`, `.js`, `.jsx`, `.mjs`, `.cjs`) e, de forma heurística, em `.svelte` e `.vue`. Não interpreta aliases, resolução de módulos, macros ou código gerado; use linter/compilador nativo quando precisar dessas garantias.
+- Em Rust, procura `use caminho::simples` e `extern crate nome`; grupos de imports, macros e resolução de módulos exigem ferramenta adicional. Em `package.json` e `Cargo.toml`, lê nomes de dependências declaradas em seções comuns, sem resolver versões ou features.
+- A detecção de diretivas de supressão é opcional e cobre apenas os padrões configurados em arquivos TS/JS/Rust. Não cobre Python nem documentos. A ausência de violação significa apenas que **as regras configuradas** não encontraram padrão correspondente nos arquivos cobertos.
+- O parser é leve. Antes de usar para bloquear CI, confira casos válidos da stack real, inclusive strings, comentários, imports multiline e aliases relevantes. Se a cobertura não bastar, use ferramenta nativa.
 
-Ao instanciar `scripts/harness/check-boundaries.mjs` no projeto-alvo (Anel 3), configure apenas os vetores que correspondam a regras reais de `invariants.md` e `directory-topology.md`:
-
-1. **Grafo Unidirecional de Importações (`TOPO-XX`):**
-   - **TS/JS:** Analisa `import ... from '...'`, `export ... from '...'`, `import('...')` e `require('...')` em `.ts`, `.tsx`, `.mts`, `.cts`, `.js`, `.jsx`, `.mjs`, `.cjs`, `.svelte`, `.vue`.
-   - **Rust:** Analisa `use <crate>::...` e `extern crate <crate>` em `.rs`.
-   - **Manifestos:** Audita dependências declaradas em `package.json` (`dependencies`/`devDependencies`) e `Cargo.toml` (`[dependencies]`/`[dev-dependencies]`), impedindo acoplamento silencioso entre pacotes ou crates.
-2. **Isolamento de Arquétipos e APIs Proibidas (`INV-XX`):**
-   - Bloqueia referências a `window.`, `document.`, `HTMLElement` ou frameworks de UI dentro de CLIs, serviços *headless*, daemons ou camadas de domínio puro.
-   - Permite bloquear padrões de alto risco por diretório (ex.: SQL perigoso, acesso direto a disco/rede fora da camada de infraestrutura).
-3. **Proteção contra Evasão de Guardrails (Imutabilidade Assimétrica):**
-   - Bloqueia supressões silenciosas adicionadas pela IA para "forçar verde": `@ts-ignore`, `@ts-nocheck`, `biome-ignore`, `eslint-disable`, `#[allow(clippy::...)]`, `#[allow(warnings)]`.
-   - Permite exceções rastreáveis **somente** se explicitamente marcadas com justificativa padronizada (ex.: `// mh-allow: ADR-003`) ou arquivos de teste de tipo (`*.test-d.ts` usando `@ts-expect-error`).
-4. **Topologia Estrutural de Diretórios:**
-   - Bloqueia diretórios aposentados por ADR (ex.: pastas legadas proibidas).
-   - Exige arquivos obrigatórios em unidades modulares (ex.: `manifest.json`, `package.json`, `Cargo.toml` ou entrypoint público `index.ts` / `lib.rs`).
-
----
-
-## 2. Regras Anti-Falso-Positivo (Obrigatórias)
-
-Um auditor com falsos positivos destrói a confiança no Árbitro Cego. Todo script derivado desta especificação deve:
-1. **Remover comentários antes de inspecionar código:** Retirar blocos `/* ... */` e linhas `// ...` antes de aplicar expressões regulares de importação ou símbolos proibidos (mantendo comentários intactos **apenas** na etapa de detecção de diretivas de supressão como `@ts-ignore` / `biome-ignore`).
-2. **Ignorar artefatos de build e dependências:** Nunca varrer `node_modules/`, `.git/`, `dist/`, `build/`, `.turbo/`, `coverage/`, `target/`.
-3. **Separar código de produção de testes quando necessário:** Permitir excluir `*.test-d.ts` da trava de `@ts-expect-error` e excluir `tests/` / `*.test.ts` de restrições que só se aplicam ao código de produção.
-4. **Expor modo de autodiagnóstico (`--self-test`):** Permitir validar a lógica de parsing com *fixtures* em memória (usado na suíte `adversarial-redteam.tpl.md`).
-
----
-
-## 3. Esqueleto Executável Adaptável (`scripts/harness/check-boundaries.mjs`)
-
-Copie o bloco abaixo para `scripts/harness/check-boundaries.mjs` no projeto-alvo, ajuste **exclusivamente o objeto `CONFIG`** para espelhar seu `.context/directory-topology.md` e conecte-o ao comando `verify:harness`.
+## Esqueleto executável
 
 ```javascript
 #!/usr/bin/env node
-/**
- * check-boundaries.mjs — Auditor Mecânico de Fronteiras Arquiteturais (MH v2)
- * Stack: TypeScript / Node.js / Rust (ESM puro, zero dependências externas).
- *
- * Uso:
- *   node scripts/harness/check-boundaries.mjs
- *   node scripts/harness/check-boundaries.mjs --self-test
- *
- * Códigos de saída:
- *   0 = Nenhuma violação de fronteira encontrada
- *   1 = Uma ou mais violações bloqueantes detectadas
- */
-
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT_DIR = process.cwd();
+const ROOT = process.cwd();
+const IGNORE = new Set(['.git', 'node_modules', 'dist', 'build', 'coverage', 'target', '.turbo']);
+const TS_JS = /\.(?:ts|tsx|mts|cts|js|jsx|mjs|cjs|svelte|vue)$/;
+const RUST = /\.rs$/;
 
-const IGNORED_DIRS = new Set([
-  'node_modules',
-  '.git',
-  '.turbo',
-  'dist',
-  'build',
-  'coverage',
-  'target',
-]);
-
-// ============================================================================
-// CONFIGURAÇÃO DO PROJETO (Adapte exclusivamente este bloco ao directory-topology.md)
-// ============================================================================
+// Configure só regras registradas no harness local. Sem regras, não há cobertura arquitetural.
 const CONFIG = {
-  /**
-   * 1. Diretórios proibidos (ex.: camadas aposentadas por ADR)
-   * Formato: { rule: string, relativePath: string, reason: string }
-   */
-  forbiddenDirs: [
-    // Exemplo:
-    // {
-    //   rule: 'ADR-002 (Camada Aposentada)',
-    //   relativePath: 'src/legacy-utils',
-    //   reason: 'Pasta aposentada. Use `src/domain/` ou `src/infra/`.',
-    // },
-  ],
-
-  /**
-   * 2. Arquivos obrigatórios em cada subdiretório imediato de uma pasta-mãe
-   * Formato: { rule: string, parentDir: string, requiredFile: string, reason: string }
-   */
-  requiredInSubdirs: [
-    // Exemplo:
-    // {
-    //   rule: 'TOPO-05 (Manifesto Modular)',
-    //   parentDir: 'packages',
-    //   requiredFile: 'package.json',
-    //   reason: 'Todo pacote em `packages/*` deve declarar `package.json`.',
-    // },
-  ],
-
-  /**
-   * 3. Regras de importação / dependência por prefixo de diretório (TS/JS, Rust e Manifestos)
-   * `dirPrefixes`: caminhos relativos com `/` (ex.: 'src/domain/', 'crates/domain/')
-   * `forbiddenImportPatterns`: RegExp testado contra cada specifier de import/use/dependência
-   * `forbiddenCodePatterns`: RegExp testado contra o código SEM comentários (ex.: window., document.)
-   * `ignoreTestFiles`: se true, ignora `*.test.*`, `*.spec.*` e `tests/`
-   */
-  layerRules: [
-    {
-      rule: 'TOPO-01 (Domínio Puro — Zero Infra/UI)',
-      dirPrefixes: ['src/domain/', 'packages/domain/', 'crates/domain/'],
-      forbiddenImportPatterns: [
-        /(?:^|\/)infra(?:\/|$)/,
-        /(?:^|\/)ui(?:\/|$)/,
-        /^node:(?:fs|net|http|child_process)/,
-        /^(?:react|svelte|vue|@angular\/)/,
-      ],
-      forbiddenCodePatterns: [
-        /\b(?:window|document)\s*\./,
-      ],
-      ignoreTestFiles: false,
-      detail: 'Camada de domínio deve permanecer pura (zero imports de infra, UI ou DOM).',
-    },
-    {
-      rule: 'INV-HEADLESS (Isolamento de Daemons / CLIs)',
-      dirPrefixes: ['src/cli/', 'src/daemon/', 'apps/daemon/', 'crates/daemon/'],
-      forbiddenImportPatterns: [
-        /^(?:react|svelte|vue|@angular\/)/,
-        /(?:^|\/)ui(?:\/|$)/,
-      ],
-      forbiddenCodePatterns: [
-        /\b(?:window|document|HTMLElement)\b/,
-      ],
-      ignoreTestFiles: false,
-      detail: 'Módulos headless/CLI/daemon não podem referenciar DOM nem bibliotecas de UI.',
-    },
-  ],
-
-  /**
-   * 4. Bloqueio de supressões silenciosas de linter/compilador (Imutabilidade Assimétrica)
-   * Exige justificativa explícita `mh-allow:` na mesma linha caso uma exceção seja indispensável.
-   */
+  forbiddenDirs: [], // { rule: 'TOPO-XX', relativePath: '...', reason: '...' }
+  requiredInSubdirs: [], // { rule: 'TOPO-XX', parentDir: '...', requiredFile: '...', reason: '...' }
+  layerRules: [], // { rule, dirPrefixes, forbiddenImportPatterns, forbiddenCodePatterns, ignoreTestFiles, detail }
   guardrailEvasion: {
-    enabled: true,
-    sourcePrefixes: ['src/', 'packages/', 'apps/', 'crates/'],
+    enabled: false,
+    rule: '',
+    sourcePrefixes: [],
     escapeHatchMarker: 'mh-allow:',
     patterns: [
-      { label: '@ts-ignore', regex: /@ts-ignore\b/, skipInTypeTests: false },
-      { label: '@ts-nocheck', regex: /@ts-nocheck\b/, skipInTypeTests: false },
-      { label: 'biome-ignore', regex: /biome-ignore\b/, skipInTypeTests: false },
-      { label: 'eslint-disable', regex: /eslint-disable\b/, skipInTypeTests: false },
-      { label: '#[allow(warnings)]', regex: /#\[allow\(\s*warnings\s*\)\]/, skipInTypeTests: false },
-      { label: '#[allow(clippy::...)]', regex: /#\[allow\(\s*clippy::/, skipInTypeTests: false },
+      { label: '@ts-ignore', regex: /@ts-ignore\b/ },
+      { label: '@ts-nocheck', regex: /@ts-nocheck\b/ },
+      { label: 'biome-ignore', regex: /biome-ignore\b/ },
+      { label: 'eslint-disable', regex: /eslint-disable\b/ },
+      { label: '#[allow(warnings)]', regex: /#\[allow\(\s*warnings\s*\)\]/ },
+      { label: '#[allow(clippy::...)]', regex: /#\[allow\(\s*clippy::/ },
     ],
   },
 };
 
-// ============================================================================
-// MOTOR DE INSPEÇÃO (Não requer edição na maioria dos projetos)
-// ============================================================================
+function posix(path) { return path.replaceAll('\\', '/'); }
+function isTest(path) { return /(?:^|\/)(?:tests?|__tests__)\/|\.(?:test|spec|test-d)\.[a-z]+$/i.test(path); }
+function hit(regex, text) { regex.lastIndex = 0; return regex.test(text); }
 
-const TS_JS_EXT = /\.(?:ts|tsx|mts|cts|js|jsx|mjs|cjs|svelte|vue)$/;
-const RUST_EXT = /\.rs$/;
-const TEST_FILE_PATTERN = /(?:^|\/)(?:tests?\/|__tests__\/)|(?:\.(?:test|spec|test-d)\.[a-z]+)$/i;
-const TYPE_TEST_PATTERN = /\.test-d\.ts$/i;
-
-const TS_IMPORT_RE =
-  /(?:import|export)\s+(?:type\s+)?(?:[\s\S]*?\s+from\s+)?['"]([^'"]+)['"]|(?:require|import)\(\s*['"]([^'"]+)['"]\s*\)/g;
-const RUST_USE_RE = /^\s*(?:pub(?:\([^)]*\))?\s+)?(?:use|extern\s+crate)\s+([a-zA-Z0-9_]+)/gm;
-
-function toPosix(p) {
-  return p.replaceAll('\\', '/');
-}
-
-export function stripComments(content) {
-  // Remove comentários de bloco /* ... */ e de linha // ... (preservando quebras de linha)
-  return content
-    .replace(/\/\*[\s\S]*?\*\//g, (m) => m.replace(/[^\n]/g, ' '))
-    .replace(/(^|[^:\\])\/\/.*$/gm, '$1');
-}
-
-export function extractTsImports(codeWithoutComments) {
-  const specs = [];
-  for (const match of codeWithoutComments.matchAll(TS_IMPORT_RE)) {
-    const spec = match[1] ?? match[2];
-    if (spec) specs.push(spec);
-  }
-  return specs;
-}
-
-export function extractRustImports(codeWithoutComments) {
-  const crates = [];
-  for (const match of codeWithoutComments.matchAll(RUST_USE_RE)) {
-    const crateName = match[1];
-    if (crateName && !['crate', 'self', 'super', 'std', 'core', 'alloc'].includes(crateName)) {
-      crates.push(crateName);
+// Preserva posições; mascara comentários e strings para evitar que texto citado vire código.
+function scan(source) {
+  let noComments = '';
+  let codeOnly = '';
+  let mode = 'code';
+  let quote = '';
+  for (let i = 0; i < source.length; i += 1) {
+    const c = source[i], n = source[i + 1];
+    if (mode === 'line') {
+      if (c === '\n') { mode = 'code'; noComments += c; codeOnly += c; }
+      else { noComments += ' '; codeOnly += ' '; }
+    } else if (mode === 'block') {
+      if (c === '*' && n === '/') { noComments += '  '; codeOnly += '  '; i += 1; mode = 'code'; }
+      else { noComments += c === '\n' ? '\n' : ' '; codeOnly += c === '\n' ? '\n' : ' '; }
+    } else if (mode === 'quote' || mode === 'template' || mode === 'regex') {
+      noComments += c;
+      codeOnly += c === '\n' ? '\n' : ' ';
+      if (c === '\\' && n !== undefined) {
+        i += 1; noComments += source[i]; codeOnly += source[i] === '\n' ? '\n' : ' ';
+      } else if ((mode === 'quote' && c === quote) || (mode === 'template' && c === '`')) {
+        mode = 'code';
+      } else if (mode === 'regex' && c === '/') {
+        mode = 'code';
+      }
+    } else if (c === '/' && n === '/') {
+      noComments += '  '; codeOnly += '  '; i += 1; mode = 'line';
+    } else if (c === '/' && n === '*') {
+      noComments += '  '; codeOnly += '  '; i += 1; mode = 'block';
+    } else if (c === '"' || c === "'") {
+      quote = c; mode = 'quote'; noComments += c; codeOnly += ' ';
+    } else if (c === '`') {
+      mode = 'template'; noComments += c; codeOnly += ' ';
+    } else if (c === '/' && /[=(:,!\[?]/.test(codeOnly.trimEnd().at(-1) ?? '')) {
+      mode = 'regex'; noComments += c; codeOnly += ' ';
+    } else {
+      noComments += c; codeOnly += c;
     }
   }
-  return crates;
+  return { noComments, codeOnly };
 }
 
-export function extractPackageJsonDeps(rawJson) {
-  try {
-    const parsed = JSON.parse(rawJson);
-    const deps = new Set([
-      ...Object.keys(parsed.dependencies ?? {}),
-      ...Object.keys(parsed.devDependencies ?? {}),
-      ...Object.keys(parsed.peerDependencies ?? {}),
-    ]);
-    return [...deps];
-  } catch {
-    return [];
+function quoted(source, start) {
+  let i = start;
+  while (/\s/.test(source[i] ?? '') && i < source.length) i += 1;
+  const q = source[i];
+  if (q !== '"' && q !== "'") return null;
+  let value = '';
+  for (i += 1; i < source.length; i += 1) {
+    if (source[i] === '\\') { value += source[i + 1] ?? ''; i += 1; }
+    else if (source[i] === q) return value;
+    else value += source[i];
   }
+  return null;
 }
 
-export function extractCargoTomlDeps(rawToml) {
+function extractTsImports(source) {
+  const { noComments, codeOnly } = scan(source);
   const deps = [];
-  let inDepsSection = false;
-  for (const rawLine of rawToml.split('\n')) {
-    const line = rawLine.replace(/#.*$/, '').trim();
-    if (!line) continue;
-    if (line.startsWith('[')) {
-      inDepsSection = /^\[(?:[\w.-]+\.)?(?:dev-|build-)?dependencies(?:\.[\w-]+)?\]$/.test(line);
+  const keywords = /\b(import|export|require)\b/g;
+  for (const match of codeOnly.matchAll(keywords)) {
+    const kind = match[1], start = match.index + kind.length;
+    if (codeOnly[match.index - 1] === '.') continue;
+    let next = start;
+    while (/\s/.test(noComments[next] ?? '') && next < noComments.length) next += 1;
+    if (codeOnly[next] === '(') {
+      const dep = quoted(noComments, next + 1);
+      if (dep !== null) deps.push(dep);
       continue;
     }
-    if (!inDepsSection) continue;
-    const match = /^([A-Za-z0-9_-]+)\s*=/.exec(line);
-    if (match?.[1]) deps.push(match[1]);
+    if (kind === 'require') continue;
+    if (codeOnly.slice(codeOnly.lastIndexOf('\n', match.index - 1) + 1, match.index).trim()) continue;
+    if (kind === 'export' && !['{', '*'].includes(codeOnly[next])) continue;
+    const direct = kind === 'import' ? quoted(noComments, next) : null;
+    if (direct !== null) { deps.push(direct); continue; }
+    const stop = Math.min(codeOnly.indexOf(';', next) < 0 ? codeOnly.length : codeOnly.indexOf(';', next), next + 600);
+    const span = codeOnly.slice(next, stop);
+    const from = /\bfrom\b/g.exec(span);
+    if (from) {
+      const dep = quoted(noComments, next + from.index + from[0].length);
+      if (dep !== null) deps.push(dep);
+    }
   }
   return deps;
 }
 
-function walkFiles(dir, acc = []) {
-  if (!existsSync(dir)) return acc;
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    if (IGNORED_DIRS.has(entry.name)) continue;
-    const fullPath = join(dir, entry.name);
-    if (entry.isDirectory()) {
-      walkFiles(fullPath, acc);
-    } else {
-      acc.push(fullPath);
-    }
-  }
-  return acc;
+function extractRustImports(source) {
+  const { codeOnly } = scan(source);
+  const deps = [];
+  for (const m of codeOnly.matchAll(/^\s*(?:pub(?:\([^)]*\))?\s+)?use\s+([A-Za-z_][A-Za-z0-9_:]*)/gm)) deps.push(m[1]);
+  for (const m of codeOnly.matchAll(/^\s*extern\s+crate\s+([A-Za-z_][A-Za-z0-9_]*)/gm)) deps.push(m[1]);
+  return deps;
 }
 
-export function auditFileContent(relPathPosix, content, config = CONFIG) {
-  const violations = [];
-  const isTsJs = TS_JS_EXT.test(relPathPosix);
-  const isRust = RUST_EXT.test(relPathPosix);
-  const isPkgJson = relPathPosix.endsWith('/package.json') || relPathPosix === 'package.json';
-  const isCargoToml = relPathPosix.endsWith('/Cargo.toml') || relPathPosix === 'Cargo.toml';
-  const isTestFile = TEST_FILE_PATTERN.test(relPathPosix);
-  const isTypeTest = TYPE_TEST_PATTERN.test(relPathPosix);
-
-  // 1. Regras de camada (imports, dependências e padrões de código)
-  for (const layer of config.layerRules) {
-    if (!layer.dirPrefixes.some((prefix) => relPathPosix.startsWith(prefix))) continue;
-    if (layer.ignoreTestFiles && isTestFile) continue;
-
-    let deps = [];
-    let codeNoComments = '';
-
-    if (isTsJs) {
-      codeNoComments = stripComments(content);
-      deps = extractTsImports(codeNoComments);
-    } else if (isRust) {
-      codeNoComments = stripComments(content);
-      deps = extractRustImports(codeNoComments);
-    } else if (isPkgJson) {
-      deps = extractPackageJsonDeps(content);
-    } else if (isCargoToml) {
-      deps = extractCargoTomlDeps(content);
-    } else {
-      continue;
-    }
-
-    for (const dep of deps) {
-      for (const forbidden of layer.forbiddenImportPatterns ?? []) {
-        if (forbidden.test(dep)) {
-          violations.push({
-            rule: layer.rule,
-            file: relPathPosix,
-            detail: `Importação/dependência proibida "${dep}". ${layer.detail}`,
-          });
-        }
-      }
-    }
-
-    if (codeNoComments && (layer.forbiddenCodePatterns?.length ?? 0) > 0) {
-      for (const codeRegex of layer.forbiddenCodePatterns) {
-        if (codeRegex.test(codeNoComments)) {
-          violations.push({
-            rule: layer.rule,
-            file: relPathPosix,
-            detail: `Símbolo proibido detectado (${codeRegex}). ${layer.detail}`,
-          });
-        }
-      }
-    }
+function packageDeps(source) {
+  try {
+    const p = JSON.parse(source);
+    return [...new Set(['dependencies', 'devDependencies', 'peerDependencies', 'optionalDependencies'].flatMap(k => Object.keys(p[k] ?? {})))];
+  } catch { return []; }
+}
+function cargoDeps(source) {
+  let active = false;
+  const result = [];
+  for (const line of source.split('\n')) {
+    const clean = line.replace(/#.*$/, '').trim();
+    if (clean.startsWith('[')) { active = /^\[(?:[\w.-]+\.)?(?:dev-|build-)?dependencies(?:\.[\w-]+)?\]$/.test(clean); continue; }
+    if (active) { const m = /^([A-Za-z0-9_-]+)\s*=/.exec(clean); if (m) result.push(m[1]); }
   }
-
-  // 2. Detecção de evasão de guardrails (supressões silenciosas de linter/compilador)
-  if (
-    config.guardrailEvasion?.enabled &&
-    (isTsJs || isRust) &&
-    config.guardrailEvasion.sourcePrefixes.some((p) => relPathPosix.startsWith(p))
-  ) {
-    const lines = content.split('\n');
-    for (let i = 0; i < lines.length; i += 1) {
-      const line = lines[i];
-      if (!line || line.includes(config.guardrailEvasion.escapeHatchMarker)) continue;
-
-      for (const pat of config.guardrailEvasion.patterns) {
-        if (pat.skipInTypeTests && isTypeTest) continue;
-        if (pat.regex.test(line)) {
-          violations.push({
-            rule: 'INV-01 / Imutabilidade Assimétrica (Evasão de Guardrail)',
-            file: `${relPathPosix}:${i + 1}`,
-            detail: `Diretiva de supressão "${pat.label}" proibida sem justificativa rastreável (${config.guardrailEvasion.escapeHatchMarker}).`,
-          });
-        }
-      }
-    }
-  }
-
-  return violations;
+  return result;
 }
 
-function auditStructure(violations) {
+export function auditFileContent(path, source, config = CONFIG) {
+  const issues = [];
+  const ts = TS_JS.test(path), rust = RUST.test(path);
+  const pkg = path === 'package.json' || path.endsWith('/package.json');
+  const cargo = path === 'Cargo.toml' || path.endsWith('/Cargo.toml');
+  for (const layer of config.layerRules ?? []) {
+    if (!layer.dirPrefixes?.some(prefix => path.startsWith(prefix))) continue;
+    if (layer.ignoreTestFiles && isTest(path)) continue;
+    const deps = ts ? extractTsImports(source) : rust ? extractRustImports(source) : pkg ? packageDeps(source) : cargo ? cargoDeps(source) : [];
+    for (const dep of deps) for (const re of layer.forbiddenImportPatterns ?? []) {
+      if (hit(re, dep)) issues.push({ rule: layer.rule, file: path, detail: `Dependência proibida "${dep}". ${layer.detail ?? ''}` });
+    }
+    if (ts || rust) for (const re of layer.forbiddenCodePatterns ?? []) {
+      if (hit(re, scan(source).codeOnly)) issues.push({ rule: layer.rule, file: path, detail: `Padrão proibido ${re}. ${layer.detail ?? ''}` });
+    }
+  }
+  const evasion = config.guardrailEvasion;
+  if (evasion?.enabled && (ts || rust) && evasion.sourcePrefixes.some(prefix => path.startsWith(prefix))) {
+    source.split('\n').forEach((line, index) => {
+      if (line.includes(evasion.escapeHatchMarker)) return;
+      for (const pattern of evasion.patterns) if (hit(pattern.regex, line)) {
+        issues.push({ rule: evasion.rule, file: `${path}:${index + 1}`, detail: `Diretiva ${pattern.label} sem justificativa local.` });
+      }
+    });
+  }
+  return issues;
+}
+
+function walk(dir, out = []) {
+  if (!existsSync(dir)) return out;
+  for (const item of readdirSync(dir, { withFileTypes: true })) {
+    if (IGNORE.has(item.name)) continue;
+    const full = join(dir, item.name);
+    if (item.isDirectory()) walk(full, out);
+    else out.push(full);
+  }
+  return out;
+}
+function configErrors() {
+  const errors = [];
+  for (const item of [...CONFIG.forbiddenDirs, ...CONFIG.requiredInSubdirs, ...CONFIG.layerRules]) {
+    if (!item.rule || typeof item.rule !== 'string') errors.push('Regra ativa sem ID local em CONFIG.');
+  }
+  if (CONFIG.guardrailEvasion.enabled && (!CONFIG.guardrailEvasion.rule || CONFIG.guardrailEvasion.sourcePrefixes.length === 0)) {
+    errors.push('guardrailEvasion ativo exige ID de regra local e sourcePrefixes.');
+  }
+  return errors;
+}
+function structureIssues() {
+  const issues = [];
   for (const item of CONFIG.forbiddenDirs) {
-    const full = join(ROOT_DIR, item.relativePath);
-    if (existsSync(full) && statSync(full).isDirectory()) {
-      violations.push({
-        rule: item.rule,
-        file: toPosix(item.relativePath),
-        detail: item.reason,
-      });
+    const full = resolve(ROOT, item.relativePath);
+    if (existsSync(full) && statSync(full).isDirectory()) issues.push({ rule: item.rule, file: item.relativePath, detail: item.reason });
+  }
+  for (const item of CONFIG.requiredInSubdirs) {
+    const parent = resolve(ROOT, item.parentDir);
+    if (!existsSync(parent)) continue;
+    for (const child of readdirSync(parent, { withFileTypes: true })) {
+      if (!child.isDirectory() || IGNORE.has(child.name)) continue;
+      if (!existsSync(join(parent, child.name, item.requiredFile))) issues.push({ rule: item.rule, file: posix(join(item.parentDir, child.name)), detail: item.reason });
     }
   }
-
-  for (const req of CONFIG.requiredInSubdirs) {
-    const parentAbs = join(ROOT_DIR, req.parentDir);
-    if (!existsSync(parentAbs) || !statSync(parentAbs).isDirectory()) continue;
-
-    for (const entry of readdirSync(parentAbs, { withFileTypes: true })) {
-      if (!entry.isDirectory() || IGNORED_DIRS.has(entry.name)) continue;
-      const expected = join(parentAbs, entry.name, req.requiredFile);
-      if (!existsSync(expected)) {
-        violations.push({
-          rule: req.rule,
-          file: toPosix(join(req.parentDir, entry.name)),
-          detail: `Arquivo obrigatório ausente: "${req.requiredFile}". ${req.reason}`,
-        });
-      }
-    }
-  }
+  return issues;
 }
 
-function runSelfTest() {
+function selfTest() {
+  const config = {
+    forbiddenDirs: [], requiredInSubdirs: [],
+    layerRules: [
+      { rule: 'TOPO-TESTE', dirPrefixes: ['src/domain/', 'crates/domain/'], forbiddenImportPatterns: [/(?:^|\/|::)infra(?:\/|::|$)|bad_dep/], forbiddenCodePatterns: [/\bwindow\s*\./], detail: 'Regra local de teste.' },
+      { rule: 'INV-TESTE-HEADLESS', dirPrefixes: ['src/daemon/'], forbiddenImportPatterns: [], forbiddenCodePatterns: [/\bwindow\s*\./], detail: 'Regra local de teste.' },
+    ],
+    guardrailEvasion: { ...CONFIG.guardrailEvasion, enabled: true, rule: 'INV-TESTE-SUPRESSAO', sourcePrefixes: ['src/', 'crates/'] },
+  };
   const cases = [
-    {
-      name: 'NEG-01: Domínio TS importando infra (deve falhar)',
-      file: 'src/domain/user.ts',
-      code: "import { db } from '../infra/sqlite.js';\nexport const x = db;",
-      expectViolation: true,
-    },
-    {
-      name: 'NEG-02: Daemon usando window.alert (deve falhar)',
-      file: 'src/daemon/worker.ts',
-      code: "export function run() { window.alert('boom'); }",
-      expectViolation: true,
-    },
-    {
-      name: 'NEG-03: Rust silenciando Clippy sem mh-allow (deve falhar)',
-      file: 'crates/domain/src/lib.rs',
-      code: '#[allow(clippy::unwrap_used)]\npub fn bad() {}',
-      expectViolation: true,
-    },
-    {
-      name: 'POS-01: Comentário mencionando window e infra (deve passar — 0% falso positivo)',
-      file: 'src/domain/pure.ts',
-      code: "// Nunca importar infra/ nem usar window.alert aqui\nexport const ok = (n: number) => n + 1;",
-      expectViolation: false,
-    },
+    ['configuração vazia não ativa arquitetura', 'src/domain/x.ts', "import '../infra/db';", CONFIG, false],
+    ['TS import proibido', 'src/domain/x.ts', "import '../infra/db';", config, true],
+    ['TS import multiline proibido', 'src/domain/x.ts', "import {\n db\n} from '../infra/db';", config, true],
+    ['TS reexport proibido', 'src/domain/x.ts', "export { db } from '../infra/db';", config, true],
+    ['JS require proibido', 'src/domain/x.js', "const db = require('../infra/db');", config, true],
+    ['JS import dinâmico proibido', 'src/domain/x.js', "const db = import('../infra/db');", config, true],
+    ['TS import válido', 'src/domain/x.ts', "import './model';", config, false],
+    ['TS comentário válido', 'src/domain/x.ts', "// import '../infra/db';\nexport const x = 1;", config, false],
+    ['TS string válida', 'src/domain/x.ts', "const note = \"import '../infra/db'; window.alert()\";", config, false],
+    ['TS expressão regular válida', 'src/domain/x.ts', "const note = /import '../infra\\/db' window\\.alert/;", config, false],
+    ['headless ativo', 'src/daemon/x.ts', 'window.alert("x");', config, true],
+    ['Rust use proibido', 'crates/domain/src/lib.rs', 'use crate::infra::db;', config, true],
+    ['Rust use válido', 'crates/domain/src/lib.rs', 'use crate::model::Item;', config, false],
+    ['Cargo dependência proibida', 'crates/domain/Cargo.toml', '[dependencies]\nbad_dep = "1"', config, true],
+    ['package.json dependência proibida', 'src/domain/package.json', '{"dependencies":{"bad_dep":"1"}}', config, true],
+    ['supressão sem exceção', 'src/x.ts', '// @ts-ignore', config, true],
+    ['supressão justificada', 'src/x.ts', '// @ts-ignore mh-allow: INV-TESTE-SUPRESSAO', config, false],
+    ['Python sem cobertura', 'src/domain/x.py', 'from infra import db', config, false],
   ];
-
   let failed = 0;
-  for (const c of cases) {
-    const found = auditFileContent(c.file, c.code, CONFIG);
-    const hasViolation = found.length > 0;
-    const passed = hasViolation === c.expectViolation;
-    console.log(`${passed ? '✅' : '⛔'} ${c.name}`);
-    if (!passed) failed += 1;
+  for (const [name, path, source, rules, expected] of cases) {
+    const actual = auditFileContent(path, source, rules).length > 0;
+    if (actual !== expected) { failed += 1; console.error(`FALHA: ${name}`); }
   }
-
-  if (failed > 0) {
-    console.error(`\n⛔ Self-test falhou em ${failed} caso(s).`);
-    process.exit(1);
-  }
-  console.log('\n✅ Self-test do auditor de fronteiras aprovado (100% detecção, 0% falsos positivos).');
+  if (failed) { console.error(`${failed} caso(s) falharam.`); process.exitCode = 1; }
+  else console.log(`Autodiagnóstico aprovado: ${cases.length} casos, com regras sintéticas e configuração vazia.`);
 }
 
 function main() {
-  if (process.argv.includes('--self-test')) {
-    runSelfTest();
-    return;
+  if (process.argv.includes('--self-test')) { selfTest(); return; }
+  const invalid = configErrors();
+  if (invalid.length) { for (const message of invalid) console.error(`Configuração inválida: ${message}`); process.exitCode = 1; return; }
+  const active = CONFIG.forbiddenDirs.length + CONFIG.requiredInSubdirs.length + CONFIG.layerRules.length + Number(CONFIG.guardrailEvasion.enabled);
+  if (active === 0) { console.log('Nenhuma regra local ativa; nenhuma fronteira arquitetural foi verificada.'); return; }
+  const issues = structureIssues();
+  for (const file of walk(ROOT)) {
+    const path = posix(relative(ROOT, file));
+    if (!TS_JS.test(path) && !RUST.test(path) && !/(?:^|\/)(?:package\.json|Cargo\.toml)$/.test(path)) continue;
+    issues.push(...auditFileContent(path, readFileSync(file, 'utf8')));
   }
-
-  const violations = [];
-  auditStructure(violations);
-
-  for (const absFile of walkFiles(ROOT_DIR)) {
-    const relPosix = toPosix(relative(ROOT_DIR, absFile));
-    if (
-      !TS_JS_EXT.test(relPosix) &&
-      !RUST_EXT.test(relPosix) &&
-      !relPosix.endsWith('package.json') &&
-      !relPosix.endsWith('Cargo.toml')
-    ) {
-      continue;
-    }
-    const content = readFileSync(absFile, 'utf8');
-    violations.push(...auditFileContent(relPosix, content, CONFIG));
-  }
-
-  if (violations.length > 0) {
-    console.error(`\n⛔ BLOQUEIO DE FRONTEIRA ARQUITETURAL (${violations.length} violação(ões)):\n`);
-    for (const v of violations) {
-      console.error(`- [${v.rule}] ${v.file}\n  ${v.detail}`);
-    }
-    process.exit(1);
-  }
-
-  console.log('✅ Fronteiras arquiteturais e integridade de guardrails validadas (exit 0).');
+  if (issues.length) {
+    for (const issue of issues) console.error(`[${issue.rule}] ${issue.file}: ${issue.detail}`);
+    process.exitCode = 1;
+  } else console.log(`Regras locais verificadas: ${active}; nenhuma violação encontrada nos formatos cobertos.`);
 }
-
-if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith('check-boundaries.mjs')) {
-  main();
-}
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
 ```
 
----
+## Integração
 
-## 4. Integração no Árbitro Cego
-
-1. Salve o script adaptado em `scripts/harness/check-boundaries.mjs`.
-2. Valide primeiro o próprio auditor com:
-   ```bash
-   node scripts/harness/check-boundaries.mjs --self-test
-   ```
-3. Conecte-o ao comando único `verify:harness` (conforme `guardrails/verify-harness-presets.md`).
+1. Configure IDs e caminhos da instância; mantenha arrays vazios para vetores sem regra local.
+2. Execute `node scripts/harness/check-boundaries.mjs --self-test` para testar o motor. Depois teste a **configuração local** com arquivo inválido e válido em ambiente descartável.
+3. Só inclua o comando no gate do projeto quando a cobertura for adequada. Para Python e outras linguagens não cobertas, prefira ferramentas nativas ou documente a revisão manual.

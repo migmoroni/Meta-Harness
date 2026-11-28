@@ -42,7 +42,7 @@ A Anthropic recomenda ferramentas com finalidade distinta, instruções compreen
 
 A Anthropic recomenda avaliar ferramentas com tarefas representativas, casos válidos e conjunto reservado para detectar ajustes excessivos aos exemplos. A receita da OpenAI para workflows de desenvolvimento trata AGENTS.md e planos como convenções adaptáveis ao projeto. **Implicação:** a homologação da matriz precisa instanciar o kit em repositórios diferentes e medir regras indevidas, lacunas de cobertura, falsos positivos e custo de adoção. A aprovação de seis exemplos sintéticos de TS/Rust não demonstra portabilidade geral. [Fontes: Anthropic, Writing tools for agents][anthropic-tools]; [OpenAI, Iterating Development Workflows][openai-workflows]
 
-## Leitura do estado atual do MH v2
+## Diagnóstico do MH v2 antes do refino
 
 | Área | O que vale preservar | O que precisa mudar para sustentar a promessa de generalidade |
 | :--- | :--- | :--- |
@@ -54,7 +54,7 @@ A Anthropic recomenda avaliar ferramentas com tarefas representativas, casos vá
 
 Há evidência local para essas distinções no [núcleo](../../mh-kit/core/AGENTS.md), no [template de invariantes](../../mh-kit/templates/anel-1/invariants.tpl.md), na [topologia](../../mh-kit/templates/anel-2/directory-topology.tpl.md), no [auditor de fronteiras](../../mh-kit/guardrails/boundary-audit-spec.md) e na [homologação da matriz](../../mh-kit/guardrails/verify-mh-kit.mjs).
 
-## Critério de projeto para o próximo ciclo
+## Critério adotado no refino
 
 Uma instância nova deve conseguir adotar o Anel 1 sem remover regras de negócio, topologia, linguagem ou ferramentas que vieram prontas de outro produto. Componentes especializados só entram após a inspeção do repositório e com indicação explícita de suas condições de uso. A conclusão do trabalho deve citar a evidência obtida e o que ela efetivamente verificou.
 

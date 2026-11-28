@@ -1,126 +1,45 @@
-# `mh-kit` — Meta-Harness v2
+# mh-kit — Meta-Harness v2
 
-**Governança cognitiva e mecânica para desenvolvimento assistido por IA.**
+O `mh-kit` é uma matriz para criar instruções, contexto e verificações locais para trabalho assistido por IA. Seu núcleo orienta o agente a descobrir as regras do repositório, executar a tarefa, verificar o resultado e registrar o que aprendeu. Linguagem, arquitetura e ferramentas de um produto ficam na instância local ou em presets opcionais.
 
-O `mh-kit` é um repositório-matriz reutilizável que implementa o **Meta-Harness v2 (MH v2)**: um sistema operacional de colaboração humano–IA projetado para tirar modelos de linguagem do improviso e fazê-los operar com rigor de engenharia — **divergentes e críticos** na descoberta; **determinísticos e verificáveis** na execução.
+O kit foi pensado principalmente para projetos de software e inclui um fluxo para documentação e pesquisa. A generalidade é uma meta de projeto que precisa ser aferida em cada adoção; os testes sintéticos do repositório não garantem comportamento em todo projeto.
 
-Não é uma biblioteca de runtime nem um plugin preso a uma única IDE. É um conjunto coeso de constituições operacionais, protocolos cognitivos, templates evolutivos e scripts de validação sem dependências que você instancia de forma progressiva em qualquer repositório.
+## Como funciona
 
----
+| Camada | Quando usar | O que entra |
+| :--- | :--- | :--- |
+| Anel 1 | Início da adoção | `AGENTS.md`, invariantes locais, estado e critérios de verificação |
+| Anel 2 | Quando decisões, erros ou fronteiras exigirem memória | ADR, anti-padrões, topologia e revisão, somente conforme a necessidade |
+| Anel 3 | Quando busca de contexto ou fiscalização virar gargalo | Índice, glossário, skills, auditorias e introspecção, cada peça sob demanda |
 
-## Por que o `mh-kit` existe?
+Os números de tokens e os gatilhos temporais são sinais para revisão, não leis universais. Um comando com saída `0` confirma apenas os verificadores que ele executou. Para trabalho sem runner, a instância define critérios observáveis e revisão apropriada.
 
-Usar IA para gerar código no Dia 1 é fácil. Manter qualidade arquitetural, coerência e velocidade no Dia 30 é onde quase todo fluxo ad hoc quebra. O `mh-kit` foi desenhado para atacar diretamente **cinco falhas estruturais** dos LLMs em projetos reais:
+## Começar
 
-1. **Amnésia e Deriva entre Sessões (*Context Drift*):** A cada novo chat, a IA perde o *porquê* das decisões passadas, reabre discussões já encerradas ou reintroduz padrões descartados.
-2. **Erosão Silenciosa de Arquitetura:** Sob pressão para "fazer passar", modelos recorrem a atalhos — tipagens soltas (`any`), casts inseguros, `.unwrap()` em I/O, diretivas que silenciam linters, testes enfraquecidos ou imports ilegais entre camadas.
-3. **Viés de Convergência e Bajulação (*Sycophancy*):** Sem protocolo, a IA valida premissas frágeis do humano, pula direto para implementação sem contrato e tenta corrigir bugs no chute (*shotgun debugging*), envenenando o histórico do chat.
-4. **Degradação de Contexto (*Context Rot* & *Lost in the Middle*):** Despejar manuais enormes no prompt não gera mais disciplina — satura a atenção do modelo e faz com que regras críticas no meio do texto sejam ignoradas.
-5. **Burocracia Antecipada (*Over-Engineering* de Processo):** Frameworks pesados demais exigem dias de documentação antes do primeiro código, geram fadiga de manutenção e acabam abandonados.
+1. Leia o [manual da matriz](mh-kit/README.md) e preencha o [briefing](mh-kit/bootstrap/briefing-projeto.tpl.md) com o que souber.
+2. No projeto de destino, inspecione as instruções, a estrutura e os verificadores já existentes.
+3. Use o [bootstrap do Anel 1](mh-kit/bootstrap/01-ativar-anel-1.md) para integrar os [templates](mh-kit/templates/anel-1/) sem apagar regras locais válidas.
+4. Ative [componentes do Anel 2](mh-kit/bootstrap/02-promover-anel-2.md) ou [do Anel 3](mh-kit/bootstrap/03-promover-anel-3.md) somente após identificar um problema que resolvam.
 
----
+Os scripts executáveis do kit requerem Node.js 18 ou superior; a instância de um projeto não precisa de Node.js se não usar esses scripts.
 
-## O que é um *Meta-Harness*?
-
-Um **Harness** (superfície de direcionamento) parte de uma premissa pragmática: **você não tenta convencer a IA a ser rigorosa por força de vontade no prompt — você projeta o ambiente ao redor dela para que o caminho arquitetural correto seja o caminho de menor resistência.**
-
-O **Meta-Harness (`mh-kit`)** é a matriz agnóstica que gera, calibra e mantém esses ambientes em múltiplos projetos, apoiada em cinco princípios:
-
-### 1. Matriz Global vs. Instância Local
-Este repositório (`mh-kit/`) nunca guarda regras ou detalhes privados de um produto. Ele é a sua **Matriz Global**. Cada projeto real recebe apenas uma **Instância Local** enxuta (`AGENTS.md` + `.context/`), versionada no Git junto com o código.
-
-### 2. Hierarquia das Barreiras (Mecânico Primeiro)
-Nunca gaste tokens de contexto para impedir algo que a máquina bloqueia sozinha:
-```text
-1º Sistema de Tipos / Schema          ──► 0 tokens em .context/ (estado inválido irrepresentável)
-2º Linter / Teste / Árbitro Cego      ──► 0 tokens em .context/ (falha determinística: exit != 0)
-3º Regra ou Anti-Padrão em .context/  ──► Último recurso (apenas nuances que a máquina não checa)
-```
-
-### 3. Evolução Concêntrica em 3 Anéis (*Pull, not Push*)
-Nenhum projeto começa pesado. Você inicia leve e só puxa mais estrutura quando um gatilho real dispara:
-
-* **Anel 1 — Núcleo Mínimo Viável (MVH, ~15–25 min):** `AGENTS.md`, ponteiro da IDE, `.context/invariants.md` (`≤ 1.000 tokens`), `.context/state.md` (`≤ 1.500 tokens`), protocolos essenciais e 1 comando único de **Árbitro Cego**.
-* **Anel 2 — Coerência (Projetos > 1 semana / > 10 arquivos críticos):** Adiciona `.context/anti-patterns.md` (alimentado só por erros reais), `.context/adr/` (decisões imutáveis), `.context/directory-topology.md` e segregação **Builder vs. Auditor**.
-* **Anel 3 — Escala Industrial (`.context/` > 2.000 tokens / múltiplos módulos ou linguagens):** Ativa *Tiered Context* (`.context/INDEX.md`), `glossary.md`, `skills/` modulares, templates de turno, auditoria mecânica de fronteiras, higiene automática de tokens, CLI/MCP local e calibração adversária (*Red-Teaming*).
-
-### 4. Dois Modos + Controle de Altitude + Cartões Cognitivos
-O kit proíbe misturar exploração aberta com edição de produção, e substitui prompts longos por **11 comandos de barra** respaldados por playbooks em `protocols/`:
-
-* **Modo Descoberta (Divergente):** `/descobrir` (Cynefin + 3 opções ortogonais + *Assumptions Ledger*), `/premortem` (Inversão), `/diagnosticar` (Ciclo OODA antes de editar), `/extrair` + `/sintetizar` (*Map-Reduce* cognitivo) e `/dialetica` (Tese → Antítese → Síntese).
-* **Modo Execução (Convergente):** `/executar` (*Contract-First* em 5 passos), `/auditar` (revisão adversa *Builder vs. Auditor* com veredito binário), `/erro-regra` (loop contínuo de imunização), `/fechar` (handoff compacto) e `/podar` (limpeza anti-*context rot*).
-
-### 5. Proteções Estruturais de Sessão
-* **Árbitro Cego:** Nenhum código é considerado pronto por opinião da IA — apenas `exit 0` no terminal.
-* **Imutabilidade Assimétrica:** No turno de implementação, é proibido alterar contratos aprovados, relaxar tipos ou silenciar linters/testes para forçar verde.
-* **Fusível Cognitivo (*Stop & Ask*) & Recusa em 3 Passos:** Diante de ambiguidade, a IA para e pergunta; diante de violação de invariante, bloqueia, cita a regra exata e propõe a rota canônica.
-* **Regra do *2-Strike Reset*:** Duas falhas seguidas no mesmo erro encerram o turno e exigem sessão limpa antes que o histórico contaminado degenere o raciocínio.
-
----
-
-## O Papel do Humano
-
-O `mh-kit` não existe para transformar o desenvolvedor em redator de Markdown. Em uma IDE/CLI agêntica, a IA redige `state.md`, ADRs, configurações de linter, scripts e anti-padrões; o humano atua **85%–90% como arquiteto, decisor e revisor de *diffs***, concentrando energia nos três pontos intransferíveis:
-
-1. **Curadoria editorial de `invariants.md`** (cortar conselhos vagos e manter apenas restrições reais).
-2. **Decisão de trade-offs e valor de negócio** durante o Modo Descoberta.
-3. **Veto sobre atalhos em testes/contratos** e disciplina para disparar o *2-Strike Reset*.
-
----
-
-## Compatibilidade e Escopo
-
-* **Ambientes Agênticos (Padrão *Ponteiro Único* via `AGENTS.md`):** Claude Code, Cursor, GitHub Copilot / VS Code Agent, Windsurf, Gemini CLI, Cline e Roo Code — além de fluxo adaptado para Chat Web.
-* **Guardrails Mecânicos Prontos:** Presets aprofundados para **TypeScript**, **Node.js**, **Rust** e monorepos híbridos (TS + Rust), além de adaptação formal para projetos não-código (pesquisa, estratégia, escrita).
-* **Zero Dependências nos Scripts:** Todos os auditores executáveis (`guardrails/*.mjs`) rodam em **Node.js `>= 18`** puro (ESM).
-
----
-
-## Estrutura do Repositório
-
-| Pasta / Arquivo | Papel na Matriz Global |
-| :--- | :--- |
-| `README.md` | Visão geral, problema resolvido, filosofia e início rápido *(este arquivo)*. |
-| `MANUAL.md` | Manual operacional completo, árvore integral dos arquivos e tetos de contexto. |
-| `core/` | Motor comportamental universal (`AGENTS.md`) e ponteiros mínimos por IDE (`ide-pointers.md`). |
-| `bootstrap/` | Briefing de 6 coordenadas e prompts automáticos para ativar o Anel 1 e promover aos Anéis 2 e 3. |
-| `templates/` | Moldes limpos e versionáveis para instanciar os artefatos de `.context/` em cada Anel (`anel-1/`, `anel-2/`, `anel-3/`). |
-| `protocols/` | Os 9 Cartões Cognitivos que definem o comportamento exato dos comandos `/...` e dos freios automáticos. |
-| `guardrails/` | Presets TS/Node/Rust, auditor de higiene de contexto, esqueleto de auditoria de fronteiras, suíte *Red-Teaming* e validador deste kit. |
-| `checklists/` | Gatilhos de promoção de Anel, rotina de higiene contra *context rot* e guia de homologação. |
-
----
-
-## Início Rápido
-
-### 1. Homologue sua cópia do `mh-kit/`
-Na raiz deste repositório (requer Node.js `>= 18`):
+## Verificar a matriz
 
 ```bash
-node guardrails/verify-mh-kit.mjs
+cd mh-kit
+node guardrails/verify-mh-kit.mjs --strict
+node guardrails/verify-portability.mjs
 ```
 
-O comando valida a presença de todos os arquivos, a paridade entre `core/AGENTS.md` e `protocols/`, ausência de vazamentos privados, sintaxe dos scripts e o `--self-test` do auditor de fronteiras (`exit 0`).
+O primeiro comando confere arquivos, referências internas essenciais, padrões literais de vazamento, sintaxe e autodiagnóstico do auditor. O segundo cria instâncias temporárias de cenários contrastantes para testar a adoção básica e algumas falhas. [Leia a cobertura e os limites](docs/context/homologacao-portabilidade.md) antes de interpretar os resultados.
 
-### 2. Instancie o Anel 1 em um projeto real (~15 minutos)
-1. Copie `core/AGENTS.md` para a raiz do seu projeto e crie o ponteiro da sua IDE usando `core/ide-pointers.md`.
-2. Copie `protocols/` para `.context/protocols/` no projeto-alvo.
-3. Preencha `bootstrap/briefing-projeto.tpl.md` e cole junto com `bootstrap/01-ativar-anel-1.md` no chat da sua IDE/CLI agêntica.
-4. Aprove os arquivos gerados (`invariants.md`, `state.md` e comando do Árbitro Cego) e confirme `exit 0` no terminal.
+## Mapa
 
-### 3. Opere no dia a dia
-* **Antes de codar algo aberto:** `/descobrir <tema>` e, se for crítico, `/premortem`.
-* **Para construir:** `/executar <próximo passo do state.md>`.
-* **Diante de um bug difícil:** `/diagnosticar <log bruto>`.
-* **Antes de commitar algo sensível:** `/auditar` (em sessão limpa).
-* **Quando a IA errar:** `/erro-regra` para blindar o repositório.
-* **Ao encerrar o turno:** `/fechar` e `git commit`.
+- [Manual e inventário do kit](mh-kit/README.md)
+- [Teses que orientam o refino](docs/context/teses-meta-harness.md)
+- [Contrato de portabilidade](docs/context/contrato-portabilidade.md)
+- [Plano e registro da execução](docs/plan/refino-meta-harness.md)
+- [Presets opcionais](mh-kit/presets/)
+- [Checklist de adoção](mh-kit/checklists/kit-homologation.md)
 
----
-
-## Para Onde Ir Agora
-
-* **[Manual Operacional Completo (`MANUAL.md`)](MANUAL.md):** Referência completa dos 4 pilares, mapa integral de arquivos e orçamentos de tokens.
-* **[Roteiro dos Primeiros 15 Minutos (`checklists/kit-homologation.md`)](checklists/kit-homologation.md):** Passo a passo prático de bootstrap e critérios de homologação.
-* **[Quando Subir de Anel (`checklists/ring-promotion-triggers.md`)](checklists/ring-promotion-triggers.md):** Gatilhos objetivos para evoluir (ou simplificar) a governança do projeto.
-* **[Rotina de Higiene (`checklists/context-hygiene-routine.md`)](checklists/context-hygiene-routine.md):** Como manter `.context/` enxuto e promover aprendizados de volta para o `mh-kit/`.
+Este repositório contém modelos e verificadores para copiar seletivamente. As políticas de um produto devem permanecer no repositório desse produto.

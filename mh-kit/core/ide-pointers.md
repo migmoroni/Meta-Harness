@@ -1,110 +1,47 @@
-# Ponteiros Mínimos por IDE / CLI e Adaptação para Chat Web
+# Ponteiros para ferramentas de IA
 
-Para evitar duplicação e deriva de regras entre ferramentas diferentes, toda a constituição operacional vive em **`AGENTS.md`** na raiz do projeto.
+Use somente o arquivo de instruções reconhecido pela ferramenta em uso. Confira o mecanismo vigente da ferramenta antes de instalar o ponteiro. A regra compartilhada fica em `AGENTS.md`; copie um bloco curto e ajuste o caminho se a ferramenta exigir.
 
-Os arquivos específicos de cada IDE/CLI contêm **apenas um ponteiro curto** apontando para `AGENTS.md`. Copie apenas o(s) bloco(s) correspondente(s) às ferramentas usadas no seu projeto.
+## Exemplos de ponteiro
 
----
-
-## 1. Claude Code (`CLAUDE.md` na raiz)
+**`CLAUDE.md`**
 
 ```markdown
-# CLAUDE.md
-
-Antes de qualquer ação neste repositório, leia e obedeça integralmente o arquivo `AGENTS.md` na raiz do projeto e execute sua Rotina Obrigatória de Boot (`.context/invariants.md`, `.context/state.md` e `.context/INDEX.md` se existir).
-
-Todas as regras de Modo, Altitude, Árbitro Cego, Imutabilidade Assimétrica, *2-Strike Reset* e comandos `/...` definidos em `AGENTS.md` são mandatórios.
+Leia `AGENTS.md` na raiz deste repositório e as instruções locais aplicáveis antes de agir.
 ```
 
----
-
-## 2. Cursor — Regra Moderna (`.cursor/rules/mh-core.mdc`)
-
-Recomendado para versões recentes do Cursor (carregamento garantido em todos os chats e Composer):
+**`.cursor/rules/mh-core.mdc`** ou **`.cursorrules`**
 
 ```markdown
----
-description: "Constituição Operacional Meta-Harness v2 (Boot obrigatório via AGENTS.md)"
-globs:
-alwaysApply: true
----
-
-Leia e obedeça integralmente `AGENTS.md` na raiz deste repositório antes de planejar, responder ou editar qualquer arquivo.
-Execute obrigatoriamente a Rotina de Boot (`.context/invariants.md`, `.context/state.md` e `.context/INDEX.md` quando presente) e despache todos os comandos `/...` conforme a tabela de `AGENTS.md`.
+Leia `AGENTS.md` na raiz deste repositório e as instruções locais aplicáveis antes de agir.
 ```
 
-### Cursor — Fallback Legado (`.cursorrules` na raiz)
-
-Use caso sua versão ou ambiente ainda leia `.cursorrules`:
+**`.github/copilot-instructions.md`**
 
 ```markdown
-Leia e obedeça integralmente `AGENTS.md` na raiz deste repositório antes de qualquer análise ou edição.
-Execute a Rotina Obrigatória de Boot (`.context/invariants.md`, `.context/state.md` e `.context/INDEX.md` se existir) e aplique todas as leis de sessão e comandos `/...` definidos em `AGENTS.md`.
+Leia `AGENTS.md` na raiz deste repositório e as instruções locais aplicáveis antes de agir.
 ```
 
----
-
-## 3. GitHub Copilot / VS Code Agent (`.github/copilot-instructions.md`)
+**`.windsurfrules`**
 
 ```markdown
-# Instruções do Repositório (Meta-Harness v2)
-
-Siga rigorosamente o protocolo operacional definido em `AGENTS.md` na raiz deste repositório.
-
-- Execute sempre a Rotina Obrigatória de Boot lendo `.context/invariants.md`, `.context/state.md` e, se existir, `.context/INDEX.md`.
-- Respeite o Modo (Descoberta vs. Execução), a Imutabilidade Assimétrica, o *2-Strike Reset* e valide toda entrega de código com o comando do Árbitro Cego no terminal.
-- Reconheça e execute todos os comandos `/descobrir`, `/premortem`, `/diagnosticar`, `/executar`, `/auditar`, `/erro-regra`, `/fechar`, `/podar`, `/extrair`, `/sintetizar` e `/dialetica` consultando `.context/protocols/` quando presente.
+Leia `AGENTS.md` na raiz deste repositório e as instruções locais aplicáveis antes de agir.
 ```
 
----
-
-## 4. Windsurf (`.windsurfrules` na raiz)
+**`GEMINI.md`**
 
 ```markdown
-Antes de propor mudanças ou editar arquivos neste repositório, leia e obedeça integralmente `AGENTS.md` na raiz do projeto.
-Execute a Rotina Obrigatória de Boot (`.context/invariants.md`, `.context/state.md` e `.context/INDEX.md` se existir) e siga todos os guardrails e comandos `/...` descritos em `AGENTS.md`.
+Leia `AGENTS.md` na raiz deste repositório e as instruções locais aplicáveis antes de agir.
 ```
 
----
-
-## 5. Gemini CLI / Ferramentas Google (`GEMINI.md` na raiz)
+**`.clinerules`** ou **`.roo/rules/mh-core.md`**
 
 ```markdown
-# GEMINI.md
-
-Siga integralmente a constituição operacional definida em `AGENTS.md` na raiz deste repositório.
-Execute a Rotina Obrigatória de Boot (`.context/invariants.md`, `.context/state.md` e `.context/INDEX.md` se existir) antes de qualquer planejamento ou escrita, respeite os guardrails de sessão e despache os comandos `/...` via `.context/protocols/`.
+Leia `AGENTS.md` na raiz deste repositório e as instruções locais aplicáveis antes de agir.
 ```
 
----
+Se o projeto já usa um arquivo de instruções da ferramenta, integre a referência nele sem apagar regras existentes. Não replique neste ponteiro os detalhes de `.context/`, verificadores ou protocolos: eles mudam na instância local.
 
-## 6. Cline / Roo Code (`.clinerules` na raiz ou `.roo/rules/mh-core.md`)
+## Chat sem acesso ao repositório
 
-```markdown
-Leia e obedeça integralmente `AGENTS.md` na raiz do projeto antes de qualquer passo.
-Execute a Rotina Obrigatória de Boot (`.context/invariants.md`, `.context/state.md` e `.context/INDEX.md` quando existir), respeite a Imutabilidade Assimétrica e nunca declare conclusão sem saída `0` do comando do Árbitro Cego no terminal.
-```
-
----
-
-## 7. Adaptação para Chat Web (Gemini / Claude / ChatGPT)
-
-Quando precisar trabalhar em um projeto pelo Chat Web (fora de uma IDE agêntica):
-
-1. **Instruções Fixas do Projeto / Gem:** Cole o conteúdo integral de `AGENTS.md` + `.context/invariants.md`.
-2. **Abertura de Cada Novo Chat:** Cole apenas `.context/state.md` (e, se for um turno de descoberta/auditoria específico, cole o arquivo correspondente de `.context/protocols/`).
-3. **Árbitro Cego Local:** Execute o comando de validação no seu terminal local e cole **apenas o log bruto de erro** de volta no chat (nunca parafraseie o erro).
-
-### Atalho de 1 Comando para Copiar o Pacote de Boot (Zero "Trabalho de Carteiro")
-
-**Linux / macOS (Bash/Zsh):**
-```bash
-# Copia invariants.md + state.md formatados para a área de transferência
-{ echo "# INVARIANTS"; cat .context/invariants.md; echo -e "\n---\n# STATE"; cat .context/state.md; } | (pbcopy 2>/dev/null || xclip -selection clipboard 2>/dev/null || wl-copy)
-```
-
-**Windows (PowerShell):**
-```powershell
-# Copia invariants.md + state.md formatados para a área de transferência
-@("# INVARIANTS", (Get-Content .context/invariants.md -Raw), "`n---`n# STATE", (Get-Content .context/state.md -Raw)) -join "`n" | Set-Clipboard
-```
+Forneça ao agente o conteúdo de `AGENTS.md` e o contexto relevante à tarefa. Quando ele não puder executar verificações, execute-as no ambiente do projeto e compartilhe o resultado literal. Identifique explicitamente o que ainda não foi verificado.
