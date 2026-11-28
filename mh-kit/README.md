@@ -50,7 +50,7 @@ A IA nunca deve misturar exploração aberta com edição de código de produç�
 
 ```text
 mh-kit/
-├── MANUAL.md                              # Este manual mestre
+├── README.md                              # Este readme mestre
 │
 ├── core/
 │   ├── AGENTS.md                          # Motor comportamental universal (11 comandos /...)
