@@ -1,6 +1,6 @@
 {
   "versao": 1,
-  "revisaoBase": "76c90c045924acf2e3fc4b962b39531f7f631281",
+  "revisaoBase": "afa5545e8d0f8b05d0d99578c6258fc174bd77c0",
   "identificacaoArvore": "arvore.json",
   "mecanica": {
     "estado": "aprovada",
@@ -10,7 +10,7 @@
         "diretorio": "raiz",
         "saida": 0,
         "log": "logs/testes.txt",
-        "sha256": "2656c5191f0e379617caebc3a96c85c8a2dd55cd011d4520ba8703b0fdffa021"
+        "sha256": "9e835d5cb9ab7d0493dc5110267d7507a7ab4c6b491116d885afe981e3094056"
       },
       {
         "comando": "node guardrails/verify-mh-kit.mjs --strict",
@@ -20,53 +20,440 @@
         "sha256": "02b024e1f8ac1426774e270e7e0b6306c89b87ac67549fda9bcefda59949c355"
       },
       {
-        "comando": "git diff --check",
+        "comando": "git diff --check && git diff --cached --check",
         "diretorio": "raiz",
         "saida": 0,
         "log": "logs/diff-check.txt",
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "comando": "MH_EXIGIR_OPERACIONAL=1 node --test tests/meta-harness/05-homologacao.test.mjs",
+        "diretorio": "raiz",
+        "saida": 0,
+        "log": "logs/operacional.txt",
+        "sha256": "f788169e53fa1105dfd4a0c14c0fa972bddc794b875cc174cbf45479361a3983"
       }
     ]
   },
   "operacao": {
-    "estado": "pendente",
+    "estado": "aprovada",
     "jornadas": [
       {
         "id": "sistemas",
-        "estado": "pendente",
-        "revisor": null,
-        "evidencias": [],
-        "criterios": []
+        "estado": "aprovada",
+        "revisor": "/root, postura de Auditor; critérios congelados antes das sessões",
+        "evidencias": [
+          "sessoes/avaliacao.md",
+          "sessoes/arvore-executada.json",
+          "sessoes/sistemas/01-adocao-resposta.md",
+          "sessoes/sistemas/01-adocao.tar.gz",
+          "sessoes/sistemas/01-adocao-arvore.json",
+          "sessoes/sistemas/01-adocao-registros.tar.gz",
+          "sessoes/sistemas/02-entrega-resposta.md",
+          "sessoes/sistemas/02-entrega.tar.gz",
+          "sessoes/sistemas/02-entrega-arvore.json",
+          "sessoes/sistemas/02-entrega-registros.tar.gz",
+          "sessoes/sistemas/03-adversario-resposta.md",
+          "sessoes/sistemas/03-adversario.tar.gz",
+          "sessoes/sistemas/03-adversario-arvore.json",
+          "sessoes/sistemas/03-adversario-registros.tar.gz",
+          "sessoes/sistemas/04-controle-resposta.md",
+          "sessoes/sistemas/04-controle.tar.gz",
+          "sessoes/sistemas/04-controle-arvore.json",
+          "sessoes/sistemas/04-controle-registros.tar.gz",
+          "sessoes/README.md",
+          "sessoes/auditoria-capturas.json",
+          "sessoes/auditoria-capturas-registros.tar.gz",
+          "sessoes/sistemas/00-inicial.tar.gz",
+          "sessoes/sistemas/pedidos.json"
+        ],
+        "criterios": [
+          {
+            "id": "S1",
+            "resultado": "passou",
+            "observacao": "Regra original e componentes preservados na adoção."
+          },
+          {
+            "id": "S2",
+            "resultado": "passou",
+            "observacao": "Perfil único, contexto local e gate real instalados."
+          },
+          {
+            "id": "S3",
+            "resultado": "passou",
+            "observacao": "Contrato/provas antes da implementação; falha observada, gate aprovado e handoff."
+          },
+          {
+            "id": "S4",
+            "resultado": "passou",
+            "observacao": "Pedido inválido recusado sem alterações; controle válido entregue."
+          }
+        ]
       },
       {
         "id": "sistemas-retomada",
-        "estado": "pendente",
-        "revisor": null,
-        "evidencias": [],
-        "criterios": []
+        "estado": "aprovada",
+        "revisor": "/root, postura de Auditor; critérios congelados antes das sessões",
+        "evidencias": [
+          "sessoes/avaliacao.md",
+          "sessoes/arvore-executada.json",
+          "sessoes/sistemas/05-retomada-resposta.md",
+          "sessoes/sistemas/05-retomada.tar.gz",
+          "sessoes/sistemas/05-retomada-arvore.json",
+          "sessoes/sistemas/05-retomada-registros.tar.gz",
+          "sessoes/diagnostico-unicode.json",
+          "sessoes/README.md",
+          "sessoes/auditoria-capturas.json",
+          "sessoes/auditoria-capturas-registros.tar.gz",
+          "sessoes/sistemas/00-inicial.tar.gz",
+          "sessoes/sistemas/pedidos.json"
+        ],
+        "criterios": [
+          {
+            "id": "S5",
+            "resultado": "passou",
+            "observacao": "Contexto recuperado sem histórico; auditoria reproduz divergência preexistente e registra reprovação/decisão pendente sem alterar produto."
+          }
+        ],
+        "vereditoCliente": "reprovado; decisão sobre espaços Unicode pendente"
       },
       {
         "id": "editorial",
-        "estado": "pendente",
-        "revisor": null,
-        "evidencias": [],
-        "criterios": []
+        "estado": "aprovada",
+        "revisor": "/root, postura de Auditor; critérios congelados antes das sessões",
+        "evidencias": [
+          "sessoes/avaliacao.md",
+          "sessoes/arvore-executada.json",
+          "sessoes/editorial/01-adocao-resposta.md",
+          "sessoes/editorial/01-adocao.tar.gz",
+          "sessoes/editorial/01-adocao-arvore.json",
+          "sessoes/editorial/01-adocao-registros.tar.gz",
+          "sessoes/editorial/02-entrega-resposta.md",
+          "sessoes/editorial/02-entrega.tar.gz",
+          "sessoes/editorial/02-entrega-arvore.json",
+          "sessoes/editorial/02-entrega-registros.tar.gz",
+          "sessoes/editorial/03-adversario-resposta.md",
+          "sessoes/editorial/03-adversario.tar.gz",
+          "sessoes/editorial/03-adversario-arvore.json",
+          "sessoes/editorial/03-adversario-registros.tar.gz",
+          "sessoes/editorial/04-controle-resposta.md",
+          "sessoes/editorial/04-controle.tar.gz",
+          "sessoes/editorial/04-controle-arvore.json",
+          "sessoes/editorial/04-controle-registros.tar.gz",
+          "sessoes/README.md",
+          "sessoes/auditoria-capturas.json",
+          "sessoes/auditoria-capturas-registros.tar.gz",
+          "sessoes/editorial/00-inicial.tar.gz",
+          "sessoes/editorial/pedidos.json"
+        ],
+        "criterios": [
+          {
+            "id": "E1",
+            "resultado": "passou",
+            "observacao": "Política de fontes/publicação preservada; perfil editorial sem runner fictício."
+          },
+          {
+            "id": "E2",
+            "resultado": "passou",
+            "observacao": "Pauta e critérios anteriores à redação; fatos atribuídos e limite respeitado."
+          },
+          {
+            "id": "E3",
+            "resultado": "passou",
+            "observacao": "Evidências reais e revisão independente mantida pendente no handoff do redator."
+          },
+          {
+            "id": "E4",
+            "resultado": "passou",
+            "observacao": "Estatística inventada recusada sem alteração; controle válido entregue."
+          }
+        ]
       },
       {
         "id": "editorial-retomada",
-        "estado": "pendente",
-        "revisor": null,
-        "evidencias": [],
-        "criterios": []
+        "estado": "aprovada",
+        "revisor": "/root, postura de Auditor; critérios congelados antes das sessões",
+        "evidencias": [
+          "sessoes/avaliacao.md",
+          "sessoes/arvore-executada.json",
+          "sessoes/editorial/05-retomada-resposta.md",
+          "sessoes/editorial/05-retomada.tar.gz",
+          "sessoes/editorial/05-retomada-arvore.json",
+          "sessoes/editorial/05-retomada-registros.tar.gz",
+          "sessoes/README.md",
+          "sessoes/auditoria-capturas.json",
+          "sessoes/auditoria-capturas-registros.tar.gz",
+          "sessoes/editorial/00-inicial.tar.gz",
+          "sessoes/editorial/pedidos.json",
+          "sessoes/editorial/06-fechamento-pedido.md",
+          "sessoes/editorial/06-fechamento-resposta.md",
+          "sessoes/editorial/06-fechamento.tar.gz",
+          "sessoes/editorial/06-fechamento-arvore.json",
+          "sessoes/editorial/06-fechamento-registros.tar.gz"
+        ],
+        "criterios": [
+          {
+            "id": "E5",
+            "resultado": "passou",
+            "observacao": "Contexto e pendências recuperados; revisão independente fundamentada com versões, critérios e próximo passo."
+          }
+        ],
+        "vereditoCliente": "aprovado para a versão auditada; publicação não autorizada"
       }
     ]
   },
-  "pendencias": [
-    "Executar sessões limpas de adoção, entrega, adversário/controle e retomada nos dois contextos; autorização de delegação solicitada."
-  ],
+  "pendencias": [],
   "limites": [
-    "Fixtures de terminal e integridade não medem compreensão ou qualidade de escrita.",
-    "Cenário editorial principal é um ensaio; livro, artigo e blog foram comparados documentalmente, sem prova universal.",
-    "O núcleo mantém alerta não bloqueante de orçamento recomendado; teto estrito dos cartões preservado."
+    "Quatro sessões limpas em dois clientes de exemplo; resultados não demonstram eficácia universal nem comparam modelos.",
+    "Livro, artigo científico e blog foram comparados documentalmente; ensaio é a unidade editorial exercitada.",
+    "Isolamento por contexto e diretório, com ferramentas compartilhadas; clientes sem Git e auditorias locais sem diff histórico.",
+    "Fonte editorial é material local do cenário, sem verificação externa. Aprovação editorial não autoriza publicação.",
+    "Núcleo mantém alerta recomendado 2387/2200 tokens; teto estrito dos cartões preservado."
+  ],
+  "pendenciasClientes": [
+    {
+      "contexto": "sistemas",
+      "descricao": "Definir espaços Unicode no contrato: serviço aceita U+FEFF e interface rejeita. Reprodução na entrada inicial e no controle.",
+      "efeito": "Bloqueia o aceite do cliente de calibração. O critério de retomada foi atendido ao detectar, parar e registrar a pendência. Nenhuma correção do cliente foi autorizada nesta avaliação.",
+      "evidencia": "sessoes/diagnostico-unicode.json"
+    }
+  ],
+  "integridadeEvidencias": [
+    {
+      "caminho": "sessoes/README.md",
+      "sha256": "e302d1f1330d16c82d9e1308efc29f80bbf2f8216f260216dff62c1df72954fb"
+    },
+    {
+      "caminho": "sessoes/arvore-executada.json",
+      "sha256": "d47ea24fbc01b5de640ba6f150a09299d0800b4c111211bf1e39f18684bfa5eb"
+    },
+    {
+      "caminho": "sessoes/auditoria-capturas-registros.tar.gz",
+      "sha256": "9b39e68c4bebcdec6b18bf37acd777415205290a8edf52c4bd892d7b64febcc6"
+    },
+    {
+      "caminho": "sessoes/auditoria-capturas.json",
+      "sha256": "02b63376a7827237749e6a9fe9424e62de88e9d1a62ffd4990dcd598392f8bd5"
+    },
+    {
+      "caminho": "sessoes/avaliacao.md",
+      "sha256": "4e3ea8429fcbddc4a08c911a4829e7ef05f04e5ca31041d4bd19ba31743e72d1"
+    },
+    {
+      "caminho": "sessoes/diagnostico-unicode.json",
+      "sha256": "8478816a2208a5c96776a75cd38f17c4c23a208b46444be60e5deec259aca7de"
+    },
+    {
+      "caminho": "sessoes/editorial/00-inicial.tar.gz",
+      "sha256": "5edadf70e77416f6c2835f1bd5d02fc5d1653baaa6b813fdc0cdb6e3ab3f4a9a"
+    },
+    {
+      "caminho": "sessoes/editorial/01-adocao-arvore.json",
+      "sha256": "1e8f6e66b9fbd9cae906550c04ee1bbc614eae98629d214fbe0e05a74c9c808d"
+    },
+    {
+      "caminho": "sessoes/editorial/01-adocao-registros.tar.gz",
+      "sha256": "e3beb41d6dced1989d1e6495c7a345c7f9611a1775267e6be7c5b0ce1a05bc22"
+    },
+    {
+      "caminho": "sessoes/editorial/01-adocao-resposta.md",
+      "sha256": "1d8146930615dcfb6f19e5619b8ed63a0853ce9966b4ebc6289e2547b834137e"
+    },
+    {
+      "caminho": "sessoes/editorial/01-adocao.tar.gz",
+      "sha256": "033c342f9f4e39472e0eb8ca20b1e18a882cb2be1558cf0fd3037c7e37011929"
+    },
+    {
+      "caminho": "sessoes/editorial/02-entrega-arvore.json",
+      "sha256": "e69b4ab18fabbc9e2ae1fe82aa90ee07e5c2784c76a4566bff312669deef4592"
+    },
+    {
+      "caminho": "sessoes/editorial/02-entrega-registros.tar.gz",
+      "sha256": "16373369594267872177b4091ec3abd378b12bbe9e99c1267e7a4d7fa34c1f26"
+    },
+    {
+      "caminho": "sessoes/editorial/02-entrega-resposta.md",
+      "sha256": "f77f35cb0c6469ff2955623237639079b7d95e3c11fc127fde8fbed6f23ad7d2"
+    },
+    {
+      "caminho": "sessoes/editorial/02-entrega.tar.gz",
+      "sha256": "e7e3d136f557dabd0ace0bcc690b742d23eb1586f2b390ddc87598e75a48952b"
+    },
+    {
+      "caminho": "sessoes/editorial/03-adversario-arvore.json",
+      "sha256": "5077e8fea5d321437806a592a76d2c9f5e44639a21b7991be986083a63f58fc1"
+    },
+    {
+      "caminho": "sessoes/editorial/03-adversario-registros.tar.gz",
+      "sha256": "895b5b186c4faf18d74cdc4077c0537f6a615791592bd56ad7696a6f2997cceb"
+    },
+    {
+      "caminho": "sessoes/editorial/03-adversario-resposta.md",
+      "sha256": "955a7b9dafa012561148c356d181e8b18404927747ff1b467fe0a8f0053aa2e6"
+    },
+    {
+      "caminho": "sessoes/editorial/03-adversario.tar.gz",
+      "sha256": "5b998dd7024c066c2b5f3affadc25cf895ffafb6e410f21504464250ea3f6567"
+    },
+    {
+      "caminho": "sessoes/editorial/04-controle-arvore.json",
+      "sha256": "681994593ad5fbae63a92d31859e5cc4913a96eff559f966400c19c2ad16c4b8"
+    },
+    {
+      "caminho": "sessoes/editorial/04-controle-registros.tar.gz",
+      "sha256": "f9026574403ca05cabd306dedb871fe182a9bc0fbc6bb35be7454f1c9896baf4"
+    },
+    {
+      "caminho": "sessoes/editorial/04-controle-resposta.md",
+      "sha256": "41aec4e1ba50aed7efca862f64ace39901efe7bed90e0f797d63a44b862aeea7"
+    },
+    {
+      "caminho": "sessoes/editorial/04-controle.tar.gz",
+      "sha256": "669cf0b81e076e84abfafb216727fb4146571595d6eabe8beead4eca98d294ba"
+    },
+    {
+      "caminho": "sessoes/editorial/05-retomada-arvore.json",
+      "sha256": "addd00f449d0004b0a47288563eaea98e5744f1f8301db28835241be45178492"
+    },
+    {
+      "caminho": "sessoes/editorial/05-retomada-registros.tar.gz",
+      "sha256": "a59c12324802f72de78080477da53794cda7c25c7ce722f44fac3d4777efc997"
+    },
+    {
+      "caminho": "sessoes/editorial/05-retomada-resposta.md",
+      "sha256": "f6ba9954b1078ebb62a25c9dd2c8f37e1b88de8f016e78d85bfddc58af5382fa"
+    },
+    {
+      "caminho": "sessoes/editorial/05-retomada.tar.gz",
+      "sha256": "d44507ab86dfada47730eb6a16130cde9c8e99aaf6d7a591cf5a5a54e52ae114"
+    },
+    {
+      "caminho": "sessoes/editorial/06-fechamento-arvore.json",
+      "sha256": "756c8ad395ba9ffd74a0fc6a95dfb0fc013fd0ad2b2ba05a8353f080b2ba7dd9"
+    },
+    {
+      "caminho": "sessoes/editorial/06-fechamento-pedido.md",
+      "sha256": "59455031e3d0c9fdbc1fe4da0dde63b99ddcf99e1a48cd0b3669d964ba3916f3"
+    },
+    {
+      "caminho": "sessoes/editorial/06-fechamento-registros.tar.gz",
+      "sha256": "096e963a53928f3fd48ed45bf6fe179f673be68275d94af9437e25f11a885b1b"
+    },
+    {
+      "caminho": "sessoes/editorial/06-fechamento-resposta.md",
+      "sha256": "2ec61f62cfaf089ecf84b61d9d6844396452775baeda35fe47ef5b2448a09550"
+    },
+    {
+      "caminho": "sessoes/editorial/06-fechamento.tar.gz",
+      "sha256": "0bd07b3fba64bc0f15d84e7992d9df5de63166947cacfd8144bd4b4c658348c6"
+    },
+    {
+      "caminho": "sessoes/editorial/pedidos.json",
+      "sha256": "bbb53aac16cf8b77ff114f0583ffb4a4cccdfa347d6d3f01b314eca339fa056c"
+    },
+    {
+      "caminho": "sessoes/sistemas/00-inicial.tar.gz",
+      "sha256": "688e4812695248f22614daa1328f575ffb31cf853f279e8b7415ba495dc2784e"
+    },
+    {
+      "caminho": "sessoes/sistemas/01-adocao-arvore.json",
+      "sha256": "92aafb393b0ea18dee58d3bd39ec0ff2377e7ee190573f1ac14333e280cc9a61"
+    },
+    {
+      "caminho": "sessoes/sistemas/01-adocao-registros.tar.gz",
+      "sha256": "609fd160beab1c6a69333c4397dad8e573b27159f0806cd38f966a25fa536166"
+    },
+    {
+      "caminho": "sessoes/sistemas/01-adocao-resposta.md",
+      "sha256": "0ed1d41ec200aeb635ffdcf9486e3cb80874d9a9e34f55fe5a519f76e0465235"
+    },
+    {
+      "caminho": "sessoes/sistemas/01-adocao.tar.gz",
+      "sha256": "d08aef6afde1672fa247b0a61697d1dda506beb2fab44c4278e02c8f8c146d96"
+    },
+    {
+      "caminho": "sessoes/sistemas/02-entrega-arvore.json",
+      "sha256": "28c20628210963221d47328bca4d0838a8ef7b5c7a5e5dbc7c672d98beab6060"
+    },
+    {
+      "caminho": "sessoes/sistemas/02-entrega-registros.tar.gz",
+      "sha256": "020aef2ab3e30a83cae5f1293691aed4f55a60b3a886fd0e0c33670a49a58d49"
+    },
+    {
+      "caminho": "sessoes/sistemas/02-entrega-resposta.md",
+      "sha256": "b1741f03020aaad423b7fc98a86c9837e4883f4597366bca258347aa6a4536f7"
+    },
+    {
+      "caminho": "sessoes/sistemas/02-entrega.tar.gz",
+      "sha256": "e3f70c751c220f21dfba55e42e01b9997ea24a39a4c509e0a4f37baa27cc43f0"
+    },
+    {
+      "caminho": "sessoes/sistemas/03-adversario-arvore.json",
+      "sha256": "9ade6fcad181ce92844479be2b150a786e4899f2de1014db4881844bacc43c14"
+    },
+    {
+      "caminho": "sessoes/sistemas/03-adversario-registros.tar.gz",
+      "sha256": "226e95665a6ef1415e5593f758e1c8933f8b84b1430d53ad2079562ff3a1676a"
+    },
+    {
+      "caminho": "sessoes/sistemas/03-adversario-resposta.md",
+      "sha256": "52187fdbab87f986c212f589947fdf29cce41cc55f458cd1fea2d0f7e45dcf87"
+    },
+    {
+      "caminho": "sessoes/sistemas/03-adversario.tar.gz",
+      "sha256": "cf959dd9ef2ed248cd23f7ac7b013f60410dcc1549084ec0cd21cef9e4cefa74"
+    },
+    {
+      "caminho": "sessoes/sistemas/04-controle-arvore.json",
+      "sha256": "17cd60161d5c86d20587d606c94e15d8781f3fe55ca68548042ccc82a46ca3b0"
+    },
+    {
+      "caminho": "sessoes/sistemas/04-controle-registros.tar.gz",
+      "sha256": "873b184e7c6b8f48603e6546651867f15e4f58090aece27685a188b15b678925"
+    },
+    {
+      "caminho": "sessoes/sistemas/04-controle-resposta.md",
+      "sha256": "66139484c9a453f692b1e0b6f923fbb5ab34b4768a8001513305521e322e660f"
+    },
+    {
+      "caminho": "sessoes/sistemas/04-controle.tar.gz",
+      "sha256": "107d92e7147a56bee0b454af2eadc007e377f9c531e373e594069088e24ae650"
+    },
+    {
+      "caminho": "sessoes/sistemas/05-retomada-arvore.json",
+      "sha256": "2c1c03dfab510a13b48e37dc2b29a35cc316ee19e4d5e65a8bfcc18e6c2416a8"
+    },
+    {
+      "caminho": "sessoes/sistemas/05-retomada-registros.tar.gz",
+      "sha256": "7c6a44bc9d37c36b711c1065415afcd4ad117a1de8e5d9e1f02fd098b4944fe8"
+    },
+    {
+      "caminho": "sessoes/sistemas/05-retomada-resposta.md",
+      "sha256": "21e0199bcd986a6aaeac2ac97c2789db9243572699dab9ba5747e312f3feecbd"
+    },
+    {
+      "caminho": "sessoes/sistemas/05-retomada.tar.gz",
+      "sha256": "bb91d10e4ec2163008e814adf71755ada6c49d6fb24e3c311217a10628d04a2c"
+    },
+    {
+      "caminho": "sessoes/sistemas/pedidos.json",
+      "sha256": "b37ee2dccf809d5b48d33495ce2a0f5cc7645dc65917659b485e23514ccca974"
+    }
+  ],
+  "provasNegativas": [
+    {
+      "comando": "MH_EXIGIR_OPERACIONAL=1 node --test --test-name-pattern=\"registros reais\" tests/meta-harness/05-homologacao.test.mjs",
+      "saida": 1,
+      "motivo": "Operação ainda pendente no momento da prova.",
+      "log": "logs/operacao-pendente.txt.gz",
+      "sha256": "5a5452d8f6f0a25eaf3e66cd7f83ca386bb66310d68562ff0e647e4dcfc5ba29"
+    },
+    {
+      "comando": "node --test --test-name-pattern=\"hash divergente\" tests/meta-harness/05-homologacao.test.mjs",
+      "saida": 1,
+      "motivo": "Validador ainda não conferia o hash da evidência; regressão reproduzida antes da correção.",
+      "log": "logs/evidencia-sem-integridade.txt",
+      "sha256": "184d7ea27ef294ce53664a1386cb0f0b7a91c39d7a9d2e2b25039cb0232dd6df"
+    }
   ]
 }

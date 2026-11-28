@@ -1,0 +1,68 @@
+{
+  "contexto": "sistemas",
+  "etapa": "02-entrega",
+  "cliente": "/tmp/mh-sessoes-f5r4dm7y/sistemas",
+  "capturaUTC": "2026-11-28T22:39:47.446895+00:00",
+  "arquivos": [
+    {
+      "caminho": ".context/guides/desenvolvimento-sistemas.md",
+      "sha256": "a312a4a962a4386cdd5676581f71d3ca63b2dc2b9b2ab66e15dde94a7cafcb8e"
+    },
+    {
+      "caminho": ".context/invariants.md",
+      "sha256": "03e4a0ae5417cba84fda33907afb635c36959749e89130463455ac4238cb1e69"
+    },
+    {
+      "caminho": ".context/protocols/01-descobrir.md",
+      "sha256": "789875e2096a2906d301ac23e314b01dac378e4c64799aba62d663bd956b2f75"
+    },
+    {
+      "caminho": ".context/protocols/03-diagnosticar.md",
+      "sha256": "f2e8aeea4b6e6183a261e94774ed4a4843dac8801a9da3ba3763c98e33c64496"
+    },
+    {
+      "caminho": ".context/protocols/04-executar.md",
+      "sha256": "c66e479ef5a653d6984036e3e0d702adea2a21ae990e80315d3270b96238deec"
+    },
+    {
+      "caminho": ".context/protocols/07-fechar-e-podar.md",
+      "sha256": "3c8e64dcfb44d2ee2c8b764305d9a57de8beff51a7ffb094f166794e408b8c5b"
+    },
+    {
+      "caminho": ".context/protocols/09-recusa-e-parada.md",
+      "sha256": "b14e455c00164c03e2d19baef3f0a0ecbd2e2cac6f5c6feedde2d8caa7ae498d"
+    },
+    {
+      "caminho": ".context/state.md",
+      "sha256": "a8653341b73e08689916d4e54885bfd1032558d7c2ffabc365b6db39aecf8c6c"
+    },
+    {
+      "caminho": "AGENTS.md",
+      "sha256": "60aa9be5931858d1397626bab68409e69c3c0ebdd082b3a153060d0b95ff139e"
+    },
+    {
+      "caminho": "README.md",
+      "sha256": "c92b3a850779b78b01d1480573a6320f9e7602b8c7def6d33e584db360469223"
+    },
+    {
+      "caminho": "apps/interface/apresentar.mjs",
+      "sha256": "cd65a490261f466c030cbe3995edc0b7f83fcf2404bf8459f143cd70c89a0c73"
+    },
+    {
+      "caminho": "contratos/item.json",
+      "sha256": "6d8e3e32ed83ce7edcc3dc8a3d021f6b9ed7bca0a501cf7b8845a37ae5c89427"
+    },
+    {
+      "caminho": "docs/contrato.md",
+      "sha256": "7d5b703c7fc8e82222739b73530ea54a9e19ae3a8dfd4c5f8ac466ad1df7aede"
+    },
+    {
+      "caminho": "scripts/verificar.py",
+      "sha256": "12ca3702cecf162efc36d45b0de77089fc615664514158d23863693ab0ab790b"
+    },
+    {
+      "caminho": "servicos/catalogo/modelo.py",
+      "sha256": "f5d79f4b86b7edf1978b05670bbc843f3677328e8043c63cc321c20d1f98911d"
+    }
+  ]
+}

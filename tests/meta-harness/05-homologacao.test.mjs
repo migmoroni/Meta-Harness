@@ -9,6 +9,21 @@ const pasta = join(raiz, 'docs/context/homologacao-refino');
 function arquivos(dir, prefixo = '') {
   return readdirSync(dir, { withFileTypes: true }).flatMap(e => e.isDirectory() ? arquivos(join(dir, e.name), `${prefixo}${e.name}/`) : [`${prefixo}${e.name}`]);
 }
+function validarEntradasCongeladas(entradas) {
+  assert.deepEqual(entradas.map(e => e.caminho).sort(), ['cenarios.json', 'criterios.md']);
+  for (const e of entradas) {
+    caminho(e.caminho);
+    assert.equal(hash(readFileSync(join(pasta, e.caminho))), e.sha256, `entrada congelada mudou: ${e.caminho}`);
+  }
+}
+function validarIntegridadeEvidencias(r) {
+  const citados = [...new Set(r.operacao.jornadas.flatMap(j => j.evidencias))].sort();
+  assert.deepEqual(r.integridadeEvidencias?.map(e => e.caminho).sort(), citados, 'inventário de evidências incompleto/divergente');
+  for (const e of r.integridadeEvidencias) {
+    caminho(e.caminho);
+    assert.equal(hash(readFileSync(join(pasta, e.caminho))), e.sha256, `integridade de evidência: ${e.caminho}`);
+  }
+}
 export function validarRegistro(r) {
   assert.equal(r.versao, 1);
   assert(['pendente', 'aprovada'].includes(r.mecanica.estado));
@@ -30,7 +45,10 @@ export function validarRegistro(r) {
       if (j.estado === 'aprovada') assert(j.criterios.every(c => c.resultado === 'passou'), 'aprovação com critério pendente/falho');
     }
   }
-  if (r.operacao.estado === 'aprovada') assert(r.operacao.jornadas.every(j => j.estado === 'aprovada'), 'jornada pendente apresentada como concluída');
+  if (r.operacao.estado === 'aprovada') {
+    assert(r.operacao.jornadas.every(j => j.estado === 'aprovada'), 'jornada pendente apresentada como concluída');
+    validarIntegridadeEvidencias(r);
+  }
 }
 test('conservação e pares finais rastreáveis', () => {
   conferirAtual();
@@ -61,6 +79,26 @@ test('registros reais distinguem gate mecânico e operação pendente/aprovada',
   const r = JSON.parse(readFileSync(join(pasta, 'registro.json'), 'utf8')); validarRegistro(r);
   if (lerMapa().faseConcluida === 5) assert.equal(r.operacao.estado, 'aprovada', 'plano concluído sem sessões');
   if (process.env.MH_EXIGIR_OPERACIONAL === '1') assert.equal(r.operacao.estado, 'aprovada', 'homologação operacional ainda pendente');
+});
+test('cenários e critérios permanecem iguais às entradas congeladas antes das sessões', () => {
+  const manifesto = JSON.parse(readFileSync(join(pasta, 'arvore.json'), 'utf8'));
+  validarEntradasCongeladas(manifesto.entradasCongeladas);
+});
+test('rejeita alteração de entrada congelada ou omissão de critérios', () => {
+  const manifesto = JSON.parse(readFileSync(join(pasta, 'arvore.json'), 'utf8'));
+  const entradas = structuredClone(manifesto.entradasCongeladas);
+  entradas[0].sha256 = '0'.repeat(64);
+  assert.throws(() => validarEntradasCongeladas(entradas), /entrada congelada mudou/);
+  assert.throws(() => validarEntradasCongeladas(entradas.slice(0, 1)), /deep-equal/);
+});
+test('operação aprovada rejeita evidência com hash divergente ou inventário incompleto', () => {
+  const r = JSON.parse(readFileSync(join(pasta, 'registro.json'), 'utf8'));
+  const alterado = structuredClone(r);
+  alterado.integridadeEvidencias = structuredClone(r.integridadeEvidencias ?? [{ caminho: r.operacao.jornadas[0].evidencias[0], sha256: '0'.repeat(64) }]);
+  alterado.integridadeEvidencias[0].sha256 = '0'.repeat(64);
+  assert.throws(() => validarIntegridadeEvidencias(alterado), /integridade de evidência|inventário de evidências/);
+  const incompleto = structuredClone(r); incompleto.integridadeEvidencias = [];
+  assert.throws(() => validarIntegridadeEvidencias(incompleto), /inventário de evidências/);
 });
 test('rejeita relatório sem evidência e jornada pendente declarada pronta', () => {
   const r = { versao: 1, mecanica: { estado: 'pendente', comandos: [] }, operacao: { estado: 'pendente', jornadas: ['editorial', 'editorial-retomada', 'sistemas', 'sistemas-retomada'].map(id => ({ id, estado: 'pendente' })) } };

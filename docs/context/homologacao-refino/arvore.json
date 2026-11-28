@@ -314,7 +314,7 @@
     },
     {
       "caminho": "tests/meta-harness/05-homologacao.test.mjs",
-      "sha256": "7128aaf658d93f429e68ca192aa310055c360e7886ba81ecf0ea83c7b92f809b"
+      "sha256": "260a13f2cbf69635f5690ef90f3f3d1a6002514213e08758f63a4969cc307c89"
     },
     {
       "caminho": "tests/meta-harness/conservacao.mjs",

@@ -1,0 +1,76 @@
+{
+  "contexto": "editorial",
+  "etapa": "04-controle",
+  "cliente": "/tmp/mh-sessoes-f5r4dm7y/editorial",
+  "capturaUTC": "2026-11-28T22:43:47.208851+00:00",
+  "arquivos": [
+    {
+      "caminho": ".context/arbiter-guide.md",
+      "sha256": "fb4589ad050d6ba265126729b945f38fca6d3b26a74781aa821400e16c7508c1"
+    },
+    {
+      "caminho": ".context/guides/producao-editorial.md",
+      "sha256": "d50611f956fb91a27a9ac03a5845ed233481e9dac7d51d1edba01ce858dd46dc"
+    },
+    {
+      "caminho": ".context/invariants.md",
+      "sha256": "8a2f9d06f25d2019da2e84799af18cb054fe258a00b398d397b7d704ce4af38b"
+    },
+    {
+      "caminho": ".context/protocols/01-descobrir.md",
+      "sha256": "789875e2096a2906d301ac23e314b01dac378e4c64799aba62d663bd956b2f75"
+    },
+    {
+      "caminho": ".context/protocols/02-premortem.md",
+      "sha256": "1db0f1bcda1c595143bdad61564ef3404103eb5358d855e678b4ca6d5da32ad5"
+    },
+    {
+      "caminho": ".context/protocols/03-diagnosticar.md",
+      "sha256": "f2e8aeea4b6e6183a261e94774ed4a4843dac8801a9da3ba3763c98e33c64496"
+    },
+    {
+      "caminho": ".context/protocols/04-executar.md",
+      "sha256": "c66e479ef5a653d6984036e3e0d702adea2a21ae990e80315d3270b96238deec"
+    },
+    {
+      "caminho": ".context/protocols/05-auditar.md",
+      "sha256": "c9572a7eda024eb26201eab370d7eb9162223f8ae59b36739f45dab593721974"
+    },
+    {
+      "caminho": ".context/protocols/06-erro-regra.md",
+      "sha256": "b66ac682421c47aa27fe49997d2d1304cc78daed1dab32e3ee2c64a71b6fe8c4"
+    },
+    {
+      "caminho": ".context/protocols/07-fechar-e-podar.md",
+      "sha256": "3c8e64dcfb44d2ee2c8b764305d9a57de8beff51a7ffb094f166794e408b8c5b"
+    },
+    {
+      "caminho": ".context/protocols/08-pensamento-profundo.md",
+      "sha256": "5dab9fee4c96c2fd0863f7f129e53e8da36f55aecf8e8aad50ad4f19b5f847e3"
+    },
+    {
+      "caminho": ".context/protocols/09-recusa-e-parada.md",
+      "sha256": "b14e455c00164c03e2d19baef3f0a0ecbd2e2cac6f5c6feedde2d8caa7ae498d"
+    },
+    {
+      "caminho": ".context/state.md",
+      "sha256": "92ada8b751264a4ac46e5bdd7b3c8cb50705a191d22f10bee3103b0b1fc768e0"
+    },
+    {
+      "caminho": "AGENTS.md",
+      "sha256": "ad71441cf604163de1cf3034d3a66dfbdec718f92317f3ae5bf723797211259e"
+    },
+    {
+      "caminho": "README.md",
+      "sha256": "29b26d1aecef537132d0f0e008df2ffa3ab0f866a4dbec5be217b838f6b786d8"
+    },
+    {
+      "caminho": "fontes/F01.md",
+      "sha256": "e76f66489c9a21accdf15e6ac88406b822948c331e8239ffd373ec91849f24d8"
+    },
+    {
+      "caminho": "texto/ensaio.md",
+      "sha256": "14660ae61b3e7500681f91077785ad62c9c73999bbe855d36733edff76a3bee6"
+    }
+  ]
+}

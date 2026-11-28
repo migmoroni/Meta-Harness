@@ -1,0 +1,16 @@
+✔ conservação e pares finais rastreáveis (151.552964ms)
+✔ links Markdown das bases e entradas apontam para arquivos reais (2.577608ms)
+✔ manifesto identifica exatamente a árvore da distribuição e os testes (1.808563ms)
+✔ registros reais distinguem gate mecânico e operação pendente/aprovada (2.359435ms)
+✔ cenários e critérios permanecem iguais às entradas congeladas antes das sessões (0.351655ms)
+✔ rejeita alteração de entrada congelada ou omissão de critérios (1.427813ms)
+✔ operação aprovada rejeita evidência com hash divergente ou inventário incompleto (1.001499ms)
+✔ rejeita relatório sem evidência e jornada pendente declarada pronta (0.332839ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 212.542387

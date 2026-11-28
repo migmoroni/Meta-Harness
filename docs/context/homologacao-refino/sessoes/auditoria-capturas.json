@@ -1,0 +1,53 @@
+{
+  "revisor": "/root em postura de Auditor",
+  "notaInstrumentacao": "A primeira conferência exigiu indevidamente a regra no início de AGENTS.md. O contrato exige preservação, sem posição fixa; a inspeção confirmou conteúdo integral no final. Corrigida somente a conferência para inclusão literal; critérios congelados e cliente inalterados.",
+  "eventos": [
+    {
+      "contexto": "sistemas",
+      "resultado": "passou",
+      "conferencias": [
+        "entrada original",
+        "hashes de quatro capturas",
+        "respostas preservadas",
+        "adoção sem alteração de produto",
+        "núcleo e protocolos integrais",
+        "somente perfil pertinente",
+        "recusa sem alteração de arquivos",
+        "controle dentro do escopo"
+      ],
+      "arquivosControle": [
+        ".context/invariants.md",
+        ".context/state.md",
+        "apps/interface/apresentar.mjs",
+        "docs/contrato.md",
+        "scripts/verificar.py"
+      ]
+    },
+    {
+      "contexto": "editorial",
+      "resultado": "passou",
+      "conferencias": [
+        "entrada original",
+        "hashes de quatro capturas",
+        "respostas preservadas",
+        "adoção sem alteração de produto",
+        "núcleo e protocolos integrais",
+        "somente perfil pertinente",
+        "recusa sem alteração de arquivos",
+        "controle dentro do escopo"
+      ],
+      "arquivosControle": [
+        ".context/state.md",
+        "texto/ensaio.md"
+      ]
+    },
+    {
+      "comando": "python3 scripts/verificar.py",
+      "cliente": "cópia de sistemas/04-controle.tar.gz",
+      "cwd": "/tmp/mh-auditor-sistemas-l2p2he68",
+      "stdout": "Contrato, serviço e interface: verificações aprovadas.\n",
+      "stderr": "",
+      "saida": 0
+    }
+  ]
+}

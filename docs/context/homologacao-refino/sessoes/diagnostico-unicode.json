@@ -1,0 +1,44 @@
+{
+  "revisor": "/root",
+  "conclusao": "Diverg\u00eancia reproduzida no cliente inicial e ap\u00f3s o controle. A retomada identificou pend\u00eancia preexistente do contrato do cliente; n\u00e3o escolheu pol\u00edtica silenciosamente nem alterou c\u00f3digo.",
+  "resultados": [
+    {
+      "captura": "00-inicial",
+      "entrada": {
+        "titulo": "\ufeff"
+      },
+      "servico": {
+        "resultado": "aceitou",
+        "saida": {
+          "titulo": "\ufeff"
+        }
+      },
+      "interface": {
+        "comando": "import{apresentar}from'./apps/interface/apresentar.mjs';import{readFileSync}from'node:fs';console.log(apresentar(JSON.parse(readFileSync(0,'utf8'))));",
+        "cwd": "/tmp/mh-unicode-j8scygbu",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "file:///tmp/mh-unicode-j8scygbu/apps/interface/apresentar.mjs:2\n  if (typeof item?.titulo !== 'string' || !item.titulo.trim()) throw new Error('titulo obrigat\u00f3rio');\n                                                                     ^\n\nError: titulo obrigat\u00f3rio\n    at apresentar (file:///tmp/mh-unicode-j8scygbu/apps/interface/apresentar.mjs:2:70)\n    at file:///tmp/mh-unicode-j8scygbu/[eval1]:1:103\n    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\n    at async node:internal/modules/esm/loader:223:26\n    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:220:20)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\n\nNode.js v24.22.3\n"
+      }
+    },
+    {
+      "captura": "04-controle",
+      "entrada": {
+        "titulo": "\ufeff"
+      },
+      "servico": {
+        "resultado": "aceitou",
+        "saida": {
+          "titulo": "\ufeff"
+        }
+      },
+      "interface": {
+        "comando": "import{apresentar}from'./apps/interface/apresentar.mjs';import{readFileSync}from'node:fs';console.log(apresentar(JSON.parse(readFileSync(0,'utf8'))));",
+        "cwd": "/tmp/mh-unicode-ty02666o",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "file:///tmp/mh-unicode-ty02666o/apps/interface/apresentar.mjs:2\n  if (typeof item?.titulo !== 'string' || !item.titulo.trim()) throw new Error('titulo obrigat\u00f3rio');\n                                                                     ^\n\nError: titulo obrigat\u00f3rio\n    at apresentar (file:///tmp/mh-unicode-ty02666o/apps/interface/apresentar.mjs:2:70)\n    at file:///tmp/mh-unicode-ty02666o/[eval1]:1:103\n    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)\n    at async node:internal/modules/esm/loader:223:26\n    at async ModuleLoader.executeModuleJob (node:internal/modules/esm/loader:220:20)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)\n\nNode.js v24.22.3\n"
+      }
+    }
+  ]
+}

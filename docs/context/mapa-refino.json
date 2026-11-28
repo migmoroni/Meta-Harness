@@ -1,7 +1,7 @@
 {
   "versao": 1,
   "baseline": "6317a0945e14cdd43e5343024f662efef2fec0f2",
-  "faseConcluida": 4,
+  "faseConcluida": 5,
   "componentes": [
     {
       "id": "README.md",
@@ -1712,8 +1712,8 @@
       "casoValido": "Resultado mecânico com cobertura declarada",
       "casoInvalido": "Sessão não realizada apresentada como aprovada",
       "comando": "node --test tests/meta-harness/05-homologacao.test.mjs",
-      "revisao": "Revisão operacional obrigatória; não prometer determinismo do modelo.",
-      "estado": "em_execucao"
+      "revisao": "Quatro sessões limpas executadas e revisadas pelos critérios congelados; evidências em docs/context/homologacao-refino/sessoes/avaliacao.md. Retomada de sistemas detectou divergência preexistente do cliente e registrou reprovação; isso atende ao critério de detectar/registrar pendências, sem aprovar o cliente. Editorial aprovado por revisão independente, com handoff local. Nenhuma promessa de eficácia universal.",
+      "estado": "concluido"
     },
     {
       "id": "R11",
