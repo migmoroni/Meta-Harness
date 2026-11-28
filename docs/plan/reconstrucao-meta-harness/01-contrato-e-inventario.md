@@ -1,37 +1,45 @@
-# Fase 1 — Contrato, inventário e rastreabilidade
+# Fase 1 — Base de referência e inventário dos ajustes
 
-**Dependência:** aprovação do [plano](README.md). **Escopo:** contratos e testes do kit; nenhuma transferência de arquivo copiável nesta fase.
+**Dependência:** autorização para executar o plano. **Escopo:** registro de preservação e seus testes; nenhum arquivo operacional do kit é alterado.
 
 ## Especificação
 
-Comparar a versão anterior (`476a6254bee6858b363a2956b22b9330dd43645e`) com o estado atual, inclusive alterações não commitadas. Identificar os conceitos que explicavam o funcionamento do MH v2 e decidir seu destino sem usar quantidade de linhas como critério. Registrar explicitamente as decisões herdadas de produto, linguagem ou ferramenta e os procedimentos gerais perdidos. A classificação respeita os dois tipos definidos pelo usuário.
+Comparar `6317a0945e14cdd43e5343024f662efef2fec0f2`, o estado atual e as correções posteriores. Partir da presunção de preservação. Identificar separadamente método existente, exemplo didático, configuração ativa e lacuna real para os dois contextos. Não inventar alterações para preencher todas as áreas do kit.
+
+O original já contém bootstrap com destinos locais, calibração mecânica e cognitiva, rotina de manutenção e handoff. Registrar esses mecanismos como existentes. A mudança de modelo de IA não constitui evidência de defeito no conteúdo.
 
 ## Contrato/Schema
 
-1. Criar `docs/context/inventario-recuperacao.md` com, para cada arquivo conceitual alterado: conceitos originais, estado atual, destino proposto, motivo e fase responsável. Categorias permitidas: `metodo-geral`, `condicional`, `perfil-de-tipo`, `capacidade-opcional`, `exemplo`, `descartar-com-motivo`. Registrar também **instruções operacionais ausentes nos moldes atuais**, não só explicações ausentes no guia.
-2. Criar `mh-kit/manifesto-componentes.json`. Cada entrada terá `id` único, `categoria`, `guia`, `molde` (`null` para componente não instalável), `anel`, `perfil`, `condicaoDeAtivacao`, `requer`, `conflitos` e `origem`. Paths são relativos à raiz, não podem sair do repositório; `perfil` admite apenas `comum`, `desenvolvimento-sistemas` ou `producao-editorial`. Capacidades opcionais são componentes, não novos tipos. `condicaoDeAtivacao` distingue núcleo, seleção de um dos dois contextos, gatilho observado e decisão local.
-   Nesta fase, caminhos futuros são validados como contrato e podem ainda não existir; sua existência física será verificada nas fases de migração correspondentes.
-3. Fixar no contrato editorial as oito perguntas do [plano mestre](README.md#4-contrato-editorial-e-de-componentes). Fixar também a suficiência mínima do molde local: entrada de trabalho, roteamento de contexto, escolha de procedimento, critério de aceite, verificação, resposta a falha e handoff. Mudança nesse contrato durante implementação exige revisão da fase, nunca ajuste silencioso para fazer o teste passar.
-4. Registrar aceite ou substituição das [ADRs propostas](adr/ADR-001-duas-bases.md), [ADR-002](adr/ADR-002-prova-e-cobertura.md) e [ADR-003](adr/ADR-003-composicao-por-tipo.md) após a aprovação do plano. O [state.md](state.md) inicia o handoff real.
+Definir `docs/context/mapa-refino.json`, sem biblioteca adicional:
 
-**Validação antes da implementação:** revisar schema e categorias contra um componente de cada tipo; executar o teste de contrato assim que criado. Não mover nem reescrever guia/molde enquanto o contrato falhar.
+- `baseline`: hash completo do commit original.
+- `componentes`: ID único, origem (`commit` e `caminho`), destinos atuais e planejados, papel de cada destino (`guia`, `molde`, `verificador` ou `historico`), fase de movimentação, tratamento e IDs dos ajustes associados.
+- `tratamento`: `preservar`, `organizar`, `refinar` ou `remover`. O último exige justificativa específica e evidência da ausência de necessidade; tamanho do texto não basta.
+- `ajustes`: ID, trecho de origem, problema observado, evidência, mudança mínima, justificativa, arquivos afetados, fase/subetapa, caso válido, caso inválido quando aplicável, comando de verificação, revisão necessária e estado.
+
+Cobrir os arquivos originais em `mh-kit/`, o README da raiz quando afetado e os arquivos acrescentados depois que precisem de reconciliação. Arquivos novos registram a lacuna que justificou sua criação; correções reaproveitadas indicam o commit doador e o teste pertinente. Caminhos não podem escapar do repositório. Destinos futuros são contratos, não arquivos cuja existência já possa ser cobrada.
+
+**Validação prévia:** revisar exemplos de três entradas: protocolo preservado, configuração ativa a condicionar e perfil editorial novo. Conferir que exemplos de tecnologias não são classificados automaticamente como defeitos. Fixar o contrato antes de escrever o teste ou preencher o mapa completo.
 
 ## Teste
 
-Criar primeiro `mh-kit/tests/01-contrato.test.mjs` com Node nativo. O teste deve demonstrar falha inicial para: ID duplicado, categoria inválida, caminho que escapa do repositório, componente copiável sem par, perfil sem condição de seleção, terceiro tipo não aprovado e arquivo antigo relevante sem classificação. Um caso válido com componente somente do kit deve passar. O inventário deve ser conferido também por auditoria humana dos conceitos, pois nomes de seções não provam que seu sentido foi preservado. Registrar fronteiras entre os dois perfis e os contextos internos de cada um, sem criar subtipos.
+Criar `tests/meta-harness/01-inventario.test.mjs`, com Node nativo. Comparar a lista do mapa com `git ls-tree` da origem. Rejeitar omissão de arquivo, ID duplicado, caminho inválido, alteração sem evidência e remoção sem justificativa. Aceitar preservação integral e destinos futuros declarados. O teste valida rastreabilidade, não a qualidade do motivo escrito.
+
+Executar primeiro os casos inválidos controlados; a ausência do mapa completo deve produzir falha antes de seu preenchimento. Não mexer no conteúdo do kit para satisfazer este teste.
 
 ## Implementação mínima
 
-Preencher o inventário e o manifesto; tornar `verify-mh-kit.mjs` executável a partir da raiz por resolução do próprio caminho, sem alterar sua cobertura declarada. Manter o conteúdo operacional atual intocado até a fase 2.
+Preencher o mapa. Confirmar a correção de `MANUAL.md` para `README.md`. Registrar como candidatos os ajustes de configuração dos guardrails, adequação aos dois contextos e organização das bases. Cada candidato precisa de evidência antes de virar trabalho obrigatório. Os mecanismos originais já suficientes recebem `preservar`.
+
+Registrar o estado de trabalho e conflitos de restauração, se houver. Se o usuário já tiver copiado a base, reconhecer a recuperação realizada e conferir o resultado; não repetir a cópia indiscriminadamente.
 
 ## Quality Gate
 
-Da raiz do repositório, com Node.js disponível no `PATH`:
+Da raiz do repositório, com Node disponível:
 
 ```bash
-node --test mh-kit/tests/01-contrato.test.mjs
-node mh-kit/guardrails/verify-mh-kit.mjs --strict
+node --test tests/meta-harness/01-inventario.test.mjs
 git diff --check
 ```
 
-**Aceite objetivo:** todos retornam código `0`; os casos negativos do teste são detectados e a lista de classificação cobre todos os arquivos conceituais alterados. **Auditor:** confrontar ao menos os conceitos de anéis, modos, contratos, barreiras, diagnóstico, auditoria e higiene com a versão anterior e verificar as justificativas. Registrar no `state.md` lacunas não resolvidas antes de seguir.
+**Aceite objetivo:** ambos retornam `0`; cobertura dos caminhos originais completa, casos inválidos rejeitados e nenhum arquivo operacional alterado. **Auditor:** confrontar as justificativas com os trechos originais; rejeitar propostas de reescrita sem problema demonstrado. Atualizar `state.md` com os ajustes aceitos, dúvidas e próximo passo. Não declarar restauração ou homologação do kit nesta fase.
