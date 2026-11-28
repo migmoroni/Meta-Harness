@@ -1,28 +1,79 @@
-# ADR-<número> — <decisão>
+# ADR-<NNN>: <Título Curto e Afirmativo da Decisão>
 
-- **Data:** `<AAAA-MM-DD>`
-- **Status:** `<proposta | aceita | substituída por ADR-número>`
-- **Escopo:** `<área afetada>`
-- **Responsáveis pela decisão:** `<...>`
+> **Regra de Imutabilidade:** Uma ADR com status `Aceita` **nunca** é reescrita silenciosamente. Para mudar de direção, crie uma nova `ADR-<MMM>` referenciando esta, altere apenas o campo `Status` abaixo para `Superseded by ADR-<MMM>` e remova de `.context/` as instruções antigas que entrarem em conflito.
 
-## Contexto
+| Campo | Valor |
+| :--- | :--- |
+| **ID** | `ADR-<NNN>` |
+| **Data** | `<AAAA-MM-DD>` |
+| **Status** | `Proposta` <!-- Proposta | Aceita | Superseded by ADR-XXX | Depreciada --> |
+| **Decisores** | `<Humano responsável + sessão de apoio>` |
+| **Escopo / Impacto** | `<camadas, módulos, linguagens ou superfícies afetadas>` |
+| **ADRs Relacionadas** | `<Nenhuma | Substitui ADR-XXX | Complementa ADR-YYY>` |
 
-`<problema, evidências, restrições e por que registrar esta decisão ajuda futuras sessões>`
+---
 
-## Opções consideradas
+## 1. Contexto e Forças em Jogo
 
-| Opção | Benefício | Custo ou risco | Motivo da escolha/rejeição |
-| :--- | :--- | :--- | :--- |
-| `<...>` | `<...>` | `<...>` | `<...>` |
+Descreva de forma factual o problema arquitetural enfrentado, as restrições reais (desempenho, segurança, custo, prazo, compatibilidade, equipe) e por que a decisão é difícil de reverter.
 
-## Decisão
+- **Problema central:** `<o que precisava ser resolvido>`
+- **Restrições inegociáveis:** `<limites técnicos ou de negócio que restringem as opções>`
+- **Diagnóstico prévio:** `<opcional: referência a resultados de /descobrir, /premortem ou spike descartável>`
 
-`<escolha e condições de validade>`
+---
 
-## Consequências e verificação
+## 2. Decisão
 
-- **Consequência operacional:** `<...>`
-- **Como verificar aderência:** `<comando, inspeção ou revisão aplicável>`
-- **Quando reavaliar:** `<sinal concreto>`
+Declare a escolha de forma direta, verificável e sem ambiguidade. Comece com **"Decidimos..."**.
 
-Se a decisão mudar, registre a nova justificativa e vincule a ADR anterior, preservando o histórico factual. Não crie ADR para cada escolha trivial.
+> Decidimos `<ação concreta adotada>`, aplicando-a em `<escopo exato>`, em detrimento de `<resumo do que foi rejeitado>`.
+
+### Regras Operacionais Derivadas
+1. `<consequência prática obrigatória 1 para toda implementação futura>`
+2. `<consequência prática obrigatória 2>`
+
+---
+
+## 3. Alternativas Descartadas
+
+> **Por que esta seção é obrigatória:** Impede que futuras sessões de IA (sem memória do chat original) percam tempo re-propondo opções que já foram analisadas e rejeitadas.
+
+| Alternativa | Descrição Curta | Motivo Objetivo da Rejeição |
+| :--- | :--- | :--- |
+| **Opção A (Simples)** | `<resumo>` | `<qual restrição ou risco a invalidou>` |
+| **Opção B (Extensível)** | `<resumo>` | `<qual custo, complexidade ou conflito a invalidou>` |
+| **Opção C (Contraintuitiva)** | `<resumo>` | `<por que não se aplica ao estágio atual>` |
+
+---
+
+## 4. Consequências e Trade-offs Aceitos
+
+- **Ganhos (Positivas):**
+  - `<benefício concreto 1>`
+  - `<benefício concreto 2>`
+- **Custos / Limitações Aceitas (Negativas):**
+  - `<trade-off assumido conscientemente 1>`
+  - `<trade-off assumido conscientemente 2>`
+- **Mitigações Obrigatórias:**
+  - `<ação concreta para conter os riscos aceitos>`
+
+---
+
+## 5. Impacto no Harness e Guardrails
+
+Marque e registre o que precisa ser sincronizado no repositório para que esta decisão seja respeitada automaticamente:
+
+- [ ] **Árbitro Cego / Trava Mecânica:** `<ex.: nova regra de linter, teste de contrato ou verificação de fronteira>`
+- [ ] **`.context/invariants.md`:** `<nenhuma alteração | adicionar/atualizar INV-XX>`
+- [ ] **`.context/directory-topology.md`:** `<nenhuma alteração | atualizar camada/grafo>`
+- [ ] **`.context/anti-patterns.md`:** `<nenhuma alteração | adicionar/remover AP-XX>`
+- [ ] **`.context/state.md`:** `<adicionar resumo de 1 linha na seção Decisões Congeladas>`
+
+---
+
+## 6. Condições de Reavaliação (Gatilhos de Substituição)
+
+Esta ADR permanece congelada e válida **até que** uma das condições abaixo ocorra na prática:
+1. `<ex.: volume de dados/usuários ultrapassar X>`
+2. `<ex.: surgir requisito real de suportar plataforma/runtime Y>`

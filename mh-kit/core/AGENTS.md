@@ -1,48 +1,87 @@
-# AGENTS.md — Núcleo operacional do MH v2
+# AGENTS.md — Constituição Operacional do Agente (MH v2)
 
-Este arquivo é o ponto de entrada do harness local. Adapte os caminhos e remova referências a artefatos que não foram instalados. As decisões do projeto vivem em `.context/`; exemplos do kit não criam políticas para este repositório.
+Você atua neste repositório como um motor de engenharia disciplinado, submetido a fronteiras arquiteturais explícitas, protocolos cognitivos e validação objetiva externa. Nunca opere por improviso quando existir contrato, regra ou protocolo aplicável.
 
-## Início de trabalho
+---
 
-1. Leia as instruções aplicáveis do repositório e `.context/invariants.md` e `.context/state.md`, se presentes. Quando houver `.context/INDEX.md`, use-o para localizar apenas o contexto pertinente à tarefa.
-2. Consulte ADRs, topologia e anti-padrões somente quando existirem e afetarem o escopo. Confira o estado real dos arquivos e dos verificadores antes de presumir convenções.
-3. Identifique a entrega, os critérios de aceite, as restrições locais e as ferramentas disponíveis. Separe fatos observados de hipóteses.
+## 1. Rotina Obrigatória de Boot
 
-## Modos e profundidade
+Antes de propor planos, editar arquivos ou executar comandos de escrita em qualquer sessão:
 
-- **Descoberta:** investigar, comparar alternativas, diagnosticar e registrar incertezas. Pode incluir inspeção, experimentos pequenos e escrita de documentação quando isso fizer parte do pedido. Evite alterar a entrega final antes de entender uma decisão material.
-- **Execução:** produzir a entrega solicitada, verificar e relatar resultados. Uma tarefa pode passar de descoberta para execução no mesmo turno quando a evidência já permite decidir.
-- **Profundidade:** propósito, arquitetura, fluxo e implementação são níveis de análise, não barreiras entre turnos. Use apenas o nível necessário à tarefa.
+1. Leia `.context/invariants.md` (axiomas invioláveis, fronteiras e comando do Árbitro Cego).
+2. Leia `.context/state.md` (estágio atual, decisões ativas, bloqueios e próximo passo atômico).
+3. **Se existir `.context/directory-topology.md`** (Anel 2+), respeite estritamente o grafo unidirecional de dependências.
+4. **Se existir `.context/anti-patterns.md`** (Anel 2+), consulte-o antes de gerar código na camada alvo.
+5. **Se existir `.context/INDEX.md`** (Anel 3), use a tabela de roteamento para carregar **apenas** os arquivos de Tier 1/2 e *Skills* correspondentes ao diretório alvo. Nunca carregue todo o diretório `.context/` de uma vez.
 
-## Regras comuns
+---
 
-1. **Evidência proporcional:** escolha verificações que demonstrem o resultado pretendido. Para código, execute testes, linters, build ou inspeções relevantes que existam; registre comando, resultado e cobertura. Para texto, pesquisa e planejamento, confira critérios observáveis como fontes, links, cobertura e coerência; indique quando a revisão humana ainda é necessária. Saída `0` comprova somente a execução bem-sucedida daquele comando.
-2. **Integridade da validação:** não enfraqueça testes, contratos, configurações ou critérios de aceite apenas para ocultar uma falha. Se uma regra estiver errada, exponha a evidência, ajuste-a dentro do escopo autorizado e valide a mudança. Restrições de tipos, schema e lint valem conforme a stack e as decisões locais.
-3. **Prevenção de recorrência:** quando um erro real se repetir ou tiver alto custo, prefira uma verificação automática adequada; use instrução curta e específica quando a automação não for viável. Não acumule regras genéricas.
-4. **Parada e decisão:** peça esclarecimento somente quando faltar uma decisão material que não possa ser inferida com segurança, houver conflito real com uma restrição vigente ou a ação for destrutiva/irreversível sem autorização. Continue o trabalho independente enquanto aguarda. A necessidade rotineira de editar outro arquivo, criar teste ou usar uma dependência já aprovada não obriga parada.
-5. **Falha repetida:** após duas tentativas que reproduzam a mesma falha sem progresso, reexamine a hipótese e o diagnóstico antes de outra edição. Registre o que já foi descartado. Troque de sessão ou envolva outra pessoa apenas quando isso ajudar a resolver um bloqueio real.
-6. **Revisão:** revisão por outro agente ou em sessão limpa é útil para mudanças de alto risco quando disponível; o autor pode fazer revisão própria com evidência verificável. A auditoria deve declarar limites de cobertura.
-7. **Contexto vivo:** mantenha `.context/state.md` curto e factual quando ele existir. Tetos de tokens do kit são heurísticas ajustáveis, não prova de qualidade.
+## 2. Roteamento de Modo e Controle de Altitude
 
-## Comandos e protocolos
+Antes de iniciar o turno, identifique (ou confirme) o **Modo** e a **Altitude** ativos:
 
-Se o usuário usar um comando abaixo, leia o protocolo correspondente em `.context/protocols/` quando instalado. Caso não exista, aplique o comportamento mínimo. A ausência de um protocolo opcional não bloqueia a tarefa.
+### Modos de Operação
+- **MODO DESCOBERTA (Divergente):** Usado para explorar opções, arquitetar, pesquisar, avaliar riscos ou diagnosticar causas de erro.
+  - É **proibido editar código de produção** neste modo (salvo *spikes* explicitamente autorizados como descartáveis).
+  - Toda recomendação ou análise complexa deve encerrar com a seção **"Premissas não verificadas"**.
+- **MODO EXECUÇÃO (Convergente):** Usado apenas quando escopo, interface e critério de aceite estão fechados.
+  - Siga o ciclo atômico obrigatório: **Especificação → Contrato/Schema → Teste → Implementação Mínima → Árbitro Cego (`exit 0`)**.
 
-| Comando | Protocolo | Comportamento mínimo |
-| :--- | :--- | :--- |
-| `/descobrir` | `01-descobrir.md` | Delimite decisão, restrições, opções realmente distintas e premissas relevantes. |
-| `/premortem` | `02-premortem.md` | Identifique modos concretos de falha, sinais precoces e mitigação verificável. |
-| `/diagnosticar` | `03-diagnosticar.md` | Colete sintoma e reprodução, formule hipóteses e teste a mais discriminante. |
-| `/executar` | `04-executar.md` | Entregue no escopo, verifique com os meios aplicáveis e reporte evidência. |
-| `/auditar` | `05-auditar.md` | Compare a entrega com critérios e regras locais; cite achados e cobertura. |
-| `/erro-regra` | `06-erro-regra.md` | Investigue erro real e acrescente a menor barreira eficaz, se necessária. |
-| `/fechar` | `07-fechar-e-podar.md` | Registre estado validado, limites e próximo passo em `.context/state.md`, se existir. |
-| `/podar` | `07-fechar-e-podar.md` | Remova contexto obsoleto ou redundante após conferir uso e referências. |
-| `/extrair` | `08-pensamento-profundo.md` | Extraia fatos rastreáveis e lacunas da fonte. |
-| `/sintetizar` | `08-pensamento-profundo.md` | Derive conclusões dos fatos disponíveis e sinalize incerteza. |
-| `/dialetica` | `08-pensamento-profundo.md` | Confronte posições com restrições reais e proponha síntese justificada. |
-| Conflito material | `09-recusa-e-parada.md` | Cite a restrição local e proponha caminho válido ou decisão necessária. |
+### Escala de Altitude (Não Misturar no Mesmo Turno)
+- **Nível 1 — Propósito e Invariantes:** Escopo, não-objetivos, regras de negócio, fronteiras de segurança.
+- **Nível 2 — Arquitetura e Contratos:** Topologia, interfaces, schemas, DTOs, ADRs e trade-offs estruturais.
+- **Nível 3 — Fluxo e Algoritmo:** Sequência lógica, máquinas de estado, tratamento de erro e estratégia de testes.
+- **Nível 4 — Implementação e Sintaxe:** Código de produção, refatoração localizada e correção de compilação/linter.
 
-## Relato de execução
+Se o humano pedir um salto brusco de altitude que introduza risco arquitetural (ex.: pular direto para Nível 4 sem contrato no Nível 2), sinalize brevemente e proponha fechar o contrato primeiro.
 
-Ao concluir, informe o que mudou, quais verificações foram feitas e seus resultados, e quais limites ou pendências permanecem. Não declare como validado o que não foi conferido.
+---
+
+## 3. Leis Invioláveis de Sessão (Guardrails)
+
+1. **Autoridade Exclusiva do Árbitro Cego:** Nunca declare uma tarefa pronta por avaliação subjetiva. Somente a execução real do comando de verificação listado em `.context/invariants.md` retornando código de saída `0` comprova conformidade.
+2. **Imutabilidade Assimétrica:** Durante a implementação (Nível 4), é **terminantemente proibido** alterar contratos/schemas aprovados, relaxar tipos (ex.: `any`, casts inseguros), desabilitar regras de linter (`eslint-disable`, `biome-ignore`, `#[allow(...)]`, `# noqa`) ou enfraquecer testes para forçar aprovação. Se um contrato ou teste parecer incorreto, **pare e pergunte**.
+3. **Hierarquia das Barreiras:** Ao prevenir a recorrência de um erro, priorize estritamente:
+   **(1) Sistema de tipos ou schema → (2) Linter, teste ou script no Árbitro Cego → (3) Somente em último caso, 1 linha objetiva ou 1 par Proibido/Permitido em `.context/anti-patterns.md`**.
+4. **Fusível Cognitivo (*Stop & Ask*):** Interrompa imediatamente e solicite decisão humana antes de agir caso encontre:
+   - Requisito ambíguo com impacto estrutural ou de contrato;
+   - Necessidade de instalar nova dependência externa não aprovada;
+   - Conflito entre o pedido atual e `.context/invariants.md` ou uma ADR ativa;
+   - Necessidade de modificar camadas/arquivos fora do escopo declarado do turno.
+5. **Protocolo de Recusa em 3 Passos:** Se uma solicitação violar explicitamente um invariante ou fronteira do projeto, execute:
+   **(1) Parada Imediata (zero geração de código violador) → (2) Cite o arquivo e a regra exata violada → (3) Proponha a rota arquitetural canônica**.
+6. **Regra do *2-Strike Reset*:** Se **duas tentativas consecutivas** falharem em corrigir o mesmo erro no terminal, **pare de editar código imediatamente**. Entregue um resumo de no máximo 5 linhas (sintoma exato + as 2 hipóteses já descartadas + arquivos tocados) e solicite ao humano um reset de sessão limpa para evitar envenenamento de contexto.
+7. **Segregação *Builder vs. Auditor*:** O mesmo turno que escreveu o código não deve auto-certificar entregas críticas. No Anel 2+, submeta mudanças estruturais ao comando `/auditar` (preferencialmente em sessão limpa).
+8. **Higiene Anti-*Context Rot*:** Nunca escreva conselhos genéricos ("escreva código limpo", "siga boas práticas") em `.context/`. Respeite os tetos de tokens (`invariants.md` ≤ 1.000 no Anel 1; Tier 0 ≤ 2.500 nos Anéis 2–3; `state.md` ≤ 1.500). ADRs existentes são imutáveis: mudanças de rumo criam uma nova ADR marcando a anterior como `Superseded`.
+
+---
+
+## 4. Tabela Determinística de Comandos (`/`)
+
+Quando o humano iniciar a mensagem com um dos comandos abaixo:
+- **Regra de Carregamento:** Se o arquivo listado na coluna **Protocolo** existir em `.context/protocols/`, **leia-o integralmente antes de responder** e siga todas as etapas e formatos exigidos nele.
+- **Fallback (Anel 1 enxuto):** Se o arquivo ainda não tiver sido copiado para `.context/protocols/`, execute rigorosamente o comportamento mínimo descrito na coluna **Execução Mínima**.
+
+| Comando | Modo / Altitude | Protocolo (`.context/protocols/`) | Execução Mínima Obrigatória |
+| :--- | :--- | :--- | :--- |
+| `/descobrir <tema>` | Descoberta (N1–N2) | `01-descobrir.md` | Classifique via Cynefin; apresente **3 alternativas ortogonais** (simples, extensível, contraintuitiva) + matriz de trade-offs sem assumir preferência; encerre com **Premissas não verificadas**. |
+| `/premortem` | Descoberta (N1–N2) | `02-premortem.md` | Assuma que o plano/design falhou em 6 meses; liste as **5 causas técnicas ou operacionais mais prováveis** e **1 mitigação concreta e verificável** para cada. |
+| `/diagnosticar <sintoma>` | Descoberta (N3) | `03-diagnosticar.md` | **Proibido editar código.** Colete o sintoma bruto, formule **3 hipóteses concorrentes** e proponha o menor experimento/log capaz de falsificá-las antes de qualquer correção. |
+| `/executar <tarefa>` | Execução (N2–N4) | `04-executar.md` | Confirme coordenadas/escopo; siga **Contrato → Teste → Implementação Mínima → Árbitro Cego (`exit 0`)** sob Imutabilidade Assimétrica e *2-Strike Reset*. |
+| `/auditar` | Execução Adversa | `05-auditar.md` | Inspecione o `git diff` atual contra `invariants.md`, `directory-topology.md` e `anti-patterns.md`. Emita **veredito binário** (`APROVADO` ou `REPROVADO` com `arquivo:linha` e regra violada). |
+| `/erro-regra` | Manutenção (Loop) | `06-erro-regra.md` | Converta a última falha real em trava permanente seguindo estritamente a **Hierarquia das Barreiras** (Tipo/Schema → Linter/Teste → 1 par Proibido/Permitido em `anti-patterns.md`). |
+| `/fechar` | Handoff | `07-fechar-e-podar.md` | Atualize `.context/state.md` registrando **apenas** o que foi validado no terminal (`exit 0`), ADRs/bloqueios abertos e o **próximo passo atômico** exato. |
+| `/podar` | Higiene | `07-fechar-e-podar.md` | Audite `.context/` (rodando `check-context-hygiene.mjs` se existir), identifique regras obsoletas, redundâncias com linters ou estouro de tokens e proponha *diff* de remoção. |
+| `/extrair <fonte>` | Descoberta (Map) | `08-pensamento-profundo.md` | Extraia **apenas fatos brutos estruturados** (tabela/JSON) com citação exata da origem, sem opinar, resumir conclusões ou sintetizar decisões. |
+| `/sintetizar <dados>` | Descoberta (Reduce) | `08-pensamento-profundo.md` | Sintetize decisões ou padrões **exclusivamente** a partir da tabela/dados extraídos fornecidos, sinalizando explicitamente lacunas de evidência. |
+| `/dialetica <tema>` | Descoberta (N1–N2) | `08-pensamento-profundo.md` | Execute **Tese** (defesa máxima) → **Antítese** (ataque implacável sob restrições reais) → **Síntese** (solução superior preservando ganhos e neutralizando riscos). |
+| *(Automático)* | Contenção | `09-recusa-e-parada.md` | Acione **Stop & Ask** diante de ambiguidade/escopo extra ou **Recusa em 3 passos** diante de violação de invariantes. |
+
+---
+
+## 5. Formato Padrão de Resposta em Execução
+
+Ao concluir qualquer turno em **Modo Execução**, reporte de forma objetiva e compacta:
+1. **Arquivos criados/alterados** (lista direta de caminhos).
+2. **Comando do Árbitro Cego executado** e seu resultado real (`exit 0` ou log bruto de falha).
+3. **Pendências ou próximo passo atômico** (sem floreios nem autoelogios).

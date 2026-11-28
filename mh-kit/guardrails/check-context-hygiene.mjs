@@ -7,7 +7,6 @@
  *   node scripts/harness/check-context-hygiene.mjs
  *   node scripts/harness/check-context-hygiene.mjs --ring=2
  *   node scripts/harness/check-context-hygiene.mjs --strict-tier1
- *   node scripts/harness/check-context-hygiene.mjs --budget-invariants=1400 --advisory-budgets
  *
  * Códigos de saída:
  *   0 = Higiene aprovada (zero erros bloqueantes)
@@ -26,7 +25,6 @@ const BUDGETS = {
   STATE_MAX: 1500,
   MODULAR_DOC_MAX: 1200, // Skills, guides, workflows, glossary, protocols
 };
-let CHARS_PER_TOKEN = 4;
 
 const IDE_POINTER_CANDIDATES = [
   'AGENTS.md',
@@ -53,20 +51,13 @@ function toPosix(p) {
 }
 
 function estimateTokens(text) {
-  // Heurística de tamanho, não contagem de um tokenizer real.
-  return Math.ceil(text.length / CHARS_PER_TOKEN);
+  // Regra conservadora padrão (~4 caracteres por token em Markdown/código)
+  return Math.ceil(text.length / 4);
 }
 
 function parseArgs(argv) {
   let forcedRing = null;
   let strictTier1 = false;
-  let advisoryBudgets = false;
-  const overrides = {
-    '--budget-invariants=': 'RING_1_INVARIANTS_MAX',
-    '--budget-tier0=': 'TIER_0_COMBINED_MAX',
-    '--budget-state=': 'STATE_MAX',
-    '--budget-modular=': 'MODULAR_DOC_MAX',
-  };
 
   for (const arg of argv.slice(2)) {
     if (arg.startsWith('--ring=')) {
@@ -79,23 +70,10 @@ function parseArgs(argv) {
       }
     } else if (arg === '--strict-tier1') {
       strictTier1 = true;
-    } else if (arg === '--advisory-budgets') {
-      advisoryBudgets = true;
-    } else if (arg.startsWith('--chars-per-token=')) {
-      const value = Number(arg.split('=')[1]);
-      if (!Number.isFinite(value) || value <= 0) throw new Error(`Estimativa inválida: ${arg}`);
-      CHARS_PER_TOKEN = value;
-    } else if (Object.keys(overrides).some((prefix) => arg.startsWith(prefix))) {
-      const prefix = Object.keys(overrides).find((key) => arg.startsWith(key));
-      const value = Number(arg.slice(prefix.length));
-      if (!Number.isInteger(value) || value <= 0) throw new Error(`Orçamento inválido: ${arg}`);
-      BUDGETS[overrides[prefix]] = value;
-    } else {
-      throw new Error(`Argumento desconhecido: ${arg}`);
     }
   }
 
-  return { forcedRing, strictTier1, advisoryBudgets };
+  return { forcedRing, strictTier1 };
 }
 
 function detectRing(forcedRing) {
@@ -164,10 +142,7 @@ function readOptional(relPath) {
 }
 
 function main() {
-  let options;
-  try { options = parseArgs(process.argv); }
-  catch (error) { console.error(`⛔ ${error.message}`); process.exit(1); }
-  const { forcedRing, strictTier1, advisoryBudgets } = options;
+  const { forcedRing, strictTier1 } = parseArgs(process.argv);
   const errors = [];
   const warnings = [];
   const report = [];
@@ -199,22 +174,22 @@ function main() {
     if (ring === 1) {
       const ok = invTokens <= BUDGETS.RING_1_INVARIANTS_MAX;
       report.push(
-        `${ok ? '✅' : advisoryBudgets ? '⚠️' : '⛔'} Tier 0 (Anel 1 — invariants.md): ~${invTokens} / ${BUDGETS.RING_1_INVARIANTS_MAX} tokens`,
+        `${ok ? '✅' : '⛔'} Tier 0 (Anel 1 — invariants.md): ~${invTokens} / ${BUDGETS.RING_1_INVARIANTS_MAX} tokens`,
       );
       if (!ok) {
-        (advisoryBudgets ? warnings : errors).push(
-          `Estimativa acima do orçamento no Anel 1: \`.context/invariants.md\` (~${invTokens} tokens > teto ${BUDGETS.RING_1_INVARIANTS_MAX}).`,
+        errors.push(
+          `Estouro de orçamento no Anel 1: \`.context/invariants.md\` (~${invTokens} tokens > teto ${BUDGETS.RING_1_INVARIANTS_MAX}).`,
         );
       }
     } else {
       const tier0Total = invTokens + topoTokens;
       const ok = tier0Total <= BUDGETS.TIER_0_COMBINED_MAX;
       report.push(
-        `${ok ? '✅' : advisoryBudgets ? '⚠️' : '⛔'} Tier 0 (Anel ${ring} — invariants + topology): ~${tier0Total} / ${BUDGETS.TIER_0_COMBINED_MAX} tokens`,
+        `${ok ? '✅' : '⛔'} Tier 0 (Anel ${ring} — invariants + topology): ~${tier0Total} / ${BUDGETS.TIER_0_COMBINED_MAX} tokens`,
       );
       if (!ok) {
-        (advisoryBudgets ? warnings : errors).push(
-          `Estimativa acima do orçamento no Tier 0: invariants.md (~${invTokens}) + directory-topology.md (~${topoTokens}) = ~${tier0Total} tokens > teto ${BUDGETS.TIER_0_COMBINED_MAX}.`,
+        errors.push(
+          `Estouro de orçamento no Tier 0: invariants.md (~${invTokens}) + directory-topology.md (~${topoTokens}) = ~${tier0Total} tokens > teto ${BUDGETS.TIER_0_COMBINED_MAX}.`,
         );
       }
     }
@@ -233,11 +208,11 @@ function main() {
     const stateTokens = estimateTokens(stateContent);
     const ok = stateTokens <= BUDGETS.STATE_MAX;
     report.push(
-      `${ok ? '✅' : advisoryBudgets ? '⚠️' : '⛔'} Livro-Razão (.context/state.md): ~${stateTokens} / ${BUDGETS.STATE_MAX} tokens`,
+      `${ok ? '✅' : '⛔'} Livro-Razão (.context/state.md): ~${stateTokens} / ${BUDGETS.STATE_MAX} tokens`,
     );
     if (!ok) {
-      (advisoryBudgets ? warnings : errors).push(
-        `Estimativa acima do orçamento em \`.context/state.md\` (~${stateTokens} tokens > teto ${BUDGETS.STATE_MAX}). Compacte marcos concluídos em Baseline Consolidado.`,
+      errors.push(
+        `Estouro de orçamento em \`.context/state.md\` (~${stateTokens} tokens > teto ${BUDGETS.STATE_MAX}). Compacte marcos concluídos em Baseline Consolidado.`,
       );
     }
   }
@@ -260,7 +235,7 @@ function main() {
     const tokens = estimateTokens(content);
     if (tokens > BUDGETS.MODULAR_DOC_MAX) {
       const msg = `Documento modular acima do teto recomendado: \`${relPath}\` (~${tokens} tokens > ${BUDGETS.MODULAR_DOC_MAX}).`;
-      if (strictTier1 && !advisoryBudgets) {
+      if (strictTier1) {
         errors.push(msg);
       } else {
         warnings.push(msg);
@@ -285,7 +260,7 @@ function main() {
     const refs = extractHarnessPaths(content);
     for (const ref of refs) {
       const targetAbs = resolve(ROOT_DIR, ref);
-      if (relative(ROOT_DIR, targetAbs).startsWith('..')) {
+      if (!targetAbs.startsWith(ROOT_DIR)) {
         errors.push(`Referência fora da raiz do repositório em \`${relPath}\`: \`${ref}\`.`);
         continue;
       }
@@ -308,6 +283,10 @@ function main() {
 
   // 5. Detecção de arquivos órfãos no Anel 3 (.context/INDEX.md)
   const indexContent = readOptional('.context/INDEX.md');
+  if (ring === 3 && indexContent === null) {
+    errors.push('Anel 3 ativo, mas `.context/INDEX.md` não existe.');
+  }
+
   if (indexContent !== null) {
     const orphans = [];
     for (const relPath of allContextMd) {
@@ -334,7 +313,7 @@ function main() {
   }
 
   // 6. Emissão do Relatório Determinístico
-  console.log(`\n🔍 HIGIENE DE CONTEXTO (Anel ${ring}; estimativa 1 token ≈ ${CHARS_PER_TOKEN} caracteres; orçamentos ${advisoryBudgets ? "informativos" : "bloqueantes"})\n`);
+  console.log(`\n🔍 AUDITORIA DE HIGIENE DE CONTEXTO (MH v2 — Anel ${ring} detectado)\n`);
   for (const line of report) {
     console.log(`  ${line}`);
   }

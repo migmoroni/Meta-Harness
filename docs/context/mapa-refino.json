@@ -1,0 +1,1525 @@
+{
+  "versao": 1,
+  "baseline": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+  "faseConcluida": 1,
+  "componentes": [
+    {
+      "id": "README.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "README.md"
+      },
+      "atuais": [
+        {
+          "caminho": "README.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "README.md",
+          "papel": "guia"
+        }
+      ],
+      "faseMovimentacao": 2,
+      "tratamento": "refinar",
+      "ajustes": [
+        "R01",
+        "R02",
+        "R03",
+        "R10"
+      ]
+    },
+    {
+      "id": "mh-kit/README.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/README.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/README.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/README.md",
+          "papel": "guia"
+        }
+      ],
+      "faseMovimentacao": 2,
+      "tratamento": "refinar",
+      "ajustes": [
+        "R01",
+        "R02",
+        "R03",
+        "R10"
+      ]
+    },
+    {
+      "id": "mh-kit/bootstrap/01-ativar-anel-1.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/bootstrap/01-ativar-anel-1.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/bootstrap/01-ativar-anel-1.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/bootstrap/01-ativar-anel-1.md",
+          "papel": "guia"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "refinar",
+      "ajustes": [
+        "R01",
+        "R03",
+        "R09"
+      ]
+    },
+    {
+      "id": "mh-kit/bootstrap/02-promover-anel-2.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/bootstrap/02-promover-anel-2.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/bootstrap/02-promover-anel-2.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/bootstrap/02-promover-anel-2.md",
+          "papel": "guia"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "refinar",
+      "ajustes": [
+        "R01",
+        "R03"
+      ]
+    },
+    {
+      "id": "mh-kit/bootstrap/03-promover-anel-3.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/bootstrap/03-promover-anel-3.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/bootstrap/03-promover-anel-3.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/bootstrap/03-promover-anel-3.md",
+          "papel": "guia"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "refinar",
+      "ajustes": [
+        "R01",
+        "R03"
+      ]
+    },
+    {
+      "id": "mh-kit/bootstrap/briefing-projeto.tpl.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/bootstrap/briefing-projeto.tpl.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/bootstrap/briefing-projeto.tpl.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/bootstrap/briefing-projeto.tpl.md",
+          "papel": "guia"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "refinar",
+      "ajustes": [
+        "R01",
+        "R03",
+        "R09"
+      ]
+    },
+    {
+      "id": "mh-kit/checklists/context-hygiene-routine.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/checklists/context-hygiene-routine.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/checklists/context-hygiene-routine.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/checklists/context-hygiene-routine.md",
+          "papel": "guia"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "refinar",
+      "ajustes": [
+        "R01",
+        "R03"
+      ]
+    },
+    {
+      "id": "mh-kit/checklists/kit-homologation.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/checklists/kit-homologation.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/checklists/kit-homologation.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/checklists/kit-homologation.md",
+          "papel": "guia"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "refinar",
+      "ajustes": [
+        "R01",
+        "R03"
+      ]
+    },
+    {
+      "id": "mh-kit/checklists/ring-promotion-triggers.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/checklists/ring-promotion-triggers.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/checklists/ring-promotion-triggers.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/checklists/ring-promotion-triggers.md",
+          "papel": "guia"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "refinar",
+      "ajustes": [
+        "R01",
+        "R03"
+      ]
+    },
+    {
+      "id": "mh-kit/core/AGENTS.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/core/AGENTS.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/core/AGENTS.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/core/guia-AGENTS.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/core/AGENTS.md",
+          "papel": "molde",
+          "cliente": "AGENTS.md"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "organizar",
+      "ajustes": [
+        "R01",
+        "R03",
+        "R05",
+        "R09"
+      ]
+    },
+    {
+      "id": "mh-kit/core/ide-pointers.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/core/ide-pointers.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/core/ide-pointers.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/core/ide-pointers.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/core/ide-pointers.md",
+          "papel": "molde"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "organizar",
+      "ajustes": [
+        "R01",
+        "R03"
+      ]
+    },
+    {
+      "id": "mh-kit/guardrails/adversarial-redteam.tpl.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/guardrails/adversarial-redteam.tpl.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/guardrails/adversarial-redteam.tpl.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/guardrails/adversarial-redteam.tpl.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/guardrails/adversarial-redteam.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/guides/adversarial-redteam.md"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "organizar",
+      "ajustes": [
+        "R01",
+        "R03",
+        "R07"
+      ]
+    },
+    {
+      "id": "mh-kit/guardrails/boundary-audit-spec.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/guardrails/boundary-audit-spec.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/guardrails/boundary-audit-spec.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/guardrails/boundary-audit-spec.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/guardrails/check-boundaries.mjs",
+          "papel": "verificador",
+          "cliente": "scripts/harness/check-boundaries.mjs"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "refinar",
+      "ajustes": [
+        "R01",
+        "R03",
+        "R04"
+      ]
+    },
+    {
+      "id": "mh-kit/guardrails/check-context-hygiene.mjs",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/guardrails/check-context-hygiene.mjs"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/guardrails/check-context-hygiene.mjs",
+          "papel": "verificador"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/guardrails/check-context-hygiene.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/guardrails/check-context-hygiene.mjs",
+          "papel": "verificador",
+          "cliente": "scripts/harness/check-context-hygiene.mjs"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "organizar",
+      "ajustes": [
+        "R01",
+        "R03"
+      ]
+    },
+    {
+      "id": "mh-kit/guardrails/verify-harness-presets.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/guardrails/verify-harness-presets.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/guardrails/verify-harness-presets.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/guardrails/verify-harness-presets.md",
+          "papel": "guia"
+        }
+      ],
+      "faseMovimentacao": 2,
+      "tratamento": "preservar",
+      "ajustes": [
+        "R01"
+      ]
+    },
+    {
+      "id": "mh-kit/guardrails/verify-mh-kit.mjs",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/guardrails/verify-mh-kit.mjs"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/guardrails/verify-mh-kit.mjs",
+          "papel": "verificador"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/guardrails/verify-mh-kit.mjs",
+          "papel": "verificador"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "refinar",
+      "ajustes": [
+        "R01",
+        "R03"
+      ]
+    },
+    {
+      "id": "mh-kit/protocols/01-descobrir.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/protocols/01-descobrir.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/protocols/01-descobrir.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/protocols/01-descobrir.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/protocols/01-descobrir.md",
+          "papel": "molde",
+          "cliente": ".context/protocols/01-descobrir.md"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "organizar",
+      "ajustes": [
+        "R01",
+        "R03"
+      ]
+    },
+    {
+      "id": "mh-kit/protocols/02-premortem.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/protocols/02-premortem.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/protocols/02-premortem.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/protocols/02-premortem.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/protocols/02-premortem.md",
+          "papel": "molde",
+          "cliente": ".context/protocols/02-premortem.md"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "organizar",
+      "ajustes": [
+        "R01",
+        "R03"
+      ]
+    },
+    {
+      "id": "mh-kit/protocols/03-diagnosticar.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/protocols/03-diagnosticar.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/protocols/03-diagnosticar.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/protocols/03-diagnosticar.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/protocols/03-diagnosticar.md",
+          "papel": "molde",
+          "cliente": ".context/protocols/03-diagnosticar.md"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "organizar",
+      "ajustes": [
+        "R01",
+        "R03"
+      ]
+    },
+    {
+      "id": "mh-kit/protocols/04-executar.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/protocols/04-executar.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/protocols/04-executar.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/protocols/04-executar.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/protocols/04-executar.md",
+          "papel": "molde",
+          "cliente": ".context/protocols/04-executar.md"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "organizar",
+      "ajustes": [
+        "R01",
+        "R03",
+        "R05"
+      ]
+    },
+    {
+      "id": "mh-kit/protocols/05-auditar.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/protocols/05-auditar.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/protocols/05-auditar.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/protocols/05-auditar.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/protocols/05-auditar.md",
+          "papel": "molde",
+          "cliente": ".context/protocols/05-auditar.md"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "organizar",
+      "ajustes": [
+        "R01",
+        "R03"
+      ]
+    },
+    {
+      "id": "mh-kit/protocols/06-erro-regra.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/protocols/06-erro-regra.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/protocols/06-erro-regra.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/protocols/06-erro-regra.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/protocols/06-erro-regra.md",
+          "papel": "molde",
+          "cliente": ".context/protocols/06-erro-regra.md"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "organizar",
+      "ajustes": [
+        "R01",
+        "R03"
+      ]
+    },
+    {
+      "id": "mh-kit/protocols/07-fechar-e-podar.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/protocols/07-fechar-e-podar.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/protocols/07-fechar-e-podar.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/protocols/07-fechar-e-podar.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/protocols/07-fechar-e-podar.md",
+          "papel": "molde",
+          "cliente": ".context/protocols/07-fechar-e-podar.md"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "organizar",
+      "ajustes": [
+        "R01",
+        "R03",
+        "R05"
+      ]
+    },
+    {
+      "id": "mh-kit/protocols/08-pensamento-profundo.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/protocols/08-pensamento-profundo.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/protocols/08-pensamento-profundo.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/protocols/08-pensamento-profundo.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/protocols/08-pensamento-profundo.md",
+          "papel": "molde",
+          "cliente": ".context/protocols/08-pensamento-profundo.md"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "organizar",
+      "ajustes": [
+        "R01",
+        "R03"
+      ]
+    },
+    {
+      "id": "mh-kit/protocols/09-recusa-e-parada.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/protocols/09-recusa-e-parada.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/protocols/09-recusa-e-parada.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/protocols/09-recusa-e-parada.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/protocols/09-recusa-e-parada.md",
+          "papel": "molde",
+          "cliente": ".context/protocols/09-recusa-e-parada.md"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "organizar",
+      "ajustes": [
+        "R01",
+        "R03"
+      ]
+    },
+    {
+      "id": "mh-kit/templates/anel-1/arbiter-guide.tpl.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/templates/anel-1/arbiter-guide.tpl.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/templates/anel-1/arbiter-guide.tpl.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/templates/anel-1/arbiter-guide.tpl.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/templates/anel-1/arbiter-guide.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/arbiter-guide.md"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "organizar",
+      "ajustes": [
+        "R01",
+        "R03"
+      ]
+    },
+    {
+      "id": "mh-kit/templates/anel-1/invariants.tpl.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/templates/anel-1/invariants.tpl.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/templates/anel-1/invariants.tpl.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/templates/anel-1/invariants.tpl.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/templates/anel-1/invariants.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/invariants.md"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "organizar",
+      "ajustes": [
+        "R01",
+        "R03",
+        "R05"
+      ]
+    },
+    {
+      "id": "mh-kit/templates/anel-1/state.tpl.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/templates/anel-1/state.tpl.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/templates/anel-1/state.tpl.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/templates/anel-1/state.tpl.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/templates/anel-1/state.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/state.md"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "organizar",
+      "ajustes": [
+        "R01",
+        "R03"
+      ]
+    },
+    {
+      "id": "mh-kit/templates/anel-2/adr.tpl.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/templates/anel-2/adr.tpl.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/templates/anel-2/adr.tpl.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/templates/anel-2/adr.tpl.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/templates/anel-2/adr.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/adr/0001-decisao.md"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "organizar",
+      "ajustes": [
+        "R01",
+        "R03"
+      ]
+    },
+    {
+      "id": "mh-kit/templates/anel-2/anti-patterns.tpl.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/templates/anel-2/anti-patterns.tpl.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/templates/anel-2/anti-patterns.tpl.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/templates/anel-2/anti-patterns.tpl.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/templates/anel-2/anti-patterns.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/anti-patterns.md"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "organizar",
+      "ajustes": [
+        "R01",
+        "R03"
+      ]
+    },
+    {
+      "id": "mh-kit/templates/anel-2/directory-topology.tpl.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/templates/anel-2/directory-topology.tpl.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/templates/anel-2/directory-topology.tpl.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/templates/anel-2/directory-topology.tpl.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/templates/anel-2/directory-topology.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/directory-topology.md"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "organizar",
+      "ajustes": [
+        "R01",
+        "R03"
+      ]
+    },
+    {
+      "id": "mh-kit/templates/anel-3/INDEX.tpl.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/templates/anel-3/INDEX.tpl.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/templates/anel-3/INDEX.tpl.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/templates/anel-3/INDEX.tpl.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/templates/anel-3/INDEX.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/INDEX.md"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "organizar",
+      "ajustes": [
+        "R01",
+        "R03"
+      ]
+    },
+    {
+      "id": "mh-kit/templates/anel-3/glossary.tpl.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/templates/anel-3/glossary.tpl.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/templates/anel-3/glossary.tpl.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/templates/anel-3/glossary.tpl.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/templates/anel-3/glossary.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/glossary.md"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "organizar",
+      "ajustes": [
+        "R01",
+        "R03"
+      ]
+    },
+    {
+      "id": "mh-kit/templates/anel-3/introspection-mcp.tpl.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/templates/anel-3/introspection-mcp.tpl.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/templates/anel-3/introspection-mcp.tpl.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/templates/anel-3/introspection-mcp.tpl.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/templates/anel-3/introspection-mcp.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/guides/introspection-mcp.md"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "organizar",
+      "ajustes": [
+        "R01",
+        "R03"
+      ]
+    },
+    {
+      "id": "mh-kit/templates/anel-3/skill.tpl.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/templates/anel-3/skill.tpl.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/templates/anel-3/skill.tpl.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/templates/anel-3/skill.tpl.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/templates/anel-3/skill.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/skills/tarefa.md"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "organizar",
+      "ajustes": [
+        "R01",
+        "R03"
+      ]
+    },
+    {
+      "id": "mh-kit/templates/anel-3/stage-evolution.tpl.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/templates/anel-3/stage-evolution.tpl.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/templates/anel-3/stage-evolution.tpl.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/templates/anel-3/stage-evolution.tpl.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/templates/anel-3/stage-evolution.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/stage-evolution.md"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "organizar",
+      "ajustes": [
+        "R01",
+        "R03"
+      ]
+    },
+    {
+      "id": "mh-kit/templates/anel-3/turn-templates.tpl.md",
+      "origem": {
+        "commit": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+        "caminho": "mh-kit/templates/anel-3/turn-templates.tpl.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/templates/anel-3/turn-templates.tpl.md",
+          "papel": "guia"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/templates/anel-3/turn-templates.tpl.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/templates/anel-3/turn-templates.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/turn-templates.md"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "organizar",
+      "ajustes": [
+        "R01",
+        "R03"
+      ]
+    },
+    {
+      "id": "mh-kit/guardrails/verify-portability.mjs",
+      "origem": {
+        "commit": "ffdb287c41f4a52ca6d80752e955e0254982f9c6",
+        "caminho": "mh-kit/guardrails/verify-portability.mjs"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/guardrails/verify-portability.mjs",
+          "papel": "historico"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/guardrails/verify-portability.mjs",
+          "papel": "historico"
+        }
+      ],
+      "faseMovimentacao": 2,
+      "tratamento": "remover",
+      "ajustes": [
+        "R08"
+      ],
+      "justificativaRemocao": "O verificador posterior exercita fixtures sintéticas; o plano substitui essa cobertura por testes de cópias reais da base recuperada. Seu conteúdo permanece consultável no commit de origem."
+    },
+    {
+      "id": "mh-kit/presets/arquitetura-em-camadas.md",
+      "origem": {
+        "commit": "ffdb287c41f4a52ca6d80752e955e0254982f9c6",
+        "caminho": "mh-kit/presets/arquitetura-em-camadas.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/presets/arquitetura-em-camadas.md",
+          "papel": "historico"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/presets/arquitetura-em-camadas.md",
+          "papel": "historico"
+        }
+      ],
+      "faseMovimentacao": 2,
+      "tratamento": "remover",
+      "ajustes": [
+        "R08"
+      ],
+      "justificativaRemocao": "A distribuição original já contém explicações e exemplos equivalentes; manter a organização posterior duplicaria os presets e perpetuaria a base reduzida. A origem no Git permite reaproveitar correções específicas mediante prova."
+    },
+    {
+      "id": "mh-kit/presets/estagios-multissuperficie.md",
+      "origem": {
+        "commit": "ffdb287c41f4a52ca6d80752e955e0254982f9c6",
+        "caminho": "mh-kit/presets/estagios-multissuperficie.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/presets/estagios-multissuperficie.md",
+          "papel": "historico"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/presets/estagios-multissuperficie.md",
+          "papel": "historico"
+        }
+      ],
+      "faseMovimentacao": 2,
+      "tratamento": "remover",
+      "ajustes": [
+        "R08"
+      ],
+      "justificativaRemocao": "A distribuição original já contém explicações e exemplos equivalentes; manter a organização posterior duplicaria os presets e perpetuaria a base reduzida. A origem no Git permite reaproveitar correções específicas mediante prova."
+    },
+    {
+      "id": "mh-kit/presets/local-first-headless.md",
+      "origem": {
+        "commit": "ffdb287c41f4a52ca6d80752e955e0254982f9c6",
+        "caminho": "mh-kit/presets/local-first-headless.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/presets/local-first-headless.md",
+          "papel": "historico"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/presets/local-first-headless.md",
+          "papel": "historico"
+        }
+      ],
+      "faseMovimentacao": 2,
+      "tratamento": "remover",
+      "ajustes": [
+        "R08"
+      ],
+      "justificativaRemocao": "A distribuição original já contém explicações e exemplos equivalentes; manter a organização posterior duplicaria os presets e perpetuaria a base reduzida. A origem no Git permite reaproveitar correções específicas mediante prova."
+    },
+    {
+      "id": "mh-kit/presets/ts-node-rust-verificacao.md",
+      "origem": {
+        "commit": "ffdb287c41f4a52ca6d80752e955e0254982f9c6",
+        "caminho": "mh-kit/presets/ts-node-rust-verificacao.md"
+      },
+      "atuais": [
+        {
+          "caminho": "mh-kit/presets/ts-node-rust-verificacao.md",
+          "papel": "historico"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/presets/ts-node-rust-verificacao.md",
+          "papel": "historico"
+        }
+      ],
+      "faseMovimentacao": 2,
+      "tratamento": "remover",
+      "ajustes": [
+        "R08"
+      ],
+      "justificativaRemocao": "A distribuição original já contém explicações e exemplos equivalentes; manter a organização posterior duplicaria os presets e perpetuaria a base reduzida. A origem no Git permite reaproveitar correções específicas mediante prova."
+    },
+    {
+      "id": "perfil-desenvolvimento-sistemas",
+      "origem": null,
+      "atuais": [],
+      "planejados": [
+        {
+          "caminho": "mh-kit/tipos/desenvolvimento-sistemas.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/tipos/desenvolvimento-sistemas.md",
+          "papel": "molde",
+          "cliente": ".context/guides/desenvolvimento-sistemas.md"
+        }
+      ],
+      "faseMovimentacao": 4,
+      "tratamento": "refinar",
+      "ajustes": [
+        "R06",
+        "R09"
+      ]
+    },
+    {
+      "id": "perfil-producao-editorial",
+      "origem": null,
+      "atuais": [],
+      "planejados": [
+        {
+          "caminho": "mh-kit/tipos/producao-editorial.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/tipos/producao-editorial.md",
+          "papel": "molde",
+          "cliente": ".context/guides/producao-editorial.md"
+        }
+      ],
+      "faseMovimentacao": 4,
+      "tratamento": "refinar",
+      "ajustes": [
+        "R05",
+        "R09"
+      ]
+    },
+    {
+      "id": "manutencao-kit",
+      "origem": null,
+      "atuais": [],
+      "planejados": [
+        {
+          "caminho": "AGENTS.md",
+          "papel": "guia"
+        }
+      ],
+      "faseMovimentacao": 3,
+      "tratamento": "refinar",
+      "ajustes": [
+        "R03"
+      ]
+    }
+  ],
+  "ajustes": [
+    {
+      "id": "R01",
+      "trechoOrigem": "Árvore mh-kit/ em 6317a09",
+      "problema": "O refino anterior retirou procedimentos e explicações aceitos.",
+      "evidencia": "git diff 6317a09 ffdb287 -- mh-kit: núcleo, nove protocolos, bootstrap e templates encurtados.",
+      "mudancaMinima": "Recuperar arquivos inventariados da origem, preservando docs e trabalho local.",
+      "justificativa": "Decisão expressa do usuário: refinar a arquitetura original.",
+      "arquivos": [
+        "README.md",
+        "mh-kit/README.md",
+        "mh-kit/bootstrap/01-ativar-anel-1.md",
+        "mh-kit/bootstrap/02-promover-anel-2.md",
+        "mh-kit/bootstrap/03-promover-anel-3.md",
+        "mh-kit/bootstrap/briefing-projeto.tpl.md",
+        "mh-kit/checklists/context-hygiene-routine.md",
+        "mh-kit/checklists/kit-homologation.md",
+        "mh-kit/checklists/ring-promotion-triggers.md",
+        "mh-kit/core/AGENTS.md",
+        "mh-kit/core/ide-pointers.md",
+        "mh-kit/guardrails/adversarial-redteam.tpl.md",
+        "mh-kit/guardrails/boundary-audit-spec.md",
+        "mh-kit/guardrails/check-context-hygiene.mjs",
+        "mh-kit/guardrails/verify-harness-presets.md",
+        "mh-kit/guardrails/verify-mh-kit.mjs",
+        "mh-kit/protocols/01-descobrir.md",
+        "mh-kit/protocols/02-premortem.md",
+        "mh-kit/protocols/03-diagnosticar.md",
+        "mh-kit/protocols/04-executar.md",
+        "mh-kit/protocols/05-auditar.md",
+        "mh-kit/protocols/06-erro-regra.md",
+        "mh-kit/protocols/07-fechar-e-podar.md",
+        "mh-kit/protocols/08-pensamento-profundo.md",
+        "mh-kit/protocols/09-recusa-e-parada.md",
+        "mh-kit/templates/anel-1/arbiter-guide.tpl.md",
+        "mh-kit/templates/anel-1/invariants.tpl.md",
+        "mh-kit/templates/anel-1/state.tpl.md",
+        "mh-kit/templates/anel-2/adr.tpl.md",
+        "mh-kit/templates/anel-2/anti-patterns.tpl.md",
+        "mh-kit/templates/anel-2/directory-topology.tpl.md",
+        "mh-kit/templates/anel-3/INDEX.tpl.md",
+        "mh-kit/templates/anel-3/glossary.tpl.md",
+        "mh-kit/templates/anel-3/introspection-mcp.tpl.md",
+        "mh-kit/templates/anel-3/skill.tpl.md",
+        "mh-kit/templates/anel-3/stage-evolution.tpl.md",
+        "mh-kit/templates/anel-3/turn-templates.tpl.md"
+      ],
+      "fase": "2.1",
+      "casoValido": "Conteúdo original integral",
+      "casoInvalido": "Protocolo truncado",
+      "comando": "node --test tests/meta-harness/02-base.test.mjs",
+      "revisao": "Comparação byte a byte antes de qualquer refino.",
+      "estado": "concluido"
+    },
+    {
+      "id": "R02",
+      "trechoOrigem": "MANUAL.md nos READMEs; caminhos sem prefixo no README raiz",
+      "problema": "O nome real é README.md; referências raiz apontam para arquivos inexistentes.",
+      "evidencia": "git ls-tree 6317a09 contém README.md e mh-kit/README.md, não MANUAL.md.",
+      "mudancaMinima": "Preservar correção de 476a625 no diagrama; corrigir caminhos do README raiz na organização.",
+      "justificativa": "Correção já confirmada pelo usuário.",
+      "arquivos": [
+        "README.md",
+        "mh-kit/README.md"
+      ],
+      "fase": "2.1",
+      "casoValido": "README real alcançável",
+      "casoInvalido": "Link MANUAL.md ausente",
+      "comando": "node --test tests/meta-harness/02-base.test.mjs",
+      "revisao": "Conservar o restante do manual; ajustar links na fase 3.",
+      "estado": "em_execucao",
+      "doador": "476a6254bee6858b363a2956b22b9330dd43645e"
+    },
+    {
+      "id": "R03",
+      "trechoOrigem": "Distribuição original mistura explicação e conteúdo copiável",
+      "problema": "Faltam pares explícitos matriz/template e orientação de reconciliação de personalizações.",
+      "evidencia": "Original bootstrap fase 3 manda criar ou atualizar; não define revisão de diferenças na reaplicação.",
+      "mudancaMinima": "Mover conteúdo operacional intacto para template-base, explicar utilização na matriz, mapear destinos e reaprovação de conflitos.",
+      "justificativa": "Duas bases aprovadas pelo usuário; manter todos os conceitos. Extração do script embutido evita duas implementações.",
+      "arquivos": [
+        "README.md",
+        "mh-kit/README.md",
+        "mh-kit/bootstrap/01-ativar-anel-1.md",
+        "mh-kit/bootstrap/02-promover-anel-2.md",
+        "mh-kit/bootstrap/03-promover-anel-3.md",
+        "mh-kit/bootstrap/briefing-projeto.tpl.md",
+        "mh-kit/checklists/context-hygiene-routine.md",
+        "mh-kit/checklists/kit-homologation.md",
+        "mh-kit/checklists/ring-promotion-triggers.md",
+        "mh-kit/core/AGENTS.md",
+        "mh-kit/core/ide-pointers.md",
+        "mh-kit/guardrails/adversarial-redteam.tpl.md",
+        "mh-kit/guardrails/boundary-audit-spec.md",
+        "mh-kit/guardrails/check-context-hygiene.mjs",
+        "mh-kit/guardrails/verify-harness-presets.md",
+        "mh-kit/guardrails/verify-mh-kit.mjs",
+        "mh-kit/protocols/01-descobrir.md",
+        "mh-kit/protocols/02-premortem.md",
+        "mh-kit/protocols/03-diagnosticar.md",
+        "mh-kit/protocols/04-executar.md",
+        "mh-kit/protocols/05-auditar.md",
+        "mh-kit/protocols/06-erro-regra.md",
+        "mh-kit/protocols/07-fechar-e-podar.md",
+        "mh-kit/protocols/08-pensamento-profundo.md",
+        "mh-kit/protocols/09-recusa-e-parada.md",
+        "mh-kit/templates/anel-1/arbiter-guide.tpl.md",
+        "mh-kit/templates/anel-1/invariants.tpl.md",
+        "mh-kit/templates/anel-1/state.tpl.md",
+        "mh-kit/templates/anel-2/adr.tpl.md",
+        "mh-kit/templates/anel-2/anti-patterns.tpl.md",
+        "mh-kit/templates/anel-2/directory-topology.tpl.md",
+        "mh-kit/templates/anel-3/INDEX.tpl.md",
+        "mh-kit/templates/anel-3/glossary.tpl.md",
+        "mh-kit/templates/anel-3/introspection-mcp.tpl.md",
+        "mh-kit/templates/anel-3/skill.tpl.md",
+        "mh-kit/templates/anel-3/stage-evolution.tpl.md",
+        "mh-kit/templates/anel-3/turn-templates.tpl.md",
+        "AGENTS.md"
+      ],
+      "fase": "3",
+      "casoValido": "Cliente isolado com rotas resolvidas",
+      "casoInvalido": "Dependência de mh-kit no cliente ou guia ausente",
+      "comando": "node --test tests/meta-harness/03-organizacao.test.mjs",
+      "revisao": "Comparar origem e destinos por componente; manter esquema de adoção manual.",
+      "estado": "previsto"
+    },
+    {
+      "id": "R04",
+      "trechoOrigem": "CONFIG do boundary-audit-spec.md: pure-domain/headless por prefixos",
+      "problema": "Políticas ativas pressupõem arquitetura de um cliente em qualquer projeto.",
+      "evidencia": "CONFIG aplica src/domain, packages/domain, crates/domain, apps/daemon sem decisão local.",
+      "mudancaMinima": "Exigir configuração local explícita e declarar cobertura heurística TS/JS/Rust; preservar regras como exemplos selecionáveis.",
+      "justificativa": "Arquitetura do cliente deve ser descoberta, não importada do projeto anterior.",
+      "arquivos": [
+        "mh-kit/guardrails/boundary-audit-spec.md",
+        "template-base/guardrails/check-boundaries.mjs"
+      ],
+      "fase": "4.1",
+      "casoValido": "Regra escolhida bloqueia violação e aceita controle",
+      "casoInvalido": "Ausência de política declarada tratada como cobertura",
+      "comando": "node --test tests/meta-harness/04a-guardrails.test.mjs",
+      "revisao": "Preservar motor e self-test; configuração vazia não significa auditoria de fronteiras.",
+      "estado": "previsto"
+    },
+    {
+      "id": "R05",
+      "trechoOrigem": "Bootstrap fase 3 aceita checklist não-código, fase 4 exige terminal; AGENTS lei 1 exige comando",
+      "problema": "A escrita sem runner não consegue concluir nem registrar revisão segundo o núcleo.",
+      "evidencia": "Contradição entre fases do bootstrap e o próprio arbiter-guide não-código.",
+      "mudancaMinima": "Acrescentar perfil editorial, integrar critérios/fontes/revisão e condicionar somente cláusulas técnicas comuns.",
+      "justificativa": "É um dos dois contextos requeridos; livros, artigos e blogs não são três tipos.",
+      "arquivos": [
+        "template-base/tipos/producao-editorial.md",
+        "mh-kit/tipos/producao-editorial.md",
+        "mh-kit/bootstrap/01-ativar-anel-1.md",
+        "template-base/core/AGENTS.md",
+        "template-base/protocols/04-executar.md",
+        "template-base/protocols/07-fechar-e-podar.md",
+        "template-base/templates/anel-1/invariants.tpl.md"
+      ],
+      "fase": "4.3",
+      "casoValido": "Obra sem runner com revisão rastreável; obra com verificador escolhido",
+      "casoInvalido": "Aprovação sem fonte/revisão ou comando inventado",
+      "comando": "node --test tests/meta-harness/04c-editorial.test.mjs",
+      "revisao": "Não usar schema de software para escrita; manter formatos, limites e disciplina.",
+      "estado": "previsto"
+    },
+    {
+      "id": "R06",
+      "trechoOrigem": "Presets e exemplos de monorepo híbrido no original",
+      "problema": "A orientação de sistemas depende dos exemplos de stacks e não explicita contratos e impacto entre componentes poliglotas.",
+      "evidencia": "verify-harness-presets oferece TS/Node/Rust; exemplos úteis não abrangem identificação de verificações por componente.",
+      "mudancaMinima": "Criar perfil de sistemas orientando mapa de componentes, contratos, impacto, ordem e gates declarados.",
+      "justificativa": "Segundo contexto aprovado sem impor stacks nem proibir gate compartilhado.",
+      "arquivos": [
+        "template-base/tipos/desenvolvimento-sistemas.md",
+        "mh-kit/tipos/desenvolvimento-sistemas.md"
+      ],
+      "fase": "4.2",
+      "casoValido": "Gates por componente ou raiz compartilhada com cobertura declarada",
+      "casoInvalido": "Gate inexistente ou política sem decisão local",
+      "comando": "node --test tests/meta-harness/04b-sistemas.test.mjs",
+      "revisao": "Preservar presets como exemplos opcionais, sem duplicar núcleo.",
+      "estado": "previsto"
+    },
+    {
+      "id": "R07",
+      "trechoOrigem": "git checkout -- . && git clean -fd no adversarial-redteam.tpl.md",
+      "problema": "Descarte global pode apagar trabalho alheio à calibração.",
+      "evidencia": "Receita original de limpeza opera sobre toda a árvore.",
+      "mudancaMinima": "Usar cópia temporária exclusiva da calibração; remover só o diretório criado para ela.",
+      "justificativa": "Preservar trabalho do usuário e controles adversários originais.",
+      "arquivos": [
+        "template-base/guardrails/adversarial-redteam.tpl.md",
+        "mh-kit/guardrails/adversarial-redteam.tpl.md"
+      ],
+      "fase": "4.1",
+      "casoValido": "Descarte da cópia própria",
+      "casoInvalido": "Limpeza global do projeto",
+      "comando": "node --test tests/meta-harness/04a-guardrails.test.mjs",
+      "revisao": "Conservar seis armadilhas e controles como exemplos condicionais.",
+      "estado": "previsto"
+    },
+    {
+      "id": "R08",
+      "trechoOrigem": "Cinco acréscimos de ffdb287: quatro presets e verify-portability",
+      "problema": "Novos presets duplicam conteúdo rico original; verificador usa fixtures sintéticas sem adoção real.",
+      "evidencia": "Comparação dos cinco arquivos com presets/boundary/stage originais e plano fase 5.",
+      "mudancaMinima": "Retirar distribuição ativa; manter origem Git recuperável e reaproveitar apenas correção demonstrada.",
+      "justificativa": "É desnecessário manter segunda organização de presets e verificador redundante quando os novos testes exercitam cópias reais.",
+      "arquivos": [
+        "mh-kit/guardrails/verify-portability.mjs",
+        "mh-kit/presets/arquitetura-em-camadas.md",
+        "mh-kit/presets/estagios-multissuperficie.md",
+        "mh-kit/presets/local-first-headless.md",
+        "mh-kit/presets/ts-node-rust-verificacao.md"
+      ],
+      "fase": "2.1",
+      "casoValido": "Origem histórica registrada",
+      "casoInvalido": "Acréscimo perdido sem tratamento",
+      "comando": "node --test tests/meta-harness/01-inventario.test.mjs",
+      "revisao": "Retirar arquivo não significa rejeitar toda correção do commit; nenhuma correção é incorporada sem prova.",
+      "estado": "concluido",
+      "doador": "ffdb287c41f4a52ca6d80752e955e0254982f9c6"
+    },
+    {
+      "id": "R09",
+      "trechoOrigem": "Núcleo/boot sem seleção dos dois perfis aprovados",
+      "problema": "A instância precisa saber qual contexto consultar e registrar seu escopo.",
+      "evidencia": "Os perfis são entregas novas; bootstrap original não os conhece.",
+      "mudancaMinima": "Selecionar, instalar e rotear um perfil por escopo; preservar documentação técnica no contexto de sistemas.",
+      "justificativa": "Operação autônoma a partir do template, com conflitos explícitos e sem terceiro tipo.",
+      "arquivos": [
+        "mh-kit/bootstrap/01-ativar-anel-1.md",
+        "mh-kit/bootstrap/briefing-projeto.tpl.md",
+        "template-base/core/AGENTS.md",
+        "template-base/templates/anel-1/invariants.tpl.md"
+      ],
+      "fase": "4.4",
+      "casoValido": "Perfil existe e cobre escopo; reuso preserva personalização",
+      "casoInvalido": "Instalar ambos automaticamente ou sobrescrever conflito",
+      "comando": "node --test tests/meta-harness/04d-bootstrap.test.mjs",
+      "revisao": "Não antecipar referências aos perfis na fase 3.",
+      "estado": "previsto"
+    },
+    {
+      "id": "R10",
+      "trechoOrigem": "Textos prometem 100% homologação/determinismo; contexto anterior contradiz preservação",
+      "problema": "Gate mecânico não comprova comportamento de agente nem adequação universal.",
+      "evidencia": "Verificador original conclui 100% homologada a partir de inventário/sintaxe/self-test.",
+      "mudancaMinima": "Delimitar mensagens e registrar sessões reais com controle/retomada; notas de superação no histórico.",
+      "justificativa": "Preservar calibração cognitiva original e declarar alcance das evidências.",
+      "arquivos": [
+        "README.md",
+        "mh-kit/README.md",
+        "mh-kit/checklists/kit-homologation.md",
+        "mh-kit/guardrails/verify-mh-kit.mjs"
+      ],
+      "fase": "5",
+      "casoValido": "Resultado mecânico com cobertura declarada",
+      "casoInvalido": "Sessão não realizada apresentada como aprovada",
+      "comando": "node --test tests/meta-harness/05-homologacao.test.mjs",
+      "revisao": "Revisão operacional obrigatória; não prometer determinismo do modelo.",
+      "estado": "previsto"
+    }
+  ]
+}

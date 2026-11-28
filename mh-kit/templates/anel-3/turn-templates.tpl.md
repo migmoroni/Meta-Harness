@@ -1,36 +1,135 @@
-# Moldes de pedido — <projeto>
+# Templates Estruturados de Turno e Ordens de Serviço — <NOME DO PROJETO>
 
-Use estes moldes somente se pedidos livres têm gerado ambiguidade ou retrabalho. Escolha o bloco que ajuda a tarefa; os campos sem utilidade podem ser omitidos.
+> **Propósito:** Eliminar instruções ambíguas, impedir que o agente adivinhe camadas, alvos de build ou critérios de aceite e manter cada turno atômico e verificável.
+> **Orçamento:** Teto recomendado de **≤ 1.200 tokens** após remoção dos comentários de preenchimento.
 
-## Cabeçalho opcional
+---
 
-- **Resultado esperado:** `<...>`
-- **Escopo:** `<área ou arquivos>`
-- **Restrições locais relevantes:** `<...>`
-- **Critério de aceite:** `<comando, inspeção ou revisão>`
+## 1. Cabeçalho Obrigatório de Coordenadas (`[TASK-HEADER]`)
 
-## Mudança de contrato ou interface
+Todo turno em **Modo Execução** deve iniciar com coordenadas explícitas. Se a solicitação humana omitir este bloco, o agente deve inferi-lo via `.context/INDEX.md` e exibi-lo resolvido no topo da resposta **antes de editar qualquer arquivo**. Se qualquer coordenada permanecer ambígua, acione **Stop & Ask**.
 
-- **Comportamento atual e desejado:** `<...>`
-- **Consumidores afetados:** `<...>`
-- **Compatibilidade exigida:** `<...>`
+```yaml
+# [TASK-HEADER]
+tipo_turno: "CONTRACT | IMPL | INTEGRATION | FIX"
+altitude: "N2 (Arquitetura/Contratos) | N3 (Fluxo/Algoritmo) | N4 (Implementação)"
+camada_alvo: "<caminho/modulo exato conforme directory-topology.md>"
+alvo_execucao: "<ex.: web | native | server | cli | universal>"
+skills_carregadas: ["<ex.: .context/skills/contratos.md>"]
+quality_gate: "<comando exato do Árbitro Cego ou teste específico que valida o turno>"
+```
 
-## Implementação ou integração
+### Regras de Consistência do Cabeçalho
+1. **Camada × Permissão:** A `camada_alvo` deve existir em `.context/directory-topology.md` e respeitar o estágio liberado em `.context/workflows/stage-evolution.md` (se ativo).
+2. **Altitude × Tipo de Turno:** Turnos `[CONTRACT]` operam em **N2** (proibido implementar lógica pesada de runtime). Turnos `[IMPL]` e `[FIX]` operam em **N3–N4** sob **Imutabilidade Assimétrica** (proibido alterar contratos ou enfraquecer testes aprovados).
+3. **Escopo Fechado:** Arquivos fora de `camada_alvo` (e seus testes diretos) não podem ser modificados sem aprovação explícita via **Stop & Ask**.
 
-- **Fluxo a entregar:** `<...>`
-- **Dependências já autorizadas:** `<...>`
-- **Como observar o resultado:** `<...>`
+---
 
-## Correção de falha
+## 2. Os 4 Templates Canônicos de Operação
 
-- **Reprodução e erro literal:** `<...>`
-- **Comportamento esperado:** `<...>`
-- **Teste ou inspeção que detecta regressão:** `<...>`
+### Template 1: `[CONTRACT]` — Contratos, Interfaces, Schemas e Erros (*Contract-First*)
+Use para definir ou evoluir portas, DTOs, schemas de fronteira, tipos públicos e códigos de erro **antes** de qualquer implementação executável.
 
-## Trabalho documental
+```markdown
+## [CONTRACT] <Nome Contrato Domínio Objetivo do ou>
 
-- **Público e decisão apoiada pelo texto:** `<...>`
-- **Fontes e formato:** `<...>`
-- **Cobertura e revisão:** `<...>`
+- **Camada Alvo:** `<ex.: src/contracts/<dominio> ou packages/core-<dominio>/shared>`
+- **Altitude:** `N2 (Arquitetura e Contratos)`
+- **Skills / Referências:** `<ex.: skills/contratos.md, glossary.md>`
 
-Não exija cabeçalho formal em todo turno. Arquivos além do escopo inicial podem ser editados quando necessários à entrega autorizada; registre a ampliação.
+### 1. Escopo do Contrato
+- **Interfaces / Assinaturas Públicas:** `<listar operações, parâmetros e retornos tipados>`
+- **Schemas de Fronteira:** `<regras de validação de entrada externa (unknown -> tipo estrito)>`
+- **Códigos de Erro Canônicos:** `<códigos registrados em glossary.md>`
+- **Espelhamento Multi-Linguagem (se aplicável):** `<ex.: structs/headers/DTOs a manter em paridade>`
+
+### 2. Restrições
+- Zero I/O, zero dependências de runtime ou framework, zero `any`.
+
+### 3. Quality Gate de Saída
+- `<comando de typecheck estrito + linter + testes unitários de schema + testes de tipo>`
+```
+
+---
+
+### Template 2: `[IMPL]` — Implementação Isolada de Módulo, Camada ou Driver
+Use somente após o contrato correspondente estar aprovado e verde.
+
+```markdown
+## [IMPL] <Nome / Caso Driver Unidade Uso da de>
+
+- **Camada Alvo:** `<ex.: src/domain/<modulo> ou src/infra/<driver>>`
+- **Contrato de Referência (Imutável):** `<caminho do contrato e testes de contrato>`
+- **Altitude:** `N3–N4 (Fluxo e Implementação)`
+- **Skills / Referências:** `<ex.: skills/<camada>.md, anti-patterns.md>`
+
+### 1. Escopo Mínimo
+- **Comportamento a Implementar:** `<lista objetiva de requisitos cobertos neste turno>`
+- **Casos de Borda e Erros:** `<como cada erro canônico deve ser tratado/propagado>`
+- **Fora de Escopo (Não Tocar):** `<módulos ou refatorações que ficam de fora>`
+
+### 2. Regras de Execução
+- Escrever/confirmar testes antes da implementação mínima.
+- **Imutabilidade Assimétrica:** proibido alterar o contrato de referência ou relaxar linter/tipos.
+
+### 3. Quality Gate de Saída
+- `<comando de testes da camada && comando global do Árbitro Cego (exit 0)>`
+```
+
+---
+
+### Template 3: `[INTEGRATION]` — Composição de Camadas, UI, Empacotamento ou E2E
+Use para conectar módulos já testados isoladamente (ex.: wiring de adaptadores, telas consumindo fachada pública, pipelines de build).
+
+```markdown
+## [INTEGRATION] <Nome Fluxo Integração Ponta a da ou>
+
+- **Camada Alvo:** `<ex.: src/ui/<feature>, apps/<app> ou wiring de adapters>`
+- **Contratos / Módulos Consumidos:** `<apenas fachadas/portas permitidas em directory-topology.md>`
+- **Altitude:** `N3–N4 (Integração)`
+- **Skills / Referências:** `<ex.: skills/<ui-ou-build>.md, anti-patterns.md>`
+
+### 1. Fluxo Integrado
+- **Entrada → Processamento → Saída Observável:** `<caminho ponta a ponta esperado>`
+- **Fronteiras a Preservar:** `<citar TOPO-XX / INV-XX que não podem vazar nesta integração>`
+
+### 2. Quality Gate de Saída
+- `<testes de integração/E2E + auditoria de fronteiras + comando global do Árbitro Cego>`
+- Revisão adversa obrigatória via `/auditar` em entregas críticas.
+```
+
+---
+
+### Template 4: `[FIX]` — Correção de Bug ou Regressão (*Root-Cause First*)
+Use para corrigir falhas comprovadas. **Proibido** sair editando código antes de isolar a causa raiz via `/diagnosticar`.
+
+```markdown
+## [FIX] <Título / Curto Incidente Sintoma do>
+
+- **Camada Alvo:** `<arquivo(s) isolado(s) após diagnóstico>`
+- **Altitude:** `N3 (Diagnóstico) -> N4 (Correção Mínima)`
+- **Protocolo Obrigatório:** `.context/protocols/03-diagnosticar.md` + `06-erro-regra.md`
+
+### 1. Evidência Bruta (Sem Interpretação)
+- **Comando / Passo de Reprodução:** `<comando exato>`
+- **Log Bruto do Erro:** `<trecho literal da falha>`
+- **Causa Raiz Comprovada:** `<preenchido apenas após falsificar hipóteses em /diagnosticar>`
+
+### 2. Plano de Correção e Imunização
+- **Teste de Regressão (deve falhar antes da correção):** `<arquivo de teste>`
+- **Correção Mínima:** `<mudança cirúrgica sem refatorações oportunistas>`
+- **Fechamento:** Ao ficar verde, avaliar `/erro-regra` para blindar contra recorrência.
+
+### 3. Quality Gate de Saída
+- `<teste de regressão passando + comando global do Árbitro Cego (exit 0)>`
+- **2-Strike Reset:** falhou 2 vezes no mesmo erro? Pare imediatamente e solicite sessão limpa.
+```
+
+---
+
+## 3. Regras de Granularidade de Turno
+
+- **Atomicidade:** 1 turno = 1 entregável verificável. Se a tarefa exigir criar contrato + driver + tela + migração, fatie em turnos sequenciais (`[CONTRACT]` → `[IMPL]` → `[INTEGRATION]`).
+- **Teto de Superfície:** Se um turno exigir tocar em mais de **5–8 arquivos** ou cruzar mais de **2 camadas**, pare e pergunte se deve fatiar antes de editar.
+- **Zero Refatoração Carona:** Melhorias estéticas ou limpezas em arquivos não listados no turno devem ser anotadas como pendência em `state.md`, nunca misturadas ao *diff* atual.

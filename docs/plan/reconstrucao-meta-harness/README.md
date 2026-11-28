@@ -1,6 +1,6 @@
 # Plano de refino do MH v2 a partir da base original
 
-**Estado:** planejamento revisado conforme a orientação aceita pelo usuário: partir da versão original e refiná-la. A execução das fases ainda não foi iniciada. O caminho desta pasta é mantido para preservar referências.
+**Estado:** planejamento revisado conforme a orientação aceita pelo usuário: partir da versão original e refiná-la. Execução autorizada pelo usuário; acompanhe os resultados em [state.md](state.md). O caminho desta pasta é mantido para preservar referências.
 
 **Objetivo:** usar o commit `6317a0945e14cdd43e5343024f662efef2fec0f2` como base do método, preservar suas explicações e procedimentos e corrigir somente inadequações demonstradas. Organizar a matriz explicativa e o template operacional, com os dois contextos definidos pelo usuário. O [refino anterior](../refino-meta-harness.md) é histórico; suas alterações podem fornecer correções úteis, mediante comparação, mas os moldes reduzidos não são a base desta execução.
 
@@ -97,7 +97,7 @@ Os testes citados nas fases são **entregas futuras**, ainda não existentes nem
 
 Em cada subetapa, carregar o contrato, o trecho original, o ajuste inventariado, os arquivos alvo e seus testes. Validar o contrato antes de implementar; para defeitos, observar a falha de reprodução antes da correção. Depois de atuar como **Builder**, auditar o diff contra o original e as restrições negativas como **Auditor**, executar o gate e atualizar [state.md](state.md). Erros são corrigidos na causa; o contrato não é relaxado para passar.
 
-Parar e perguntar diante de ambiguidade estrutural, conflito de requisitos ou biblioteca nova não resolvidos pelas decisões aceitas. Instrução incompatível com um invariante recebe recusa fundamentada e alternativa válida. A concordância com a direção deste refino autoriza revisar o planejamento; a execução do kit continua aguardando solicitação. Quando autorizada, segue pelos gates sem confirmações rotineiras repetidas.
+Parar e perguntar diante de ambiguidade estrutural, conflito de requisitos ou biblioteca nova não resolvidos pelas decisões aceitas. Instrução incompatível com um invariante recebe recusa fundamentada e alternativa válida. A execução foi autorizada pelo usuário e segue pelos gates sem confirmações rotineiras repetidas. Conflitos estruturais continuam sujeitos ao protocolo de parada.
 
 As ADRs registram [duas bases](adr/ADR-001-duas-bases.md), [alcance das provas](adr/ADR-002-prova-e-cobertura.md), [dois contextos](adr/ADR-003-composicao-por-tipo.md) e [preservação da base original](adr/ADR-004-base-original-e-refino.md). Ao fechar uma fase, compactar o estado, manter decisões ativas e remover instruções superadas sem apagar a evidência histórica.
 
