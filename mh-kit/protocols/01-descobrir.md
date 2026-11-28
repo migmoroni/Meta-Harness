@@ -1,3 +1,15 @@
+# Guia — Decisão aberta
+
+Os cinco passos combinam enquadramento, decomposição quando necessária, três alternativas distintas, critérios comparáveis e decisão humana. Cynefin ajusta o tipo de experimento; não substitui evidência do projeto.
+
+## Aplicação e verificação
+
+Copie o [cartão operacional](../../template-base/protocols/01-descobrir.md) para `.context/protocols/01-descobrir.md`. O núcleo lê esse cartão quando seu comando é usado. No Anel 1, comandos opcionais podem usar o fallback do núcleo; os cinco essenciais devem ser instalados.
+
+Use invariantes, estado e somente os contratos pertinentes. Confira as saídas exigidas abaixo contra fatos do cliente. Em caso de erro, diagnostique a causa e alimente `/erro-regra`; atualize rotas ao renomear arquivos. A redação explicativa integral a seguir é referência para quem adapta o método, não contexto obrigatório de toda tarefa.
+
+## Referência do método preservada
+
 # Protocolo `/descobrir` — Exploração Divergente, Cynefin e 3 Alternativas Ortogonais
 
 - **Comando:** `/descobrir <tema, problema ou decisão>`

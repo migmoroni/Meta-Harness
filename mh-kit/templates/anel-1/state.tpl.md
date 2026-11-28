@@ -1,3 +1,22 @@
+# Guia — Memória e handoff
+
+> **Aplicação vigente:** o molde operacional admite aceite editorial por critérios, evidências e revisão em sessão limpa quando não houver runner. As referências técnicas abaixo explicam o caso de sistemas; não exigem comando fictício, tipos ou imports em escrita. O conteúdo original é mantido como referência, com a adaptação no molde.
+
+
+Preencha apenas resultados realmente verificados, decisões ativas, bloqueios e próximo passo indivisível. Remova marcos de exemplo; um bootstrap não executado não pode aparecer no baseline como aprovado.
+
+## Quando e como aplicar
+
+Desde o Anel 1; atualizar ao fechar e compactar marcos encerrados.
+
+Use o [molde operacional](../../../template-base/templates/anel-1/state.tpl.md) para preencher `.context/state.md`. Confirme os fatos com o cliente, retire comentários de preenchimento e exemplos não adotados e confira referências após salvar. Na reaplicação, compare as diferenças e preserve personalizações; conflito material exige decisão.
+
+## Verificação e manutenção
+
+Confira o contrato abaixo, as evidências locais e o orçamento do artefato preenchido. O molde não precisa ser carregado em todo turno; apenas o documento local pertinente. Registre mudanças de decisão em ADR e o resultado no estado. Teste mecânico cobre integridade; a revisão verifica clareza e adequação.
+
+## Campos, regras e exemplos de referência
+
 # Estado Vivo — <NOME DO PROJETO>
 
 > **Regra deste arquivo:** Teto rígido de **1.500 tokens**. Atualizado exclusivamente via `/fechar` com fatos comprovados no terminal (`exit 0`). Etapas concluídas devem ser compactadas em 1 linha na seção **Baseline Consolidado**.

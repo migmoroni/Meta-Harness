@@ -1,3 +1,18 @@
+# Guia — Continuidade e manutenção
+
+> **Aplicação vigente:** o molde operacional admite aceite editorial por critérios, evidências e revisão em sessão limpa quando não houver runner. As referências técnicas abaixo explicam o caso de sistemas; não exigem comando fictício, tipos ou imports em escrita. O conteúdo original é mantido como referência, com a adaptação no molde.
+
+
+Fechar registra o que foi validado e o próximo passo; podar remove contexto obsoleto com autorização. Não compactar decisões ainda necessárias nem confundir trabalho em andamento com baseline aprovado.
+
+## Aplicação e verificação
+
+Copie o [cartão operacional](../../template-base/protocols/07-fechar-e-podar.md) para `.context/protocols/07-fechar-e-podar.md`. O núcleo lê esse cartão quando seu comando é usado. No Anel 1, comandos opcionais podem usar o fallback do núcleo; os cinco essenciais devem ser instalados.
+
+Use invariantes, estado e somente os contratos pertinentes. Confira as saídas exigidas abaixo contra fatos do cliente. Em caso de erro, diagnostique a causa e alimente `/erro-regra`; atualize rotas ao renomear arquivos. A redação explicativa integral a seguir é referência para quem adapta o método, não contexto obrigatório de toda tarefa.
+
+## Referência do método preservada
+
 # Protocolo `/fechar` e `/podar` — Handoff Compacto e Higiene Anti-*Context Rot*
 
 - **Comandos:** `/fechar` (fim de turno/sessão) | `/podar` (limpeza de marcos e auditoria de `.context/`)

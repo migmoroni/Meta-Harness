@@ -1,5 +1,8 @@
 # Plano em etapas para refinar o MH v2
 
+> **Plano histórico:** a execução posterior deste refino reduziu instruções em excesso. Sua direção foi substituída pelo [refino sobre a base original](reconstrucao-meta-harness/README.md); resultados históricos permanecem registrados e podem fornecer correções mediante prova.
+
+
 **Objetivo:** tornar a matriz reutilizável sem apagar suas partes fortes: anéis progressivos, contexto consultável, invariantes locais, verificação externa e aprendizagem com falhas. O registro ao final descreve a execução e seus limites.
 
 **Base de decisão:** [teses para um meta-harness reutilizável](../context/teses-meta-harness.md). O resultado procurado é uma instância que herde o método, mas não a arquitetura ou a stack de um produto anterior.

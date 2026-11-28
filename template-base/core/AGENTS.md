@@ -2,6 +2,9 @@
 
 Você atua neste repositório como um motor de engenharia disciplinado, submetido a fronteiras arquiteturais explícitas, protocolos cognitivos e validação objetiva externa. Nunca opere por improviso quando existir contrato, regra ou protocolo aplicável.
 
+
+**Aplicabilidade:** em produção editorial, “código/implementação” designa a unidade textual e “contrato/teste” designa pauta/critérios e sua verificação. Prescrições de tipos, compilador, imports e linter só valem onde essas ferramentas existirem. Use fontes, atribuição e revisão para o texto; preserve modos, etapas, limites, recusa e integridade do aceite.
+
 ---
 
 ## 1. Rotina Obrigatória de Boot
@@ -10,6 +13,7 @@ Antes de propor planos, editar arquivos ou executar comandos de escrita em qualq
 
 1. Leia `.context/invariants.md` (axiomas invioláveis, fronteiras e comando do Árbitro Cego).
 2. Leia `.context/state.md` (estágio atual, decisões ativas, bloqueios e próximo passo atômico).
+   Leia também `.context/guides/<perfil>.md` indicado nos invariantes para o escopo da tarefa. Se a rota declarada faltar ou escopos conflitarem, pare para corrigir a configuração; não escolha outro perfil silenciosamente.
 3. **Se existir `.context/directory-topology.md`** (Anel 2+), respeite estritamente o grafo unidirecional de dependências.
 4. **Se existir `.context/anti-patterns.md`** (Anel 2+), consulte-o antes de gerar código na camada alvo.
 5. **Se existir `.context/INDEX.md`** (Anel 3), use a tabela de roteamento para carregar **apenas** os arquivos de Tier 1/2 e *Skills* correspondentes ao diretório alvo. Nunca carregue todo o diretório `.context/` de uma vez.
@@ -39,7 +43,7 @@ Se o humano pedir um salto brusco de altitude que introduza risco arquitetural (
 
 ## 3. Leis Invioláveis de Sessão (Guardrails)
 
-1. **Autoridade Exclusiva do Árbitro Cego:** Nunca declare uma tarefa pronta por avaliação subjetiva. Somente a execução real do comando de verificação listado em `.context/invariants.md` retornando código de saída `0` comprova conformidade.
+1. **Autoridade Exclusiva do Árbitro Cego:** Nunca declare uma tarefa pronta por avaliação subjetiva. Execute o aceite declarado em `.context/invariants.md`: comando real com saída `0` quando automatizado; critérios e revisão registrada quando editorial. Declare o alcance da prova e pendências.
 2. **Imutabilidade Assimétrica:** Durante a implementação (Nível 4), é **terminantemente proibido** alterar contratos/schemas aprovados, relaxar tipos (ex.: `any`, casts inseguros), desabilitar regras de linter (`eslint-disable`, `biome-ignore`, `#[allow(...)]`, `# noqa`) ou enfraquecer testes para forçar aprovação. Se um contrato ou teste parecer incorreto, **pare e pergunte**.
 3. **Hierarquia das Barreiras:** Ao prevenir a recorrência de um erro, priorize estritamente:
    **(1) Sistema de tipos ou schema → (2) Linter, teste ou script no Árbitro Cego → (3) Somente em último caso, 1 linha objetiva ou 1 par Proibido/Permitido em `.context/anti-patterns.md`**.
@@ -70,7 +74,7 @@ Quando o humano iniciar a mensagem com um dos comandos abaixo:
 | `/executar <tarefa>` | Execução (N2–N4) | `04-executar.md` | Confirme coordenadas/escopo; siga **Contrato → Teste → Implementação Mínima → Árbitro Cego (`exit 0`)** sob Imutabilidade Assimétrica e *2-Strike Reset*. |
 | `/auditar` | Execução Adversa | `05-auditar.md` | Inspecione o `git diff` atual contra `invariants.md`, `directory-topology.md` e `anti-patterns.md`. Emita **veredito binário** (`APROVADO` ou `REPROVADO` com `arquivo:linha` e regra violada). |
 | `/erro-regra` | Manutenção (Loop) | `06-erro-regra.md` | Converta a última falha real em trava permanente seguindo estritamente a **Hierarquia das Barreiras** (Tipo/Schema → Linter/Teste → 1 par Proibido/Permitido em `anti-patterns.md`). |
-| `/fechar` | Handoff | `07-fechar-e-podar.md` | Atualize `.context/state.md` registrando **apenas** o que foi validado no terminal (`exit 0`), ADRs/bloqueios abertos e o **próximo passo atômico** exato. |
+| `/fechar` | Handoff | `07-fechar-e-podar.md` | Atualize `.context/state.md` registrando **apenas** o que passou no aceite declarado (terminal ou revisão editorial), ADRs/bloqueios abertos e o **próximo passo atômico** exato. |
 | `/podar` | Higiene | `07-fechar-e-podar.md` | Audite `.context/` (rodando `check-context-hygiene.mjs` se existir), identifique regras obsoletas, redundâncias com linters ou estouro de tokens e proponha *diff* de remoção. |
 | `/extrair <fonte>` | Descoberta (Map) | `08-pensamento-profundo.md` | Extraia **apenas fatos brutos estruturados** (tabela/JSON) com citação exata da origem, sem opinar, resumir conclusões ou sintetizar decisões. |
 | `/sintetizar <dados>` | Descoberta (Reduce) | `08-pensamento-profundo.md` | Sintetize decisões ou padrões **exclusivamente** a partir da tabela/dados extraídos fornecidos, sinalizando explicitamente lacunas de evidência. |
@@ -83,5 +87,5 @@ Quando o humano iniciar a mensagem com um dos comandos abaixo:
 
 Ao concluir qualquer turno em **Modo Execução**, reporte de forma objetiva e compacta:
 1. **Arquivos criados/alterados** (lista direta de caminhos).
-2. **Comando do Árbitro Cego executado** e seu resultado real (`exit 0` ou log bruto de falha).
+2. **Verificação executada** e resultado real (comando/saída ou critérios/evidências/revisão; pendências explícitas).
 3. **Pendências ou próximo passo atômico** (sem floreios nem autoelogios).

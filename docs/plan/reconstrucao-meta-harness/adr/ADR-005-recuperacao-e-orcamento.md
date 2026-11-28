@@ -1,0 +1,7 @@
+# ADR-005 — Preservação da recuperação e conciliação do orçamento
+
+- **Estado:** aceita pelo prosseguimento solicitado pelo usuário após a recomendação apresentada.
+- **Contexto:** a origem `6317a09` reprova seis cartões no gate `--strict` de 1200 tokens. A recuperação integral passou em 13 testes, mas não recebeu aprovação estrita. Foi apresentada a opção de preservar essa recuperação e resolver o excesso na separação das bases. O usuário pediu commit e continuação.
+- **Decisão:** o commit `76c90c0` conserva a recuperação. Prosseguir à organização com esse débito explicitamente registrado. Manter as explicações completas na matriz e ajustar a redação operacional, sem retirar regras, etapas, exemplos necessários ou formatos de resposta. O teto permanece 1200. O gate estrito continua sendo requisito para encerrar a fase 3; esta exceção de ordem não autoriza ignorar novas falhas.
+- **Verificação:** comparar cartões e guias com a origem; testar rotas e isolamento; executar o verificador sobre os cartões operacionais. A recuperação histórica continua coberta byte a byte pelo commit. Alterações posteriores têm projeções e deltas revisados, sem atualizar expectativas silenciosamente.
+- **Consequência:** fase 2 encerrada quanto à recuperação, com conciliação de orçamento vinculada à fase 3. A saída 1 original permanece no registro. A matriz não recebe o teto de um cartão carregado em cada tarefa.

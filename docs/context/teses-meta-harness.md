@@ -1,5 +1,8 @@
 # Teses para um meta-harness reutilizável
 
+> **Nota de continuidade:** este documento é histórico. O refino vigente parte da base original `6317a09`, preserva explicações e adota dois contextos e duas bases conforme [o plano atual](../plan/reconstrucao-meta-harness/README.md). Conclusões de portabilidade anteriores não substituem a homologação atual nem autorizam reduzir os procedimentos.
+
+
 O MH v2 pretende gerar um ambiente de trabalho confiável para agentes em projetos diferentes. Para cumprir essa promessa, a matriz precisa orientar a descoberta das regras de cada repositório, oferecer mecanismos de verificação adequados e deixar escolhas de stack e arquitetura na instância local. As teses abaixo sintetizam fontes primárias e sua aplicação ao mh-kit; não tratam o caso de uma empresa como padrão obrigatório para todas as outras.
 
 ## Definição de trabalho

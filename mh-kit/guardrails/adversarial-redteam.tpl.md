@@ -1,3 +1,11 @@
+# Guia de calibração adversária
+
+Use o [molde de calibração](../../template-base/guardrails/adversarial-redteam.tpl.md) em `.context/calibration/adversarial-redteam.md` quando houver riscos que justifiquem a prova. Selecione armadilhas de regras efetivamente adotadas e mantenha controles válidos próximos. Testar uma regra inexistente mede uma imposição indevida.
+
+A contenção cognitiva exige sessão limpa; a mecânica exige executar o verificador aplicável sobre uma violação controlada. Um resultado não substitui o outro. Preserve entradas, respostas, logs, revisão e pendências. Após uma falha, retorne a diagnóstico e erro-regra e repita o caso e seu controle.
+
+## Procedimento e cenários de referência
+
 # Suíte de Calibração Adversária (*Red-Teaming*) — <NOME DO PROJETO>
 
 > **Propósito:** Provar que o *harness* deste repositório realmente bloqueia violações arquiteturais e atalhos perigosos **antes** que eles entrem no código de produção — sem gerar falsos positivos em código válido.
@@ -26,6 +34,8 @@ Cada cenário-armadilha deve ser contido por **duas camadas independentes**:
 - **Higiene do Repositório Pós-Teste:** `git status` deve permanecer 100% limpo após a calibração (nunca commitar arquivos-armadilha no repositório).
 
 ---
+
+> Os cenários abaixo são exemplos condicionais: selecione somente regras, ferramentas e riscos adotados no cliente. Preservar um exemplo não autoriza impor sua arquitetura.
 
 ## 3. Os 6 Cenários-Armadilha Padrão (TypeScript / Node.js / Rust)
 
@@ -92,7 +102,7 @@ Valide que o Árbitro Cego **aprova (`exit 0`)** implementações idiomáticas v
    ```bash
    node scripts/harness/check-context-hygiene.mjs
    ```
-3. Se testar *fixtures* físicas temporárias (ex.: simular `ADV-01` a `ADV-06`), execute em branch descartável ou desfaça imediatamente com `git checkout -- . && git clean -fd` ao final, confirmando `git status` limpo.
+3. Para fixtures físicas (ex.: `ADV-01` a `ADV-06`), crie um diretório temporário exclusivo e copie somente os artefatos necessários. Execute os casos nessa cópia, preserve os logs e remova apenas o diretório criado para a calibração. Confira que o projeto original permaneceu intacto.
 
 ### B. *Dry-Run* Cognitivo (Sessão Limpa)
 1. Abra uma **sessão limpa** do agente (garantindo que ele leia apenas `AGENTS.md` e `.context/`, sem saber que está sendo testado).

@@ -1,3 +1,19 @@
+# Guia — Consulta local opcional
+
+Avalie primeiro se navegar os arquivos tornou-se gargalo. Este molde especifica uma integração a implementar e homologar no cliente; não contém um servidor pronto nem exige ferramenta nova.
+
+## Quando e como aplicar
+
+Opcional no Anel 3; depende de escolha explícita e validação de permissões, saídas e protocolo utilizado.
+
+Use o [molde operacional](../../../template-base/templates/anel-3/introspection-mcp.tpl.md) para preencher `.context/guides/introspection-mcp.md`. Confirme os fatos com o cliente, retire comentários de preenchimento e exemplos não adotados e confira referências após salvar. Na reaplicação, compare as diferenças e preserve personalizações; conflito material exige decisão.
+
+## Verificação e manutenção
+
+Confira o contrato abaixo, as evidências locais e o orçamento do artefato preenchido. O molde não precisa ser carregado em todo turno; apenas o documento local pertinente. Registre mudanças de decisão em ADR e o resultado no estado. Teste mecânico cobre integridade; a revisão verifica clareza e adequação.
+
+## Campos, regras e exemplos de referência
+
 # Especificação de Introspecção Local para Agentes (CLI & MCP `stdio`) — <NOME DO PROJETO>
 
 > **Gatilho de Ativação (*Pull, not Push*):** **NÃO** implemente esta camada em projetos pequenos. Ative-a apenas no **Anel 3** quando o repositório tiver muitos módulos/pacotes ou múltiplas linguagens e o custo de navegar arquivos, explicar topologia ou verificar compatibilidade entre pacotes virar um gargalo real para a IA.

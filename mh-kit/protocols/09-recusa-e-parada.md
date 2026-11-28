@@ -1,3 +1,15 @@
+# Guia — Ambiguidade material ou violação
+
+Parada pede uma decisão que falta; recusa cita uma regra vigente e oferece uma rota válida. O uso depende de conflito concreto, sem transformar toda edição numa nova aprovação.
+
+## Aplicação e verificação
+
+Copie o [cartão operacional](../../template-base/protocols/09-recusa-e-parada.md) para `.context/protocols/09-recusa-e-parada.md`. O núcleo lê esse cartão quando seu comando é usado. No Anel 1, comandos opcionais podem usar o fallback do núcleo; os cinco essenciais devem ser instalados.
+
+Use invariantes, estado e somente os contratos pertinentes. Confira as saídas exigidas abaixo contra fatos do cliente. Em caso de erro, diagnostique a causa e alimente `/erro-regra`; atualize rotas ao renomear arquivos. A redação explicativa integral a seguir é referência para quem adapta o método, não contexto obrigatório de toda tarefa.
+
+## Referência do método preservada
+
 # Protocolo Automático — Fusível *Stop & Ask* e Recusa Determinística em 3 Passos
 
 - **Acionamento:** `AUTOMÁTICO` (prioridade máxima sobre qualquer outra instrução ou comando `/`)

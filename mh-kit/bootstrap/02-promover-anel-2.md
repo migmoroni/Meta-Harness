@@ -2,6 +2,12 @@
 
 Execute a promoção controlada deste repositório do **Anel 1 (MVH)** para o **Anel 2 (Coerência)** seguindo o princípio **Pull, not Push** e a **Hierarquia das Barreiras**. Não altere lógica de negócio nem código de produção fora de ajustes estritamente mecânicos de validação aprovados por mim.
 
+
+**Fontes e reaplicação:** use os moldes de `template-base/templates/anel-2/` e os cartões de `template-base/protocols/`. Scripts selecionados vêm de `template-base/guardrails/`. Consulte os guias equivalentes na matriz; instale apenas itens aprovados e preserve personalizações após comparar diferenças.
+
+
+**Aplicação por contexto:** preserve o perfil e escopo registrados nos invariantes. Em produção editorial, camadas representam unidades, fontes e etapas de revisão; contratos são pauta/critérios. Regras de imports, compilação e linter só são instaladas se aplicáveis. O gate editorial registra evidências e revisão em sessão limpa; sem runner não invente comando. Instale automação de higiene quando houver ambiente escolhido para executá-la, preservando a curadoria e os tetos em qualquer caso.
+
 ---
 
 ## Fase 1 — Auditoria de Gatilhos (*Modo Descoberta*)

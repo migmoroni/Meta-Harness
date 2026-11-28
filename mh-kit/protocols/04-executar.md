@@ -1,3 +1,18 @@
+# Guia — Entrega com contrato fechado
+
+> **Aplicação vigente:** o molde operacional admite aceite editorial por critérios, evidências e revisão em sessão limpa quando não houver runner. As referências técnicas abaixo explicam o caso de sistemas; não exigem comando fictício, tipos ou imports em escrita. O conteúdo original é mantido como referência, com a adaptação no molde.
+
+
+O pipeline obriga a declarar contrato e prova antes da implementação. Imutabilidade protege o aceite: o teste não pode ser enfraquecido pelo Builder para acomodar sua solução.
+
+## Aplicação e verificação
+
+Copie o [cartão operacional](../../template-base/protocols/04-executar.md) para `.context/protocols/04-executar.md`. O núcleo lê esse cartão quando seu comando é usado. No Anel 1, comandos opcionais podem usar o fallback do núcleo; os cinco essenciais devem ser instalados.
+
+Use invariantes, estado e somente os contratos pertinentes. Confira as saídas exigidas abaixo contra fatos do cliente. Em caso de erro, diagnostique a causa e alimente `/erro-regra`; atualize rotas ao renomear arquivos. A redação explicativa integral a seguir é referência para quem adapta o método, não contexto obrigatório de toda tarefa.
+
+## Referência do método preservada
+
 # Protocolo `/executar` — Ciclo Atômico *Contract-First* e Disciplina de Entrega
 
 - **Comando:** `/executar <tarefa atômica ou próximo passo do state.md>`

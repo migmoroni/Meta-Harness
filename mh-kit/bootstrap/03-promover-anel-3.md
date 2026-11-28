@@ -2,6 +2,12 @@
 
 Execute a promoção estruturada deste repositório do **Anel 2 (Coerência)** para o **Anel 3 (Escala Industrial)** sob o princípio **Pull, not Push**. O objetivo é reduzir a entropia de contexto (*Tiered Context*), automatizar barreiras arquiteturais no terminal e homologar o *harness* contra armadilhas (*Red-Teaming*). **Não gere código de produto neste turno.**
 
+
+**Fontes e reaplicação:** use os moldes de `template-base/templates/anel-3/` e os cartões de `template-base/protocols/`. Scripts selecionados vêm de `template-base/guardrails/`. Consulte os guias equivalentes na matriz; instale apenas itens aprovados e preserve personalizações após comparar diferenças.
+
+
+**Aplicação por contexto:** preserve o perfil e escopo registrados nos invariantes. Em produção editorial, camadas representam unidades, fontes e etapas de revisão; contratos são pauta/critérios. Regras de imports, compilação e linter só são instaladas se aplicáveis. O gate editorial registra evidências e revisão em sessão limpa; sem runner não invente comando. Instale automação de higiene quando houver ambiente escolhido para executá-la, preservando a curadoria e os tetos em qualquer caso.
+
 ---
 
 ## Fase 1 — Auditoria de Escala e Gatilhos (*Modo Descoberta*)

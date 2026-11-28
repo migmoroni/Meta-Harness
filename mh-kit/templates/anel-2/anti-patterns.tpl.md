@@ -1,3 +1,19 @@
+# Guia — Memória de erros reais
+
+Cada par exige uma falha observada, contexto de proibição e alternativa válida. Primeiro procure uma barreira mecânica; não preencha um catálogo especulativo de erros.
+
+## Quando e como aplicar
+
+Anel 2 por recorrência; revisar em /erro-regra e /podar.
+
+Use o [molde operacional](../../../template-base/templates/anel-2/anti-patterns.tpl.md) para preencher `.context/anti-patterns.md`. Confirme os fatos com o cliente, retire comentários de preenchimento e exemplos não adotados e confira referências após salvar. Na reaplicação, compare as diferenças e preserve personalizações; conflito material exige decisão.
+
+## Verificação e manutenção
+
+Confira o contrato abaixo, as evidências locais e o orçamento do artefato preenchido. O molde não precisa ser carregado em todo turno; apenas o documento local pertinente. Registre mudanças de decisão em ADR e o resultado no estado. Teste mecânico cobre integridade; a revisão verifica clareza e adequação.
+
+## Campos, regras e exemplos de referência
+
 # Catálogo de Restrições Negativas (Anti-Padrões) — <NOME DO PROJETO>
 
 > **Regras deste arquivo:**

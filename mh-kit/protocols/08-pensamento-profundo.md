@@ -1,3 +1,15 @@
+# Guia — Grandes volumes ou tensão entre decisões
+
+Extração mantém fatos e exceções rastreáveis; síntese deriva conclusões desses registros. Dialética exige restrições reais, defesa forte e ataque verificável, não encenação de debate.
+
+## Aplicação e verificação
+
+Copie o [cartão operacional](../../template-base/protocols/08-pensamento-profundo.md) para `.context/protocols/08-pensamento-profundo.md`. O núcleo lê esse cartão quando seu comando é usado. No Anel 1, comandos opcionais podem usar o fallback do núcleo; os cinco essenciais devem ser instalados.
+
+Use invariantes, estado e somente os contratos pertinentes. Confira as saídas exigidas abaixo contra fatos do cliente. Em caso de erro, diagnostique a causa e alimente `/erro-regra`; atualize rotas ao renomear arquivos. A redação explicativa integral a seguir é referência para quem adapta o método, não contexto obrigatório de toda tarefa.
+
+## Referência do método preservada
+
 # Protocolo `/extrair`, `/sintetizar` e `/dialetica` — Pensamento Profundo e Grandes Volumes
 
 - **Comandos:** `/extrair <fonte>` | `/sintetizar <dados>` | `/dialetica <tema ou tese>`

@@ -1,3 +1,19 @@
+# Guia — Vocabulário canônico
+
+Registre termos que causam ambiguidade, nomes oficiais e sinônimos aposentados com substituto. Exemplos de erro e comando devem vir do projeto. Evite um dicionário genérico.
+
+## Quando e como aplicar
+
+Anel 3 quando nomenclatura diverge entre módulos, autores ou sessões.
+
+Use o [molde operacional](../../../template-base/templates/anel-3/glossary.tpl.md) para preencher `.context/glossary.md`. Confirme os fatos com o cliente, retire comentários de preenchimento e exemplos não adotados e confira referências após salvar. Na reaplicação, compare as diferenças e preserve personalizações; conflito material exige decisão.
+
+## Verificação e manutenção
+
+Confira o contrato abaixo, as evidências locais e o orçamento do artefato preenchido. O molde não precisa ser carregado em todo turno; apenas o documento local pertinente. Registre mudanças de decisão em ADR e o resultado no estado. Teste mecânico cobre integridade; a revisão verifica clareza e adequação.
+
+## Campos, regras e exemplos de referência
+
 # Glossário e Taxonomia Canônica — <NOME DO PROJETO>
 
 > **Propósito:** Eliminar deriva semântica (*semantic drift*) entre sessões, módulos e linguagens.

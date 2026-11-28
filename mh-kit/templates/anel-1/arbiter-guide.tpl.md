@@ -1,3 +1,22 @@
+# Guia — Contrato da verificação
+
+> **Aplicação vigente:** o molde operacional admite aceite editorial por critérios, evidências e revisão em sessão limpa quando não houver runner. As referências técnicas abaixo explicam o caso de sistemas; não exigem comando fictício, tipos ou imports em escrita. O conteúdo original é mantido como referência, com a adaptação no molde.
+
+
+Escolha verificações existentes ou justificadas pelas regras do projeto. Registre cobertura e comandos reais; exemplos de ferramentas não autorizam instalação. O modo sem runner ao final já faz parte do método.
+
+## Quando e como aplicar
+
+Quando o contrato do gate precisar de explicação além do comando nos invariantes.
+
+Use o [molde operacional](../../../template-base/templates/anel-1/arbiter-guide.tpl.md) para preencher `.context/arbiter-guide.md`. Confirme os fatos com o cliente, retire comentários de preenchimento e exemplos não adotados e confira referências após salvar. Na reaplicação, compare as diferenças e preserve personalizações; conflito material exige decisão.
+
+## Verificação e manutenção
+
+Confira o contrato abaixo, as evidências locais e o orçamento do artefato preenchido. O molde não precisa ser carregado em todo turno; apenas o documento local pertinente. Registre mudanças de decisão em ADR e o resultado no estado. Teste mecânico cobre integridade; a revisão verifica clareza e adequação.
+
+## Campos, regras e exemplos de referência
+
 # Contrato do Árbitro Cego (Blind Judge) — <NOME DO PROJETO>
 
 > **Princípio:** A autoavaliação de um LLM sofre viés de confirmação. Toda afirmação de "pronto" neste projeto é subordinada a um **Árbitro Cego determinístico**: uma esteira automatizada executada por um único comando raiz que retorna `0` (aprovado) ou `!= 0` (reprovado).

@@ -6,7 +6,7 @@
 
 ## 1. Tabela de Orçamentos Rígidos de Tokens
 
-Estimativa padrão usada por `guardrails/check-context-hygiene.mjs`: **`1 token ≈ 4 caracteres`** em Markdown.
+Estimativa padrão usada por `scripts/harness/check-context-hygiene.mjs` (fonte em `template-base/guardrails/`): **`1 token ≈ 4 caracteres`** em Markdown.
 
 | Camada / Artefato | Teto Máximo | Aprox. Caracteres | Quando Auditado |
 | :--- | :---: | :---: | :--- |

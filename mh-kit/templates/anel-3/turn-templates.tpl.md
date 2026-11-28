@@ -1,3 +1,19 @@
+# Guia — Ordens de serviço
+
+Resolva as coordenadas com os fatos do cliente; escolha contrato, implementação, integração ou correção. Preserve entradas e gate de cada ordem. Não use o cabeçalho como substituto do contrato.
+
+## Quando e como aplicar
+
+Anel 3 para fluxos repetidos; corrigir deriva entre coordenadas e topologia.
+
+Use o [molde operacional](../../../template-base/templates/anel-3/turn-templates.tpl.md) para preencher `.context/workflows/turn-templates.md`. Confirme os fatos com o cliente, retire comentários de preenchimento e exemplos não adotados e confira referências após salvar. Na reaplicação, compare as diferenças e preserve personalizações; conflito material exige decisão.
+
+## Verificação e manutenção
+
+Confira o contrato abaixo, as evidências locais e o orçamento do artefato preenchido. O molde não precisa ser carregado em todo turno; apenas o documento local pertinente. Registre mudanças de decisão em ADR e o resultado no estado. Teste mecânico cobre integridade; a revisão verifica clareza e adequação.
+
+## Campos, regras e exemplos de referência
+
 # Templates Estruturados de Turno e Ordens de Serviço — <NOME DO PROJETO>
 
 > **Propósito:** Eliminar instruções ambíguas, impedir que o agente adivinhe camadas, alvos de build ou critérios de aceite e manter cada turno atômico e verificável.

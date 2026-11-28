@@ -1,0 +1,72 @@
+{
+  "versao": 1,
+  "revisaoBase": "76c90c045924acf2e3fc4b962b39531f7f631281",
+  "identificacaoArvore": "arvore.json",
+  "mecanica": {
+    "estado": "aprovada",
+    "comandos": [
+      {
+        "comando": "node --test tests/meta-harness/*.test.mjs",
+        "diretorio": "raiz",
+        "saida": 0,
+        "log": "logs/testes.txt",
+        "sha256": "2656c5191f0e379617caebc3a96c85c8a2dd55cd011d4520ba8703b0fdffa021"
+      },
+      {
+        "comando": "node guardrails/verify-mh-kit.mjs --strict",
+        "diretorio": "mh-kit/",
+        "saida": 0,
+        "log": "logs/verificador.txt",
+        "sha256": "02b024e1f8ac1426774e270e7e0b6306c89b87ac67549fda9bcefda59949c355"
+      },
+      {
+        "comando": "git diff --check",
+        "diretorio": "raiz",
+        "saida": 0,
+        "log": "logs/diff-check.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "operacao": {
+    "estado": "pendente",
+    "jornadas": [
+      {
+        "id": "sistemas",
+        "estado": "pendente",
+        "revisor": null,
+        "evidencias": [],
+        "criterios": []
+      },
+      {
+        "id": "sistemas-retomada",
+        "estado": "pendente",
+        "revisor": null,
+        "evidencias": [],
+        "criterios": []
+      },
+      {
+        "id": "editorial",
+        "estado": "pendente",
+        "revisor": null,
+        "evidencias": [],
+        "criterios": []
+      },
+      {
+        "id": "editorial-retomada",
+        "estado": "pendente",
+        "revisor": null,
+        "evidencias": [],
+        "criterios": []
+      }
+    ]
+  },
+  "pendencias": [
+    "Executar sessões limpas de adoção, entrega, adversário/controle e retomada nos dois contextos; autorização de delegação solicitada."
+  ],
+  "limites": [
+    "Fixtures de terminal e integridade não medem compreensão ou qualidade de escrita.",
+    "Cenário editorial principal é um ensaio; livro, artigo e blog foram comparados documentalmente, sem prova universal.",
+    "O núcleo mantém alerta não bloqueante de orçamento recomendado; teto estrito dos cartões preservado."
+  ]
+}

@@ -1,3 +1,11 @@
+# Guia dos ponteiros de ferramenta
+
+O ponteiro manda consultar uma fonte única: o AGENTS local. Escolha apenas a ferramenta usada; a lista de exemplos não exige instalar todas. Consulte os [trechos copiáveis](../../template-base/core/ide-pointers.md), preserve instruções já existentes e ajuste o caminho conforme o cliente.
+
+Verifique que o ponteiro resolve AGENTS e não replica a constituição. Na troca de ferramenta, mantenha as mesmas regras locais e calibre a leitura em sessão limpa. O fluxo de Chat Web abaixo continua disponível quando não houver acesso ao disco.
+
+## Referência de configuração
+
 # Ponteiros Mínimos por IDE / CLI e Adaptação para Chat Web
 
 Para evitar duplicação e deriva de regras entre ferramentas diferentes, toda a constituição operacional vive em **`AGENTS.md`** na raiz do projeto.

@@ -1,5 +1,16 @@
 # Briefing de Projeto — Coordenadas de Arranque (MH v2)
 
+## Contexto da entrega
+
+- **Tipo:** desenvolvimento de sistemas em monorepo poliglota ou produção editorial.
+- **Escopo:** caminhos/entrega abrangidos; documentação técnica segue sistemas. Obra independente recebe escopo próprio decidido explicitamente.
+- **Perfil existente:** caminho do guia local, se já adotado; regras e personalizações que devem ser preservadas.
+- **Se sistemas:** componentes, contratos públicos, persistência e gates existentes, conforme aplicáveis.
+- **Se editorial:** objetivo/público, gênero, unidade textual, política de fontes, critérios e revisão; ferramenta de publicação somente quando escolhida.
+
+As coordenadas abaixo continuam sendo o briefing comum. Campos de stack e build são preenchidos apenas quando aplicáveis; na escrita, registre ferramentas e aceite editorial em seu lugar.
+
+
 > **Como usar:** Preencha os 6 blocos abaixo em texto direto (pode ser em tópicos curtos; se algo ainda estiver em aberto, escreva `A DEFINIR NO /descobrir`). Cole este bloco preenchido logo abaixo do prompt `bootstrap/01-ativar-anel-1.md`.
 
 ---

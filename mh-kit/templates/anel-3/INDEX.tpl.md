@@ -1,3 +1,19 @@
+# Guia — Roteamento de contexto
+
+Registre apenas arquivos instalados e caminhos reais. Remova linhas opcionais não adotadas e acrescente os guias escolhidos. O índice escolhe contexto por intenção/diretório; não manda carregar tudo.
+
+## Quando e como aplicar
+
+Anel 3 ao crescer o contexto; atualizar no mesmo commit de criação/movimentação.
+
+Use o [molde operacional](../../../template-base/templates/anel-3/INDEX.tpl.md) para preencher `.context/INDEX.md`. Confirme os fatos com o cliente, retire comentários de preenchimento e exemplos não adotados e confira referências após salvar. Na reaplicação, compare as diferenças e preserve personalizações; conflito material exige decisão.
+
+## Verificação e manutenção
+
+Confira o contrato abaixo, as evidências locais e o orçamento do artefato preenchido. O molde não precisa ser carregado em todo turno; apenas o documento local pertinente. Registre mudanças de decisão em ADR e o resultado no estado. Teste mecânico cobre integridade; a revisão verifica clareza e adequação.
+
+## Campos, regras e exemplos de referência
+
 # Índice Mestre e Roteador Determinístico de Contexto — <NOME DO PROJETO>
 
 > **Regra de Carregamento Seletivo (*Tiered Context*):** Nenhum agente deve ler todo o diretório `.context/` de uma vez. Carregue obrigatoriamente o **Tier 0** no boot e use a **Tabela de Roteamento** abaixo para carregar apenas os documentos de **Tier 1** e **Tier 2** exigidos pelo diretório alvo ou pela natureza da tarefa.
@@ -60,7 +76,7 @@
 - `.context/glossary.md`
 - `.context/workflows/turn-templates.md`
 - `.context/workflows/stage-evolution.md`
-- `.context/workflows/introspection-mcp.md`
+- `.context/guides/introspection-mcp.md`
 - `.context/calibration/adversarial-redteam.md`
 - `.context/protocols/01-descobrir.md`
 - `.context/protocols/02-premortem.md`

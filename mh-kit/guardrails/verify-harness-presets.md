@@ -1,5 +1,8 @@
 # Presets de Árbitro Cego — TypeScript, Node.js e Rust (MH v2)
 
+> **Exemplos condicionais:** estas receitas demonstram barreiras para ferramentas específicas; não prescrevem stack. Selecione somente as aplicáveis e confira as opções contra a versão escolhida pelo cliente antes de instalar. Não são homologação de versões atuais nem autorização para adicionar dependências.
+
+
 > **Propósito:** Configurações mecânicas estritas prontas para instanciar no projeto-alvo logo no **Anel 1** e expandir nos **Anéis 2 e 3**.
 > **Regra da Hierarquia das Barreiras:** Tudo o que estiver travado aqui consome **`0 tokens`** em `.context/` e bloqueia violações deterministicamente com código de saída `!= 0`.
 
@@ -13,7 +16,7 @@ Segregue o ambiente de tipos para impedir em tempo de compilação que módulos 
 #### `tsconfig.base.json` (Contratos puros / Domínio Zero-I/O)
 ```json
 {
-  "$schema": "[https://json.schemastore.org/tsconfig](https://json.schemastore.org/tsconfig)",
+  "$schema": "https://json.schemastore.org/tsconfig",
   "compilerOptions": {
     "target": "ES2022",
     "module": "ESNext",
@@ -40,7 +43,7 @@ Segregue o ambiente de tipos para impedir em tempo de compilação que módulos 
 #### `tsconfig.node.json` (Node.js / CLI / Daemon Headless — Sem DOM)
 ```json
 {
-  "$schema": "[https://json.schemastore.org/tsconfig](https://json.schemastore.org/tsconfig)",
+  "$schema": "https://json.schemastore.org/tsconfig",
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
     "module": "NodeNext",
@@ -54,7 +57,7 @@ Segregue o ambiente de tipos para impedir em tempo de compilação que módulos 
 #### `tsconfig.browser.json` (Frontend / Web / Extensões Visuais)
 ```json
 {
-  "$schema": "[https://json.schemastore.org/tsconfig](https://json.schemastore.org/tsconfig)",
+  "$schema": "https://json.schemastore.org/tsconfig",
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
     "lib": ["ES2022", "DOM", "DOM.Iterable"]
@@ -69,7 +72,7 @@ Bloqueia `any`, coerções/asserções não-nulas (`!`), variáveis/imports mort
 
 ```json
 {
-  "$schema": "[https://biomejs.dev/schemas/1.9.4/schema.json](https://biomejs.dev/schemas/1.9.4/schema.json)",
+  "$schema": "https://biomejs.dev/schemas/1.9.4/schema.json",
   "files": {
     "ignore": [
       "node_modules/**",

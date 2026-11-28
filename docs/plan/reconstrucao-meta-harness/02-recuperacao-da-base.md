@@ -1,5 +1,8 @@
 # Fase 2 — Recuperar a base original com escopo delimitado
 
+> **Resultado e exceção de sequência:** recuperação concluída em `76c90c0`; o excesso de tokens já presente no original foi conciliado na fase 3 com continuidade autorizada, conforme [ADR-005](adr/ADR-005-recuperacao-e-orcamento.md). O gate estrito voltou a passar sem mudança de teto.
+
+
 **Dependência:** gate da fase 1. **Escopo:** caminhos inventariados da base; correção do README; reconciliação dos arquivos posteriores. A separação das duas bases ocorre na fase 3.
 
 ## Especificação

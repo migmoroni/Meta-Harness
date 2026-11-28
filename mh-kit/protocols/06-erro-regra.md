@@ -1,3 +1,15 @@
+# Guia — Falha real a prevenir
+
+A hierarquia privilegia mecanismos que bloqueiam a recorrência. Texto só ocupa contexto quando a máquina não cobre a nuance; retorno à matriz é uma sugestão posterior, sem dependência operacional.
+
+## Aplicação e verificação
+
+Copie o [cartão operacional](../../template-base/protocols/06-erro-regra.md) para `.context/protocols/06-erro-regra.md`. O núcleo lê esse cartão quando seu comando é usado. No Anel 1, comandos opcionais podem usar o fallback do núcleo; os cinco essenciais devem ser instalados.
+
+Use invariantes, estado e somente os contratos pertinentes. Confira as saídas exigidas abaixo contra fatos do cliente. Em caso de erro, diagnostique a causa e alimente `/erro-regra`; atualize rotas ao renomear arquivos. A redação explicativa integral a seguir é referência para quem adapta o método, não contexto obrigatório de toda tarefa.
+
+## Referência do método preservada
+
 # Protocolo `/erro-regra` — Loop Contínuo de Imunização (Hierarquia das Barreiras)
 
 - **Comando:** `/erro-regra [descrição do erro real recém-ocorrido]`

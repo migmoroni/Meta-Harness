@@ -1,5 +1,8 @@
 # Homologação de portabilidade do MH v2
 
+> **Nota de continuidade:** este documento é histórico. O refino vigente parte da base original `6317a09`, preserva explicações e adota dois contextos e duas bases conforme [o plano atual](../plan/reconstrucao-meta-harness/README.md). Conclusões de portabilidade anteriores não substituem a homologação atual nem autorizam reduzir os procedimentos.
+
+
 ## Escopo da prova
 
 A suíte `mh-kit/guardrails/verify-portability.mjs` cria instâncias temporárias com `AGENTS.md`, `.context/invariants.md` e `.context/state.md` preenchidos para cenários contrastantes. Ela usa o auditor de higiene sobre cada instância, testa uma promoção modular e provoca falhas controladas. Os arquivos temporários são removidos ao terminar. A suíte não usa um agente externo para seguir os prompts de bootstrap.

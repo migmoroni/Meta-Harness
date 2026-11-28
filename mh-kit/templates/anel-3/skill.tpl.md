@@ -1,3 +1,19 @@
+# Guia — Procedimento repetido
+
+Descreva gatilho, entradas, passos, exceções e aceite de uma tarefa já repetida três vezes. O exemplo técnico serve para preencher o procedimento, não para criar uma especialização antecipada.
+
+## Quando e como aplicar
+
+Anel 3 sob demanda; medir utilidade e manter o documento modular até 1200 tokens.
+
+Use o [molde operacional](../../../template-base/templates/anel-3/skill.tpl.md) para preencher `.context/skills/tarefa.md`. Confirme os fatos com o cliente, retire comentários de preenchimento e exemplos não adotados e confira referências após salvar. Na reaplicação, compare as diferenças e preserve personalizações; conflito material exige decisão.
+
+## Verificação e manutenção
+
+Confira o contrato abaixo, as evidências locais e o orçamento do artefato preenchido. O molde não precisa ser carregado em todo turno; apenas o documento local pertinente. Registre mudanças de decisão em ADR e o resultado no estado. Teste mecânico cobre integridade; a revisão verifica clareza e adequação.
+
+## Campos, regras e exemplos de referência
+
 # SKILL: <NOME OBJETIVO DA TAREFA RECORRENTE>
 
 > **Gatilho de Criação (*Pull, not Push*):** Só crie uma *Skill* quando o mesmo tipo de tarefa se repetir **3 ou mais vezes** com regras técnicas específicas que a IA costuma errar ou esquecer.

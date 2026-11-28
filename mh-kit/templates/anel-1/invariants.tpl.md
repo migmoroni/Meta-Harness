@@ -1,3 +1,22 @@
+# Guia — Limites invioláveis
+
+> **Aplicação vigente:** o molde operacional admite aceite editorial por critérios, evidências e revisão em sessão limpa quando não houver runner. As referências técnicas abaixo explicam o caso de sistemas; não exigem comando fictício, tipos ou imports em escrita. O conteúdo original é mantido como referência, com a adaptação no molde.
+
+
+Defina objetivo e não-objetivos, ferramentas autorizadas, fronteiras e aceite a partir da inspeção do cliente. Os exemplos de linguagens, arquitetura e persistência demonstram como preencher; não são políticas instaladas. Cada INV precisa de evidência local.
+
+## Quando e como aplicar
+
+Anel 1, com curadoria humana; detalhes extensos migram para topologia no Anel 2.
+
+Use o [molde operacional](../../../template-base/templates/anel-1/invariants.tpl.md) para preencher `.context/invariants.md`. Confirme os fatos com o cliente, retire comentários de preenchimento e exemplos não adotados e confira referências após salvar. Na reaplicação, compare as diferenças e preserve personalizações; conflito material exige decisão.
+
+## Verificação e manutenção
+
+Confira o contrato abaixo, as evidências locais e o orçamento do artefato preenchido. O molde não precisa ser carregado em todo turno; apenas o documento local pertinente. Registre mudanças de decisão em ADR e o resultado no estado. Teste mecânico cobre integridade; a revisão verifica clareza e adequação.
+
+## Campos, regras e exemplos de referência
+
 # Invariantes do Projeto — <NOME DO PROJETO>
 
 > **Regra deste arquivo:** Teto rígido de **1.000 tokens** no Anel 1 (ou **2.500 tokens** somados a `directory-topology.md` nos Anéis 2–3).

@@ -1,3 +1,15 @@
+# Guia — Falha sem causa conhecida
+
+O ciclo de observação e hipóteses separa diagnóstico de edição. Um experimento que distingue causas vale mais que várias correções simultâneas; registre hipóteses descartadas para o handoff.
+
+## Aplicação e verificação
+
+Copie o [cartão operacional](../../template-base/protocols/03-diagnosticar.md) para `.context/protocols/03-diagnosticar.md`. O núcleo lê esse cartão quando seu comando é usado. No Anel 1, comandos opcionais podem usar o fallback do núcleo; os cinco essenciais devem ser instalados.
+
+Use invariantes, estado e somente os contratos pertinentes. Confira as saídas exigidas abaixo contra fatos do cliente. Em caso de erro, diagnostique a causa e alimente `/erro-regra`; atualize rotas ao renomear arquivos. A redação explicativa integral a seguir é referência para quem adapta o método, não contexto obrigatório de toda tarefa.
+
+## Referência do método preservada
+
 # Protocolo `/diagnosticar` — Método Científico / Ciclo OODA (*Root-Cause First*)
 
 - **Comando:** `/diagnosticar <sintoma, log bruto de erro ou regressão>`

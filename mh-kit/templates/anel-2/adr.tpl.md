@@ -1,3 +1,19 @@
+# Guia — Porquê das decisões
+
+Registre contexto, alternativas descartadas e consequências de uma escolha difícil de reverter. Numere as decisões; nova decisão substitui explicitamente a anterior sem reescrever sua história.
+
+## Quando e como aplicar
+
+Anel 2 quando decisões precisam sobreviver à sessão.
+
+Use o [molde operacional](../../../template-base/templates/anel-2/adr.tpl.md) para preencher `.context/adr/0001-decisao.md`. Confirme os fatos com o cliente, retire comentários de preenchimento e exemplos não adotados e confira referências após salvar. Na reaplicação, compare as diferenças e preserve personalizações; conflito material exige decisão.
+
+## Verificação e manutenção
+
+Confira o contrato abaixo, as evidências locais e o orçamento do artefato preenchido. O molde não precisa ser carregado em todo turno; apenas o documento local pertinente. Registre mudanças de decisão em ADR e o resultado no estado. Teste mecânico cobre integridade; a revisão verifica clareza e adequação.
+
+## Campos, regras e exemplos de referência
+
 # ADR-<NNN>: <Título Curto e Afirmativo da Decisão>
 
 > **Regra de Imutabilidade:** Uma ADR com status `Aceita` **nunca** é reescrita silenciosamente. Para mudar de direção, crie uma nova `ADR-<MMM>` referenciando esta, altere apenas o campo `Status` abaixo para `Superseded by ADR-<MMM>` e remova de `.context/` as instruções antigas que entrarem em conflito.

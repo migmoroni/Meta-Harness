@@ -2,20 +2,27 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { createHash } from 'node:crypto';
 import { baseline, git, raiz, originais } from './inventario.mjs';
+import { hash, conferirAtual, projetar } from './conservacao.mjs';
 
-const hash = texto => createHash('sha256').update(texto).digest('hex');
-function esperado(p) {
-  const texto = git('show', `${baseline}:${p}`);
-  return p === 'mh-kit/README.md' ? texto.replace('├── MANUAL.md', '├── README.md') : texto;
-}
-function conferir(ler) {
-  for (const p of originais()) assert.equal(hash(ler(p)), hash(esperado(p)), `conteúdo divergente: ${p}`);
-}
-test('conservação da base recuperada, com a única correção de nome registrada', () => conferir(p => readFileSync(join(raiz, p), 'utf8')));
+test('recuperação histórica integral permanece verificável', () => {
+  for (const p of originais()) {
+    let original = git('show', `${baseline}:${p}`);
+    if (p === 'mh-kit/README.md') original = original.replace('├── MANUAL.md', '├── README.md');
+    assert.equal(hash(git('show', `76c90c0:${p}`)), hash(original), `recuperação divergente: ${p}`);
+  }
+});
+test('destinos atuais reproduzem origem mais deltas explicitamente revisados', () => conferirAtual());
 for (const [nome, mudar] of [
-  ['truncamento de protocolo', t => t.slice(0, 200)],
-  ['alteração não inventariada', t => t.replace('3 alternativas', '2 alternativas') + '\nregra estranha'],
-]) test(`rejeita ${nome}`, () => assert.throws(() => conferir(p => p.endsWith('01-descobrir.md') ? mudar(esperado(p)) : esperado(p)), /conteúdo divergente/));
-test('rejeita arquivo ausente', () => assert.throws(() => conferir(() => { throw new Error('arquivo ausente'); }), /arquivo ausente/));
+  ['truncamento', t => t.slice(0, 200)],
+  ['alteração não inventariada', t => t + '\nregra estranha'],
+]) test(`rejeita ${nome}`, () => assert.throws(() => conferirAtual(p => {
+  const t = readFileSync(join(raiz, p), 'utf8'); return p.endsWith('01-descobrir.md') ? mudar(t) : t;
+}), /conteúdo divergente/));
+test('rejeita arquivo ausente', () => assert.throws(() => conferirAtual(() => { throw new Error('arquivo ausente'); }), /arquivo ausente/));
+test('rejeita edição sobreposta e âncora adulterada', () => {
+  const p = { recorte: [0, 3], edicoes: [{ inicio: 1, fim: 4, texto: 'x', antesSha256: hash('bc') }] };
+  assert.throws(() => projetar('abc', p), /inválidas/);
+  p.edicoes[0].fim = 3; p.edicoes[0].antesSha256 = hash('outro');
+  assert.throws(() => projetar('abc', p), /âncora/);
+});

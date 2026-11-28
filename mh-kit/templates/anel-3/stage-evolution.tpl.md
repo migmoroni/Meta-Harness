@@ -1,3 +1,22 @@
+# Guia — Transições por evidência
+
+> **Seleção local:** o molde vigente condiciona arquitetura, estágios e verificações ao cliente. Os exemplos técnicos preservados abaixo não são políticas obrigatórias nem exigem terminal em escrita sem runner.
+
+
+Defina estágios locais e quais capacidades cada gate libera. A sequência de exemplo não exige UI, rede ou poliglotismo. Toda transição atualiza política, estado e verificadores aplicáveis.
+
+## Quando e como aplicar
+
+Opcional no Anel 3, quando o projeto realmente usa estágios formais.
+
+Use o [molde operacional](../../../template-base/templates/anel-3/stage-evolution.tpl.md) para preencher `.context/workflows/stage-evolution.md`. Confirme os fatos com o cliente, retire comentários de preenchimento e exemplos não adotados e confira referências após salvar. Na reaplicação, compare as diferenças e preserve personalizações; conflito material exige decisão.
+
+## Verificação e manutenção
+
+Confira o contrato abaixo, as evidências locais e o orçamento do artefato preenchido. O molde não precisa ser carregado em todo turno; apenas o documento local pertinente. Registre mudanças de decisão em ADR e o resultado no estado. Teste mecânico cobre integridade; a revisão verifica clareza e adequação.
+
+## Campos, regras e exemplos de referência
+
 # Protocolo de Evolução Incremental por Estágios (*Stage-Gated Harness*) — <NOME DO PROJETO>
 
 > **Propósito:** Controlar como as travas mecânicas, dependências autorizadas e suítes de verificação do Árbitro Cego evoluem ao longo das grandes etapas do projeto — liberando capacidades apenas no momento arquitetural correto e preservando os baselines anteriores congelados.

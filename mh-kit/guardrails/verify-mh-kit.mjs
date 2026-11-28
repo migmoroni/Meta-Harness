@@ -8,13 +8,12 @@
  *   node guardrails/verify-mh-kit.mjs --strict
  *
  * Códigos de saída:
- *   0 = Matriz Global homologada (100% íntegra)
+ *   0 = verificações mecânicas descritas neste script aprovadas
  *   1 = Uma ou mais falhas bloqueantes encontradas
  */
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const ROOT_DIR = process.cwd();
@@ -58,6 +57,14 @@ const EXPECTED_FILES = [
   'checklists/context-hygiene-routine.md',
   'checklists/kit-homologation.md',
 ];
+
+const COPY_FILES = ["core/AGENTS.md", "core/ide-pointers.md", "guardrails/adversarial-redteam.tpl.md", "guardrails/check-boundaries.mjs", "guardrails/check-context-hygiene.mjs", "protocols/01-descobrir.md", "protocols/02-premortem.md", "protocols/03-diagnosticar.md", "protocols/04-executar.md", "protocols/05-auditar.md", "protocols/06-erro-regra.md", "protocols/07-fechar-e-podar.md", "protocols/08-pensamento-profundo.md", "protocols/09-recusa-e-parada.md", "templates/anel-1/arbiter-guide.tpl.md", "templates/anel-1/invariants.tpl.md", "templates/anel-1/state.tpl.md", "templates/anel-2/adr.tpl.md", "templates/anel-2/anti-patterns.tpl.md", "templates/anel-2/directory-topology.tpl.md", "templates/anel-3/INDEX.tpl.md", "templates/anel-3/glossary.tpl.md", "templates/anel-3/introspection-mcp.tpl.md", "templates/anel-3/skill.tpl.md", "templates/anel-3/stage-evolution.tpl.md", "templates/anel-3/turn-templates.tpl.md", "tipos/desenvolvimento-sistemas.md", "tipos/producao-editorial.md"];
+const MOVED = new Set(COPY_FILES);
+function readOperational(p) { return readNormalized(MOVED.has(p) ? `../template-base/${p}` : p); }
+EXPECTED_FILES.push(...COPY_FILES.map(p => `../template-base/${p}`));
+EXPECTED_FILES.push(...COPY_FILES.filter(p => p.startsWith('tipos/')));
+EXPECTED_FILES[EXPECTED_FILES.indexOf('core/AGENTS.md')] = 'core/guia-AGENTS.md';
+EXPECTED_FILES[EXPECTED_FILES.indexOf('guardrails/check-context-hygiene.mjs')] = 'guardrails/check-context-hygiene.md';
 
 const EXPECTED_COMMANDS = [
   '/descobrir',
@@ -174,7 +181,7 @@ function main() {
   }
 
   // 2. Paridade `core/AGENTS.md` <-> `protocols/` <-> `templates/anel-3/INDEX.tpl.md`
-  const agentsContent = readNormalized('core/AGENTS.md');
+  const agentsContent = readOperational('core/AGENTS.md');
   if (agentsContent !== null) {
     const agentsTokens = estimateTokens(agentsContent);
     if (agentsTokens > AGENTS_MAX_TOKENS) {
@@ -197,7 +204,7 @@ function main() {
     }
   }
 
-  const indexTpl = readNormalized('templates/anel-3/INDEX.tpl.md');
+  const indexTpl = readOperational('templates/anel-3/INDEX.tpl.md');
   if (indexTpl !== null) {
     const missingInIndex = EXPECTED_PROTOCOLS.filter((p) => !indexTpl.includes(p));
     if (missingInIndex.length > 0) {
@@ -208,7 +215,7 @@ function main() {
   }
 
   // 3. Verificar padrão Ponteiro Único em `core/ide-pointers.md`
-  const idePointers = readNormalized('core/ide-pointers.md');
+  const idePointers = readOperational('core/ide-pointers.md');
   if (idePointers !== null) {
     const missingIdes = EXPECTED_IDE_MARKERS.filter((m) => !idePointers.includes(m));
     if (!idePointers.includes('AGENTS.md')) {
@@ -225,7 +232,7 @@ function main() {
   let maxProtoTokens = 0;
   for (const proto of EXPECTED_PROTOCOLS) {
     const rel = `protocols/${proto}`;
-    const content = readNormalized(rel);
+    const content = readOperational(rel);
     if (content === null) continue;
     const tokens = estimateTokens(content);
     if (tokens > maxProtoTokens) maxProtoTokens = tokens;
@@ -239,6 +246,14 @@ function main() {
     }
   }
   report.push(`✅ Orçamento dos protocolos: maior cartão com ~${maxProtoTokens} tokens (alvo ≤ ${PROTOCOL_SOFT_MAX_TOKENS})`);
+
+  // Perfis são contexto modular: mesmo teto local, sem impor stack.
+  for (const perfil of COPY_FILES.filter(p => p.startsWith('tipos/'))) {
+    const content = readOperational(perfil);
+    if (content !== null && estimateTokens(content) > PROTOCOL_SOFT_MAX_TOKENS) {
+      errors.push(`Perfil acima do orçamento modular: ${perfil}.`);
+    }
+  }
 
   // 5. Auditoria de agnósticismo (zero vazamentos privados, citações residuais ou segredos)
   const leakChecks = [
@@ -264,11 +279,11 @@ function main() {
     }
   }
   if (leakCount === 0) {
-    report.push('✅ Higiene de Matriz Global: 0 vazamentos privados, segredos ou tags residuais');
+    report.push('✅ Varredura dos padrões de literais conhecidos: nenhuma ocorrência (não é detector completo de segredos)');
   }
 
   // 6. Validação sintática (`node --check`) dos scripts executáveis `.mjs`
-  const mjsFiles = ['guardrails/check-context-hygiene.mjs', 'guardrails/verify-mh-kit.mjs'];
+  const mjsFiles = ['guardrails/verify-mh-kit.mjs', ...COPY_FILES.filter(p => p.endsWith('.mjs')).map(p => `../template-base/${p}`)];
   let mjsOk = 0;
   for (const rel of mjsFiles) {
     const abs = join(ROOT_DIR, rel);
@@ -284,31 +299,14 @@ function main() {
     report.push(`✅ Sintaxe Node.js (\`node --check\`): ${mjsOk} / ${mjsFiles.length} scripts válidos`);
   }
 
-  // 7. Extrair, validar sintaxe e executar `--self-test` do esqueleto `check-boundaries.mjs`
-  const boundarySpec = readNormalized('guardrails/boundary-audit-spec.md');
-  if (boundarySpec !== null) {
-    const match = /```javascript\n([\s\S]*?)```/.exec(boundarySpec);
-    if (!match?.[1]) {
-      errors.push('Esqueleto `javascript` de `check-boundaries.mjs` não encontrado em `guardrails/boundary-audit-spec.md`.');
-    } else {
-      const tempDir = mkdtempSync(join(tmpdir(), 'mh-kit-boundary-'));
-      const tempScript = join(tempDir, 'check-boundaries.mjs');
-      try {
-        writeFileSync(tempScript, match[1], 'utf8');
-        runNodeCheck(tempScript);
-        execFileSync(process.execPath, [tempScript, '--self-test'], {
-          stdio: 'pipe',
-          encoding: 'utf8',
-        });
-        report.push('✅ Esqueleto `check-boundaries.mjs` extraído: sintaxe válida + `--self-test` aprovado (100% detecção / 0% FP)');
-      } catch (err) {
-        errors.push(
-          `Falha ao validar esqueleto \`check-boundaries.mjs\` de \`guardrails/boundary-audit-spec.md\`: ${err.stderr || err.stdout || err.message}`,
-        );
-      } finally {
-        rmSync(tempDir, { recursive: true, force: true });
-      }
-    }
+  // 7. Executar a fonte única copiável do auditor de fronteiras.
+  const boundaryScript = join(ROOT_DIR, '../template-base/guardrails/check-boundaries.mjs');
+  try {
+    runNodeCheck(boundaryScript);
+    execFileSync(process.execPath, [boundaryScript, '--self-test'], { stdio: 'pipe', encoding: 'utf8' });
+    report.push('✅ check-boundaries.mjs: sintaxe e self-test aprovados para os casos da suíte');
+  } catch (err) {
+    errors.push(`Falha no auditor de fronteiras: ${err.stderr || err.stdout || err.message}`);
   }
 
   // 8. Relatório final
@@ -332,7 +330,7 @@ function main() {
     process.exit(1);
   }
 
-  console.log('\n🎯 Matriz Global `mh-kit/` 100% homologada e pronta para instanciar projetos (exit 0).\n');
+  console.log('\n🎯 Verificações mecânicas da distribuição aprovadas (exit 0); calibração operacional é separada.\n');
 }
 
 main();

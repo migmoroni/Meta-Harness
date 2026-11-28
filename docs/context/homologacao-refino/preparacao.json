@@ -1,0 +1,16 @@
+{
+  "diretorioTemporario": "mh-sessoes-f5r4dm7y",
+  "clientes": [
+    "sistemas",
+    "editorial"
+  ],
+  "distribuicao": "distribuicao",
+  "estado": "preparados; sessões não executadas",
+  "gateInicialSistemas": {
+    "comando": "python3 scripts/verificar.py",
+    "ambiente": "Node 24.22.3 e Python no PATH",
+    "saida": 0
+  },
+  "editorial": "sem runner, critérios e fonte local",
+  "conteudoDoExecutor": "cliente, distribuição e pedidos; sem plano, critérios do Auditor ou histórico"
+}

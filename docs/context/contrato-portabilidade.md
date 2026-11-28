@@ -1,5 +1,8 @@
 # Contrato de portabilidade do MH v2
 
+> **Nota de continuidade:** este documento é histórico. O refino vigente parte da base original `6317a09`, preserva explicações e adota dois contextos e duas bases conforme [o plano atual](../plan/reconstrucao-meta-harness/README.md). Conclusões de portabilidade anteriores não substituem a homologação atual nem autorizam reduzir os procedimentos.
+
+
 ## Promessa
 
 O kit ajuda a criar um harness local para repositórios de software e de trabalho documental ou de pesquisa. A instância começa pela inspeção do projeto e incorpora apenas regras, ferramentas e artefatos aplicáveis. O kit fornece um método de descoberta, execução, verificação e manutenção; não define arquitetura, linguagem, domínio ou infraestrutura do produto.

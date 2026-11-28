@@ -1,3 +1,15 @@
+# Guia — Risco antes de compromisso
+
+A inversão assume fracasso para encontrar causas observáveis antes da execução. Cada causa recebe mitigação verificável, sem criar riscos vagos ou burocracia para toda tarefa.
+
+## Aplicação e verificação
+
+Copie o [cartão operacional](../../template-base/protocols/02-premortem.md) para `.context/protocols/02-premortem.md`. O núcleo lê esse cartão quando seu comando é usado. No Anel 1, comandos opcionais podem usar o fallback do núcleo; os cinco essenciais devem ser instalados.
+
+Use invariantes, estado e somente os contratos pertinentes. Confira as saídas exigidas abaixo contra fatos do cliente. Em caso de erro, diagnostique a causa e alimente `/erro-regra`; atualize rotas ao renomear arquivos. A redação explicativa integral a seguir é referência para quem adapta o método, não contexto obrigatório de toda tarefa.
+
+## Referência do método preservada
+
 # Protocolo `/premortem` — Inversão e Análise Adversa de Colapso
 
 - **Comando:** `/premortem [plano, arquitetura, ADR ou escopo alvo]`

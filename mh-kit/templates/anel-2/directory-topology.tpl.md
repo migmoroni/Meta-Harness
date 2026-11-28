@@ -1,3 +1,22 @@
+# Guia — Fronteiras e dependências
+
+> **Seleção local:** o molde vigente condiciona arquitetura, estágios e verificações ao cliente. Os exemplos técnicos preservados abaixo não são políticas obrigatórias nem exigem terminal em escrita sem runner.
+
+
+Substitua a árvore e o grafo de exemplo pelos caminhos e relações observados. Cada permissão e proibição deve ter regra local e mecanismo de fiscalização; não adote camadas apenas por estarem no exemplo.
+
+## Quando e como aplicar
+
+Anel 2 por complexidade ou invariantes inchados; sincronizar em mudanças de fronteira.
+
+Use o [molde operacional](../../../template-base/templates/anel-2/directory-topology.tpl.md) para preencher `.context/directory-topology.md`. Confirme os fatos com o cliente, retire comentários de preenchimento e exemplos não adotados e confira referências após salvar. Na reaplicação, compare as diferenças e preserve personalizações; conflito material exige decisão.
+
+## Verificação e manutenção
+
+Confira o contrato abaixo, as evidências locais e o orçamento do artefato preenchido. O molde não precisa ser carregado em todo turno; apenas o documento local pertinente. Registre mudanças de decisão em ADR e o resultado no estado. Teste mecânico cobre integridade; a revisão verifica clareza e adequação.
+
+## Campos, regras e exemplos de referência
+
 # Topologia de Diretórios e Grafo de Dependências — <NOME DO PROJETO>
 
 > **Regra deste arquivo:** Compõe o **Tier 0** junto com `.context/invariants.md` (soma máxima combinada: **2.500 tokens**).

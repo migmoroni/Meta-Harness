@@ -2,7 +2,16 @@
 
 O **`mh-kit`** é a sua **Matriz Global** reutilizável para estruturar, governar e escalar o desenvolvimento assistido por IA em qualquer repositório — de scripts e MVPs até monorepos poliglotas (com presets dedicados a **TypeScript, Node.js e Rust**) e projetos não-código.
 
-Seu objetivo é transformar modelos de linguagem probabilísticos em colaboradores de alto rigor: **divergentes e críticos** na fase de descoberta; **determinísticos e submetidos a validação objetiva** na fase de execução.
+Seu objetivo é transformar modelos de linguagem probabilísticos em colaboradores de alto rigor: **divergentes e críticos** na fase de descoberta; **submetidos a contratos e validação objetiva** na fase de execução.
+
+## Dois contextos, um método comum
+
+| Entrega principal | Orientação |
+| :--- | :--- |
+| Aplicações e sistemas em monorepo poliglota, incluindo sua documentação técnica | [Desenvolvimento de sistemas](tipos/desenvolvimento-sistemas.md) |
+| Livro, artigo científico, blog ou outra obra textual independente | [Produção editorial](tipos/producao-editorial.md) |
+
+O bootstrap inspeciona o projeto, seleciona um perfil por escopo e instala `.context/guides/<perfil>.md`. O núcleo lê a rota registrada nos invariantes. Os perfis complementam os cartões e os anéis; não escolhem linguagens, stacks ou ferramentas. Escopos independentes exigem decisão explícita, sem composição automática.
 
 ---
 
@@ -10,7 +19,7 @@ Seu objetivo é transformar modelos de linguagem probabilísticos em colaborador
 
 Nunca misture regras genéricas com decisões específicas de um projeto. O sistema opera com separação estrita entre dois espaços:
 
-- **Matriz Global (`mh-kit/`):** Este repositório (36 arquivos homologados). É agnóstico de negócio e nunca guarda segredos ou regras de um projeto privado. Reúne o motor comportamental (`AGENTS.md`), acionadores de bootstrap, templates dos 3 Anéis, Cartões Cognitivos (`protocols/`), guardrails mecânicos e checklists de manutenção.
+- **Matriz Global (`mh-kit/`):** A base explicativa desta distribuição. É agnóstico de negócio e nunca guarda segredos ou regras de um projeto privado. Reúne o motor comportamental (`AGENTS.md`), acionadores de bootstrap, templates dos 3 Anéis, Cartões Cognitivos (`protocols/`), guardrails mecânicos e checklists de manutenção.
 - **Instância Local (`<projeto>/.context/` + `AGENTS.md`):** Versionada no Git junto ao código de cada projeto. Contém apenas verdades, contratos e restrições daquele repositório, crescendo exclusivamente por demanda real (*Pull, not Push*).
 
 ---
@@ -42,66 +51,33 @@ A IA nunca deve misturar exploração aberta com edição de código de produç�
 
 ### 2.4 Loop Contínuo de Imunização e Higiene
 - **Erro-para-Regra (`/erro-regra`):** Toda falha real cometida pela IA é convertida em barreira permanente seguindo a Hierarquia das Barreiras.
-- **Higiene Anti-*Context Rot* (`/podar`):** Limpeza periódica de regras obsoletas, compactação de histórico encerrado em `state.md` e validação automática dos tetos de tokens (`guardrails/check-context-hygiene.mjs`).
+- **Higiene Anti-*Context Rot* (`/podar`):** Limpeza periódica de regras obsoletas, compactação de histórico encerrado em `state.md` e validação automática dos tetos de tokens (fonte em `template-base/guardrails/check-context-hygiene.mjs`).
 
 ---
 
-## 3. Mapa Completo do Repositório `mh-kit/` (36 Arquivos)
+## 3. Mapa das duas bases
 
 ```text
-mh-kit/
-├── README.md                              # Este manual mestre
-│
-├── core/
-│   ├── AGENTS.md                          # Motor comportamental universal (11 comandos /...)
-│   └── ide-pointers.md                    # Ponteiro Único por IDE/CLI e adaptação Chat Web
-│
-├── bootstrap/
-│   ├── briefing-projeto.tpl.md            # Formulário de 6 coordenadas para abrir projeto
-│   ├── 01-ativar-anel-1.md                # Prompt automático de bootstrap do Anel 1 (MVH)
-│   ├── 02-promover-anel-2.md              # Prompt de promoção controlada para o Anel 2
-│   └── 03-promover-anel-3.md              # Prompt de promoção modular para o Anel 3
-│
-├── templates/
-│   ├── anel-1/
-│   │   ├── invariants.tpl.md              # Axiomas invioláveis (≤ 1.000 tokens no Anel 1)
-│   │   ├── state.tpl.md                   # Livro-razão vivo e handoff (≤ 1.500 tokens)
-│   │   └── arbiter-guide.tpl.md           # Contrato do Árbitro Cego + modo não-código
-│   ├── anel-2/
-│   │   ├── anti-patterns.tpl.md           # Pares Proibido vs. Permitido (apenas erros reais)
-│   │   ├── adr.tpl.md                     # Registro imutável de decisão arquitetural
-│   │   └── directory-topology.tpl.md      # Árvore física e grafo unidirecional (TOPO-XX)
-│   └── anel-3/
-│       ├── INDEX.tpl.md                   # Roteador determinístico de Tiered Context
-│       ├── glossary.tpl.md                # Taxonomia canônica anti-semantic-drift
-│       ├── skill.tpl.md                   # Molde de Agent Skill modular (≤ 1.200 tokens)
-│       ├── turn-templates.tpl.md          # Cabeçalho [TASK-HEADER] + 4 moldes de turno
-│       ├── stage-evolution.tpl.md         # Evolução incremental de travas por estágios
-│       └── introspection-mcp.tpl.md       # Especificação de CLI local e MCP stdio (zero deps)
-│
-├── protocols/                             # 9 Cartões Cognitivos executados pelos comandos /...
-│   ├── 01-descobrir.md                    # /descobrir
-│   ├── 02-premortem.md                    # /premortem
-│   ├── 03-diagnosticar.md                 # /diagnosticar
-│   ├── 04-executar.md                     # /executar
-│   ├── 05-auditar.md                      # /auditar
-│   ├── 06-erro-regra.md                   # /erro-regra
-│   ├── 07-fechar-e-podar.md               # /fechar e /podar
-│   ├── 08-pensamento-profundo.md          # /extrair, /sintetizar, /dialetica
-│   └── 09-recusa-e-parada.md              # Stop & Ask + Protocolo de Recusa em 3 passos
-│
-├── guardrails/
-│   ├── verify-harness-presets.md          # Presets de Árbitro Cego (TypeScript, Node.js e Rust)
-│   ├── check-context-hygiene.mjs          # Auditor executável de tokens, links e órfãos (Node puro)
-│   ├── boundary-audit-spec.md             # Especificação e esqueleto executável `check-boundaries.mjs`
-│   ├── adversarial-redteam.tpl.md         # Suíte de calibração adversária (chat + terminal)
-│   └── verify-mh-kit.mjs                  # Árbitro Cego executável desta Matriz Global
-│
-└── checklists/
-    ├── ring-promotion-triggers.md         # Critérios objetivos de promoção (e simplificação) de Anéis
-    ├── context-hygiene-routine.md         # Tetos rígidos de tokens, cadência e retorno ao `mh-kit/`
-    └── kit-homologation.md                # Homologação do `mh-kit/` e roteiro dos primeiros 15 min
+mh-kit/                         # Matriz explicativa
+  README.md                     # Manual operacional
+  core/                         # Guias do núcleo e dos ponteiros
+  bootstrap/                    # Inspeção, adoção e promoção
+  protocols/                    # Guias e conceitos dos nove cartões
+  templates/anel-{1,2,3}/        # Guias de preenchimento e manutenção
+  guardrails/                   # Especificações, presets didáticos e verificador
+  checklists/                   # Gatilhos, higiene e homologação
+  tipos/                        # Guias de sistemas e produção editorial
+
+template-base/                  # Fonte operacional para o cliente
+  core/                         # AGENTS cliente e trechos de ponteiros
+  protocols/                    # Nove cartões operacionais
+  templates/anel-{1,2,3}/        # Moldes a preencher com fatos locais
+  guardrails/                   # Scripts únicos e molde de calibração
+  tipos/                        # Dois perfis operacionais locais
 ```
+
+Os caminhos de cópia são relativos à raiz desta distribuição. Cada guia aponta para seu molde. Consulte [o núcleo](core/guia-AGENTS.md), os [ponteiros](core/ide-pointers.md) e o [bootstrap](bootstrap/01-ativar-anel-1.md). Na instância, referências apontam somente para arquivos locais. Scripts explicados aqui são copiados de `template-base/guardrails/` para `scripts/harness/`; nunca se instala o verificador da matriz como gate do produto.
+
 
 ---
 
@@ -120,8 +96,8 @@ O MH v2 foi desenhado para que o humano atue **85%–90% como orquestrador, deci
 O roteiro completo passo a passo está em `checklists/kit-homologation.md`. Em resumo:
 
 ### Projeto Novo (IDE / CLI Agêntica)
-1. Copie `core/AGENTS.md` para a raiz do novo repositório e crie o ponteiro da sua IDE usando `core/ide-pointers.md`.
-2. Copie `protocols/` para `.context/protocols/` (os 5 essenciais `01`, `03`, `04`, `07`, `09` ou todos os 9 arquivos).
+1. Copie `template-base/core/AGENTS.md` para a raiz do novo repositório e crie o ponteiro da sua IDE usando `core/ide-pointers.md`.
+2. Copie `template-base/protocols/` para `.context/protocols/` (os 5 essenciais `01`, `03`, `04`, `07`, `09` ou todos os 9 arquivos).
 3. Preencha `bootstrap/briefing-projeto.tpl.md` e cole `bootstrap/01-ativar-anel-1.md` no chat da IDE.
 4. Responda às perguntas objetivas da IA, revise `invariants.md` com "caneta vermelha" e confirme que o comando único do **Árbitro Cego** (presets TS/Node/Rust em `guardrails/verify-harness-presets.md`) retorna `exit 0`.
 
@@ -139,7 +115,7 @@ O roteiro completo passo a passo está em `checklists/kit-homologation.md`. Em r
 
 ## 6. Tetos Rígidos de Orçamento de Contexto
 
-Auditados automaticamente por `guardrails/check-context-hygiene.mjs` (`1 token ≈ 4 chars`):
+Auditados no cliente pelo script `scripts/harness/check-context-hygiene.mjs` (`1 token ≈ 4 chars`):
 
 | Camada / Arquivo | Teto Máximo | Regra de Manutenção |
 | :--- | :---: | :--- |
@@ -159,4 +135,4 @@ Antes de versionar qualquer mudança neste repositório — ou após incorporar 
 node guardrails/verify-mh-kit.mjs
 ```
 
-O comando comprova `exit 0` validando a presença dos 36 arquivos, a paridade entre `core/AGENTS.md`, `protocols/` e `templates/anel-3/INDEX.tpl.md`, ausência de vazamentos privados, sintaxe dos scripts `.mjs` e o `--self-test` do auditor de fronteiras.
+O comando comprova `exit 0` validando a inventário das duas bases, a paridade entre núcleo, cartões e índice operacionais, ausência de vazamentos privados, sintaxe dos scripts `.mjs` e o `--self-test` do auditor de fronteiras. Isso cobre integridade mecânica; calibração operacional exige sessões e revisão próprias.

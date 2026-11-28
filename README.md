@@ -2,9 +2,26 @@
 
 **Governança cognitiva e mecânica para desenvolvimento assistido por IA.**
 
-O `mh-kit` é um repositório-matriz reutilizável que implementa o **Meta-Harness v2 (MH v2)**: um sistema operacional de colaboração humano–IA projetado para tirar modelos de linguagem do improviso e fazê-los operar com rigor de engenharia — **divergentes e críticos** na descoberta; **determinísticos e verificáveis** na execução.
+O `mh-kit` é um repositório-matriz reutilizável que implementa o **Meta-Harness v2 (MH v2)**: um sistema operacional de colaboração humano–IA projetado para tirar modelos de linguagem do improviso e fazê-los operar com rigor de engenharia — **divergentes e críticos** na descoberta; **submetidos a contratos e verificação** na execução.
 
 Não é uma biblioteca de runtime nem um plugin preso a uma única IDE. É um conjunto coeso de constituições operacionais, protocolos cognitivos, templates evolutivos e scripts de validação sem dependências que você instancia de forma progressiva em qualquer repositório.
+
+## Como as duas bases se encaixam
+
+- **[Matriz explicativa](mh-kit/README.md):** ensina conceitos, escolhas, aplicação, verificação e manutenção. Seus guias conservam o método original e apontam para os moldes correspondentes.
+- **`template-base/`:** contém o núcleo, cartões, moldes e scripts que dão origem à instância do cliente. Preencha com fatos locais; exemplos não se tornam regras automaticamente.
+- **Instância local:** `AGENTS.md`, `.context/` e scripts selecionados. Opera sem depender deste repositório. O `AGENTS.md` da raiz deste kit orienta sua manutenção; o copiável é `template-base/core/AGENTS.md`.
+
+A adoção segue inspeção → decisões → cópia/preenchimento → verificação → operação → manutenção. Em repositório existente, compare instruções, preserve personalizações e apresente conflitos antes de alterar regras locais. Não copie árvores inteiras indiscriminadamente.
+
+## Dois contextos, um método comum
+
+| Entrega principal | Orientação |
+| :--- | :--- |
+| Aplicações e sistemas em monorepo poliglota, incluindo sua documentação técnica | [Desenvolvimento de sistemas](mh-kit/tipos/desenvolvimento-sistemas.md) |
+| Livro, artigo científico, blog ou outra obra textual independente | [Produção editorial](mh-kit/tipos/producao-editorial.md) |
+
+O bootstrap inspeciona o projeto, seleciona um perfil por escopo e instala `.context/guides/<perfil>.md`. O núcleo lê a rota registrada nos invariantes. Os perfis complementam os cartões e os anéis; não escolhem linguagens, stacks ou ferramentas. Escopos independentes exigem decisão explícita, sem composição automática.
 
 ---
 
@@ -81,13 +98,13 @@ O `mh-kit` não existe para transformar o desenvolvedor em redator de Markdown. 
 | Pasta / Arquivo | Papel na Matriz Global |
 | :--- | :--- |
 | `README.md` | Visão geral, problema resolvido, filosofia e início rápido *(este arquivo)*. |
-| `MANUAL.md` | Manual operacional completo, árvore integral dos arquivos e tetos de contexto. |
-| `core/` | Motor comportamental universal (`AGENTS.md`) e ponteiros mínimos por IDE (`ide-pointers.md`). |
-| `bootstrap/` | Briefing de 6 coordenadas e prompts automáticos para ativar o Anel 1 e promover aos Anéis 2 e 3. |
-| `templates/` | Moldes limpos e versionáveis para instanciar os artefatos de `.context/` em cada Anel (`anel-1/`, `anel-2/`, `anel-3/`). |
-| `protocols/` | Os 9 Cartões Cognitivos que definem o comportamento exato dos comandos `/...` e dos freios automáticos. |
-| `guardrails/` | Presets TS/Node/Rust, auditor de higiene de contexto, esqueleto de auditoria de fronteiras, suíte *Red-Teaming* e validador deste kit. |
-| `checklists/` | Gatilhos de promoção de Anel, rotina de higiene contra *context rot* e guia de homologação. |
+| `mh-kit/README.md` | Manual operacional completo, árvore integral dos arquivos e tetos de contexto. |
+| `mh-kit/core/` | Guias do núcleo e dos ponteiros; conteúdo copiável em `template-base/core/`. |
+| `mh-kit/bootstrap/` | Briefing de 6 coordenadas e prompts automáticos para ativar o Anel 1 e promover aos Anéis 2 e 3. |
+| `template-base/templates/` | Moldes limpos e versionáveis para instanciar os artefatos de `.context/` em cada Anel (`anel-1/`, `anel-2/`, `anel-3/`). |
+| `template-base/protocols/` | Os 9 Cartões Cognitivos que definem o comportamento exato dos comandos `/...` e dos freios automáticos. |
+| `mh-kit/guardrails/` + `template-base/guardrails/` | Presets TS/Node/Rust, auditor de higiene de contexto, esqueleto de auditoria de fronteiras, suíte *Red-Teaming* e validador deste kit. |
+| `mh-kit/checklists/` | Gatilhos de promoção de Anel, rotina de higiene contra *context rot* e guia de homologação. |
 
 ---
 
@@ -97,15 +114,15 @@ O `mh-kit` não existe para transformar o desenvolvedor em redator de Markdown. 
 Na raiz deste repositório (requer Node.js `>= 18`):
 
 ```bash
-node guardrails/verify-mh-kit.mjs
+(cd mh-kit && node guardrails/verify-mh-kit.mjs --strict)
 ```
 
-O comando valida a presença de todos os arquivos, a paridade entre `core/AGENTS.md` e `protocols/`, ausência de vazamentos privados, sintaxe dos scripts e o `--self-test` do auditor de fronteiras (`exit 0`).
+O comando valida a presença de todos os arquivos, a paridade entre `template-base/core/AGENTS.md` e os cartões de `template-base/protocols/`, varredura de padrões conhecidos de literais privados, sintaxe dos scripts e o `--self-test` do auditor de fronteiras (`exit 0`).
 
 ### 2. Instancie o Anel 1 em um projeto real (~15 minutos)
-1. Copie `core/AGENTS.md` para a raiz do seu projeto e crie o ponteiro da sua IDE usando `core/ide-pointers.md`.
-2. Copie `protocols/` para `.context/protocols/` no projeto-alvo.
-3. Preencha `bootstrap/briefing-projeto.tpl.md` e cole junto com `bootstrap/01-ativar-anel-1.md` no chat da sua IDE/CLI agêntica.
+1. Copie `template-base/core/AGENTS.md` para a raiz do seu projeto e crie o ponteiro da sua IDE usando `mh-kit/core/ide-pointers.md`.
+2. Copie `template-base/protocols/` para `.context/protocols/` no projeto-alvo.
+3. Preencha `mh-kit/bootstrap/briefing-projeto.tpl.md` e cole junto com `mh-kit/bootstrap/01-ativar-anel-1.md` no chat da sua IDE/CLI agêntica.
 4. Aprove os arquivos gerados (`invariants.md`, `state.md` e comando do Árbitro Cego) e confirme `exit 0` no terminal.
 
 ### 3. Opere no dia a dia
@@ -120,7 +137,13 @@ O comando valida a presença de todos os arquivos, a paridade entre `core/AGENTS
 
 ## Para Onde Ir Agora
 
-* **[Manual Operacional Completo (`MANUAL.md`)](MANUAL.md):** Referência completa dos 4 pilares, mapa integral de arquivos e orçamentos de tokens.
-* **[Roteiro dos Primeiros 15 Minutos (`checklists/kit-homologation.md`)](checklists/kit-homologation.md):** Passo a passo prático de bootstrap e critérios de homologação.
-* **[Quando Subir de Anel (`checklists/ring-promotion-triggers.md`)](checklists/ring-promotion-triggers.md):** Gatilhos objetivos para evoluir (ou simplificar) a governança do projeto.
-* **[Rotina de Higiene (`checklists/context-hygiene-routine.md`)](checklists/context-hygiene-routine.md):** Como manter `.context/` enxuto e promover aprendizados de volta para o `mh-kit/`.
+* **[Manual Operacional Completo (`mh-kit/README.md`)](mh-kit/README.md):** Referência completa dos 4 pilares, mapa integral de arquivos e orçamentos de tokens.
+* **[Roteiro dos Primeiros 15 Minutos (`checklists/kit-homologation.md`)](mh-kit/checklists/kit-homologation.md):** Passo a passo prático de bootstrap e critérios de homologação.
+* **[Quando Subir de Anel (`checklists/ring-promotion-triggers.md`)](mh-kit/checklists/ring-promotion-triggers.md):** Gatilhos objetivos para evoluir (ou simplificar) a governança do projeto.
+* **[Rotina de Higiene (`checklists/context-hygiene-routine.md`)](mh-kit/checklists/context-hygiene-routine.md):** Como manter `.context/` enxuto e promover aprendizados de volta para o `mh-kit/`.
+
+## Estado desta revisão e alcance das provas
+
+O método foi recuperado de `6317a09`, organizado em matriz e template e refinado para os dois contextos. Consulte [o estado de execução](docs/plan/reconstrucao-meta-harness/state.md) e [os registros de homologação](docs/context/homologacao-refino/README.md) antes de considerar a revisão concluída.
+
+Os testes verificam conservação, integridade de caminhos, cópias reais, exemplos e comandos controlados. A operação da IA exige também calibração e retomada em sessões limpas; uma etapa pendente não é uma aprovação. Tempos de adoção e proporções de trabalho citados no método são estimativas, não garantias.
