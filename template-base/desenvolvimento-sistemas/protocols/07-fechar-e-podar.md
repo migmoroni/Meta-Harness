@@ -1,0 +1,81 @@
+# Protocolo `/fechar` e `/podar` — Handoff Compacto e Higiene Anti-*Context Rot*
+
+- **Comandos:** `/fechar` (fim de turno/sessão) | `/podar` (limpeza de marcos e auditoria de `.context/`)
+- **Modo Ativo:** `GOVERNANÇA / HIGIENE DE CONTEXTO`
+- **Altitude:** `Controle de Estado e Orçamento de Tokens`
+- **Objetivo:** Permitir retomada em sessão limpa e impedir contexto inchado, obsoleto ou contraditório (*context rot*).
+
+---
+
+## Parte A — Comando `/fechar` (Handoff de Fim de Turno)
+
+### Regras Invioláveis do `/fechar`
+1. **Verdade do Terminal:** Só marque conclusão após o aceite declarado: comando com saída **`0`** e revisão técnica exigida com evidências. Trabalho pendente ou não validado vai em **Bloqueios / Nota de Handoff**, nunca no Baseline.
+2. **Teto Rígido de `1.500 tokens`:** Ao se aproximar do teto, compacte etapas fechadas em **1 linha** no *Baseline Consolidado* antes de salvar.
+3. **Sem Prosa Narrativa:** Escreva em formato telegráfico (caminhos exatos, comandos, hashes/datas e próximo passo indivisível).
+
+### Procedimento Obrigatório (`/fechar` — 4 Passos)
+1. **Conferir Realidade no Disco:** Execute `git status --short` (se disponível) e verifique o último resultado real do Árbitro Cego na sessão.
+2. **Atualizar `.context/state.md` Cirurgicamente:**
+   - Atualize **Cabeçalho de Controle** (Fase, Anel ativo, Modo/Altitude sugeridos para o próximo chat e último gate verde).
+   - Se um marco inteiro foi encerrado, mova os detalhes para **1 única linha** em *Baseline Consolidado*.
+   - Reescreva **Próximo Passo Atômico** com a próxima entrega indivisível, arquivos alvo, critério de pronto e comando sugerido (`/descobrir` ou `/executar`).
+   - Atualize **Bloqueios/Premissas**, **Decisões Congeladas** (links às novas ADRs) e **Nota do Último Handoff** (até 5 linhas, incluindo caminhos descartados após erro ou *2-Strike Reset*).
+3. **Verificar Orçamento:** Estime a contagem de tokens de `.context/state.md` (`caracteres / 4`) e confirme que está **≤ 1.500 tokens**.
+4. **Entregar Resumo de Commit:** Exiba o *diff* curto aplicado em `.context/state.md` e sugira uma mensagem objetiva de `git commit`.
+
+---
+
+## Parte B — Comando `/podar` (Higiene e Poda Anti-*Context Rot*)
+
+Execute ao fechar marcos ou notar perda de aderência às regras.
+
+### Procedimento Obrigatório (`/podar` — 5 Verificações)
+1. **Auditoria Mecânica (se Anel 3):** Execute `node scripts/harness/check-context-hygiene.mjs` (ou script equivalente do projeto) e colete o relatório bruto.
+2. **Orçamentos de Tokens:** Verifique cada camada (`1 token ≈ 4 chars`):
+   - `invariants.md` (Anel 1): **≤ 1.000 tokens**;
+   - Tier 0 combinado (`invariants.md` + `directory-topology.md`, Anéis 2–3): **≤ 2.500 tokens**;
+   - `.context/state.md`: **≤ 1.500 tokens**;
+   - Guias/Skills individuais: **≤ 1.200 tokens** cada.
+3. **Caça a Obsolescência e Contradições:**
+   - Procure regras superadas por ADRs (`Superseded`) em guias/templates;
+   - Procure conselhos genéricos ("código limpo", "boas práticas") e proponha exclusão imediata.
+4. **Migração para Mecânico (Redução de `anti-patterns.md`):**
+   - Proponha **apagar** de `.context/anti-patterns.md` o `AP-XX` já coberto por compilador, tipo, linter ou teste.
+   - Se algum `AP-XX` puder ser facilmente convertido em regra de linter/teste hoje, sinalize para `/erro-regra`.
+5. **Integridade Referencial e Órfãos:**
+   - Confira caminhos de `AGENTS.md`, ponteiros de IDE e `.context/INDEX.md` no disco;
+   - No Anel 3, sinalize qualquer arquivo em `.context/` ausente de `.context/INDEX.md`.
+
+### Regra de Segurança na Poda
+- Apresente primeiro o **Relatório de Poda + Plano de Remoção** e aguarde confirmação humana antes de apagar regras ou arquivos de `.context/`.
+
+---
+
+## Formato Obrigatório de Saída
+
+### Saída de `/fechar`
+```markdown
+## [HANDOFF] `.context/state.md` Atualizado
+- **Validação:** `<comando/saída ou critérios/evidências/revisão técnica; pendências>`
+- **Tamanho estimado (`state.md`):** `~<N> tokens` (teto: 1.500)
+- **Próximo Passo Atômico:** `<1 linha exata + comando sugerido>`
+- **Sugestão de Commit:** `<tipo(escopo): descrição curta>`
+```
+
+### Saída de `/podar`
+```markdown
+## [PODA DE CONTEXTO] Diagnóstico de Higiene
+
+| Alvo / Camada | Tamanho Estimado | Teto | Status | Ação Proposta |
+| :--- | :---: | :---: | :---: | :--- |
+| Tier 0 | `~<N> tokens` | `1.000 / 2.500` | `OK \| ESTOURO` | `<nenhuma ou poda>` |
+| `.context/state.md` | `~<N> tokens` | `1.500` | `OK \| ESTOURO` | `<compactar marco X>` |
+| Links / Órfãos | `<N> erros` | `0` | `OK \| FALHA` | `<corrigir/indexar>` |
+
+### Itens Propostos para Remoção / Compactação
+1. **`<arquivo:seção>`** — *Motivo:* `Obsoleto por ADR-NNN | Coberto por linter/tipo | Genérico | Acima do teto`
+2. `<...>`
+
+Deseja que eu aplique este *diff* de limpeza agora?
+```

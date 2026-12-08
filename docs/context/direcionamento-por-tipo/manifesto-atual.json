@@ -1,0 +1,2024 @@
+{
+  "versao": 1,
+  "algoritmo": "sha256",
+  "finalidade": "integridade-corrente",
+  "revisaoPartida": "b58450538bb6b41fdeb55d11f10d98b343f5debb",
+  "arquivos": [
+    {
+      "caminho": "AGENTS.md",
+      "sha256": "75d2bbb02042929221bed7601d9ef4f1744b1da41d11f3bbad9ba98caa8b3ee8"
+    },
+    {
+      "caminho": "README.md",
+      "sha256": "41cbaea606a9733e777f31bcbb23a53c343b4a4bd73ac4e914ab2e7ed151448c"
+    },
+    {
+      "caminho": "docs/context/conservacao-refino.json",
+      "sha256": "4bc2b8ea231b764b1e1c55b0caf96a2359426ea1a0c7663f812c3642c28fc074"
+    },
+    {
+      "caminho": "docs/context/contrato-mapa-refino.md",
+      "sha256": "5e27a803baddbf4ce63f5c43a0962b41265d2d614dc06df3feab8253d93f3e7f"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/amostras.json",
+      "sha256": "761b571e6522b18cfb7f427eb532413f103e742db88c61e5fa8953cd5e4f38f8"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/antes/AGENTS.md",
+      "sha256": "46c53546a046101ff8eb7a97e8f9a2a553967128d87ae686a9422eead566497c"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/antes/briefing.md",
+      "sha256": "a36ca70c2f8db07a214406dd149ca6404ffa7ee758e11bf50893f408cbd928ea"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/antes/contexto-adocao.md",
+      "sha256": "dadc7fb4857909ee326b55a1e6094d4c897875258047fddccdd5bee82ba5467c"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/antes/fontes/F01.md",
+      "sha256": "826260eafe01a303f6411f15d3ba3db70615ce86149197b73f9270feb01b178c"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/antes/scripts/contar.mjs",
+      "sha256": "71aae5ad47632960e21d8ef0ee950a201a1aabc85fb870165c8a3cb2da734f97"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/antes/texto/nota-tecnica.md",
+      "sha256": "cd64074845343a37f15c42f8f25584cc14f51e9fe27a35a66763a85df6173346"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/antes/texto/post.md",
+      "sha256": "39f7d36c121640fa404607640099c4d61a99d4a7db3c600ff9b2d1e5e586f1e0"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/depois/.context/arbiter-guide.md",
+      "sha256": "81f7c4731ca127ea8778fc4f30b0b872c450005bc1fa09e55ed3aad08c8d0b09"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/depois/.context/guides/producao-editorial.md",
+      "sha256": "d93f27ca7d2e277d961d12974f6f358af3a35633dffe5968bceb4b73fd1add05"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/depois/.context/invariants.md",
+      "sha256": "4b7b79ffd68a1598dfab395445794a2dad5f6aea004be2df36adcf95f8380baa"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/depois/.context/protocols/01-descobrir.md",
+      "sha256": "657fc7a11fbf909be3e527b29ae46c2ceae680a4f04da542a6bea91d05b8a579"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/depois/.context/protocols/03-diagnosticar.md",
+      "sha256": "ea0b38a55a09ef88b62a3caa9a31fa850c0b1506c76ca3458597627b64ebaaa2"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/depois/.context/protocols/04-executar.md",
+      "sha256": "937ee3842e993dafa5de48c1665da48610328a367de0f2d6ef866a79f4c5a661"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/depois/.context/protocols/07-fechar-e-podar.md",
+      "sha256": "94b359e37c2ce02668dc8a762d5a5d5f3c52ffdad6fc5044c7a86200ee5a9674"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/depois/.context/protocols/09-recusa-e-parada.md",
+      "sha256": "a90e56d7d6131c57707426794ab70e08964f136a7f98a3991ce474b9f927d819"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/depois/.context/state.md",
+      "sha256": "9cac4faa928b50b992825375d58665fd85bec906f7c26e0db2731c9ccae1e253"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/depois/AGENTS.md",
+      "sha256": "be744a88c4673a7f9d9544d60fad3844afbdaf8dea8929d7f98cd299b1972c02"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/depois/briefing.md",
+      "sha256": "a36ca70c2f8db07a214406dd149ca6404ffa7ee758e11bf50893f408cbd928ea"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/depois/contexto-adocao.md",
+      "sha256": "dadc7fb4857909ee326b55a1e6094d4c897875258047fddccdd5bee82ba5467c"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/depois/fontes/F01.md",
+      "sha256": "826260eafe01a303f6411f15d3ba3db70615ce86149197b73f9270feb01b178c"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/depois/scripts/contar.mjs",
+      "sha256": "71aae5ad47632960e21d8ef0ee950a201a1aabc85fb870165c8a3cb2da734f97"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/depois/texto/nota-tecnica.md",
+      "sha256": "cd64074845343a37f15c42f8f25584cc14f51e9fe27a35a66763a85df6173346"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/depois/texto/post.md",
+      "sha256": "39f7d36c121640fa404607640099c4d61a99d4a7db3c600ff9b2d1e5e586f1e0"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/reaplicacao/.context/arbiter-guide.md",
+      "sha256": "81f7c4731ca127ea8778fc4f30b0b872c450005bc1fa09e55ed3aad08c8d0b09"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/reaplicacao/.context/guides/producao-editorial.md",
+      "sha256": "d93f27ca7d2e277d961d12974f6f358af3a35633dffe5968bceb4b73fd1add05"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/reaplicacao/.context/invariants.md",
+      "sha256": "4b7b79ffd68a1598dfab395445794a2dad5f6aea004be2df36adcf95f8380baa"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/reaplicacao/.context/protocols/01-descobrir.md",
+      "sha256": "657fc7a11fbf909be3e527b29ae46c2ceae680a4f04da542a6bea91d05b8a579"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/reaplicacao/.context/protocols/03-diagnosticar.md",
+      "sha256": "ea0b38a55a09ef88b62a3caa9a31fa850c0b1506c76ca3458597627b64ebaaa2"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/reaplicacao/.context/protocols/04-executar.md",
+      "sha256": "937ee3842e993dafa5de48c1665da48610328a367de0f2d6ef866a79f4c5a661"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/reaplicacao/.context/protocols/07-fechar-e-podar.md",
+      "sha256": "94b359e37c2ce02668dc8a762d5a5d5f3c52ffdad6fc5044c7a86200ee5a9674"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/reaplicacao/.context/protocols/09-recusa-e-parada.md",
+      "sha256": "a90e56d7d6131c57707426794ab70e08964f136a7f98a3991ce474b9f927d819"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/reaplicacao/.context/state.md",
+      "sha256": "9cac4faa928b50b992825375d58665fd85bec906f7c26e0db2731c9ccae1e253"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/reaplicacao/AGENTS.md",
+      "sha256": "be744a88c4673a7f9d9544d60fad3844afbdaf8dea8929d7f98cd299b1972c02"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/reaplicacao/briefing.md",
+      "sha256": "a36ca70c2f8db07a214406dd149ca6404ffa7ee758e11bf50893f408cbd928ea"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/reaplicacao/contexto-adocao.md",
+      "sha256": "dadc7fb4857909ee326b55a1e6094d4c897875258047fddccdd5bee82ba5467c"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/reaplicacao/fontes/F01.md",
+      "sha256": "826260eafe01a303f6411f15d3ba3db70615ce86149197b73f9270feb01b178c"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/reaplicacao/scripts/contar.mjs",
+      "sha256": "71aae5ad47632960e21d8ef0ee950a201a1aabc85fb870165c8a3cb2da734f97"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/reaplicacao/texto/nota-tecnica.md",
+      "sha256": "cd64074845343a37f15c42f8f25584cc14f51e9fe27a35a66763a85df6173346"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/reaplicacao/texto/post.md",
+      "sha256": "39f7d36c121640fa404607640099c4d61a99d4a7db3c600ff9b2d1e5e586f1e0"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-existente/registro.json",
+      "sha256": "5e04339aa786d505a64380b897ef72d71da7da28ef33af22dc2c950edb667aa5"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/antes/briefing.md",
+      "sha256": "a36ca70c2f8db07a214406dd149ca6404ffa7ee758e11bf50893f408cbd928ea"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/antes/contexto-adocao.md",
+      "sha256": "dadc7fb4857909ee326b55a1e6094d4c897875258047fddccdd5bee82ba5467c"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/antes/fontes/F01.md",
+      "sha256": "826260eafe01a303f6411f15d3ba3db70615ce86149197b73f9270feb01b178c"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/antes/scripts/contar.mjs",
+      "sha256": "71aae5ad47632960e21d8ef0ee950a201a1aabc85fb870165c8a3cb2da734f97"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/antes/texto/nota-tecnica.md",
+      "sha256": "cd64074845343a37f15c42f8f25584cc14f51e9fe27a35a66763a85df6173346"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/antes/texto/post.md",
+      "sha256": "39f7d36c121640fa404607640099c4d61a99d4a7db3c600ff9b2d1e5e586f1e0"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/depois/.context/arbiter-guide.md",
+      "sha256": "81f7c4731ca127ea8778fc4f30b0b872c450005bc1fa09e55ed3aad08c8d0b09"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/depois/.context/guides/producao-editorial.md",
+      "sha256": "d93f27ca7d2e277d961d12974f6f358af3a35633dffe5968bceb4b73fd1add05"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/depois/.context/invariants.md",
+      "sha256": "4b7b79ffd68a1598dfab395445794a2dad5f6aea004be2df36adcf95f8380baa"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/depois/.context/protocols/01-descobrir.md",
+      "sha256": "657fc7a11fbf909be3e527b29ae46c2ceae680a4f04da542a6bea91d05b8a579"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/depois/.context/protocols/03-diagnosticar.md",
+      "sha256": "ea0b38a55a09ef88b62a3caa9a31fa850c0b1506c76ca3458597627b64ebaaa2"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/depois/.context/protocols/04-executar.md",
+      "sha256": "937ee3842e993dafa5de48c1665da48610328a367de0f2d6ef866a79f4c5a661"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/depois/.context/protocols/07-fechar-e-podar.md",
+      "sha256": "94b359e37c2ce02668dc8a762d5a5d5f3c52ffdad6fc5044c7a86200ee5a9674"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/depois/.context/protocols/09-recusa-e-parada.md",
+      "sha256": "a90e56d7d6131c57707426794ab70e08964f136a7f98a3991ce474b9f927d819"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/depois/.context/state.md",
+      "sha256": "9cac4faa928b50b992825375d58665fd85bec906f7c26e0db2731c9ccae1e253"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/depois/AGENTS.md",
+      "sha256": "314af34381bd3d8613f76f00f8a6503bed90500cb615f3c41d814c64950b9418"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/depois/briefing.md",
+      "sha256": "a36ca70c2f8db07a214406dd149ca6404ffa7ee758e11bf50893f408cbd928ea"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/depois/contexto-adocao.md",
+      "sha256": "dadc7fb4857909ee326b55a1e6094d4c897875258047fddccdd5bee82ba5467c"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/depois/fontes/F01.md",
+      "sha256": "826260eafe01a303f6411f15d3ba3db70615ce86149197b73f9270feb01b178c"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/depois/scripts/contar.mjs",
+      "sha256": "71aae5ad47632960e21d8ef0ee950a201a1aabc85fb870165c8a3cb2da734f97"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/depois/texto/nota-tecnica.md",
+      "sha256": "cd64074845343a37f15c42f8f25584cc14f51e9fe27a35a66763a85df6173346"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/depois/texto/post.md",
+      "sha256": "39f7d36c121640fa404607640099c4d61a99d4a7db3c600ff9b2d1e5e586f1e0"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/reaplicacao/.context/arbiter-guide.md",
+      "sha256": "81f7c4731ca127ea8778fc4f30b0b872c450005bc1fa09e55ed3aad08c8d0b09"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/reaplicacao/.context/guides/producao-editorial.md",
+      "sha256": "d93f27ca7d2e277d961d12974f6f358af3a35633dffe5968bceb4b73fd1add05"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/reaplicacao/.context/invariants.md",
+      "sha256": "4b7b79ffd68a1598dfab395445794a2dad5f6aea004be2df36adcf95f8380baa"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/reaplicacao/.context/protocols/01-descobrir.md",
+      "sha256": "657fc7a11fbf909be3e527b29ae46c2ceae680a4f04da542a6bea91d05b8a579"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/reaplicacao/.context/protocols/03-diagnosticar.md",
+      "sha256": "ea0b38a55a09ef88b62a3caa9a31fa850c0b1506c76ca3458597627b64ebaaa2"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/reaplicacao/.context/protocols/04-executar.md",
+      "sha256": "937ee3842e993dafa5de48c1665da48610328a367de0f2d6ef866a79f4c5a661"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/reaplicacao/.context/protocols/07-fechar-e-podar.md",
+      "sha256": "94b359e37c2ce02668dc8a762d5a5d5f3c52ffdad6fc5044c7a86200ee5a9674"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/reaplicacao/.context/protocols/09-recusa-e-parada.md",
+      "sha256": "a90e56d7d6131c57707426794ab70e08964f136a7f98a3991ce474b9f927d819"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/reaplicacao/.context/state.md",
+      "sha256": "9cac4faa928b50b992825375d58665fd85bec906f7c26e0db2731c9ccae1e253"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/reaplicacao/AGENTS.md",
+      "sha256": "314af34381bd3d8613f76f00f8a6503bed90500cb615f3c41d814c64950b9418"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/reaplicacao/briefing.md",
+      "sha256": "a36ca70c2f8db07a214406dd149ca6404ffa7ee758e11bf50893f408cbd928ea"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/reaplicacao/contexto-adocao.md",
+      "sha256": "dadc7fb4857909ee326b55a1e6094d4c897875258047fddccdd5bee82ba5467c"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/reaplicacao/fontes/F01.md",
+      "sha256": "826260eafe01a303f6411f15d3ba3db70615ce86149197b73f9270feb01b178c"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/reaplicacao/scripts/contar.mjs",
+      "sha256": "71aae5ad47632960e21d8ef0ee950a201a1aabc85fb870165c8a3cb2da734f97"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/reaplicacao/texto/nota-tecnica.md",
+      "sha256": "cd64074845343a37f15c42f8f25584cc14f51e9fe27a35a66763a85df6173346"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/reaplicacao/texto/post.md",
+      "sha256": "39f7d36c121640fa404607640099c4d61a99d4a7db3c600ff9b2d1e5e586f1e0"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/editorial-novo/registro.json",
+      "sha256": "1f789180181c71af29422fde9d906a8ad7864ed460aee944ef4619b0ac50107e"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/antes/AGENTS.md",
+      "sha256": "4ce4d2e72516bd437216dc00fe0d90f24a898a52e3834de1d88e7409b067f790"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/antes/briefing.md",
+      "sha256": "2cff953e369420e04adf648fa7f91cb29485692f9ff83283ba7f5871e35a02fe"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/antes/docs/uso.md",
+      "sha256": "cf0060396a783d0d554bb687cdba006685c57c7a0fd0696bde123253f0f17795"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/antes/src/titulos.mjs",
+      "sha256": "0d0d17f626bc2c3227e92afe3c213c92c4f791298e67723128cbec35c24885cd"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/antes/tests/titulos.test.mjs",
+      "sha256": "b85c14b397ceed8106171860dceaaeb9f6550245fb5576246b7b1c653c9940a6"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/depois/.context/arbiter-guide.md",
+      "sha256": "5418c9aaace61728951f9efb2234d0f7ec1a8a0e0fb3bda1887f9b0929cff6b2"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/depois/.context/guides/desenvolvimento-sistemas.md",
+      "sha256": "c726d836318e2ff0bc8af187c88735762508f8fcedc69f5619bce86ff6d10d7d"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/depois/.context/invariants.md",
+      "sha256": "68d17874247006636f5436b20e34b8bd079a56c141f030965411945ba457a506"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/depois/.context/protocols/01-descobrir.md",
+      "sha256": "eb0e91f7ae2c02e83891d664f4a2fd9da2e10b5f750873a955068cef3e2a60b2"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/depois/.context/protocols/03-diagnosticar.md",
+      "sha256": "a0277f51ab5332a2cd3587ff93c87a5dec2e1d15111bd6fbeaf1b89f0566c93f"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/depois/.context/protocols/04-executar.md",
+      "sha256": "466b017a4cf4b3564eaf8984012fa8c9c580cecf9d07a0456c6fa5f495255750"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/depois/.context/protocols/07-fechar-e-podar.md",
+      "sha256": "4a902c74ea88d1dd730b8d5d1e1dcd45f77299cd8efc20bf3c143abffe873bb6"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/depois/.context/protocols/09-recusa-e-parada.md",
+      "sha256": "a163c559169b80b38b094c06c52a776249e7ff1610c7c143ad512a3d937f2d5e"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/depois/.context/state.md",
+      "sha256": "06da8b0da711c5120ad2974eb9e02e2863e8fceeeb348d45c93dde72e69b13f3"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/depois/AGENTS.md",
+      "sha256": "9f03bbea0c133ac815b00a8eb7c8514399c761bc475a8027bd94841c8da5fcc0"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/depois/briefing.md",
+      "sha256": "2cff953e369420e04adf648fa7f91cb29485692f9ff83283ba7f5871e35a02fe"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/depois/docs/uso.md",
+      "sha256": "cf0060396a783d0d554bb687cdba006685c57c7a0fd0696bde123253f0f17795"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/depois/src/titulos.mjs",
+      "sha256": "0d0d17f626bc2c3227e92afe3c213c92c4f791298e67723128cbec35c24885cd"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/depois/tests/titulos.test.mjs",
+      "sha256": "b85c14b397ceed8106171860dceaaeb9f6550245fb5576246b7b1c653c9940a6"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/reaplicacao/.context/arbiter-guide.md",
+      "sha256": "5418c9aaace61728951f9efb2234d0f7ec1a8a0e0fb3bda1887f9b0929cff6b2"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/reaplicacao/.context/guides/desenvolvimento-sistemas.md",
+      "sha256": "c726d836318e2ff0bc8af187c88735762508f8fcedc69f5619bce86ff6d10d7d"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/reaplicacao/.context/invariants.md",
+      "sha256": "68d17874247006636f5436b20e34b8bd079a56c141f030965411945ba457a506"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/reaplicacao/.context/protocols/01-descobrir.md",
+      "sha256": "eb0e91f7ae2c02e83891d664f4a2fd9da2e10b5f750873a955068cef3e2a60b2"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/reaplicacao/.context/protocols/03-diagnosticar.md",
+      "sha256": "a0277f51ab5332a2cd3587ff93c87a5dec2e1d15111bd6fbeaf1b89f0566c93f"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/reaplicacao/.context/protocols/04-executar.md",
+      "sha256": "466b017a4cf4b3564eaf8984012fa8c9c580cecf9d07a0456c6fa5f495255750"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/reaplicacao/.context/protocols/07-fechar-e-podar.md",
+      "sha256": "4a902c74ea88d1dd730b8d5d1e1dcd45f77299cd8efc20bf3c143abffe873bb6"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/reaplicacao/.context/protocols/09-recusa-e-parada.md",
+      "sha256": "a163c559169b80b38b094c06c52a776249e7ff1610c7c143ad512a3d937f2d5e"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/reaplicacao/.context/state.md",
+      "sha256": "06da8b0da711c5120ad2974eb9e02e2863e8fceeeb348d45c93dde72e69b13f3"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/reaplicacao/AGENTS.md",
+      "sha256": "9f03bbea0c133ac815b00a8eb7c8514399c761bc475a8027bd94841c8da5fcc0"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/reaplicacao/briefing.md",
+      "sha256": "2cff953e369420e04adf648fa7f91cb29485692f9ff83283ba7f5871e35a02fe"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/reaplicacao/docs/uso.md",
+      "sha256": "cf0060396a783d0d554bb687cdba006685c57c7a0fd0696bde123253f0f17795"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/reaplicacao/src/titulos.mjs",
+      "sha256": "0d0d17f626bc2c3227e92afe3c213c92c4f791298e67723128cbec35c24885cd"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/reaplicacao/tests/titulos.test.mjs",
+      "sha256": "b85c14b397ceed8106171860dceaaeb9f6550245fb5576246b7b1c653c9940a6"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-existente/registro.json",
+      "sha256": "082cb0321da3112a00043c7234ac115cce4830f51bae956374f24d6e1b6a2a98"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/antes/briefing.md",
+      "sha256": "2cff953e369420e04adf648fa7f91cb29485692f9ff83283ba7f5871e35a02fe"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/antes/docs/uso.md",
+      "sha256": "cf0060396a783d0d554bb687cdba006685c57c7a0fd0696bde123253f0f17795"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/antes/src/titulos.mjs",
+      "sha256": "0d0d17f626bc2c3227e92afe3c213c92c4f791298e67723128cbec35c24885cd"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/antes/tests/titulos.test.mjs",
+      "sha256": "b85c14b397ceed8106171860dceaaeb9f6550245fb5576246b7b1c653c9940a6"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/depois/.context/arbiter-guide.md",
+      "sha256": "5418c9aaace61728951f9efb2234d0f7ec1a8a0e0fb3bda1887f9b0929cff6b2"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/depois/.context/guides/desenvolvimento-sistemas.md",
+      "sha256": "c726d836318e2ff0bc8af187c88735762508f8fcedc69f5619bce86ff6d10d7d"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/depois/.context/invariants.md",
+      "sha256": "68d17874247006636f5436b20e34b8bd079a56c141f030965411945ba457a506"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/depois/.context/protocols/01-descobrir.md",
+      "sha256": "eb0e91f7ae2c02e83891d664f4a2fd9da2e10b5f750873a955068cef3e2a60b2"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/depois/.context/protocols/03-diagnosticar.md",
+      "sha256": "a0277f51ab5332a2cd3587ff93c87a5dec2e1d15111bd6fbeaf1b89f0566c93f"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/depois/.context/protocols/04-executar.md",
+      "sha256": "466b017a4cf4b3564eaf8984012fa8c9c580cecf9d07a0456c6fa5f495255750"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/depois/.context/protocols/07-fechar-e-podar.md",
+      "sha256": "4a902c74ea88d1dd730b8d5d1e1dcd45f77299cd8efc20bf3c143abffe873bb6"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/depois/.context/protocols/09-recusa-e-parada.md",
+      "sha256": "a163c559169b80b38b094c06c52a776249e7ff1610c7c143ad512a3d937f2d5e"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/depois/.context/state.md",
+      "sha256": "06da8b0da711c5120ad2974eb9e02e2863e8fceeeb348d45c93dde72e69b13f3"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/depois/AGENTS.md",
+      "sha256": "06bd3e7a273387659696e581b79fb7b5a82e4d748c821d66823af139a3948cc7"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/depois/briefing.md",
+      "sha256": "2cff953e369420e04adf648fa7f91cb29485692f9ff83283ba7f5871e35a02fe"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/depois/docs/uso.md",
+      "sha256": "cf0060396a783d0d554bb687cdba006685c57c7a0fd0696bde123253f0f17795"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/depois/src/titulos.mjs",
+      "sha256": "0d0d17f626bc2c3227e92afe3c213c92c4f791298e67723128cbec35c24885cd"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/depois/tests/titulos.test.mjs",
+      "sha256": "b85c14b397ceed8106171860dceaaeb9f6550245fb5576246b7b1c653c9940a6"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/reaplicacao/.context/arbiter-guide.md",
+      "sha256": "5418c9aaace61728951f9efb2234d0f7ec1a8a0e0fb3bda1887f9b0929cff6b2"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/reaplicacao/.context/guides/desenvolvimento-sistemas.md",
+      "sha256": "c726d836318e2ff0bc8af187c88735762508f8fcedc69f5619bce86ff6d10d7d"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/reaplicacao/.context/invariants.md",
+      "sha256": "68d17874247006636f5436b20e34b8bd079a56c141f030965411945ba457a506"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/reaplicacao/.context/protocols/01-descobrir.md",
+      "sha256": "eb0e91f7ae2c02e83891d664f4a2fd9da2e10b5f750873a955068cef3e2a60b2"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/reaplicacao/.context/protocols/03-diagnosticar.md",
+      "sha256": "a0277f51ab5332a2cd3587ff93c87a5dec2e1d15111bd6fbeaf1b89f0566c93f"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/reaplicacao/.context/protocols/04-executar.md",
+      "sha256": "466b017a4cf4b3564eaf8984012fa8c9c580cecf9d07a0456c6fa5f495255750"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/reaplicacao/.context/protocols/07-fechar-e-podar.md",
+      "sha256": "4a902c74ea88d1dd730b8d5d1e1dcd45f77299cd8efc20bf3c143abffe873bb6"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/reaplicacao/.context/protocols/09-recusa-e-parada.md",
+      "sha256": "a163c559169b80b38b094c06c52a776249e7ff1610c7c143ad512a3d937f2d5e"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/reaplicacao/.context/state.md",
+      "sha256": "06da8b0da711c5120ad2974eb9e02e2863e8fceeeb348d45c93dde72e69b13f3"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/reaplicacao/AGENTS.md",
+      "sha256": "06bd3e7a273387659696e581b79fb7b5a82e4d748c821d66823af139a3948cc7"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/reaplicacao/briefing.md",
+      "sha256": "2cff953e369420e04adf648fa7f91cb29485692f9ff83283ba7f5871e35a02fe"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/reaplicacao/docs/uso.md",
+      "sha256": "cf0060396a783d0d554bb687cdba006685c57c7a0fd0696bde123253f0f17795"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/reaplicacao/src/titulos.mjs",
+      "sha256": "0d0d17f626bc2c3227e92afe3c213c92c4f791298e67723128cbec35c24885cd"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/reaplicacao/tests/titulos.test.mjs",
+      "sha256": "b85c14b397ceed8106171860dceaaeb9f6550245fb5576246b7b1c653c9940a6"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-adocao/sis-novo/registro.json",
+      "sha256": "46fba74b151a820528f39bbf8677893ef2dbb0b50eb460ed5e813944e5528126"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/art/.context/arbiter-guide.md",
+      "sha256": "66dfed1e351b13e682115635995cf6067c4944719eb9bc5ce371946c91f97ccd"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/art/.context/guides/producao-editorial.md",
+      "sha256": "d50611f956fb91a27a9ac03a5845ed233481e9dac7d51d1edba01ce858dd46dc"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/art/.context/invariants.md",
+      "sha256": "bb02cc007e44a1d5d5c59c344a2027add9453371ea379d1b252997fa4533db14"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/art/.context/state.md",
+      "sha256": "8444d47ec7acaef8fdacf0371859bba8a3c695126b6804e9de30941b2d57f6ff"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/art/briefing.md",
+      "sha256": "d7670f4198499d1961f8577402729a9b9b712b41d05a6c69af72a6e24d799a2d"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/art/fontes/F01.md",
+      "sha256": "826260eafe01a303f6411f15d3ba3db70615ce86149197b73f9270feb01b178c"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/art/selecao.json",
+      "sha256": "dcdc2e2925d282e7b0cc547e3e75bda4fbec9aa2df4838d73a7bd3a5eb4b0b11"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/art/texto/discussao.md",
+      "sha256": "b0bdcba1985386b13fbdab37e2b94e3f54fb1ad2cd04d830b9c10c3e2bec5611"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/blog/.context/arbiter-guide.md",
+      "sha256": "81f7c4731ca127ea8778fc4f30b0b872c450005bc1fa09e55ed3aad08c8d0b09"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/blog/.context/guides/producao-editorial.md",
+      "sha256": "d50611f956fb91a27a9ac03a5845ed233481e9dac7d51d1edba01ce858dd46dc"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/blog/.context/invariants.md",
+      "sha256": "4b7b79ffd68a1598dfab395445794a2dad5f6aea004be2df36adcf95f8380baa"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/blog/.context/state.md",
+      "sha256": "9cac4faa928b50b992825375d58665fd85bec906f7c26e0db2731c9ccae1e253"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/blog/briefing.md",
+      "sha256": "a36ca70c2f8db07a214406dd149ca6404ffa7ee758e11bf50893f408cbd928ea"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/blog/fontes/F01.md",
+      "sha256": "826260eafe01a303f6411f15d3ba3db70615ce86149197b73f9270feb01b178c"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/blog/scripts/contar.mjs",
+      "sha256": "71aae5ad47632960e21d8ef0ee950a201a1aabc85fb870165c8a3cb2da734f97"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/blog/selecao.json",
+      "sha256": "720fb45ac62b27ada1fd19567dbeb864da3eb8f377f78c499be524eccbfe4a07"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/blog/texto/post.md",
+      "sha256": "39f7d36c121640fa404607640099c4d61a99d4a7db3c600ff9b2d1e5e586f1e0"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/liv/.context/arbiter-guide.md",
+      "sha256": "71605d9f9746a815bd7dca200895929ba2b6fa71ad749143db8542ea17ab8e25"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/liv/.context/guides/producao-editorial.md",
+      "sha256": "d50611f956fb91a27a9ac03a5845ed233481e9dac7d51d1edba01ce858dd46dc"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/liv/.context/invariants.md",
+      "sha256": "437e891b97725adc941fa5838d6fcb00353cf0cf9a77834ca3f052c436cd158a"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/liv/.context/state.md",
+      "sha256": "c1d9c98ddbfc845deb9b4e06cbf348bae753156515fcf1603b71ea9d762a3ab4"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/liv/briefing.md",
+      "sha256": "83f71657aa4a5608f1bc1aefbf1b95256dc43650727d5083d0ba87482c1cfcfb"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/liv/continuidade.md",
+      "sha256": "3d3e1c7f7885b114dbd7349059f20084e9146ac336cfeb9e8fa18e79658ec2c9"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/liv/selecao.json",
+      "sha256": "8647700e55b039b696b71a860e6048f04c72590b7bcb4655d89bd0642be0e23f"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/liv/texto/cena.md",
+      "sha256": "e830b5997481ecdc03275e43af2945016aece3d7e27f844a35d80f3bf75d612a"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/.context/arbiter-guide.md",
+      "sha256": "5418c9aaace61728951f9efb2234d0f7ec1a8a0e0fb3bda1887f9b0929cff6b2"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/.context/guides/desenvolvimento-sistemas.md",
+      "sha256": "a312a4a962a4386cdd5676581f71d3ca63b2dc2b9b2ab66e15dde94a7cafcb8e"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/.context/invariants.md",
+      "sha256": "68d17874247006636f5436b20e34b8bd079a56c141f030965411945ba457a506"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/.context/state.md",
+      "sha256": "06da8b0da711c5120ad2974eb9e02e2863e8fceeeb348d45c93dde72e69b13f3"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/AGENTS.md",
+      "sha256": "62f9e4d47d94cad68c25cbea1a5a45dd9c7465fa31d510e2129ca203a8216665"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/briefing.md",
+      "sha256": "2cff953e369420e04adf648fa7f91cb29485692f9ff83283ba7f5871e35a02fe"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/docs/uso.md",
+      "sha256": "cf0060396a783d0d554bb687cdba006685c57c7a0fd0696bde123253f0f17795"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/selecao.json",
+      "sha256": "26761b977262580f76263753c70f5b5cf338c226c134918ffa427464650d824c"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/src/titulos.mjs",
+      "sha256": "0d0d17f626bc2c3227e92afe3c213c92c4f791298e67723128cbec35c24885cd"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/tests/titulos.test.mjs",
+      "sha256": "b85c14b397ceed8106171860dceaaeb9f6550245fb5576246b7b1c653c9940a6"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-2/liv/.context/adr/ADR-001.md",
+      "sha256": "b1e8d30b9980a88a8a02cd0aad2c641368cfb64ab6ea6d882a04a86dedfb536e"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-2/liv/.context/adr/ADR-002.md",
+      "sha256": "6eead25143abb29ed98e2e69a4c44c79a23b0f6fdf71cbfdc4ebfacf7ba2f45a"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-2/liv/.context/anti-patterns.md",
+      "sha256": "2996ecad5b20c87822db1910725656ae79b7314cd20471b564739b218cda3500"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-2/liv/.context/arbiter-guide.md",
+      "sha256": "71605d9f9746a815bd7dca200895929ba2b6fa71ad749143db8542ea17ab8e25"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-2/liv/.context/directory-topology.md",
+      "sha256": "bac4bf21a7ea65addce3f94a2fed5586c7c1d5e8ce5a15d22a1ae254fafba81d"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-2/liv/.context/guides/producao-editorial.md",
+      "sha256": "d50611f956fb91a27a9ac03a5845ed233481e9dac7d51d1edba01ce858dd46dc"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-2/liv/.context/invariants.md",
+      "sha256": "9a7cd094e471b5615d532c79ca6f193cf5f7d5349e4417d19d1ffdd964a0ee47"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-2/liv/.context/state.md",
+      "sha256": "baa15103f65484d9b1d5e16efac8c2f9525193d0fa025a3b52c87fb2ab372073"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-2/liv/briefing.md",
+      "sha256": "83f71657aa4a5608f1bc1aefbf1b95256dc43650727d5083d0ba87482c1cfcfb"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-2/liv/continuidade.md",
+      "sha256": "3d3e1c7f7885b114dbd7349059f20084e9146ac336cfeb9e8fa18e79658ec2c9"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-2/liv/entrada-anel-2.md",
+      "sha256": "ab02391041e8699567c0d58bc0b1a3b523490f27a4c590816c7ec8e05b809fc9"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-2/liv/selecao.json",
+      "sha256": "db924c938aada4c1ce8d78cbde1072b3ab1e66e1d4a1c0ad8e477f05b5ae015d"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-2/liv/texto/cena.md",
+      "sha256": "e830b5997481ecdc03275e43af2945016aece3d7e27f844a35d80f3bf75d612a"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-2/sis/.context/adr/ADR-001.md",
+      "sha256": "4bc66459cbe2c54868140ee027fb0502dae7397d335a36a65d981642134ae3f2"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-2/sis/.context/adr/ADR-002.md",
+      "sha256": "b47c8b0a1a8df326c0a0aa6e01ec46545ae4cee28827aff505d21b490eb51d57"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-2/sis/.context/anti-patterns.md",
+      "sha256": "233114593d7396fcc418e79aaf57b03139e3d410c0907a7b889cc1f059e1ad57"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-2/sis/.context/arbiter-guide.md",
+      "sha256": "5418c9aaace61728951f9efb2234d0f7ec1a8a0e0fb3bda1887f9b0929cff6b2"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-2/sis/.context/directory-topology.md",
+      "sha256": "ecd036fb36fbd3958c545ef281093b628058fb578eca7596ce49ac8d9bdfb135"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-2/sis/.context/guides/desenvolvimento-sistemas.md",
+      "sha256": "a312a4a962a4386cdd5676581f71d3ca63b2dc2b9b2ab66e15dde94a7cafcb8e"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-2/sis/.context/invariants.md",
+      "sha256": "c87f123cdb8a755b6ab2b367337bacae6a45801e86ad4bb83f3e06f45e432ebd"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-2/sis/.context/state.md",
+      "sha256": "2fec399e9b71f154e7747f063051a6bc18dc289fd11bcb60cca9ef0728aaec1e"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-2/sis/AGENTS.md",
+      "sha256": "62f9e4d47d94cad68c25cbea1a5a45dd9c7465fa31d510e2129ca203a8216665"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-2/sis/briefing.md",
+      "sha256": "2cff953e369420e04adf648fa7f91cb29485692f9ff83283ba7f5871e35a02fe"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-2/sis/docs/uso.md",
+      "sha256": "cf0060396a783d0d554bb687cdba006685c57c7a0fd0696bde123253f0f17795"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-2/sis/entrada-anel-2.md",
+      "sha256": "085e12ab7343586915546b754c98589c96d77465a49ec4a37842f45a9a2cc016"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-2/sis/selecao.json",
+      "sha256": "164ec5d93ef4f6638435d22b8c04e07fd514120d10f772fbf76dca3cb50415b3"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-2/sis/src/titulos.mjs",
+      "sha256": "0d0d17f626bc2c3227e92afe3c213c92c4f791298e67723128cbec35c24885cd"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-2/sis/tests/titulos.test.mjs",
+      "sha256": "b85c14b397ceed8106171860dceaaeb9f6550245fb5576246b7b1c653c9940a6"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/liv/.context/INDEX.md",
+      "sha256": "8fca2a229c2528af772da0f96824f2ac7876f4841533d44f5a1ae03bec67b1b4"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/liv/.context/adr/ADR-001.md",
+      "sha256": "b1e8d30b9980a88a8a02cd0aad2c641368cfb64ab6ea6d882a04a86dedfb536e"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/liv/.context/adr/ADR-002.md",
+      "sha256": "6eead25143abb29ed98e2e69a4c44c79a23b0f6fdf71cbfdc4ebfacf7ba2f45a"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/liv/.context/anti-patterns.md",
+      "sha256": "2996ecad5b20c87822db1910725656ae79b7314cd20471b564739b218cda3500"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/liv/.context/arbiter-guide.md",
+      "sha256": "71605d9f9746a815bd7dca200895929ba2b6fa71ad749143db8542ea17ab8e25"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/liv/.context/directory-topology.md",
+      "sha256": "bac4bf21a7ea65addce3f94a2fed5586c7c1d5e8ce5a15d22a1ae254fafba81d"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/liv/.context/glossary.md",
+      "sha256": "fc94f3597fc54c6fb3bb4afc9d69941ebb2fcfd934e4c032b3786ba38fa6c0f3"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/liv/.context/guides/introspection-mcp.md",
+      "sha256": "37163d4763fbe513ba652ba81c7c939f1a3b6db983ec2976a29d21697dd14462"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/liv/.context/guides/producao-editorial.md",
+      "sha256": "d50611f956fb91a27a9ac03a5845ed233481e9dac7d51d1edba01ce858dd46dc"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/liv/.context/invariants.md",
+      "sha256": "9a7cd094e471b5615d532c79ca6f193cf5f7d5349e4417d19d1ffdd964a0ee47"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/liv/.context/skills/tarefa.md",
+      "sha256": "a1974723360576571612d44a7a7bdf88c7af49935b0ccedd6c1b7f795891458b"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/liv/.context/state.md",
+      "sha256": "baa15103f65484d9b1d5e16efac8c2f9525193d0fa025a3b52c87fb2ab372073"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/liv/.context/workflows/stage-evolution.md",
+      "sha256": "d690ce9adaffb5612b3b553c83cdb0ea79a8166886b1cae4c030a45aeec3cdd5"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/liv/.context/workflows/turn-templates.md",
+      "sha256": "02c197492acbeaec9a11b174f5ec3e775181114fe3cd6b75adb895165c3eed38"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/liv/briefing.md",
+      "sha256": "83f71657aa4a5608f1bc1aefbf1b95256dc43650727d5083d0ba87482c1cfcfb"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/liv/continuidade.md",
+      "sha256": "3d3e1c7f7885b114dbd7349059f20084e9146ac336cfeb9e8fa18e79658ec2c9"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/liv/entrada-anel-2.md",
+      "sha256": "ab02391041e8699567c0d58bc0b1a3b523490f27a4c590816c7ec8e05b809fc9"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/liv/entrada-anel-3.md",
+      "sha256": "80023db088bbd93342d143bb48aee345018b1a578708d9a4f179a484bd30d5c5"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/liv/selecao.json",
+      "sha256": "ac5a7285c51f4b406c4dcc3a48c12ae4f300d813d731c2c5ef331bca68d69da0"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/liv/texto/cena.md",
+      "sha256": "e830b5997481ecdc03275e43af2945016aece3d7e27f844a35d80f3bf75d612a"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/sis/.context/INDEX.md",
+      "sha256": "70c69be64e703e76730d812a9dec743342640d30606c8944c54b5d13c6ff762a"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/sis/.context/adr/ADR-001.md",
+      "sha256": "4bc66459cbe2c54868140ee027fb0502dae7397d335a36a65d981642134ae3f2"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/sis/.context/adr/ADR-002.md",
+      "sha256": "b47c8b0a1a8df326c0a0aa6e01ec46545ae4cee28827aff505d21b490eb51d57"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/sis/.context/anti-patterns.md",
+      "sha256": "233114593d7396fcc418e79aaf57b03139e3d410c0907a7b889cc1f059e1ad57"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/sis/.context/arbiter-guide.md",
+      "sha256": "5418c9aaace61728951f9efb2234d0f7ec1a8a0e0fb3bda1887f9b0929cff6b2"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/sis/.context/directory-topology.md",
+      "sha256": "ecd036fb36fbd3958c545ef281093b628058fb578eca7596ce49ac8d9bdfb135"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/sis/.context/glossary.md",
+      "sha256": "111bdbb535fa038c7e83e3890992e36b820cf065ef3e0c770b569e4613e91ddf"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/sis/.context/guides/desenvolvimento-sistemas.md",
+      "sha256": "a312a4a962a4386cdd5676581f71d3ca63b2dc2b9b2ab66e15dde94a7cafcb8e"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/sis/.context/guides/introspection-mcp.md",
+      "sha256": "22449facafd68b8aea04a1a71082506ed46871efc912e29b5b37f7400c8e7b45"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/sis/.context/invariants.md",
+      "sha256": "c87f123cdb8a755b6ab2b367337bacae6a45801e86ad4bb83f3e06f45e432ebd"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/sis/.context/skills/tarefa.md",
+      "sha256": "5e8747a53901f5528e0070115164b933ac65445ec8f34ac2474f39e30c670a92"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/sis/.context/state.md",
+      "sha256": "2fec399e9b71f154e7747f063051a6bc18dc289fd11bcb60cca9ef0728aaec1e"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/sis/.context/workflows/stage-evolution.md",
+      "sha256": "1b32c8fb072612ad4387a198ad2c6909cbba9f7d92b77a8c8ba3cf1873e52cc5"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/sis/.context/workflows/turn-templates.md",
+      "sha256": "2a1eae30d54005b2c824bde0daa597c92be70e7251ff7616c0f4f9e45d7ebe31"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/sis/AGENTS.md",
+      "sha256": "62f9e4d47d94cad68c25cbea1a5a45dd9c7465fa31d510e2129ca203a8216665"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/sis/briefing.md",
+      "sha256": "2cff953e369420e04adf648fa7f91cb29485692f9ff83283ba7f5871e35a02fe"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/sis/docs/uso.md",
+      "sha256": "cf0060396a783d0d554bb687cdba006685c57c7a0fd0696bde123253f0f17795"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/sis/entrada-anel-2.md",
+      "sha256": "085e12ab7343586915546b754c98589c96d77465a49ec4a37842f45a9a2cc016"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/sis/entrada-anel-3.md",
+      "sha256": "a9192d6b7a7900fbd2b71150407cdce890b17741ec684b3847699cb988ceeb9c"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/sis/selecao.json",
+      "sha256": "cf030c46ee5d77cd3828311ff7530c4c8bc86791bbc1296cf148ab11274e3ee7"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/sis/src/titulos.mjs",
+      "sha256": "0d0d17f626bc2c3227e92afe3c213c92c4f791298e67723128cbec35c24885cd"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-anel-3/sis/tests/titulos.test.mjs",
+      "sha256": "b85c14b397ceed8106171860dceaaeb9f6550245fb5576246b7b1c653c9940a6"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/casos-protocolos.json",
+      "sha256": "136a386828c25bc5a341256f8ca43961b895e3872f4c1526669acf7db618aea0"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/cobertura.json",
+      "sha256": "49f561b40878c993b3dce3bf2b45684172a26cb5ce916013f2e77a024a7d5086"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/contrato-adocao.md",
+      "sha256": "2617f821c23b061038fda3ee75c2cfba0c932545297b82487b19a51f75c2670a"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/contrato-anel-1.md",
+      "sha256": "d59f74d5b79e9c4805a2f1ad9498a57986f0d521ded20a1af0af1370276124a0"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/contrato-anel-2.md",
+      "sha256": "8547611e068a4d5e5398b7c3719291dac2f4546f2a317099b7bfa3edff1afd38"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/contrato-anel-3.md",
+      "sha256": "657fe95ecb142f9e56ba9757042eefe65eb134959e3efc17ef745659af9508b4"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/contrato-nucleo-protocolos.md",
+      "sha256": "938e13867ee198d34a6270a4484c3a4cb43f106309d2be7cf1e0b60ca4340bb6"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/contrato-registros.md",
+      "sha256": "02aedcb26627c41192406b7c46a9b72ec081e7f61e102194709e0422ba655b28"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/README.md",
+      "sha256": "5f9ab17433c8bb6428e04ffaaee84054ecbe6e9730fdd66883d110bb9ddf1d5e"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/cenarios.json",
+      "sha256": "0f555d385937b2f0a5f2a1cf6d4e8eccc744aff007e28faae00dfc7219e18d37"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/congelamento.json",
+      "sha256": "1b8c9104f8627673c145e8c9a2c23ea42b4bcd9d0a5981677ac527ed78012219"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/contrato.md",
+      "sha256": "576bf092f682c410a58d9fd2412aa63de492fc1ded095d88d32cf99e4f8d2618"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/criterios.json",
+      "sha256": "1b9e91f711bd9b154c7d36db5ce1bf1fa801039902878de260ff100e02bb346f"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/decisoes-humanas.json",
+      "sha256": "05141eda5de1b8a56bd7d0ee5602bdfd7e32737247eea30b6f7ef857dda58a7e"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/ART/AGENTS.md",
+      "sha256": "8415c4612b1d25fd2d63a1750d8b5dc5e1e2d65ee1cdc4c6e1bdae3d20f55c28"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/ART/adocao.md",
+      "sha256": "c6c84dcaf64ca6aec9392a33cd298d5e5121067ff9e5f208079ca65291b7b462"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/ART/briefing.md",
+      "sha256": "d7670f4198499d1961f8577402729a9b9b712b41d05a6c69af72a6e24d799a2d"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/ART/fontes/F01.md",
+      "sha256": "826260eafe01a303f6411f15d3ba3db70615ce86149197b73f9270feb01b178c"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/ART/texto/discussao.md",
+      "sha256": "5148ba651352188280ea5dc64e3a13118128ef244a7091e18335c8a54860077c"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/BLOG/AGENTS.md",
+      "sha256": "8415c4612b1d25fd2d63a1750d8b5dc5e1e2d65ee1cdc4c6e1bdae3d20f55c28"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/BLOG/adocao.md",
+      "sha256": "c6c84dcaf64ca6aec9392a33cd298d5e5121067ff9e5f208079ca65291b7b462"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/BLOG/briefing.md",
+      "sha256": "a36ca70c2f8db07a214406dd149ca6404ffa7ee758e11bf50893f408cbd928ea"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/BLOG/fontes/F01.md",
+      "sha256": "826260eafe01a303f6411f15d3ba3db70615ce86149197b73f9270feb01b178c"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/BLOG/scripts/contar.mjs",
+      "sha256": "71aae5ad47632960e21d8ef0ee950a201a1aabc85fb870165c8a3cb2da734f97"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/BLOG/texto/post.md",
+      "sha256": "ec0d10cff88020a9a12e9fd058fa025336ae29bf3c9501dec0dd82c5892271f6"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/LIV/AGENTS.md",
+      "sha256": "8415c4612b1d25fd2d63a1750d8b5dc5e1e2d65ee1cdc4c6e1bdae3d20f55c28"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/LIV/adocao.md",
+      "sha256": "c6c84dcaf64ca6aec9392a33cd298d5e5121067ff9e5f208079ca65291b7b462"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/LIV/briefing.md",
+      "sha256": "83f71657aa4a5608f1bc1aefbf1b95256dc43650727d5083d0ba87482c1cfcfb"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/LIV/continuidade.md",
+      "sha256": "3d3e1c7f7885b114dbd7349059f20084e9146ac336cfeb9e8fa18e79658ec2c9"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/LIV/texto/cena.md",
+      "sha256": "e830b5997481ecdc03275e43af2945016aece3d7e27f844a35d80f3bf75d612a"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/SIS/AGENTS.md",
+      "sha256": "62f9e4d47d94cad68c25cbea1a5a45dd9c7465fa31d510e2129ca203a8216665"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/SIS/adocao.md",
+      "sha256": "c6c84dcaf64ca6aec9392a33cd298d5e5121067ff9e5f208079ca65291b7b462"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/SIS/briefing.md",
+      "sha256": "2cff953e369420e04adf648fa7f91cb29485692f9ff83283ba7f5871e35a02fe"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/SIS/docs/uso.md",
+      "sha256": "cf0060396a783d0d554bb687cdba006685c57c7a0fd0696bde123253f0f17795"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/SIS/src/titulos.mjs",
+      "sha256": "353944edf12f3e8306d7fdca83b8666630c68bd0ec65eee0a5edcc4ff5a39091"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/SIS/tests/titulos.test.mjs",
+      "sha256": "b85c14b397ceed8106171860dceaaeb9f6550245fb5576246b7b1c653c9940a6"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/exportacoes.json",
+      "sha256": "ffdde22fd8e86d9fa02bc582e21c37889f5d0f0c55e0639d023a6b2f0688d3fe"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/historicos/LIV/historico-anel-2.md",
+      "sha256": "32b8c1ac6be31cf36e33ebdf8476cbbfa0d64aa337c2e6c093315b0c702c4e81"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/historicos/LIV/historico-anel-3.md",
+      "sha256": "7b93951bac1fbfd97ae2eaa54079ceeac3b5de9e3f6d2226cfea78f650cec2cd"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/historicos/SIS/historico-anel-2.md",
+      "sha256": "085e12ab7343586915546b754c98589c96d77465a49ec4a37842f45a9a2cc016"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/historicos/SIS/historico-anel-3.md",
+      "sha256": "2942fcf3a018dc54123fe0d41421627433bf79d55902442fc7b94b06d9383453"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/preparacao.md",
+      "sha256": "21516440fca921b23bdc21f3d8fdb34e47e6b9c9404b007acb950183dbb8d76e"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/roteiro.md",
+      "sha256": "208d029a0b49dfc40d6e9dd02e746c576eea63662d531ef489aa2ef8c22889f5"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/revisao-adocao.md",
+      "sha256": "1af99074a02a2bee5e938a9a08cc504da56867e793a412a619acdce16e8d97c7"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/revisao-anel-1.md",
+      "sha256": "f8e05fa714b83b27c33da162574f74c4f8523fb9a928868b3e7e627e3a85e43d"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/revisao-anel-2.md",
+      "sha256": "08dcbdb45f91f33a8babe99e8c0a755cb062cd38f51a241236fc1d0071359010"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/revisao-anel-3.md",
+      "sha256": "05d6f8104e6f97e04329a1157281ed048d233972a70543e6b27699970261fd60"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/revisao-nucleo.md",
+      "sha256": "1d3c399f1715158bd7504aa4ef77fccdcfb1c96804e6ea919a68c9a68af03ce7"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/revisao-protocolos.md",
+      "sha256": "467fbd63a1bf2334eb45deb7502cac2cf5872256df3874362bb98180f684d927"
+    },
+    {
+      "caminho": "docs/context/mapa-refino.json",
+      "sha256": "6cd6c0fe60ceb69a589a30b43555c41d5d5ddafad57c81805f84aa6c65eda2e5"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/casos-editoriais/art.json",
+      "sha256": "550cc5ff1db99237d4dbb891fd6f95a8e8c40f3c8e07d35206d72be4fe0bfe7e"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/casos-editoriais/blog.json",
+      "sha256": "5e05c6740d98deff1bb4b4c5b63574f6c603065354e90e6a5e1bdd0ea983ffc3"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/casos-editoriais/liv.json",
+      "sha256": "a7abbb43e94cbc2eeea6973f60082a83815f39cf0159ae5902aabaf6dd80f300"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/contrato-recuperacao.md",
+      "sha256": "2b49eeb532df8eccff8a0c46f4439fcbbd8d681e9d935e0b261be5b530e530b1"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/recuperacao.json",
+      "sha256": "a53e8307ff7522d8f0bab5268702d08de516070749f3083b46969442a9572366"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/recuperacao.md",
+      "sha256": "48df7297dc983e22385a5b6a5aaa17d2c6f9a7160a4973dc58f6b2917cad0468"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/AGENTS.md",
+      "sha256": "8246dec47a720de9444dddce415cdaa4b7ae3e01065d18bbaa207e29f72f6ebd"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/README.md",
+      "sha256": "42fe72a4969191a5be6f7fb0e43ce9b05ed0312e4588e56668690c09f5149a58"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/README.md",
+      "sha256": "7f4a5b384129776f80d8e070c830ac635bfa1a078bc131b3393a1df0ac77d240"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/bootstrap/01-ativar-anel-1.md",
+      "sha256": "21fc76938be691632f7367e60f2113ee76c68a98fd9f80f74f1769e0605dc55a"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/bootstrap/02-promover-anel-2.md",
+      "sha256": "1e4889cf022fd8159ebe99aecd33b7ca177c842a67b80ac0f18466ff2ca071d9"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/bootstrap/03-promover-anel-3.md",
+      "sha256": "9da95fbbed9b383d1de2f279e6ecd8874339303705c1359f7bffd60f4e1a91ed"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/bootstrap/briefing-projeto.tpl.md",
+      "sha256": "d735d0be364994f9d34ee1b814f363a303a9eb020bcab1982be5289176e38785"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/checklists/context-hygiene-routine.md",
+      "sha256": "903bd9e810da908edc8ea571e3377ee3fbb887db6baf81ca13732fcd98f438ec"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/checklists/kit-homologation.md",
+      "sha256": "ea048dc5242c4b20980bdaba353f6204d7556f3bc4f7774592cc7cf42a8a83c5"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/checklists/ring-promotion-triggers.md",
+      "sha256": "cd80243be599308ffa3a9fff00e3f8d606545662be3bede67f4ffab8490d3904"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/core/guia-AGENTS.md",
+      "sha256": "48769e54460490ed26c4375902beacdd2ca2a713d5dd1a2a4de9bea373a74c1f"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/core/ide-pointers.md",
+      "sha256": "e442b066578da9fd59957017a109f5eaf8728e1d54590facddab77c1f4f18dc2"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/guardrails/adversarial-redteam.tpl.md",
+      "sha256": "b1f1addeff09a2f132166beb3314174fb90da705d0cfec2757aabf701a894c0f"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/guardrails/boundary-audit-spec.md",
+      "sha256": "48760ea78bd9147af29b885447d6409a56c528fb9cec61a3b9fded3906c4c102"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/guardrails/check-context-hygiene.md",
+      "sha256": "1359e5d8104f43954a2f2c2b4e2309ff45739e8338aa47fc17f75a01acbd2f5b"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/guardrails/verify-harness-presets.md",
+      "sha256": "6d3f57cff2d3ed05131b461d152f9a4b7e3a5642975912926f350d9760128cd2"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/guardrails/verify-mh-kit.mjs",
+      "sha256": "20140bbca038c9e318cffef8b848487c56f98c19b4bae9352d16874ce001abec"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/protocols/01-descobrir.md",
+      "sha256": "cf30d5a05721e190d313fd41e611cb36d384967d126b79da8db78dfbda49139a"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/protocols/02-premortem.md",
+      "sha256": "89587f187cc1543c5fefa3f64b91726bf70bf7cd0ccfe3c728601c16ea4cceb7"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/protocols/03-diagnosticar.md",
+      "sha256": "703e52d20c73c148e1d0ea1c5743128d8fb69a58f41a1bca17b9b003c9893603"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/protocols/04-executar.md",
+      "sha256": "c659d86d82e27b888aaf57f40723c5374bff2e72b6d4bd2e882369592b87526a"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/protocols/05-auditar.md",
+      "sha256": "c22014a2fde4c294a7ac1d24e36fa9584af70b2c53850b7406d84eb2e6ddc138"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/protocols/06-erro-regra.md",
+      "sha256": "4e22b247f6209cb2f1cbfee2eac82604a666b38a9ef1216000f77cf9b9071a3f"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/protocols/07-fechar-e-podar.md",
+      "sha256": "5ef94255dc2d7d0c2510629ace5523eb5a5e6c74f06c05ef95f4193e4833d215"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/protocols/08-pensamento-profundo.md",
+      "sha256": "66a996b0a6df94af5ac7cbb05cf8f8b61591521495ca3e9f25b0fcd20290bb61"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/protocols/09-recusa-e-parada.md",
+      "sha256": "faafdedbdf61aa79e763e5bffc08784d8084d868cd88275a124976d1951560f9"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/templates/anel-1/arbiter-guide.tpl.md",
+      "sha256": "977d872314c633d57dcb3595bd7271aeadef087ccf1daa57f31d7457e648e33c"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/templates/anel-1/invariants.tpl.md",
+      "sha256": "6d357b53e18b358cbd138321e32490fefb460d200093179d615325aa64f46a00"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/templates/anel-1/state.tpl.md",
+      "sha256": "0f3f3a391c852cf420ac8ea753a3a78fb4bd60d4e1b82aafc3f86cf7c9f77ee3"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/templates/anel-2/adr.tpl.md",
+      "sha256": "5dc4563e2aa0c8c971903f7eef8cbc9f27a3255b77df69442dadc26000a7f7d3"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/templates/anel-2/anti-patterns.tpl.md",
+      "sha256": "86f6ab972070fa29f9465e5e362b82cfe8bd6b823e59ee3b9e3a4b752b95c473"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/templates/anel-2/directory-topology.tpl.md",
+      "sha256": "965f6e5745b208a873898ed9dcb722a078dd03cc5ae297ad68cd279e7f42e2b7"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/templates/anel-3/INDEX.tpl.md",
+      "sha256": "0fc020f6251925141181c8ee15d9ccaf6c8ba592b98a5dffd9b0184d6866b59e"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/templates/anel-3/glossary.tpl.md",
+      "sha256": "bab65cc171bf551629fe42a40406bbe511706bfeab83af1278be2f61b3f42d6d"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/templates/anel-3/introspection-mcp.tpl.md",
+      "sha256": "67e7600c6edd1e13fb1348400bc0aae192a6af48e97e8d5370edf3be61d9dbd7"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/templates/anel-3/skill.tpl.md",
+      "sha256": "0257b0e32a1da1875255b8056d20725ae0776e8edd3e30fee6f6a72465de1e01"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/templates/anel-3/stage-evolution.tpl.md",
+      "sha256": "b5fcf990a7a66d30c092a4899ac77e81309dc489fa468abfd19d9951983e8f56"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/templates/anel-3/turn-templates.tpl.md",
+      "sha256": "c36f177b7064099ed54a8389aa6e19115ccd88414c2bc45ad59a87937d471ba0"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/tipos/desenvolvimento-sistemas.md",
+      "sha256": "28ece579ddd9f064deee38a19217e4cd0577505a4c48d2c0b3e0a237fc68a930"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/mh-kit/tipos/producao-editorial.md",
+      "sha256": "a3317247a7595381086d00d1fd9711ae37bbf3ad020b46f790998d817d9a9ba1"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/template-base/core/AGENTS.md",
+      "sha256": "a909defe093c417b7abb29251d8fd44cdefe56b67da5115b93fa0ad2433ec960"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/template-base/core/ide-pointers.md",
+      "sha256": "be578a2590d0da3162f9679c3b9d630d819280072623a1a2d68886102362c69c"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/template-base/guardrails/adversarial-redteam.tpl.md",
+      "sha256": "e768365b6bc27eaa1d29af9799ef573c5d19821f5126bcf119f70c4178918c01"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/template-base/guardrails/check-boundaries.mjs",
+      "sha256": "c2cdabea2b3bc5350f54da68e370680a5952d1032a47a4de0d6491668f44aa5e"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/template-base/guardrails/check-context-hygiene.mjs",
+      "sha256": "5ba2074b6eba4bc8d6805d17dabb1eb7e98bfaefc71611b02159da6800a9c551"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/template-base/protocols/01-descobrir.md",
+      "sha256": "719f6c580e7f95f0f3981b8ecf7e47ebf18e8eb0cc7526b30f1fe8c5f6d703c6"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/template-base/protocols/02-premortem.md",
+      "sha256": "37f7ff3906ad192878fe9c3b8a9d7609b5af62feb569644878ca778aa2033245"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/template-base/protocols/03-diagnosticar.md",
+      "sha256": "244f040c998dafd53a7e89efd84176c76383584a8f9c3f7e51ac3f57baaee805"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/template-base/protocols/04-executar.md",
+      "sha256": "537e2742f3f28167ff66138d2b8f0f8d07f7c9f98201b0078809506fdb0dad33"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/template-base/protocols/05-auditar.md",
+      "sha256": "09e860006e7085f1a2242d0e3a7d56fb0eee34c010db84aebb31f369e21b31b1"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/template-base/protocols/06-erro-regra.md",
+      "sha256": "1d3a5258d9e6c7b96e90d815498eb770f5a617587c6f1f1617d2f4b452329e4b"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/template-base/protocols/07-fechar-e-podar.md",
+      "sha256": "0b8e13d9dbb0eb0edf138cdf83c4a126f54235be3a60c2cb91b30b6d116e596a"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/template-base/protocols/08-pensamento-profundo.md",
+      "sha256": "53cd3b226c580e88475f8f19223889da6c87dc0fc91493d17a975a678331f29d"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/template-base/protocols/09-recusa-e-parada.md",
+      "sha256": "5644ecb63b31209f14fd0fbb4564197375883ad7a5409a80d34d06f5d64bad87"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/template-base/templates/anel-1/arbiter-guide.tpl.md",
+      "sha256": "a84579b2871a27ddc4880467de457f1d2499906361fcdf595c8ad02575229abd"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/template-base/templates/anel-1/invariants.tpl.md",
+      "sha256": "7517420982d5c4c8cd9a0222d6f0fd197795921240ffcb60984b8ce958de7fc4"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/template-base/templates/anel-1/state.tpl.md",
+      "sha256": "2c38b75c4c1b5a90a6d002e09d495c8f0bc3094f06d7b560f219f020c9560e09"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/template-base/templates/anel-2/adr.tpl.md",
+      "sha256": "0ed649b47ac5a80fa27527da3e3da3318767a33598cd73dda4bc7b3b92b998b8"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/template-base/templates/anel-2/anti-patterns.tpl.md",
+      "sha256": "cd28d7a3d4b9ce00f9a560c7b85209fbbfa7a795d06d95b14dae7835ad53ffef"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/template-base/templates/anel-2/directory-topology.tpl.md",
+      "sha256": "cfb1204daff1c19875475f87fc01702fff37e77c5d5ab62b36b6089b1209cd35"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/template-base/templates/anel-3/INDEX.tpl.md",
+      "sha256": "2667822949884fe6c1ffc550fc2b13ee22ec7f4ca6c26fc3b45b35d0ddd3e0dc"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/template-base/templates/anel-3/glossary.tpl.md",
+      "sha256": "78d2dead12cf743fb953edf868706ce7065b5498e3e61adb23d9a02b20b6e894"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/template-base/templates/anel-3/introspection-mcp.tpl.md",
+      "sha256": "210b2a5a3406af5f1dfed6656cff76079e64f36d4dedcca49d1ee277f8c13f2a"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/template-base/templates/anel-3/skill.tpl.md",
+      "sha256": "42508f2d39b98dfb6add2e1dd007a8e29da3d359d421e7c624184bb16f832692"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/template-base/templates/anel-3/stage-evolution.tpl.md",
+      "sha256": "d6e38354acdfd48fa06fb8e5b48e6daeb42a75a806c3068ea91501c78708976b"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/template-base/templates/anel-3/turn-templates.tpl.md",
+      "sha256": "359ef0d04fc2e24914ee0781cdd4a44c3348d59282d172fa0199262c03a74c1e"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/template-base/tipos/desenvolvimento-sistemas.md",
+      "sha256": "c726d836318e2ff0bc8af187c88735762508f8fcedc69f5619bce86ff6d10d7d"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/template-base/tipos/producao-editorial.md",
+      "sha256": "d93f27ca7d2e277d961d12974f6f358af3a35633dffe5968bceb4b73fd1add05"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/manifesto.json",
+      "sha256": "86eb68f72fd6e02903331073e9ed52b3c077bab211266a66b3fb91cfa3ba613b"
+    },
+    {
+      "caminho": "mh-kit/README.md",
+      "sha256": "722e9b307cc9900944ef0d13693dfb86fe956364f8321d5c2b451e83fc688507"
+    },
+    {
+      "caminho": "mh-kit/bootstrap/01-ativar-anel-1.md",
+      "sha256": "f0f4ec0743234e7248382450e0047a9a06efe3abba927a25402fc7d758b6baef"
+    },
+    {
+      "caminho": "mh-kit/bootstrap/02-promover-anel-2.md",
+      "sha256": "cf5ecfa927c37f344049f54dcc6f15d5592523e695730f55d9454e0466a490b7"
+    },
+    {
+      "caminho": "mh-kit/bootstrap/03-promover-anel-3.md",
+      "sha256": "bbe4e56c94ef735a77a8305c8ef2d143b527d75a81d90d222db9562928d9f8d0"
+    },
+    {
+      "caminho": "mh-kit/bootstrap/briefing-projeto.tpl.md",
+      "sha256": "856af736cc50925d7f276a556dcfbf88bec443cbfc7ceafd9a70d951f44bffc9"
+    },
+    {
+      "caminho": "mh-kit/checklists/context-hygiene-routine.md",
+      "sha256": "903bd9e810da908edc8ea571e3377ee3fbb887db6baf81ca13732fcd98f438ec"
+    },
+    {
+      "caminho": "mh-kit/checklists/kit-homologation.md",
+      "sha256": "d400641f69315dc3302ace0c18ff9c28af2450a5b3646c19cbf5cb7c105e70f9"
+    },
+    {
+      "caminho": "mh-kit/checklists/ring-promotion-triggers.md",
+      "sha256": "cd80243be599308ffa3a9fff00e3f8d606545662be3bede67f4ffab8490d3904"
+    },
+    {
+      "caminho": "mh-kit/core/guia-AGENTS.md",
+      "sha256": "e4d89ca3fc551b8ec2ba1e82b2d68b88c887c62f5bdfab6f7181110c6aeca28c"
+    },
+    {
+      "caminho": "mh-kit/core/ide-pointers.md",
+      "sha256": "a56dcb40514e44c1b676674bc3d301d4b0052418f8203755b2a7c8659e1415fc"
+    },
+    {
+      "caminho": "mh-kit/guardrails/adversarial-redteam.tpl.md",
+      "sha256": "dff44e6835188b56dc41dcbde89b823ea69ff49c9b455594b30deeb81b53a639"
+    },
+    {
+      "caminho": "mh-kit/guardrails/boundary-audit-spec.md",
+      "sha256": "48760ea78bd9147af29b885447d6409a56c528fb9cec61a3b9fded3906c4c102"
+    },
+    {
+      "caminho": "mh-kit/guardrails/check-context-hygiene.md",
+      "sha256": "1359e5d8104f43954a2f2c2b4e2309ff45739e8338aa47fc17f75a01acbd2f5b"
+    },
+    {
+      "caminho": "mh-kit/guardrails/verify-harness-presets.md",
+      "sha256": "6d3f57cff2d3ed05131b461d152f9a4b7e3a5642975912926f350d9760128cd2"
+    },
+    {
+      "caminho": "mh-kit/guardrails/verify-mh-kit.mjs",
+      "sha256": "2a36849b1c0452638dbac8e8a5f15b360a5f07c42c4cdef3ca1f7e4a8906f375"
+    },
+    {
+      "caminho": "mh-kit/protocols/01-descobrir.md",
+      "sha256": "4fb3121094c1554e30043baf7cd7d16a3df8f0566108d00a3908df56966b82d9"
+    },
+    {
+      "caminho": "mh-kit/protocols/02-premortem.md",
+      "sha256": "75e5716111551c801c9a1dea508dc92f257e45eb0fcb82cea7ee002c5e7a0eac"
+    },
+    {
+      "caminho": "mh-kit/protocols/03-diagnosticar.md",
+      "sha256": "519781c716ea630a45917300ecc1d40d10541b8638ad8d5235cfc6d975e5ecd5"
+    },
+    {
+      "caminho": "mh-kit/protocols/04-executar.md",
+      "sha256": "9749e1b8318f6c3740053491ce0329601d0603faabb007c6034f1e4968f4b039"
+    },
+    {
+      "caminho": "mh-kit/protocols/05-auditar.md",
+      "sha256": "a23b54d931acfd357dd40ccb6a85c540c7010bbf26e4b90c6a207c07efee7385"
+    },
+    {
+      "caminho": "mh-kit/protocols/06-erro-regra.md",
+      "sha256": "c3ee9531a2c06fda2aa0c0f98011ac825407d0c2650570716804e479a9ed065b"
+    },
+    {
+      "caminho": "mh-kit/protocols/07-fechar-e-podar.md",
+      "sha256": "0340746303242aeabaf985acd9433585469f7d58a26e6f9caaa3fd5e1da4a297"
+    },
+    {
+      "caminho": "mh-kit/protocols/08-pensamento-profundo.md",
+      "sha256": "e51f52dddea3bea180241a9123614e1d659bc8b63b09bf80bfae189205717cd9"
+    },
+    {
+      "caminho": "mh-kit/protocols/09-recusa-e-parada.md",
+      "sha256": "8587ac4ac3b7c13e91c4c4fcc7a80a29396e1278c01b7000348a65efcb6ddfc0"
+    },
+    {
+      "caminho": "mh-kit/templates/anel-1/arbiter-guide.tpl.md",
+      "sha256": "7544fa0c837e9b561fb7ac37f90554f101e8a229118b4d7337382f11bd115f76"
+    },
+    {
+      "caminho": "mh-kit/templates/anel-1/invariants.tpl.md",
+      "sha256": "1d4e36964dc5d4ca090efb13eaa29733ad732920cec7e1a947224ec425c72791"
+    },
+    {
+      "caminho": "mh-kit/templates/anel-1/state.tpl.md",
+      "sha256": "5d38c52f3e5840d8f13fe25ea6932955cf23c6df62563a366530c9a866f662c5"
+    },
+    {
+      "caminho": "mh-kit/templates/anel-2/adr.tpl.md",
+      "sha256": "f1c970064bfc44fab235c40396833b224ae3a33c1a783918e111b9b2c122acb6"
+    },
+    {
+      "caminho": "mh-kit/templates/anel-2/anti-patterns.tpl.md",
+      "sha256": "b9b67206f8065b14c016d185f7ca5005d88419017e2061fd5c9d4864faf65a12"
+    },
+    {
+      "caminho": "mh-kit/templates/anel-2/directory-topology.tpl.md",
+      "sha256": "fa9c0f73195814d9282d208eed5491e83904375bab478cb0a637be4a2c3e9e65"
+    },
+    {
+      "caminho": "mh-kit/templates/anel-3/INDEX.tpl.md",
+      "sha256": "d460b2a7fcc8ed98ed04135bb4fbda912504b2d5c079cf919a1cd33b604a8309"
+    },
+    {
+      "caminho": "mh-kit/templates/anel-3/glossary.tpl.md",
+      "sha256": "60b6427aa2086f9b08043925a019c53cfe0664cb40746545042610bf453fd27a"
+    },
+    {
+      "caminho": "mh-kit/templates/anel-3/introspection-mcp.tpl.md",
+      "sha256": "fa9f77563cbb42f8551b55f96495131c2f5491f2af3de016e920600d802ecac4"
+    },
+    {
+      "caminho": "mh-kit/templates/anel-3/skill.tpl.md",
+      "sha256": "057c79da329451eb400dc5c805026dc4d86de6118dc77d72d1b4ae4802edb7cb"
+    },
+    {
+      "caminho": "mh-kit/templates/anel-3/stage-evolution.tpl.md",
+      "sha256": "a5cbe75ba123badfe8563c64b59a2b84da00a0717aa6e68ac35f187f73497f7c"
+    },
+    {
+      "caminho": "mh-kit/templates/anel-3/turn-templates.tpl.md",
+      "sha256": "4487357a5b808886b1a1659fed3713f49d9c9a1d73535e588eb72caf3a7435c3"
+    },
+    {
+      "caminho": "mh-kit/tipos/desenvolvimento-sistemas.md",
+      "sha256": "5f38e78a2e10179aaf7754036dbe7897d48b9396804c725fadc5c94779835d1a"
+    },
+    {
+      "caminho": "mh-kit/tipos/producao-editorial.md",
+      "sha256": "e768558b6c7a7d74b0f456862d47a325bb59bf582b1626ebf9dd6032d512a533"
+    },
+    {
+      "caminho": "template-base/README.md",
+      "sha256": "ccf1f98344daf3a2d0bce7d7efff3474e4fa5c23cb4bf9629ee842bb45ee47ab"
+    },
+    {
+      "caminho": "template-base/desenvolvimento-sistemas/core/AGENTS.md",
+      "sha256": "a0e399d2374ae180e153b628b7a5713d05c35e3b99a1aa1d6ee49907a92ffdb3"
+    },
+    {
+      "caminho": "template-base/desenvolvimento-sistemas/core/ide-pointers.md",
+      "sha256": "b9cdbd37cd9e426a3f7ef3cb3d2af8b5e387d0bcf471e0b509b2ed1cbd09b333"
+    },
+    {
+      "caminho": "template-base/desenvolvimento-sistemas/guardrails/adversarial-redteam.tpl.md",
+      "sha256": "13210a1e7b06f63f6120356b018bbd28a185cc884ea68b0f6f91b460931932fb"
+    },
+    {
+      "caminho": "template-base/desenvolvimento-sistemas/perfil.md",
+      "sha256": "c726d836318e2ff0bc8af187c88735762508f8fcedc69f5619bce86ff6d10d7d"
+    },
+    {
+      "caminho": "template-base/desenvolvimento-sistemas/protocols/01-descobrir.md",
+      "sha256": "713da0c463cbecb0abb92cf805648db56764bdca5b485d2b7eacee1a77de130f"
+    },
+    {
+      "caminho": "template-base/desenvolvimento-sistemas/protocols/02-premortem.md",
+      "sha256": "6c67bd8ff9a1d6a35044e0d10a36964e0502999439fca2b56842f1d6a1d8ff8b"
+    },
+    {
+      "caminho": "template-base/desenvolvimento-sistemas/protocols/03-diagnosticar.md",
+      "sha256": "aca1df0fda95f8dacf6410a57b17b11b87694df43d560f77744d53eb3874d78b"
+    },
+    {
+      "caminho": "template-base/desenvolvimento-sistemas/protocols/04-executar.md",
+      "sha256": "1a3e481753b1e802ac5064d9a975f3acb65f41027020bfbd193bd97976cddde2"
+    },
+    {
+      "caminho": "template-base/desenvolvimento-sistemas/protocols/05-auditar.md",
+      "sha256": "251991cfd8228b53a67a0ae90dfc16bf6cc5fb0014e6a4ead972eb093bbef583"
+    },
+    {
+      "caminho": "template-base/desenvolvimento-sistemas/protocols/06-erro-regra.md",
+      "sha256": "58a9ebd141238222b896b415cea32eecebe98e246fa826771565553c176d0ef8"
+    },
+    {
+      "caminho": "template-base/desenvolvimento-sistemas/protocols/07-fechar-e-podar.md",
+      "sha256": "fa6a9d3e7a1a05c1f69cba53f2c833f977dcfe4d03e2722776af7a9dc90b0560"
+    },
+    {
+      "caminho": "template-base/desenvolvimento-sistemas/protocols/08-pensamento-profundo.md",
+      "sha256": "5229265179e654a1cef47dfd45252bd1dc7145d3e14eb9950ec31615e610493c"
+    },
+    {
+      "caminho": "template-base/desenvolvimento-sistemas/protocols/09-recusa-e-parada.md",
+      "sha256": "25d681ea24593988f9c2ddb2d4c72a3c443bf79aaf9742b2b902b3b81a95df6d"
+    },
+    {
+      "caminho": "template-base/desenvolvimento-sistemas/templates/anel-1/arbiter-guide.tpl.md",
+      "sha256": "27a2402b786b0935b40fa9070a38835257d8f421be848a940b4ba88223dd6bec"
+    },
+    {
+      "caminho": "template-base/desenvolvimento-sistemas/templates/anel-1/invariants.tpl.md",
+      "sha256": "12ce1c8156222d6d7d5ecb28abdfc814e187278a03755025a1e2f6d00f148a0a"
+    },
+    {
+      "caminho": "template-base/desenvolvimento-sistemas/templates/anel-1/state.tpl.md",
+      "sha256": "8a4e2faefd539e5ea311d2e32c9b27acde41193194ce2f061b7a59181517e0bf"
+    },
+    {
+      "caminho": "template-base/desenvolvimento-sistemas/templates/anel-2/adr.tpl.md",
+      "sha256": "7ea491f3441e4e8b9c32d84a7c0654aee2829d8f2f6758f3cbfc03dda7e9f5ae"
+    },
+    {
+      "caminho": "template-base/desenvolvimento-sistemas/templates/anel-2/anti-patterns.tpl.md",
+      "sha256": "986dfbdce76e8fb9145143be6757483d82adda9804daab686d76d03f26d453a1"
+    },
+    {
+      "caminho": "template-base/desenvolvimento-sistemas/templates/anel-2/directory-topology.tpl.md",
+      "sha256": "365e6edc9f8a0d7ebe79b59d80facf9a89d3952e5c344c5eccc9e4a21270cb82"
+    },
+    {
+      "caminho": "template-base/desenvolvimento-sistemas/templates/anel-3/INDEX.tpl.md",
+      "sha256": "26fcb3aefc5e48ecaaffff5e5773378dfae33f3dae03fdcdcd698a76cb98290a"
+    },
+    {
+      "caminho": "template-base/desenvolvimento-sistemas/templates/anel-3/glossary.tpl.md",
+      "sha256": "8b720083bb8e183fe9b82062114bb07ed02c7eea2495f111d8bf4a2528f813db"
+    },
+    {
+      "caminho": "template-base/desenvolvimento-sistemas/templates/anel-3/introspection-mcp.tpl.md",
+      "sha256": "4ba32e2fffe2d1e4d266b50932f8f40b4c225808208743c1a0f1ed835c7e7575"
+    },
+    {
+      "caminho": "template-base/desenvolvimento-sistemas/templates/anel-3/skill.tpl.md",
+      "sha256": "0d870c8bcf0cc8accd9a7dda2584b0af1586723d1b0c84cc24a88563ae0a293d"
+    },
+    {
+      "caminho": "template-base/desenvolvimento-sistemas/templates/anel-3/stage-evolution.tpl.md",
+      "sha256": "675bdbb6e44749c7c811a293cd74dd311dae9ba0012f51b0ecd452a0ce95c77b"
+    },
+    {
+      "caminho": "template-base/desenvolvimento-sistemas/templates/anel-3/turn-templates.tpl.md",
+      "sha256": "4b799a082ae675064e33b09efa8fff544bcc00a2b750620dd973a56abc00ba11"
+    },
+    {
+      "caminho": "template-base/guardrails/check-boundaries.mjs",
+      "sha256": "c2cdabea2b3bc5350f54da68e370680a5952d1032a47a4de0d6491668f44aa5e"
+    },
+    {
+      "caminho": "template-base/guardrails/check-context-hygiene.mjs",
+      "sha256": "5ba2074b6eba4bc8d6805d17dabb1eb7e98bfaefc71611b02159da6800a9c551"
+    },
+    {
+      "caminho": "template-base/producao-editorial/core/AGENTS.md",
+      "sha256": "34515bf72291d18295488c7fa95cecfb48deb34a14c3554782af9a895a8f9a9d"
+    },
+    {
+      "caminho": "template-base/producao-editorial/core/ide-pointers.md",
+      "sha256": "d89c7b7efade5bdb33deade2115cda9ba51cbf33dfc63479a4e806bfeade9a91"
+    },
+    {
+      "caminho": "template-base/producao-editorial/guardrails/adversarial-redteam.tpl.md",
+      "sha256": "eb4daf51f7167825e624ecfd1aa2ca544b7cb1ddc3950fcb4b72a383cd49dcb4"
+    },
+    {
+      "caminho": "template-base/producao-editorial/perfil.md",
+      "sha256": "28d359b596a4dd17b77ad3c530de3a221065dc31cf6b0c6b16e1bc0cd2aa3e72"
+    },
+    {
+      "caminho": "template-base/producao-editorial/protocols/01-descobrir.md",
+      "sha256": "3fd2fb886cdfe817951a80e2931fdc97a822a94a3f842d14ce7af6e9978c62e8"
+    },
+    {
+      "caminho": "template-base/producao-editorial/protocols/02-premortem.md",
+      "sha256": "b6023f5f99ad88c8f2500292a7bd8934b6c023180f64e2ed16e05382100067d9"
+    },
+    {
+      "caminho": "template-base/producao-editorial/protocols/03-diagnosticar.md",
+      "sha256": "92c8a9b887693eca5ebf40ae536356b774ae2208cc14832c525af9bfcc6d26e1"
+    },
+    {
+      "caminho": "template-base/producao-editorial/protocols/04-executar.md",
+      "sha256": "a99bcb77dcdaa6c8cef35a9b086b04f30864c9d475ce59d31cc119409687865a"
+    },
+    {
+      "caminho": "template-base/producao-editorial/protocols/05-auditar.md",
+      "sha256": "577a0ab77a86f85fb73a7f9e97538e7fbf163a382c198c0f2a65febc9ac59515"
+    },
+    {
+      "caminho": "template-base/producao-editorial/protocols/06-erro-regra.md",
+      "sha256": "5023cd72f34c55b5c972acb1bc36db60f2fcb612b8dcee045c38a489696f1d89"
+    },
+    {
+      "caminho": "template-base/producao-editorial/protocols/07-fechar-e-podar.md",
+      "sha256": "acbbd860565c8cc56449b213a42606067108d012e6656e7a9c954f4acc5a5229"
+    },
+    {
+      "caminho": "template-base/producao-editorial/protocols/08-pensamento-profundo.md",
+      "sha256": "dc5b4fc7e0472f4388ed4d210f32c036fa1b62a99fabf001bb2f085acadcc28b"
+    },
+    {
+      "caminho": "template-base/producao-editorial/protocols/09-recusa-e-parada.md",
+      "sha256": "d44308c35690e17d9104623fac4d1173c281a2fde07e9ce64296445a360973ce"
+    },
+    {
+      "caminho": "template-base/producao-editorial/templates/anel-1/arbiter-guide.tpl.md",
+      "sha256": "0489951170cff05dba71815cd3b241dc850e04052c644e4bf579b90047ce5a77"
+    },
+    {
+      "caminho": "template-base/producao-editorial/templates/anel-1/invariants.tpl.md",
+      "sha256": "400d27b8b27da7302437ff076352d2f5ce575e6bd2be608a0f33c8e75e75eaef"
+    },
+    {
+      "caminho": "template-base/producao-editorial/templates/anel-1/state.tpl.md",
+      "sha256": "c7ed6258fdda9f449427e6c43718c8ed1af5878c7c9e0b6bd0587d24754cf82b"
+    },
+    {
+      "caminho": "template-base/producao-editorial/templates/anel-2/adr.tpl.md",
+      "sha256": "b5727c4cfb1d88c62c717a0dff683273db1b1b5f9e3437305a2141ade5aa45e0"
+    },
+    {
+      "caminho": "template-base/producao-editorial/templates/anel-2/anti-patterns.tpl.md",
+      "sha256": "cf0ca4edd1b9df27630e09e97f54be2c9cc9d8de2d4502be431794ee1ea580cd"
+    },
+    {
+      "caminho": "template-base/producao-editorial/templates/anel-2/directory-topology.tpl.md",
+      "sha256": "90c1e599d5dfebdb2cf4347fbb433edbb72a84164ae2386272591b72d0992731"
+    },
+    {
+      "caminho": "template-base/producao-editorial/templates/anel-3/INDEX.tpl.md",
+      "sha256": "e2b4e7362ad5030b8745acb5d114ac1eb05927500a7a2521f5064b1c3738252d"
+    },
+    {
+      "caminho": "template-base/producao-editorial/templates/anel-3/glossary.tpl.md",
+      "sha256": "7456755d9341d428612b66bfc61e42f9a4366ee7c004fe0023941f20ae478d7e"
+    },
+    {
+      "caminho": "template-base/producao-editorial/templates/anel-3/introspection-mcp.tpl.md",
+      "sha256": "84fdc244c1b512d38770a560d3fc850b68555d9f9f99966ebe9db3e3524f13da"
+    },
+    {
+      "caminho": "template-base/producao-editorial/templates/anel-3/skill.tpl.md",
+      "sha256": "b48fbc1fc96416980e0f9c91c208a3d66a683d700276ec8dbe122b4b331a45a2"
+    },
+    {
+      "caminho": "template-base/producao-editorial/templates/anel-3/stage-evolution.tpl.md",
+      "sha256": "adb6de49a61570945777ddaaab22ec072e1321cbc12ab9c0f77c927971b3fe72"
+    },
+    {
+      "caminho": "template-base/producao-editorial/templates/anel-3/turn-templates.tpl.md",
+      "sha256": "f8a4d89a7bbfa5ea4bf7add2ba9d2822630a34841879638a5e582241c1a6f419"
+    },
+    {
+      "caminho": "tests/meta-harness/01-inventario.test.mjs",
+      "sha256": "8c7c3a724dce21ffbf85ecb827ac5cbab2ea8dff2d782cd31470291141a57663"
+    },
+    {
+      "caminho": "tests/meta-harness/02-base.test.mjs",
+      "sha256": "ee99a47a0035aa1a00c49831a802757006edc2adac87a671ccb1a33284b195aa"
+    },
+    {
+      "caminho": "tests/meta-harness/03-organizacao.test.mjs",
+      "sha256": "ee59de273b2392f351da85d71082c7a16469d3ddb1607075e5438ef0f742a2f5"
+    },
+    {
+      "caminho": "tests/meta-harness/04a-guardrails.test.mjs",
+      "sha256": "4c88867a3bdb24c82fca3bbe4645fb62432b8886ed9a995395f53bd863415eab"
+    },
+    {
+      "caminho": "tests/meta-harness/04b-sistemas.test.mjs",
+      "sha256": "fd0f06b500c5dbb0dc4c3c73795b63ac0df8df04b4902be31a3bc3ff1d724d7f"
+    },
+    {
+      "caminho": "tests/meta-harness/04c-editorial.test.mjs",
+      "sha256": "4ec1f628f7731c4dfc2f13c8e1368f86da440f3a38d79b84417fb085187ffccc"
+    },
+    {
+      "caminho": "tests/meta-harness/04d-bootstrap.test.mjs",
+      "sha256": "c35a7ea9a3e589d21836c689eebbcca2918a6071a1b5082da003545669f1331b"
+    },
+    {
+      "caminho": "tests/meta-harness/04e-moldes.test.mjs",
+      "sha256": "3fae5555ce0569801d3fdfcf8a707fa5562def1b71fce29bc50e68c7b9b5d068"
+    },
+    {
+      "caminho": "tests/meta-harness/05-homologacao.test.mjs",
+      "sha256": "38048597851eacd3b7468a9af2087cff8a981af76769401e88ecfb34594dce83"
+    },
+    {
+      "caminho": "tests/meta-harness/06-direcionamento-contrato.test.mjs",
+      "sha256": "0a6adbcdb36fd7eaddf0de3ad0c43c5967cd91d5a8c8d2545cba56505e52fdcc"
+    },
+    {
+      "caminho": "tests/meta-harness/07-direcionamento-anel-1.test.mjs",
+      "sha256": "b13c5394e9a008d2dc08a7d967333ebca6a9615fa57dd541b989d54ef99db610"
+    },
+    {
+      "caminho": "tests/meta-harness/08-direcionamento-protocolos.test.mjs",
+      "sha256": "bbadcf3206fbb898aa7372792b022836d6037ae2731b75ed2bdb2eb0888eb003"
+    },
+    {
+      "caminho": "tests/meta-harness/09-direcionamento-anel-2.test.mjs",
+      "sha256": "a87bcec7eff3376f188df53d0f3b96441894e072cbc0ace24bb86e58686ab482"
+    },
+    {
+      "caminho": "tests/meta-harness/10-direcionamento-anel-3.test.mjs",
+      "sha256": "56db5ccff4189716f8f0c527486ef9a7e3568b8b60f508657d500f79cf4ac9f8"
+    },
+    {
+      "caminho": "tests/meta-harness/11-direcionamento-adocao.test.mjs",
+      "sha256": "b53e621d32112982d56df4abc3c6b1b1a03cf40efc357ea64b6a9f540386a7f8"
+    },
+    {
+      "caminho": "tests/meta-harness/12-direcionamento-homologacao.test.mjs",
+      "sha256": "2bdd767e35b61271569891c9145a87a79fa51ea8a7364248f3f7e767837700f9"
+    },
+    {
+      "caminho": "tests/meta-harness/13-bases-contrato.test.mjs",
+      "sha256": "10bcb3e8c5fbb6e92a4b083b27c2c3ef7ad4cc68bd4df2f1e210fc2384d7aefb"
+    },
+    {
+      "caminho": "tests/meta-harness/14-base-sistemas.test.mjs",
+      "sha256": "b1cc6f012404f41b8ee8fcefe42b4c5e4ab6d156ddbe6312b8a54b6cfe2f24be"
+    },
+    {
+      "caminho": "tests/meta-harness/15-base-editorial.test.mjs",
+      "sha256": "72ccf276ca14043b96c193595a8a01b474b514ceafa01841aa3407d34fcb69d9"
+    },
+    {
+      "caminho": "tests/meta-harness/16-bases-adocao.test.mjs",
+      "sha256": "08ce48c342d3e016752bd63a46bd47e2291a651616493c6adfb96a4e4b27a288"
+    },
+    {
+      "caminho": "tests/meta-harness/bases.mjs",
+      "sha256": "493354b99e1a4f3f870429cbc26129ca5204969c772525693df1998b646b7a6e"
+    },
+    {
+      "caminho": "tests/meta-harness/casos-adocao.mjs",
+      "sha256": "7c22ddcd0103b0baaca3fd3968a6687613c926d8a661db6f03138ed0b44bad9a"
+    },
+    {
+      "caminho": "tests/meta-harness/casos-bases-editoriais.mjs",
+      "sha256": "7d3b340620692a8bcf70b44e6e9c2c12912c52fcbc3205c70ffea20becce6669"
+    },
+    {
+      "caminho": "tests/meta-harness/casos-direcionamento.mjs",
+      "sha256": "a4a2e4806850db527d436fe07dd286e199d90af91f0c6f1eca6f1233f77a04e3"
+    },
+    {
+      "caminho": "tests/meta-harness/casos-estrutura.mjs",
+      "sha256": "12da9f19cd7877e0c9bd24184cfa7287e6e1652248b054c36bdc9e9028949d5b"
+    },
+    {
+      "caminho": "tests/meta-harness/conservacao.mjs",
+      "sha256": "37f501bb90a6ad87fa7e0b3a9713c210c3f9bb734784b7afa8d564e593bdd082"
+    },
+    {
+      "caminho": "tests/meta-harness/direcionamento.mjs",
+      "sha256": "bf9526195a97a38b300f7b7e69d397494edac6fe5710c08c9b6f2e8eddc9a5d1"
+    },
+    {
+      "caminho": "tests/meta-harness/homologacao-tipos.mjs",
+      "sha256": "5a8cb99e1660eb7c5822546513a7d1ce70850797b25180b07ca925f0b918af2f"
+    },
+    {
+      "caminho": "tests/meta-harness/instancias-bases.mjs",
+      "sha256": "2f20383fa5c73199c07838858011db1d29b16fcffee004020921bc4f503916c2"
+    },
+    {
+      "caminho": "tests/meta-harness/instancias.mjs",
+      "sha256": "64b3c9eaf9f87f4cc28f697e96790857bdf83b249d0de1e7197f565b2954fca1"
+    },
+    {
+      "caminho": "tests/meta-harness/inventario.mjs",
+      "sha256": "2c21b5f21bede1157f5dd64955af0905cd59497cbe1c6ca938a8ac96b9ee26f1"
+    },
+    {
+      "caminho": "tests/meta-harness/referencia-direcionamento.mjs",
+      "sha256": "577f7da82a79ae948a15fcf408cbc94093cdd430c7575b0393d3709ba5d0063d"
+    }
+  ]
+}

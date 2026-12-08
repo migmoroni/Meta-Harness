@@ -4,6 +4,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
 import { raiz, caminho, lerMapa } from './inventario.mjs';
 import { hash, conferirAtual } from './conservacao.mjs';
+import { validarHistorico } from './direcionamento.mjs';
 
 const pasta = join(raiz, 'docs/context/homologacao-refino');
 function arquivos(dir, prefixo = '') {
@@ -69,11 +70,9 @@ test('links Markdown das bases e entradas apontam para arquivos reais', () => {
     }
   }
 });
-test('manifesto identifica exatamente a árvore da distribuição e os testes', () => {
+test('manifesto histórico identifica exatamente a distribuição e os testes da revisão homologada', () => {
   const manifesto = JSON.parse(readFileSync(join(pasta, 'arvore.json'), 'utf8'));
-  const lista = ['README.md', 'AGENTS.md', ...['mh-kit', 'template-base', 'tests/meta-harness'].flatMap(dir => arquivos(join(raiz, dir)).map(p => `${dir}/${p}`))].sort();
-  assert.deepEqual(manifesto.arquivos.map(a => a.caminho).sort(), lista, 'manifesto incompleto');
-  for (const a of manifesto.arquivos) { caminho(a.caminho); assert.equal(hash(readFileSync(join(raiz, a.caminho))), a.sha256, `árvore mudou: ${a.caminho}`); }
+  validarHistorico(manifesto);
 });
 test('registros reais distinguem gate mecânico e operação pendente/aprovada', () => {
   const r = JSON.parse(readFileSync(join(pasta, 'registro.json'), 'utf8')); validarRegistro(r);

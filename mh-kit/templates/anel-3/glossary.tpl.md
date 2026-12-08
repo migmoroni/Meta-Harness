@@ -6,7 +6,7 @@ Registre termos que causam ambiguidade, nomes oficiais e sinônimos aposentados 
 
 Anel 3 quando nomenclatura diverge entre módulos, autores ou sessões.
 
-Use o [molde operacional](../../../template-base/templates/anel-3/glossary.tpl.md) para preencher `.context/glossary.md`. Confirme os fatos com o cliente, retire comentários de preenchimento e exemplos não adotados e confira referências após salvar. Na reaplicação, compare as diferenças e preserve personalizações; conflito material exige decisão.
+Use o [molde operacional de sistemas](../../../template-base/desenvolvimento-sistemas/templates/anel-3/glossary.tpl.md) ou [molde operacional editorial](../../../template-base/producao-editorial/templates/anel-3/glossary.tpl.md) para preencher `.context/glossary.md`. Confirme os fatos com o cliente, retire comentários de preenchimento e exemplos não adotados e confira referências após salvar. Na reaplicação, compare as diferenças e preserve personalizações; conflito material exige decisão.
 
 ## Verificação e manutenção
 
@@ -21,6 +21,8 @@ Confira o contrato abaixo, as evidências locais e o orçamento do artefato pree
 
 ---
 
+**Montagem:** termos vêm de contratos/texto, pauta, fichas, normas escolhidas e decisões; cada linha registra origem e uso. Exemplos não viram política. Selecione o tipo, justifique campos inaplicáveis e esclareça conflito material. Documento local ≤ 1.200.
+
 ## 1. Conceitos Canônicos de Domínio (Linguagem Ubíqua)
 
 > A coluna **"Termos Proibidos"** bloqueia sinônimos ambíguos que costumam fazer a IA misturar conceitos distintos no código e nos nomes de variáveis.
@@ -32,6 +34,8 @@ Confira o contrato abaixo, as evidências locais e o orçamento do artefato pree
 | `<ex.: Superfície / Modo X>` | `<contexto exato de execução e privilégios>` | `<termos genéricos que geram confusão>` |
 
 ---
+
+**Produção editorial:** registre termo/nome, significado no escopo, variantes aceitas, confusão a evitar e origem/versão. Ficção segue cânone; não ficção/artigo/blog distingue termo da fonte e interpretação. Confira ocorrências e ressalvas, sem inventar definição.
 
 ## 2. Convenções de Nomenclatura por Camada / Ecossistema
 
@@ -50,9 +54,11 @@ Confira o contrato abaixo, as evidências locais e o orçamento do artefato pree
 
 ---
 
+**Produção editorial:** tabela de uso/artefato, convenção, exemplo válido/inválido e origem. Preencha nomes/personagens, títulos, siglas, atribuição, voz e formatação apenas definidos. Norma, SEO ou modelo bibliográfico não escolhido fica pendente quando necessário. Compare texto e fonte/ficha. Os exemplos de ecossistema acima são a variante de sistemas, selecionada conforme repositório.
+
 ## 3. Taxonomia Canônica de Códigos de Erro
 
-Todos os erros emitidos em fronteiras de contrato, API, IPC ou CLI devem utilizar exclusivamente códigos registrados nesta tabela (nunca strings livres ad hoc):
+**Desenvolvimento de sistemas:** registre a política de erros realmente aprovada nas fronteiras de contrato/API/IPC/CLI. A tabela abaixo exemplifica uma taxonomia, sem criar códigos adicionais para o cliente:
 
 | Código Canônico | Domínio / Camada | Significado Exato | Recuperável? | Ação / Mapeamento Esperado |
 | :--- | :--- | :--- | :---: | :--- |
@@ -63,6 +69,8 @@ Todos os erros emitidos em fronteiras de contrato, API, IPC ou CLI devem utiliza
 | `ERR_INTERNAL_INVARIANT` | `<Núcleo>` | `<Estado teoricamente impossível alcançado>` | Não | `<Log estruturado + abortar operação com segurança>` |
 
 ---
+
+**Produção editorial:** IDs de fontes/unidades/figuras/critérios só entram se adotados; ID, significado, uso e fonte/versão. Sem IDs, omita com justificativa; não invente erro de runtime. Confira unicidade e referências, sem inferir sustentação. Em sistemas, códigos e política vêm dos contratos reais; a taxonomia acima é exemplo selecionável.
 
 ## 4. Comandos Canônicos (CLI, Scripts e Árbitro Cego)
 
@@ -75,6 +83,8 @@ Todos os erros emitidos em fronteiras de contrato, API, IPC ou CLI devem utiliza
 
 ---
 
+**Produção editorial:** registre apenas ferramenta disponível, diretório, cobertura e resultado. Sem runner, remeta a critérios, trecho/fonte/ficha, revisor e versão no árbitro. Contagem não prova voz/argumento. Em sistemas, confirme comando/configuração reais antes de marcar disponível.
+
 ## 5. Termos Aposentados / Descontinuados (Proibido Ressuscitar)
 
 > Sempre que uma ADR aposentar um nome, pasta ou arquitetura antiga, registre-o aqui em 1 linha para que a IA não tente recriá-lo.
@@ -82,3 +92,4 @@ Todos os erros emitidos em fronteiras de contrato, API, IPC ou CLI devem utiliza
 | Termo / Conceito Aposentado | Substituído Por | Referência |
 | :--- | :--- | :--- |
 | `<ex.: camada legacy-utils/>` | `<ex.: contratos em shared/ + drivers em infra/>` | `ADR-00X` |
+**Produção editorial:** registre nome/conceito/grafia/convenção substituídos com decisão, data e usos afetados. Em ambos os tipos, preserve histórico/fonte, atualize referências/ADR/estado e confira consistência/teto; citação histórica legítima não é ressurreição do termo.

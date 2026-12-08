@@ -1,5 +1,5 @@
 {
-  "versao": 1,
+  "versao": 2,
   "baseline": "6317a0945e14cdd43e5343024f662efef2fec0f2",
   "faseConcluida": 5,
   "componentes": [
@@ -27,7 +27,8 @@
         "R01",
         "R02",
         "R03",
-        "R10"
+        "R10",
+        "DT06"
       ]
     },
     {
@@ -54,7 +55,8 @@
         "R01",
         "R02",
         "R03",
-        "R10"
+        "R10",
+        "DT06"
       ]
     },
     {
@@ -81,7 +83,8 @@
         "R01",
         "R03",
         "R09",
-        "R05"
+        "R05",
+        "DT06"
       ]
     },
     {
@@ -108,7 +111,8 @@
         "R01",
         "R03",
         "R05",
-        "R09"
+        "R09",
+        "DT04"
       ]
     },
     {
@@ -135,7 +139,8 @@
         "R01",
         "R03",
         "R05",
-        "R09"
+        "R09",
+        "DT05"
       ]
     },
     {
@@ -162,7 +167,8 @@
         "R01",
         "R03",
         "R09",
-        "R05"
+        "R05",
+        "DT06"
       ]
     },
     {
@@ -187,7 +193,8 @@
       "tratamento": "refinar",
       "ajustes": [
         "R01",
-        "R03"
+        "R03",
+        "DT06"
       ]
     },
     {
@@ -212,7 +219,8 @@
       "tratamento": "refinar",
       "ajustes": [
         "R01",
-        "R03"
+        "R03",
+        "DT06"
       ]
     },
     {
@@ -237,7 +245,8 @@
       "tratamento": "refinar",
       "ajustes": [
         "R01",
-        "R03"
+        "R03",
+        "DT06"
       ]
     },
     {
@@ -252,7 +261,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/core/AGENTS.md",
+          "caminho": "template-base/desenvolvimento-sistemas/core/AGENTS.md",
+          "papel": "molde",
+          "cliente": "AGENTS.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/core/AGENTS.md",
           "papel": "molde",
           "cliente": "AGENTS.md"
         }
@@ -263,7 +277,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/core/AGENTS.md",
+          "caminho": "template-base/desenvolvimento-sistemas/core/AGENTS.md",
+          "papel": "molde",
+          "cliente": "AGENTS.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/core/AGENTS.md",
           "papel": "molde",
           "cliente": "AGENTS.md"
         }
@@ -274,7 +293,8 @@
         "R01",
         "R03",
         "R05",
-        "R09"
+        "R09",
+        "DT03"
       ]
     },
     {
@@ -289,7 +309,11 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/core/ide-pointers.md",
+          "caminho": "template-base/desenvolvimento-sistemas/core/ide-pointers.md",
+          "papel": "molde"
+        },
+        {
+          "caminho": "template-base/producao-editorial/core/ide-pointers.md",
           "papel": "molde"
         }
       ],
@@ -299,7 +323,11 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/core/ide-pointers.md",
+          "caminho": "template-base/desenvolvimento-sistemas/core/ide-pointers.md",
+          "papel": "molde"
+        },
+        {
+          "caminho": "template-base/producao-editorial/core/ide-pointers.md",
           "papel": "molde"
         }
       ],
@@ -307,7 +335,8 @@
       "tratamento": "organizar",
       "ajustes": [
         "R01",
-        "R03"
+        "R03",
+        "DT06"
       ]
     },
     {
@@ -322,7 +351,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/guardrails/adversarial-redteam.tpl.md",
+          "caminho": "template-base/desenvolvimento-sistemas/guardrails/adversarial-redteam.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/calibration/adversarial-redteam.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/guardrails/adversarial-redteam.tpl.md",
           "papel": "molde",
           "cliente": ".context/calibration/adversarial-redteam.md"
         }
@@ -333,7 +367,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/guardrails/adversarial-redteam.tpl.md",
+          "caminho": "template-base/desenvolvimento-sistemas/guardrails/adversarial-redteam.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/calibration/adversarial-redteam.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/guardrails/adversarial-redteam.tpl.md",
           "papel": "molde",
           "cliente": ".context/calibration/adversarial-redteam.md"
         }
@@ -343,7 +382,8 @@
       "ajustes": [
         "R01",
         "R03",
-        "R07"
+        "R07",
+        "DT06"
       ]
     },
     {
@@ -379,7 +419,8 @@
       "ajustes": [
         "R01",
         "R03",
-        "R04"
+        "R04",
+        "DT06"
       ]
     },
     {
@@ -414,7 +455,8 @@
       "tratamento": "organizar",
       "ajustes": [
         "R01",
-        "R03"
+        "R03",
+        "DT06"
       ]
     },
     {
@@ -439,7 +481,8 @@
       "tratamento": "preservar",
       "ajustes": [
         "R01",
-        "R12"
+        "R12",
+        "DT06"
       ]
     },
     {
@@ -464,7 +507,8 @@
       "tratamento": "refinar",
       "ajustes": [
         "R01",
-        "R03"
+        "R03",
+        "DT06"
       ]
     },
     {
@@ -479,7 +523,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/protocols/01-descobrir.md",
+          "caminho": "template-base/desenvolvimento-sistemas/protocols/01-descobrir.md",
+          "papel": "molde",
+          "cliente": ".context/protocols/01-descobrir.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/protocols/01-descobrir.md",
           "papel": "molde",
           "cliente": ".context/protocols/01-descobrir.md"
         }
@@ -490,7 +539,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/protocols/01-descobrir.md",
+          "caminho": "template-base/desenvolvimento-sistemas/protocols/01-descobrir.md",
+          "papel": "molde",
+          "cliente": ".context/protocols/01-descobrir.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/protocols/01-descobrir.md",
           "papel": "molde",
           "cliente": ".context/protocols/01-descobrir.md"
         }
@@ -500,7 +554,8 @@
       "ajustes": [
         "R01",
         "R03",
-        "R11"
+        "R11",
+        "DT03"
       ]
     },
     {
@@ -515,7 +570,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/protocols/02-premortem.md",
+          "caminho": "template-base/desenvolvimento-sistemas/protocols/02-premortem.md",
+          "papel": "molde",
+          "cliente": ".context/protocols/02-premortem.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/protocols/02-premortem.md",
           "papel": "molde",
           "cliente": ".context/protocols/02-premortem.md"
         }
@@ -526,7 +586,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/protocols/02-premortem.md",
+          "caminho": "template-base/desenvolvimento-sistemas/protocols/02-premortem.md",
+          "papel": "molde",
+          "cliente": ".context/protocols/02-premortem.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/protocols/02-premortem.md",
           "papel": "molde",
           "cliente": ".context/protocols/02-premortem.md"
         }
@@ -536,7 +601,8 @@
       "ajustes": [
         "R01",
         "R03",
-        "R11"
+        "R11",
+        "DT03"
       ]
     },
     {
@@ -551,7 +617,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/protocols/03-diagnosticar.md",
+          "caminho": "template-base/desenvolvimento-sistemas/protocols/03-diagnosticar.md",
+          "papel": "molde",
+          "cliente": ".context/protocols/03-diagnosticar.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/protocols/03-diagnosticar.md",
           "papel": "molde",
           "cliente": ".context/protocols/03-diagnosticar.md"
         }
@@ -562,7 +633,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/protocols/03-diagnosticar.md",
+          "caminho": "template-base/desenvolvimento-sistemas/protocols/03-diagnosticar.md",
+          "papel": "molde",
+          "cliente": ".context/protocols/03-diagnosticar.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/protocols/03-diagnosticar.md",
           "papel": "molde",
           "cliente": ".context/protocols/03-diagnosticar.md"
         }
@@ -572,7 +648,8 @@
       "ajustes": [
         "R01",
         "R03",
-        "R11"
+        "R11",
+        "DT03"
       ]
     },
     {
@@ -587,7 +664,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/protocols/04-executar.md",
+          "caminho": "template-base/desenvolvimento-sistemas/protocols/04-executar.md",
+          "papel": "molde",
+          "cliente": ".context/protocols/04-executar.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/protocols/04-executar.md",
           "papel": "molde",
           "cliente": ".context/protocols/04-executar.md"
         }
@@ -598,7 +680,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/protocols/04-executar.md",
+          "caminho": "template-base/desenvolvimento-sistemas/protocols/04-executar.md",
+          "papel": "molde",
+          "cliente": ".context/protocols/04-executar.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/protocols/04-executar.md",
           "papel": "molde",
           "cliente": ".context/protocols/04-executar.md"
         }
@@ -610,7 +697,8 @@
         "R03",
         "R05",
         "R11",
-        "R09"
+        "R09",
+        "DT03"
       ]
     },
     {
@@ -625,7 +713,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/protocols/05-auditar.md",
+          "caminho": "template-base/desenvolvimento-sistemas/protocols/05-auditar.md",
+          "papel": "molde",
+          "cliente": ".context/protocols/05-auditar.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/protocols/05-auditar.md",
           "papel": "molde",
           "cliente": ".context/protocols/05-auditar.md"
         }
@@ -636,7 +729,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/protocols/05-auditar.md",
+          "caminho": "template-base/desenvolvimento-sistemas/protocols/05-auditar.md",
+          "papel": "molde",
+          "cliente": ".context/protocols/05-auditar.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/protocols/05-auditar.md",
           "papel": "molde",
           "cliente": ".context/protocols/05-auditar.md"
         }
@@ -648,7 +746,8 @@
         "R03",
         "R11",
         "R05",
-        "R09"
+        "R09",
+        "DT03"
       ]
     },
     {
@@ -663,7 +762,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/protocols/06-erro-regra.md",
+          "caminho": "template-base/desenvolvimento-sistemas/protocols/06-erro-regra.md",
+          "papel": "molde",
+          "cliente": ".context/protocols/06-erro-regra.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/protocols/06-erro-regra.md",
           "papel": "molde",
           "cliente": ".context/protocols/06-erro-regra.md"
         }
@@ -674,7 +778,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/protocols/06-erro-regra.md",
+          "caminho": "template-base/desenvolvimento-sistemas/protocols/06-erro-regra.md",
+          "papel": "molde",
+          "cliente": ".context/protocols/06-erro-regra.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/protocols/06-erro-regra.md",
           "papel": "molde",
           "cliente": ".context/protocols/06-erro-regra.md"
         }
@@ -684,7 +793,8 @@
       "ajustes": [
         "R01",
         "R03",
-        "R11"
+        "R11",
+        "DT03"
       ]
     },
     {
@@ -699,7 +809,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/protocols/07-fechar-e-podar.md",
+          "caminho": "template-base/desenvolvimento-sistemas/protocols/07-fechar-e-podar.md",
+          "papel": "molde",
+          "cliente": ".context/protocols/07-fechar-e-podar.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/protocols/07-fechar-e-podar.md",
           "papel": "molde",
           "cliente": ".context/protocols/07-fechar-e-podar.md"
         }
@@ -710,7 +825,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/protocols/07-fechar-e-podar.md",
+          "caminho": "template-base/desenvolvimento-sistemas/protocols/07-fechar-e-podar.md",
+          "papel": "molde",
+          "cliente": ".context/protocols/07-fechar-e-podar.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/protocols/07-fechar-e-podar.md",
           "papel": "molde",
           "cliente": ".context/protocols/07-fechar-e-podar.md"
         }
@@ -722,7 +842,8 @@
         "R03",
         "R05",
         "R11",
-        "R09"
+        "R09",
+        "DT03"
       ]
     },
     {
@@ -737,7 +858,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/protocols/08-pensamento-profundo.md",
+          "caminho": "template-base/desenvolvimento-sistemas/protocols/08-pensamento-profundo.md",
+          "papel": "molde",
+          "cliente": ".context/protocols/08-pensamento-profundo.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/protocols/08-pensamento-profundo.md",
           "papel": "molde",
           "cliente": ".context/protocols/08-pensamento-profundo.md"
         }
@@ -748,7 +874,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/protocols/08-pensamento-profundo.md",
+          "caminho": "template-base/desenvolvimento-sistemas/protocols/08-pensamento-profundo.md",
+          "papel": "molde",
+          "cliente": ".context/protocols/08-pensamento-profundo.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/protocols/08-pensamento-profundo.md",
           "papel": "molde",
           "cliente": ".context/protocols/08-pensamento-profundo.md"
         }
@@ -758,7 +889,8 @@
       "ajustes": [
         "R01",
         "R03",
-        "R11"
+        "R11",
+        "DT03"
       ]
     },
     {
@@ -773,7 +905,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/protocols/09-recusa-e-parada.md",
+          "caminho": "template-base/desenvolvimento-sistemas/protocols/09-recusa-e-parada.md",
+          "papel": "molde",
+          "cliente": ".context/protocols/09-recusa-e-parada.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/protocols/09-recusa-e-parada.md",
           "papel": "molde",
           "cliente": ".context/protocols/09-recusa-e-parada.md"
         }
@@ -784,7 +921,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/protocols/09-recusa-e-parada.md",
+          "caminho": "template-base/desenvolvimento-sistemas/protocols/09-recusa-e-parada.md",
+          "papel": "molde",
+          "cliente": ".context/protocols/09-recusa-e-parada.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/protocols/09-recusa-e-parada.md",
           "papel": "molde",
           "cliente": ".context/protocols/09-recusa-e-parada.md"
         }
@@ -794,7 +936,8 @@
       "ajustes": [
         "R01",
         "R03",
-        "R11"
+        "R11",
+        "DT03"
       ]
     },
     {
@@ -809,7 +952,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/templates/anel-1/arbiter-guide.tpl.md",
+          "caminho": "template-base/desenvolvimento-sistemas/templates/anel-1/arbiter-guide.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/arbiter-guide.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/templates/anel-1/arbiter-guide.tpl.md",
           "papel": "molde",
           "cliente": ".context/arbiter-guide.md"
         }
@@ -820,7 +968,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/templates/anel-1/arbiter-guide.tpl.md",
+          "caminho": "template-base/desenvolvimento-sistemas/templates/anel-1/arbiter-guide.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/arbiter-guide.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/templates/anel-1/arbiter-guide.tpl.md",
           "papel": "molde",
           "cliente": ".context/arbiter-guide.md"
         }
@@ -831,7 +984,8 @@
         "R01",
         "R03",
         "R05",
-        "R09"
+        "R09",
+        "DT02"
       ]
     },
     {
@@ -846,7 +1000,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/templates/anel-1/invariants.tpl.md",
+          "caminho": "template-base/desenvolvimento-sistemas/templates/anel-1/invariants.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/invariants.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/templates/anel-1/invariants.tpl.md",
           "papel": "molde",
           "cliente": ".context/invariants.md"
         }
@@ -857,7 +1016,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/templates/anel-1/invariants.tpl.md",
+          "caminho": "template-base/desenvolvimento-sistemas/templates/anel-1/invariants.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/invariants.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/templates/anel-1/invariants.tpl.md",
           "papel": "molde",
           "cliente": ".context/invariants.md"
         }
@@ -868,7 +1032,8 @@
         "R01",
         "R03",
         "R05",
-        "R09"
+        "R09",
+        "DT02"
       ]
     },
     {
@@ -883,7 +1048,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/templates/anel-1/state.tpl.md",
+          "caminho": "template-base/desenvolvimento-sistemas/templates/anel-1/state.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/state.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/templates/anel-1/state.tpl.md",
           "papel": "molde",
           "cliente": ".context/state.md"
         }
@@ -894,7 +1064,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/templates/anel-1/state.tpl.md",
+          "caminho": "template-base/desenvolvimento-sistemas/templates/anel-1/state.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/state.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/templates/anel-1/state.tpl.md",
           "papel": "molde",
           "cliente": ".context/state.md"
         }
@@ -905,7 +1080,8 @@
         "R01",
         "R03",
         "R05",
-        "R09"
+        "R09",
+        "DT02"
       ]
     },
     {
@@ -920,7 +1096,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/templates/anel-2/adr.tpl.md",
+          "caminho": "template-base/desenvolvimento-sistemas/templates/anel-2/adr.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/adr/0001-decisao.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/templates/anel-2/adr.tpl.md",
           "papel": "molde",
           "cliente": ".context/adr/0001-decisao.md"
         }
@@ -931,7 +1112,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/templates/anel-2/adr.tpl.md",
+          "caminho": "template-base/desenvolvimento-sistemas/templates/anel-2/adr.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/adr/0001-decisao.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/templates/anel-2/adr.tpl.md",
           "papel": "molde",
           "cliente": ".context/adr/0001-decisao.md"
         }
@@ -940,7 +1126,8 @@
       "tratamento": "organizar",
       "ajustes": [
         "R01",
-        "R03"
+        "R03",
+        "DT04"
       ]
     },
     {
@@ -955,7 +1142,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/templates/anel-2/anti-patterns.tpl.md",
+          "caminho": "template-base/desenvolvimento-sistemas/templates/anel-2/anti-patterns.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/anti-patterns.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/templates/anel-2/anti-patterns.tpl.md",
           "papel": "molde",
           "cliente": ".context/anti-patterns.md"
         }
@@ -966,7 +1158,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/templates/anel-2/anti-patterns.tpl.md",
+          "caminho": "template-base/desenvolvimento-sistemas/templates/anel-2/anti-patterns.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/anti-patterns.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/templates/anel-2/anti-patterns.tpl.md",
           "papel": "molde",
           "cliente": ".context/anti-patterns.md"
         }
@@ -975,7 +1172,8 @@
       "tratamento": "organizar",
       "ajustes": [
         "R01",
-        "R03"
+        "R03",
+        "DT04"
       ]
     },
     {
@@ -990,7 +1188,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/templates/anel-2/directory-topology.tpl.md",
+          "caminho": "template-base/desenvolvimento-sistemas/templates/anel-2/directory-topology.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/directory-topology.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/templates/anel-2/directory-topology.tpl.md",
           "papel": "molde",
           "cliente": ".context/directory-topology.md"
         }
@@ -1001,7 +1204,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/templates/anel-2/directory-topology.tpl.md",
+          "caminho": "template-base/desenvolvimento-sistemas/templates/anel-2/directory-topology.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/directory-topology.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/templates/anel-2/directory-topology.tpl.md",
           "papel": "molde",
           "cliente": ".context/directory-topology.md"
         }
@@ -1011,7 +1219,8 @@
       "ajustes": [
         "R01",
         "R03",
-        "R12"
+        "R12",
+        "DT04"
       ]
     },
     {
@@ -1026,7 +1235,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/templates/anel-3/INDEX.tpl.md",
+          "caminho": "template-base/desenvolvimento-sistemas/templates/anel-3/INDEX.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/INDEX.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/templates/anel-3/INDEX.tpl.md",
           "papel": "molde",
           "cliente": ".context/INDEX.md"
         }
@@ -1037,7 +1251,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/templates/anel-3/INDEX.tpl.md",
+          "caminho": "template-base/desenvolvimento-sistemas/templates/anel-3/INDEX.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/INDEX.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/templates/anel-3/INDEX.tpl.md",
           "papel": "molde",
           "cliente": ".context/INDEX.md"
         }
@@ -1046,7 +1265,8 @@
       "tratamento": "organizar",
       "ajustes": [
         "R01",
-        "R03"
+        "R03",
+        "DT05"
       ]
     },
     {
@@ -1061,7 +1281,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/templates/anel-3/glossary.tpl.md",
+          "caminho": "template-base/desenvolvimento-sistemas/templates/anel-3/glossary.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/glossary.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/templates/anel-3/glossary.tpl.md",
           "papel": "molde",
           "cliente": ".context/glossary.md"
         }
@@ -1072,7 +1297,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/templates/anel-3/glossary.tpl.md",
+          "caminho": "template-base/desenvolvimento-sistemas/templates/anel-3/glossary.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/glossary.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/templates/anel-3/glossary.tpl.md",
           "papel": "molde",
           "cliente": ".context/glossary.md"
         }
@@ -1081,7 +1311,8 @@
       "tratamento": "organizar",
       "ajustes": [
         "R01",
-        "R03"
+        "R03",
+        "DT05"
       ]
     },
     {
@@ -1096,7 +1327,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/templates/anel-3/introspection-mcp.tpl.md",
+          "caminho": "template-base/desenvolvimento-sistemas/templates/anel-3/introspection-mcp.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/guides/introspection-mcp.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/templates/anel-3/introspection-mcp.tpl.md",
           "papel": "molde",
           "cliente": ".context/guides/introspection-mcp.md"
         }
@@ -1107,7 +1343,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/templates/anel-3/introspection-mcp.tpl.md",
+          "caminho": "template-base/desenvolvimento-sistemas/templates/anel-3/introspection-mcp.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/guides/introspection-mcp.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/templates/anel-3/introspection-mcp.tpl.md",
           "papel": "molde",
           "cliente": ".context/guides/introspection-mcp.md"
         }
@@ -1116,7 +1357,8 @@
       "tratamento": "organizar",
       "ajustes": [
         "R01",
-        "R03"
+        "R03",
+        "DT05"
       ]
     },
     {
@@ -1131,7 +1373,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/templates/anel-3/skill.tpl.md",
+          "caminho": "template-base/desenvolvimento-sistemas/templates/anel-3/skill.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/skills/tarefa.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/templates/anel-3/skill.tpl.md",
           "papel": "molde",
           "cliente": ".context/skills/tarefa.md"
         }
@@ -1142,7 +1389,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/templates/anel-3/skill.tpl.md",
+          "caminho": "template-base/desenvolvimento-sistemas/templates/anel-3/skill.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/skills/tarefa.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/templates/anel-3/skill.tpl.md",
           "papel": "molde",
           "cliente": ".context/skills/tarefa.md"
         }
@@ -1151,7 +1403,8 @@
       "tratamento": "organizar",
       "ajustes": [
         "R01",
-        "R03"
+        "R03",
+        "DT05"
       ]
     },
     {
@@ -1166,7 +1419,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/templates/anel-3/stage-evolution.tpl.md",
+          "caminho": "template-base/desenvolvimento-sistemas/templates/anel-3/stage-evolution.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/workflows/stage-evolution.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/templates/anel-3/stage-evolution.tpl.md",
           "papel": "molde",
           "cliente": ".context/workflows/stage-evolution.md"
         }
@@ -1177,7 +1435,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/templates/anel-3/stage-evolution.tpl.md",
+          "caminho": "template-base/desenvolvimento-sistemas/templates/anel-3/stage-evolution.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/workflows/stage-evolution.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/templates/anel-3/stage-evolution.tpl.md",
           "papel": "molde",
           "cliente": ".context/workflows/stage-evolution.md"
         }
@@ -1187,7 +1450,8 @@
       "ajustes": [
         "R01",
         "R03",
-        "R12"
+        "R12",
+        "DT05"
       ]
     },
     {
@@ -1202,7 +1466,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/templates/anel-3/turn-templates.tpl.md",
+          "caminho": "template-base/desenvolvimento-sistemas/templates/anel-3/turn-templates.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/workflows/turn-templates.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/templates/anel-3/turn-templates.tpl.md",
           "papel": "molde",
           "cliente": ".context/workflows/turn-templates.md"
         }
@@ -1213,7 +1482,12 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/templates/anel-3/turn-templates.tpl.md",
+          "caminho": "template-base/desenvolvimento-sistemas/templates/anel-3/turn-templates.tpl.md",
+          "papel": "molde",
+          "cliente": ".context/workflows/turn-templates.md"
+        },
+        {
+          "caminho": "template-base/producao-editorial/templates/anel-3/turn-templates.tpl.md",
           "papel": "molde",
           "cliente": ".context/workflows/turn-templates.md"
         }
@@ -1222,7 +1496,8 @@
       "tratamento": "organizar",
       "ajustes": [
         "R01",
-        "R03"
+        "R03",
+        "DT05"
       ]
     },
     {
@@ -1359,7 +1634,7 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/tipos/desenvolvimento-sistemas.md",
+          "caminho": "template-base/desenvolvimento-sistemas/perfil.md",
           "papel": "molde",
           "cliente": ".context/guides/desenvolvimento-sistemas.md"
         }
@@ -1370,7 +1645,7 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/tipos/desenvolvimento-sistemas.md",
+          "caminho": "template-base/desenvolvimento-sistemas/perfil.md",
           "papel": "molde",
           "cliente": ".context/guides/desenvolvimento-sistemas.md"
         }
@@ -1379,7 +1654,8 @@
       "tratamento": "refinar",
       "ajustes": [
         "R06",
-        "R09"
+        "R09",
+        "DT03"
       ]
     },
     {
@@ -1391,7 +1667,7 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/tipos/producao-editorial.md",
+          "caminho": "template-base/producao-editorial/perfil.md",
           "papel": "molde",
           "cliente": ".context/guides/producao-editorial.md"
         }
@@ -1402,7 +1678,7 @@
           "papel": "guia"
         },
         {
-          "caminho": "template-base/tipos/producao-editorial.md",
+          "caminho": "template-base/producao-editorial/perfil.md",
           "papel": "molde",
           "cliente": ".context/guides/producao-editorial.md"
         }
@@ -1411,7 +1687,8 @@
       "tratamento": "refinar",
       "ajustes": [
         "R05",
-        "R09"
+        "R09",
+        "DT03"
       ]
     },
     {
@@ -1432,7 +1709,8 @@
       "faseMovimentacao": 3,
       "tratamento": "refinar",
       "ajustes": [
-        "R03"
+        "R03",
+        "DT01"
       ]
     }
   ],
@@ -1758,6 +2036,338 @@
       "comando": "node --test tests/meta-harness/04e-moldes.test.mjs",
       "revisao": "Revisão dos três trechos; demais procedimentos e exemplos permanecem.",
       "estado": "concluido"
+    },
+    {
+      "id": "DT01",
+      "rodada": "direcionamento-por-tipo",
+      "trechoOrigem": "Distribuição b58450538bb6b41fdeb55d11f10d98b343f5debb: Contrato, cobertura e evidências.",
+      "problema": "Manifesto histórico comparado com a árvore corrente e mapa limitado a cinco fases.",
+      "evidencia": "docs/context/direcionamento-por-tipo/levantamento.md e cobertura.json, seções da fase 1.",
+      "mudancaMinima": "Separar conferência por revisão, preservar evidência histórica e inventariar cada seção.",
+      "justificativa": "Pedido explícito de orientação por seção e tipo, preservando o método original e decisões do cliente.",
+      "arquivos": [
+        "AGENTS.md",
+        "docs/context/direcionamento-por-tipo/contrato-registros.md",
+        "docs/context/direcionamento-por-tipo/cobertura.json",
+        "tests/meta-harness/direcionamento.mjs",
+        "tests/meta-harness/06-direcionamento-contrato.test.mjs",
+        "tests/meta-harness/inventario.mjs",
+        "tests/meta-harness/05-homologacao.test.mjs"
+      ],
+      "fase": "1.1",
+      "casoValido": "Orientação aplicável, rastreável e com prova própria do lote; histórico preservado.",
+      "casoInvalido": "Conclusão sem orientação/prova ou conteúdo sem delta revisado.",
+      "comando": "node --test tests/meta-harness/06-direcionamento-contrato.test.mjs",
+      "revisao": "Auditor: contrato, 68 arquivos e todas as seções inventariados; 54/54 regressões e verificador estrito 66/66. Históricos íntegros; suficiência e operação desta rodada continuam pendentes.",
+      "estado": "concluido"
+    },
+    {
+      "id": "DT02",
+      "rodada": "direcionamento-por-tipo",
+      "trechoOrigem": "Distribuição b58450538bb6b41fdeb55d11f10d98b343f5debb: Anel 1.",
+      "problema": "Invariantes §§1–5, árbitro §§1–5 e estado §§1–6 contêm campos e exemplos técnicos sem direção editorial local.",
+      "evidencia": "docs/context/direcionamento-por-tipo/levantamento.md e cobertura.json, seções da fase 2.",
+      "mudancaMinima": "Explicitar orientação por campo e provas nos três pares; produzir quatro preenchimentos controlados.",
+      "justificativa": "Pedido explícito de orientação por seção e tipo, preservando o método original e decisões do cliente.",
+      "arquivos": [
+        "mh-kit/templates/anel-1/arbiter-guide.tpl.md",
+        "mh-kit/templates/anel-1/invariants.tpl.md",
+        "mh-kit/templates/anel-1/state.tpl.md",
+        "template-base/templates/anel-1/arbiter-guide.tpl.md",
+        "template-base/templates/anel-1/invariants.tpl.md",
+        "template-base/templates/anel-1/state.tpl.md"
+      ],
+      "fase": "2.1",
+      "casoValido": "Orientação aplicável, rastreável e com prova própria do lote; histórico preservado.",
+      "casoInvalido": "Conclusão sem orientação/prova ou conteúdo sem delta revisado.",
+      "comando": "node --test tests/meta-harness/07-direcionamento-anel-1.test.mjs",
+      "revisao": "Três pares revisados por seção; quatro fixtures rastreáveis e tetos conferidos; 66/66 regressões, 12/12 específicos e verificador estrito 66/66. Incrementos preservam projeções anteriores; operação independente continua pendente.",
+      "estado": "concluido"
+    },
+    {
+      "id": "DT03",
+      "rodada": "direcionamento-por-tipo",
+      "trechoOrigem": "Distribuição b58450538bb6b41fdeb55d11f10d98b343f5debb: Núcleo, perfis e protocolos.",
+      "problema": "Avisos gerais não corrigem passos, eixos e formatos técnicos; orçamento do núcleo excede recomendação.",
+      "evidencia": "docs/context/direcionamento-por-tipo/levantamento.md e cobertura.json, seções da fase 3.",
+      "mudancaMinima": "Integrar contexto no procedimento e fallback conservando método, rotas, limites e exemplos de sistemas.",
+      "justificativa": "Pedido explícito de orientação por seção e tipo, preservando o método original e decisões do cliente.",
+      "arquivos": [
+        "mh-kit/core/guia-AGENTS.md",
+        "mh-kit/protocols/01-descobrir.md",
+        "mh-kit/protocols/02-premortem.md",
+        "mh-kit/protocols/03-diagnosticar.md",
+        "mh-kit/protocols/04-executar.md",
+        "mh-kit/protocols/05-auditar.md",
+        "mh-kit/protocols/06-erro-regra.md",
+        "mh-kit/protocols/07-fechar-e-podar.md",
+        "mh-kit/protocols/08-pensamento-profundo.md",
+        "mh-kit/protocols/09-recusa-e-parada.md",
+        "mh-kit/tipos/desenvolvimento-sistemas.md",
+        "mh-kit/tipos/producao-editorial.md",
+        "template-base/core/AGENTS.md",
+        "template-base/protocols/01-descobrir.md",
+        "template-base/protocols/02-premortem.md",
+        "template-base/protocols/03-diagnosticar.md",
+        "template-base/protocols/04-executar.md",
+        "template-base/protocols/05-auditar.md",
+        "template-base/protocols/06-erro-regra.md",
+        "template-base/protocols/07-fechar-e-podar.md",
+        "template-base/protocols/08-pensamento-profundo.md",
+        "template-base/protocols/09-recusa-e-parada.md",
+        "template-base/tipos/desenvolvimento-sistemas.md",
+        "template-base/tipos/producao-editorial.md"
+      ],
+      "fase": "3.1",
+      "casoValido": "Orientação aplicável, rastreável e com prova própria do lote; histórico preservado.",
+      "casoInvalido": "Conclusão sem orientação/prova ou conteúdo sem delta revisado.",
+      "comando": "node --test tests/meta-harness/08-direcionamento-protocolos.test.mjs",
+      "revisao": "Lotes 3.1–3.4 revisados em revisao-nucleo.md e revisao-protocolos.md. Núcleo 2196, perfis e nove cartões dentro de 1200; método/formatos preservados, direção por passo, provas negativas de relatório. 71/71 testes, distribuição estrita 66/66, diff limpo. Homologação operacional pendente.",
+      "estado": "concluido"
+    },
+    {
+      "id": "DT04",
+      "rodada": "direcionamento-por-tipo",
+      "trechoOrigem": "Distribuição b58450538bb6b41fdeb55d11f10d98b343f5debb: Anel 2.",
+      "problema": "Topologia presume importações; ADR/anti-padrões e promoção não orientam unidades editoriais em cada campo.",
+      "evidencia": "docs/context/direcionamento-por-tipo/levantamento.md e cobertura.json, seções da fase 4.",
+      "mudancaMinima": "Descrever relações de sustentação/revisão, decisões e erros reais; promover por gatilhos.",
+      "justificativa": "Pedido explícito de orientação por seção e tipo, preservando o método original e decisões do cliente.",
+      "arquivos": [
+        "mh-kit/bootstrap/02-promover-anel-2.md",
+        "mh-kit/templates/anel-2/adr.tpl.md",
+        "mh-kit/templates/anel-2/anti-patterns.tpl.md",
+        "mh-kit/templates/anel-2/directory-topology.tpl.md",
+        "template-base/templates/anel-2/adr.tpl.md",
+        "template-base/templates/anel-2/anti-patterns.tpl.md",
+        "template-base/templates/anel-2/directory-topology.tpl.md",
+        "mh-kit/checklists/ring-promotion-triggers.md"
+      ],
+      "fase": "4.1",
+      "casoValido": "Orientação aplicável, rastreável e com prova própria do lote; histórico preservado.",
+      "casoInvalido": "Conclusão sem orientação/prova ou conteúdo sem delta revisado.",
+      "comando": "node --test tests/meta-harness/09-direcionamento-anel-2.test.mjs",
+      "revisao": "Seis seções de topologia, seis de ADR, três categorias AP e promoção revisadas em revisao-anel-2.md. SIS/LIV preservam conteúdo anterior, relações e vínculos com provas negativas. 76/76 regressões, verificador estrito e diff com saída 0. Operação independente pendente.",
+      "estado": "concluido"
+    },
+    {
+      "id": "DT05",
+      "rodada": "direcionamento-por-tipo",
+      "trechoOrigem": "Distribuição b58450538bb6b41fdeb55d11f10d98b343f5debb: Anel 3.",
+      "problema": "Rotas, habilidades, vocabulário, turnos e opcionais ainda requerem tradução de software para escrita.",
+      "evidencia": "docs/context/direcionamento-por-tipo/levantamento.md e cobertura.json, seções da fase 5.",
+      "mudancaMinima": "Orientar cada campo e passo por tipo, selecionar opcionais e manter limites.",
+      "justificativa": "Pedido explícito de orientação por seção e tipo, preservando o método original e decisões do cliente.",
+      "arquivos": [
+        "mh-kit/bootstrap/03-promover-anel-3.md",
+        "mh-kit/templates/anel-3/INDEX.tpl.md",
+        "mh-kit/templates/anel-3/glossary.tpl.md",
+        "mh-kit/templates/anel-3/introspection-mcp.tpl.md",
+        "mh-kit/templates/anel-3/skill.tpl.md",
+        "mh-kit/templates/anel-3/stage-evolution.tpl.md",
+        "mh-kit/templates/anel-3/turn-templates.tpl.md",
+        "template-base/templates/anel-3/INDEX.tpl.md",
+        "template-base/templates/anel-3/glossary.tpl.md",
+        "template-base/templates/anel-3/introspection-mcp.tpl.md",
+        "template-base/templates/anel-3/skill.tpl.md",
+        "template-base/templates/anel-3/stage-evolution.tpl.md",
+        "template-base/templates/anel-3/turn-templates.tpl.md",
+        "mh-kit/checklists/ring-promotion-triggers.md",
+        "mh-kit/checklists/context-hygiene-routine.md"
+      ],
+      "fase": "5.1",
+      "casoValido": "Orientação aplicável, rastreável e com prova própria do lote; histórico preservado.",
+      "casoInvalido": "Conclusão sem orientação/prova ou conteúdo sem delta revisado.",
+      "comando": "node --test tests/meta-harness/10-direcionamento-anel-3.test.mjs",
+      "revisao": "Seis pares, promoção modular e higiene revisados em revisao-anel-3.md; SIS/LIV com módulos/rotas e estados pendentes. Script original passou e rejeitou órfão em cópia temporária. Lista dos nove cartões restaurada após gate estrito detectar omissão. 80/80 regressões; verificador estrito corrigido e diff com saída 0.",
+      "estado": "concluido"
+    },
+    {
+      "id": "DT06",
+      "rodada": "direcionamento-por-tipo",
+      "trechoOrigem": "Distribuição b58450538bb6b41fdeb55d11f10d98b343f5debb: Adoção e manutenção.",
+      "problema": "Entradas rápidas copiam AGENTS antes de inspeção; briefing técnico e calibração de dupla contenção universal.",
+      "evidencia": "docs/context/direcionamento-por-tipo/levantamento.md e cobertura.json, seções da fase 6.",
+      "mudancaMinima": "Unificar adoção, seleção, reaplicação e aplicabilidade das barreiras; preservar decisões do cliente.",
+      "justificativa": "Pedido explícito de orientação por seção e tipo, preservando o método original e decisões do cliente.",
+      "arquivos": [
+        "README.md",
+        "mh-kit/README.md",
+        "mh-kit/bootstrap/01-ativar-anel-1.md",
+        "mh-kit/bootstrap/briefing-projeto.tpl.md",
+        "mh-kit/checklists/context-hygiene-routine.md",
+        "mh-kit/checklists/kit-homologation.md",
+        "mh-kit/checklists/ring-promotion-triggers.md",
+        "mh-kit/core/ide-pointers.md",
+        "mh-kit/guardrails/adversarial-redteam.tpl.md",
+        "mh-kit/guardrails/boundary-audit-spec.md",
+        "mh-kit/guardrails/check-context-hygiene.md",
+        "mh-kit/guardrails/verify-harness-presets.md",
+        "mh-kit/guardrails/verify-mh-kit.mjs",
+        "template-base/core/ide-pointers.md",
+        "template-base/guardrails/adversarial-redteam.tpl.md",
+        "template-base/guardrails/check-boundaries.mjs",
+        "template-base/guardrails/check-context-hygiene.mjs"
+      ],
+      "fase": "6.1",
+      "casoValido": "Orientação aplicável, rastreável e com prova própria do lote; histórico preservado.",
+      "casoInvalido": "Conclusão sem orientação/prova ou conteúdo sem delta revisado.",
+      "comando": "node --test tests/meta-harness/11-direcionamento-adocao.test.mjs",
+      "revisao": "Quatro entradas e quatro fixtures revisadas em revisao-adocao.md; 719 seções de 68 arquivos com parecer. Seleção ancorada, preservação, reaplicação manual e negativos comprovados. 87/87 regressões, verificador estrito e diff com saída 0; operação em sessão limpa permanece pendente.",
+      "estado": "concluido"
+    },
+    {
+      "id": "DT07",
+      "rodada": "direcionamento-por-tipo",
+      "trechoOrigem": "Distribuição b58450538bb6b41fdeb55d11f10d98b343f5debb: Homologação.",
+      "problema": "A prova operacional histórica não cobre a árvore refinada nem as quatro jornadas do plano.",
+      "evidencia": "docs/context/direcionamento-por-tipo/levantamento.md e cobertura.json, seções da fase 7.",
+      "mudancaMinima": "Congelar novos casos e critérios e registrar sessões, retomadas e limitações antes do aceite final.",
+      "justificativa": "Pedido explícito de orientação por seção e tipo, preservando o método original e decisões do cliente.",
+      "arquivos": [
+        "docs/plan/refino-direcionamento-por-tipo/07-homologacao-e-handoff.md"
+      ],
+      "fase": "7.1",
+      "casoValido": "Orientação aplicável, rastreável e com prova própria do lote; histórico preservado.",
+      "casoInvalido": "Conclusão sem orientação/prova ou conteúdo sem delta revisado.",
+      "comando": "node --test tests/meta-harness/12-direcionamento-homologacao.test.mjs",
+      "revisao": "Preparação 7.1 revisada em homologacao/preparacao.md: candidato/31 entradas congelados, quatro referências e oito candidatas pendentes, 94 testes e verificador estrito aprovados; gate operacional rejeita a pendência. Em 2026-12-07, o usuário redirecionou o trabalho para duas bases completas, planejadas em docs/plan/templates-por-tipo/README.md. Preparação preservada como histórico, sem conclusão operacional; suas sessões não são o próximo trabalho.",
+      "estado": "em_execucao"
+    },
+    {
+      "id": "TB01",
+      "rodada": "templates-por-tipo",
+      "doador": "b58450538bb6b41fdeb55d11f10d98b343f5debb",
+      "trechoOrigem": "b58450538bb6b41fdeb55d11f10d98b343f5debb:template-base/, especialmente templates/anel-3/turn-templates.tpl.md e os procedimentos dos protocolos.",
+      "problema": "A composição dos dois tipos nos mesmos moldes contribuiu para compactar procedimentos e retirar formulários completos, deixando seleção e recomposição para a IA na adoção.",
+      "evidencia": "Referência única de 68 arquivos com hashes; contrato-recuperacao.md; recuperacao.json com 25 origens/destinos por base.",
+      "mudancaMinima": "Preservar a referência e vincular leitores históricos aos bytes avaliados; manifesto corrente continua lendo a distribuição em trabalho.",
+      "justificativa": "A escolha do tipo deve fornecer arquivos operacionais completos, com campos, procedimentos e provas do contexto, preservando o método e a independência da instância.",
+      "arquivos": [
+        "docs/context/templates-por-tipo/recuperacao.json",
+        "docs/context/templates-por-tipo/recuperacao.md",
+        "docs/context/templates-por-tipo/contrato-recuperacao.md",
+        "tests/meta-harness/13-bases-contrato.test.mjs",
+        "tests/meta-harness/referencia-direcionamento.mjs"
+      ],
+      "fase": "1.1",
+      "casoValido": "Plano com origens explícitas, duas bases completas, contratos por lote, recuperação revisada e gates que distinguem integridade, suficiência e operação.",
+      "casoInvalido": "Dividir somente os textos compactados, manter seleção de blocos dos dois tipos ou atribuir aprovação operacional histórica às novas bases.",
+      "comando": "node --test tests/meta-harness/13-bases-contrato.test.mjs (futuro, fase 1); verificação documental e gates existentes registrados em docs/plan/templates-por-tipo/state.md.",
+      "revisao": "Contrato e negativos revisados; gates da fase 1 registrados no state.md.",
+      "estado": "concluido"
+    },
+    {
+      "id": "TB02",
+      "rodada": "templates-por-tipo",
+      "doador": "b58450538bb6b41fdeb55d11f10d98b343f5debb",
+      "trechoOrigem": "b584505:template-base/ (25 documentos, detalhados em recuperacao.json)",
+      "problema": "Base mista compactou formulários e exigiu seleção por seção.",
+      "evidencia": "Comparação dos blobs, especialmente turn-templates; revisão por lote em recuperacao.md.",
+      "mudancaMinima": "Recuperar 25 documentos completos de sistemas, com decisões locais, formulários e rotas próprias.",
+      "justificativa": "Oferecer instruções operacionais de sistemas sem interpretação cruzada.",
+      "arquivos": [
+        "template-base/desenvolvimento-sistemas/core/AGENTS.md",
+        "template-base/desenvolvimento-sistemas/core/ide-pointers.md",
+        "template-base/desenvolvimento-sistemas/guardrails/adversarial-redteam.tpl.md",
+        "template-base/desenvolvimento-sistemas/protocols/01-descobrir.md",
+        "template-base/desenvolvimento-sistemas/protocols/02-premortem.md",
+        "template-base/desenvolvimento-sistemas/protocols/03-diagnosticar.md",
+        "template-base/desenvolvimento-sistemas/protocols/04-executar.md",
+        "template-base/desenvolvimento-sistemas/protocols/05-auditar.md",
+        "template-base/desenvolvimento-sistemas/protocols/06-erro-regra.md",
+        "template-base/desenvolvimento-sistemas/protocols/07-fechar-e-podar.md",
+        "template-base/desenvolvimento-sistemas/protocols/08-pensamento-profundo.md",
+        "template-base/desenvolvimento-sistemas/protocols/09-recusa-e-parada.md",
+        "template-base/desenvolvimento-sistemas/templates/anel-1/arbiter-guide.tpl.md",
+        "template-base/desenvolvimento-sistemas/templates/anel-1/invariants.tpl.md",
+        "template-base/desenvolvimento-sistemas/templates/anel-1/state.tpl.md",
+        "template-base/desenvolvimento-sistemas/templates/anel-2/adr.tpl.md",
+        "template-base/desenvolvimento-sistemas/templates/anel-2/anti-patterns.tpl.md",
+        "template-base/desenvolvimento-sistemas/templates/anel-2/directory-topology.tpl.md",
+        "template-base/desenvolvimento-sistemas/templates/anel-3/INDEX.tpl.md",
+        "template-base/desenvolvimento-sistemas/templates/anel-3/glossary.tpl.md",
+        "template-base/desenvolvimento-sistemas/templates/anel-3/introspection-mcp.tpl.md",
+        "template-base/desenvolvimento-sistemas/templates/anel-3/skill.tpl.md",
+        "template-base/desenvolvimento-sistemas/templates/anel-3/stage-evolution.tpl.md",
+        "template-base/desenvolvimento-sistemas/templates/anel-3/turn-templates.tpl.md",
+        "template-base/desenvolvimento-sistemas/perfil.md"
+      ],
+      "fase": "2.4",
+      "casoValido": "Cópias mínima/com módulos, duas organizações e formulários completos.",
+      "casoInvalido": "Lei omitida, tabela no lugar do formulário ou dependência de outra base.",
+      "comando": "node --test tests/meta-harness/14-base-sistemas.test.mjs",
+      "revisao": "Revisão documentada em recuperacao.md; gates no state.md.",
+      "estado": "concluido"
+    },
+    {
+      "id": "TB03",
+      "rodada": "templates-por-tipo",
+      "doador": "b58450538bb6b41fdeb55d11f10d98b343f5debb",
+      "trechoOrigem": "b584505:template-base/ (25 documentos, detalhados em recuperacao.json)",
+      "problema": "Direcionamento editorial dependia da interpretação de moldes técnicos e blocos mistos.",
+      "evidencia": "Seções editoriais preservadas na referência; recuperação.md registra correspondência de método e três amostras.",
+      "mudancaMinima": "Criar 25 documentos editoriais completos, com fontes, continuidade, revisão, campos e formulários próprios.",
+      "justificativa": "A base escolhida contém as instruções do tipo em cada arquivo, com decisões particulares obtidas no cliente.",
+      "arquivos": [
+        "template-base/producao-editorial/core/AGENTS.md",
+        "template-base/producao-editorial/core/ide-pointers.md",
+        "template-base/producao-editorial/guardrails/adversarial-redteam.tpl.md",
+        "template-base/producao-editorial/protocols/01-descobrir.md",
+        "template-base/producao-editorial/protocols/02-premortem.md",
+        "template-base/producao-editorial/protocols/03-diagnosticar.md",
+        "template-base/producao-editorial/protocols/04-executar.md",
+        "template-base/producao-editorial/protocols/05-auditar.md",
+        "template-base/producao-editorial/protocols/06-erro-regra.md",
+        "template-base/producao-editorial/protocols/07-fechar-e-podar.md",
+        "template-base/producao-editorial/protocols/08-pensamento-profundo.md",
+        "template-base/producao-editorial/protocols/09-recusa-e-parada.md",
+        "template-base/producao-editorial/templates/anel-1/arbiter-guide.tpl.md",
+        "template-base/producao-editorial/templates/anel-1/invariants.tpl.md",
+        "template-base/producao-editorial/templates/anel-1/state.tpl.md",
+        "template-base/producao-editorial/templates/anel-2/adr.tpl.md",
+        "template-base/producao-editorial/templates/anel-2/anti-patterns.tpl.md",
+        "template-base/producao-editorial/templates/anel-2/directory-topology.tpl.md",
+        "template-base/producao-editorial/templates/anel-3/INDEX.tpl.md",
+        "template-base/producao-editorial/templates/anel-3/glossary.tpl.md",
+        "template-base/producao-editorial/templates/anel-3/introspection-mcp.tpl.md",
+        "template-base/producao-editorial/templates/anel-3/skill.tpl.md",
+        "template-base/producao-editorial/templates/anel-3/stage-evolution.tpl.md",
+        "template-base/producao-editorial/templates/anel-3/turn-templates.tpl.md",
+        "template-base/producao-editorial/perfil.md"
+      ],
+      "fase": "3.4",
+      "casoValido": "Livro, artigo e blog com preenchimento rastreável; cópia sem runner.",
+      "casoInvalido": "Fonte inventada, continuidade contraditória, revisão sem prova e dependência externa.",
+      "comando": "node --test tests/meta-harness/15-base-editorial.test.mjs",
+      "revisao": "Comparação por lote e pareceres de amostras em recuperacao.md; não constitui operação independente.",
+      "estado": "concluido"
+    },
+    {
+      "id": "TB04",
+      "rodada": "templates-por-tipo",
+      "doador": "b58450538bb6b41fdeb55d11f10d98b343f5debb",
+      "trechoOrigem": "Entradas, guias, verificador e rotas de b584505 mais direcionamento preservado.",
+      "problema": "Adoção e testes ainda apontavam à árvore mista e exigiam composição de trechos.",
+      "evidencia": "Bootstrap e guias indicavam seleção por seção; gate anterior não detectava omissão na nova base (prova negativa teste 16).",
+      "mudancaMinima": "Migrar adoção, links, mapas e verificador às duas bases; retirar fontes antigas após conferir referência; manter scripts únicos. Corrigir fallback do núcleo para distinguir os cinco cartões essenciais dos opcionais.",
+      "justificativa": "Escolha do contexto determina arquivos completos e cópias independentes.",
+      "arquivos": [
+        "template-base/README.md",
+        "README.md",
+        "AGENTS.md",
+        "mh-kit/README.md",
+        "mh-kit/bootstrap/01-ativar-anel-1.md",
+        "mh-kit/guardrails/verify-mh-kit.mjs",
+        "tests/meta-harness/16-bases-adocao.test.mjs",
+        "template-base/desenvolvimento-sistemas/core/AGENTS.md"
+      ],
+      "fase": "4.2",
+      "casoValido": "Duas cópias mínimas, personalização preservada, promoção selecionada e reaplicação sem delta.",
+      "casoInvalido": "Ausência de base/arquivo essencial, rota quebrada, script alterado e perda de personalização.",
+      "comando": "node --test tests/meta-harness/16-bases-adocao.test.mjs",
+      "revisao": "147 testes aprovados; gate estrito 91/91; recuperação e estado registram revisão e limites. Teste adicional reproduziu fallback incorreto; após ajuste, 14+16 somam 29 aprovados.",
+      "estado": "concluido"
     }
   ],
   "organizados": [
@@ -1798,5 +2408,25 @@
     "manutencao-kit",
     "perfil-desenvolvimento-sistemas",
     "perfil-producao-editorial"
+  ],
+  "rodadas": [
+    {
+      "id": "direcionamento-por-tipo",
+      "plano": "docs/plan/refino-direcionamento-por-tipo/README.md",
+      "revisaoPartida": "b58450538bb6b41fdeb55d11f10d98b343f5debb",
+      "fases": 7,
+      "faseConcluida": 6,
+      "estado": "em_execucao",
+      "continuidade": "docs/plan/templates-por-tipo/README.md; homologação operacional anterior permanece pendente e a direção de moldes mistos foi substituída por solicitação do usuário."
+    },
+    {
+      "id": "templates-por-tipo",
+      "plano": "docs/plan/templates-por-tipo/README.md",
+      "revisaoPartida": "b58450538bb6b41fdeb55d11f10d98b343f5debb",
+      "fases": 5,
+      "faseConcluida": 4,
+      "estado": "em_execucao",
+      "observacao": "Fases 1–4 aprovadas; distribuição migrada e regressões concluídas. Validação operacional será registrada separadamente."
+    }
   ]
 }

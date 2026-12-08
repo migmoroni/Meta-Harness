@@ -6,7 +6,7 @@ Registre apenas arquivos instalados e caminhos reais. Remova linhas opcionais n�
 
 Anel 3 ao crescer o contexto; atualizar no mesmo commit de criação/movimentação.
 
-Use o [molde operacional](../../../template-base/templates/anel-3/INDEX.tpl.md) para preencher `.context/INDEX.md`. Confirme os fatos com o cliente, retire comentários de preenchimento e exemplos não adotados e confira referências após salvar. Na reaplicação, compare as diferenças e preserve personalizações; conflito material exige decisão.
+Use o [molde operacional de sistemas](../../../template-base/desenvolvimento-sistemas/templates/anel-3/INDEX.tpl.md) ou [molde operacional editorial](../../../template-base/producao-editorial/templates/anel-3/INDEX.tpl.md) para preencher `.context/INDEX.md`. Confirme os fatos com o cliente, retire comentários de preenchimento e exemplos não adotados e confira referências após salvar. Na reaplicação, compare as diferenças e preserve personalizações; conflito material exige decisão.
 
 ## Verificação e manutenção
 
@@ -20,6 +20,8 @@ Confira o contrato abaixo, as evidências locais e o orçamento do artefato pree
 > **Regra Zero Órfãos:** Todo arquivo criado dentro de `.context/` (exceto ADRs individuais dentro de `.context/adr/`) deve estar explicitamente registrado neste índice no mesmo commit.
 
 ---
+
+**Montagem por seção:** árvore, perfil, estado e gatilhos aprovados determinam arquivos. Use caminhos completos relativos à raiz, mantenha apenas opcionais instalados e registre inaplicabilidade na seleção. Fonte/manuscrito permanece no produto; consulte a passagem necessária.
 
 ## 1. Arquitetura de Camadas (*Tiered Context*)
 
@@ -56,9 +58,13 @@ Confira o contrato abaixo, as evidências locais e o orçamento do artefato pree
 
 ---
 
+**Boot nos dois contextos:** estado e perfil escolhido permanecem obrigatórios apesar da classificação em tiers; topologia, AP e INDEX são lidos quando instalados, conforme AGENTS. Sistemas carrega componente/contrato/superfície pertinente; editorial carrega unidade/assunto/voz/fontes/fichas/revisão pertinentes, sem tratar fonte extensa como guia obrigatório.
+
 ## 2. Inventário Registrado de Arquivos (Auditado por `check-context-hygiene.mjs`)
 
 <!-- Mantenha todos os caminhos exatos relativos à raiz do repositório para validação automática de links e detecção de arquivos órfãos. -->
+
+A lista é exemplo de inventário: selecione apenas arquivos existentes e acrescente todos os instalados, incluindo INDEX, árbitro e perfil. Os campos opcionais abaixo não ordenam instalação. Confira disco e rotas; lacuna obrigatória exige decisão.
 
 ### Tier 0 — Boot Obrigatório
 - `.context/invariants.md`
@@ -71,6 +77,9 @@ Confira o contrato abaixo, as evidências locais e o orçamento do artefato pree
 <!-- Adicione aqui eventuais `.context/guides/*.md` somente quando o domínio realmente exigir -->
 
 ### Tier 2 — Governança, Fluxos, Protocolos e Calibração
+- `.context/INDEX.md`
+- `.context/arbiter-guide.md`
+- `<.context/guides/perfil-escolhido.md>`
 - `.context/state.md`
 - `.context/anti-patterns.md`
 - `.context/glossary.md`
@@ -90,9 +99,13 @@ Confira o contrato abaixo, as evidências locais e o orçamento do artefato pree
 
 ---
 
+Em editorial, indexe guias de voz/termos/critérios adotados; em sistemas, specs apenas se existem. Fontes e texto do produto são referenciados por caminho real na rota, sem inflar o inventário de governança.
+
 ## 3. Tabela de Roteamento Determinístico por Caminho e Intenção
 
 Antes de editar ou planejar em qualquer diretório abaixo, carregue **exclusivamente** os arquivos listados na linha correspondente (além do Tier 0 e `state.md`):
+
+**Desenvolvimento de sistemas:** preencha a tabela com a árvore e contratos locais. Cada referência obrigatória deve existir; caminhos abreviados nos exemplos abaixo devem ser materializados com `.context/` na instância.
 
 | Caminho Alvo ou Intenção da Tarefa | Arquivos Obrigatórios (Tier 1 / Tier 2) | Template de Turno / Comando |
 | :--- | :--- | :--- |
@@ -108,8 +121,20 @@ Antes de editar ou planejar em qualquer diretório abaixo, carregue **exclusivam
 
 ---
 
+### Produção editorial — rotas junto à tarefa
+
+| Intenção/caminho real | Material e contexto pertinentes | Turno/comando |
+| :--- | :--- | :--- |
+| Pauta/critério da unidade | Briefing, limites, voz, fontes/ficha | CONTRACT / executar |
+| Redação/revisão localizada | Unidade/versão, contrato e Skill adotada | IMPL / executar |
+| Continuidade/referências | Unidades, pauta/ficha, termos e critérios | INTEGRATION / executar |
+| Trecho reprovado | Diagnóstico, critério, fonte/ficha e versão | FIX / diagnosticar |
+
+Decisão, auditoria, recusa e fechamento mantêm os cartões comuns com provas do tipo. Rotas de estágios/calibração/Skills só exigem arquivos instalados; opcionais ausentes usam o fallback do AGENTS. Rota obrigatória ausente exige correção/decisão, sem adivinhar arquivo.
+
 ## 4. Regras Operacionais de Manutenção deste Índice
 
 1. **Orçamento por Turno:** Em um turno típico de execução, o agente deve carregar apenas `Tier 0` + `state.md` + `1 Skill` + `anti-patterns.md` (mantendo a sobrecarga de contexto governamental baixa e previsível).
 2. **Sincronia Obrigatória:** Criar, renomear ou excluir qualquer arquivo em `.context/` exige atualização deste `INDEX.md` no mesmo commit.
-3. **Validação Mecânica:** O script `node scripts/harness/check-context-hygiene.mjs` (parte do comando do Árbitro Cego no Anel 3) reprova o build caso encontre links quebrados aqui ou documentos órfãos fora deste índice.
+3. **Validação Mecânica (quando Node e script adotados):** O script `node scripts/harness/check-context-hygiene.mjs` (parte do comando do Árbitro Cego no Anel 3) reprova o build caso encontre links quebrados aqui ou documentos órfãos fora deste índice.
+Sem ambiente de automação, confira arquivos, caminhos, órfãos e tetos manualmente e registre método/resultado. Em ambos os tipos, renomeação/remoção preserva referências, evidências e personalizações; mudança durável vai a ADR/estado. Higiene não aprova conteúdo.

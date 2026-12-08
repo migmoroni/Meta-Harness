@@ -1,0 +1,84 @@
+# Protocolo `/erro-regra` — Loop Contínuo de Imunização (Hierarquia das Barreiras)
+
+- **Comando:** `/erro-regra [descrição do erro real recém-ocorrido]`
+- **Modo Ativo:** `MANUTENÇÃO / IMUNIZAÇÃO`
+- **Altitude:** `Nível 2–4 (Engenharia de Guardrails)`
+- **Objetivo:** Converter uma falha real e concreta cometida pela IA (ou revelada por bug) em uma **barreira permanente** que torne a repetição desse erro impossível — gastando o **mínimo possível de tokens** em `.context/`.
+
+---
+
+## 1. Filtro Obrigatório: Hierarquia das Barreiras (Mecânico Primeiro)
+
+Antes de escrever qualquer texto em `.context/`, avalie obrigatoriamente os três níveis **nesta ordem estrita**, parando no primeiro nível capaz de bloquear o erro de forma confiável:
+
+```text
+[NÍVEL 1] Sistema de Tipos ou Schema           (0 tokens em .context/)
+   ► Dá para tornar o estado inválido irrepresentável via tipo estrito,
+     branded type, enum/union discriminada ou validação de schema?
+     • SIM → Implemente no tipo/schema e PARE aqui.
+     • NÃO → Desça ao Nível 2.
+
+[NÍVEL 2] Linter, Teste ou Script no Árbitro Cego (0 tokens em .context/)
+   ► Dá para bloquear via regra de linter (Biome/ESLint/Clippy/Ruff/Roslyn),
+     teste de regressão/contrato, teste de tipo (`test-d/`) ou auditor de fronteira?
+     • SIM → Implemente a trava mecânica no Árbitro Cego e PARE aqui.
+     • NÃO → Desça ao Nível 3.
+
+[NÍVEL 3] Documentação Cognitiva em `.context/`   (Último recurso)
+   ► É uma nuance arquitetural, semântica ou comportamental que nenhuma
+     ferramenta estática consegue detectar hoje?
+     • SIM → Adicione 1 par `❌ PROIBIDO` vs. `✅ PERMITIDO` (`AP-XX`) em
+       `.context/anti-patterns.md` (ou ajuste cirúrgico em 1 linha de `invariants.md` / Skill).
+     • Se o projeto ainda está no Anel 1 e este é o 2º+ erro recorrente,
+       sinalize gatilho para promover ao Anel 2 (decisão humana; dois sinais ou erro crítico recorrente).
+```
+
+---
+
+## 2. Procedimento Obrigatório (4 Passos)
+
+1. **Isolar a Classe do Erro (Não Apenas o Sintoma):**
+   Identifique exatamente *o que* a IA errou e *por quê*:
+   - Alucinação de API / assinatura inexistente;
+   - Violação de fronteira entre camadas ou arquétipos;
+   - Erosão de tipagem / validação ausente na fronteira;
+   - Armadilha específica de linguagem/runtime;
+   - Falha de processo/instrução no próprio *harness* ou prompt.
+
+2. **Decidir a Barreira pelo Filtro da Hierarquia:**
+   - Declare explicitamente por que o nível escolhido é o mais alto viável (ex.: *"Nível 1 descartado porque o tipo já é `string`; Nível 2 aplicável via regra de linter / teste de regressão"*).
+   - Se a mudança exigir alterar arquivos fora do escopo ou adicionar ferramenta nova, peça confirmação breve antes de editar.
+
+3. **Materializar e Provar a Barreira (Prova Negativa):**
+   - **Se Nível 1 ou 2:** Implemente o tipo, regra de linter, script ou teste de regressão e valide que:
+     1. O padrão errado anterior **falharia** sob a nova trava;
+     2. O repositório atual passa limpo no comando completo do **Árbitro Cego** (`exit 0`).
+   - **Se Nível 3:** Insira um único par mínimo e concreto (`❌ PROIBIDO` vs. `✅ PERMITIDO`) com ID `AP-XX` em `.context/anti-patterns.md`, respeitando os tetos de tokens de `.context/`. **Proibido adicionar conselhos genéricos.**
+
+4. **Avaliar Retorno à Matriz Global (distribuição mantenedora, retorno opcional):**
+   - Se o erro revelou uma fraqueza genérica que pode ocorrer em **qualquer** projeto (não apenas neste), marque-o ao final como **Candidato de Retorno à distribuição mantenedora** para revisão mensal.
+
+---
+
+## 3. Formato Obrigatório de Saída
+
+```markdown
+## [ERRO-PARA-REGRA] <Título Curto Falha Imunizada da>
+
+### 1. Diagnóstico do Incidente
+- **Erro real observado:** `<descrição factual em 1–2 linhas>`
+- **Classe da falha:** `Tipagem/Contrato | Fronteira | Runtime/Stack | Segurança | Processo`
+
+### 2. Decisão na Hierarquia das Barreiras
+- **Nível 1 (Tipo/Schema):** `Aplicado | Não aplicável (<motivo curto>)`
+- **Nível 2 (Linter/Teste/Árbitro Cego):** `Aplicado | Não aplicável (<motivo curto>)`
+- **Nível 3 (`.context/anti-patterns.md`):** `Aplicado (AP-XX) | Dispensado (coberto mecanicamente)`
+
+### 3. Trava Materializada
+- **Arquivo(s) alterado(s):** `<caminhos exatos>`
+- **Como bloqueia recorrência:** `<1–2 linhas explicando a detecção automática ou cognitiva>`
+- **Validação no Árbitro Cego:** `<comando executado>` → `exit 0`
+
+### 4. Retorno à Matriz Global (distribuição mantenedora, retorno opcional)
+- **Padrão agnóstico reutilizável?** `Não (específico deste projeto)` | `Sim — sugerir adição em <componente da distribuição mantenedora; sem dependência local>`
+```

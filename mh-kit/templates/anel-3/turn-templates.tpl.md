@@ -6,7 +6,7 @@ Resolva as coordenadas com os fatos do cliente; escolha contrato, implementaçã
 
 Anel 3 para fluxos repetidos; corrigir deriva entre coordenadas e topologia.
 
-Use o [molde operacional](../../../template-base/templates/anel-3/turn-templates.tpl.md) para preencher `.context/workflows/turn-templates.md`. Confirme os fatos com o cliente, retire comentários de preenchimento e exemplos não adotados e confira referências após salvar. Na reaplicação, compare as diferenças e preserve personalizações; conflito material exige decisão.
+Use o [molde operacional de sistemas](../../../template-base/desenvolvimento-sistemas/templates/anel-3/turn-templates.tpl.md) ou [molde operacional editorial](../../../template-base/producao-editorial/templates/anel-3/turn-templates.tpl.md) para preencher `.context/workflows/turn-templates.md`. Confirme os fatos com o cliente, retire comentários de preenchimento e exemplos não adotados e confira referências após salvar. Na reaplicação, compare as diferenças e preserve personalizações; conflito material exige decisão.
 
 ## Verificação e manutenção
 
@@ -21,6 +21,8 @@ Confira o contrato abaixo, as evidências locais e o orçamento do artefato pree
 
 ---
 
+**Montagem:** use os formulários completos da base escolhida; coordenadas vêm de árvore/INDEX/estado/perfil/contrato ou pauta. Preserve os quatro tipos de turno, a ordem contrato/prova/produção e os formatos. Cada base contém os quatro formulários completos; os exemplos abaixo explicam o método.
+
 ## 1. Cabeçalho Obrigatório de Coordenadas (`[TASK-HEADER]`)
 
 Todo turno em **Modo Execução** deve iniciar com coordenadas explícitas. Se a solicitação humana omitir este bloco, o agente deve inferi-lo via `.context/INDEX.md` e exibi-lo resolvido no topo da resposta **antes de editar qualquer arquivo**. Se qualquer coordenada permanecer ambígua, acione **Stop & Ask**.
@@ -34,6 +36,8 @@ alvo_execucao: "<ex.: web | native | server | cli | universal>"
 skills_carregadas: ["<ex.: .context/skills/contratos.md>"]
 quality_gate: "<comando exato do Árbitro Cego ou teste específico que valida o turno>"
 ```
+
+**Produção editorial — coordenadas:** `camada_alvo` identifica unidade/versão e caminhos; `alvo_execucao`, entrega acordada; `quality_gate`, critérios/evidências/revisão e ferramenta escolhida, se houver. Skills devem existir. Pauta/texto/fontes/fichas dão as entradas; não invente runtime.
 
 ### Regras de Consistência do Cabeçalho
 1. **Camada × Permissão:** A `camada_alvo` deve existir em `.context/directory-topology.md` e respeitar o estágio liberado em `.context/workflows/stage-evolution.md` (se ativo).
@@ -69,6 +73,8 @@ Use para definir ou evoluir portas, DTOs, schemas de fronteira, tipos públicos 
 
 ---
 
+**Produção editorial — CONTRACT:** cabeçalho com objetivo, unidade/versão, N2 e referências; escopo com propósito/leitor, pauta/estrutura, extensão, voz, fontes/ficha e critérios; restrições de alteração/atribuição/continuidade/revisão/entrega; prova por exemplo conforme/violador e conferência do contrato. Localize origem/decisor; encerre sem redação final. Zero I/O/runtime acima pertence ao exemplo de contrato puro de sistemas, quando aprovado.
+
 ### Template 2: `[IMPL]` — Implementação Isolada de Módulo, Camada ou Driver
 Use somente após o contrato correspondente estar aprovado e verde.
 
@@ -95,6 +101,8 @@ Use somente após o contrato correspondente estar aprovado e verde.
 
 ---
 
+**Produção editorial — IMPL:** cabeçalho identifica contrato imutável e provas, unidade/versão, N3–N4 e referências. Escopo mínimo define comunicação, progressão/voz/apoio/continuidade; fora do escopo lista outras unidades/reestruturação. Critério/exemplo vem antes da redação. Gate registra trecho/fonte/ficha, revisor, versão, resultado e alcance da automação; revisão ausente fica pendente, sem afrouxar pauta/critério.
+
 ### Template 3: `[INTEGRATION]` — Composição de Camadas, UI, Empacotamento ou E2E
 Use para conectar módulos já testados isoladamente (ex.: wiring de adaptadores, telas consumindo fachada pública, pipelines de build).
 
@@ -116,6 +124,8 @@ Use para conectar módulos já testados isoladamente (ex.: wiring de adaptadores
 ```
 
 ---
+
+**Produção editorial — INTEGRATION:** cabeçalho identifica unidades/versões previamente revistas, contratos e referências. Fluxo registra sequência/argumento, transições, termos e referências; fronteiras vêm de pauta/fonte/ficha/continuidade. Gate confronta a versão integrada, localiza trechos e revisão; alteração que invalida parecer exige nova conferência. Entrega crítica exige auditoria; publicação tem autorização própria.
 
 ### Template 4: `[FIX]` — Correção de Bug ou Regressão (*Root-Cause First*)
 Use para corrigir falhas comprovadas. **Proibido** sair editando código antes de isolar a causa raiz via `/diagnosticar`.
@@ -144,8 +154,11 @@ Use para corrigir falhas comprovadas. **Proibido** sair editando código antes d
 
 ---
 
+**Produção editorial — FIX:** unidade/versão, critério violado, trecho e fonte/ficha substituem comando/log. Diagnosticar faz três hipóteses e confronto discriminador; causa antes da correção. Plano contém exemplo violador, correção mínima e prova de critério/continuidade/referências na nova versão. Avalie erro-regra; duas falhas no mesmo critério exigem sessão limpa. Preferência sem critério pede esclarecimento.
+
 ## 3. Regras de Granularidade de Turno
 
 - **Atomicidade:** 1 turno = 1 entregável verificável. Se a tarefa exigir criar contrato + driver + tela + migração, fatie em turnos sequenciais (`[CONTRACT]` → `[IMPL]` → `[INTEGRATION]`).
-- **Teto de Superfície:** Se um turno exigir tocar em mais de **5–8 arquivos** ou cruzar mais de **2 camadas**, pare e pergunte se deve fatiar antes de editar.
+- **Teto de Superfície:** Se um turno exigir tocar em mais de **5–8 arquivos** ou cruzar mais de **2 camadas/unidades de escopo**, pare e pergunte se deve fatiar antes de editar.
 - **Zero Refatoração Carona:** Melhorias estéticas ou limpezas em arquivos não listados no turno devem ser anotadas como pendência em `state.md`, nunca misturadas ao *diff* atual.
+Em editorial, fatie contrato/pauta, produção da unidade e integração quando necessário. Saída de qualquer turno identifica arquivos/versão, prova real/cobertura, pendências e próximo passo; mantenha estado e referências sem reconstruir conversa.

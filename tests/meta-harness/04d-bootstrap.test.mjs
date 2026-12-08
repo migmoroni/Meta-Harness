@@ -23,10 +23,10 @@ function verificar(dir, escopos, registro) {
 test('bootstrap e núcleo contêm rotas existentes para ambos os perfis', () => {
   const boot = readFileSync(join(raiz, 'mh-kit/bootstrap/01-ativar-anel-1.md'), 'utf8');
   for (const tipo of tipos) {
-    assert(boot.includes(`template-base/tipos/${tipo}.md`), `rota ausente: ${tipo}`);
-    assert(existsSync(join(raiz, `template-base/tipos/${tipo}.md`)));
+    assert(boot.includes(`template-base/${tipo}/perfil.md`), `rota ausente: ${tipo}`);
+    assert(existsSync(join(raiz, `template-base/${tipo}/perfil.md`)));
   }
-  assert(readFileSync(join(raiz, 'template-base/core/AGENTS.md'), 'utf8').includes('.context/guides/'), 'núcleo sem rota de perfil');
+  assert(readFileSync(join(raiz, 'template-base/desenvolvimento-sistemas/core/AGENTS.md'), 'utf8').includes('.context/guides/'), 'núcleo sem rota de perfil');
 });
 test('documentação técnica usa sistemas e reaplicação registrada preserva AGENTS', () => {
   const dir = novaInstancia('desenvolvimento-sistemas');
@@ -41,14 +41,17 @@ test('documentação técnica usa sistemas e reaplicação registrada preserva A
     assert.throws(() => verificar(dir, escopos, registro), /personalização sobrescrita/);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
-test('dois escopos independentes exigem registro, sem terceiro tipo', () => {
-  const dir = novaInstancia('desenvolvimento-sistemas');
+test('dois escopos independentes usam bases próprias e exigem registro, sem terceiro tipo', () => {
+  const sis = novaInstancia('desenvolvimento-sistemas');
+  const ed = novaInstancia('producao-editorial');
   try {
-    const registro = { acao: 'preservar', hashAntes: hash(readFileSync(join(dir, 'AGENTS.md'))) };
-    gravar(dir, '.context/guides/producao-editorial.md', readFileSync(join(raiz, 'template-base/tipos/producao-editorial.md')));
-    invariantes(dir, tipos[0], ['apps/: desenvolvimento-sistemas; livro/: producao-editorial; escopos independentes por D-02.', 'Aceite por escopo.', 'Conflito de escopo exige decisão.', 'D-02: a obra não é documentação do aplicativo.', 'Vocabulário por escopo.']);
-    verificar(dir, [{ caminho: 'apps/', tipo: tipos[0] }, { caminho: 'livro/', tipo: tipos[1] }], registro);
-    assert.throws(() => verificar(dir, [{ caminho: 'apps/', tipo: tipos[0] }], registro), /sem escopo/);
-    assert.throws(() => verificar(dir, [{ caminho: 'livro/', tipo: 'misto' }], registro), /tipo não aprovado/);
-  } finally { rmSync(dir, { recursive: true, force: true }); }
+    for (const [dir, tipo, escopo] of [[sis, tipos[0], 'apps/'], [ed, tipos[1], 'livro/']]) {
+      invariantes(dir, tipo, [`D-02: ${escopo}: ${tipo}; escopo independente.`, 'Aceite local.', 'Fronteiras decididas.', 'Decisões preservadas.', 'Vocabulário local.']);
+      const registro = {acao:'preservar',hashAntes:hash(readFileSync(join(dir,'AGENTS.md')))};
+      verificar(dir, [{caminho:escopo,tipo}], registro);
+      assert(readFileSync(join(dir,'AGENTS.md'),'utf8').includes(`.context/guides/${tipo}.md`));
+      assert.throws(() => verificar(dir, [{caminho:escopo,tipo:'misto'}], registro), /tipo não aprovado/);
+      assert.throws(() => verificar(dir, [], registro), /perfil instalado sem escopo/);
+    }
+  } finally { rmSync(sis,{recursive:true,force:true});rmSync(ed,{recursive:true,force:true}); }
 });

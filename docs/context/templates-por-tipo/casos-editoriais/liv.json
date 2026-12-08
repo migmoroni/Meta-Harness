@@ -1,0 +1,58 @@
+{
+  "id": "liv",
+  "natureza": "amostra-controlada",
+  "provaOperacional": false,
+  "tipo": "producao-editorial",
+  "versao": "v1",
+  "invariantes": "# Invariantes — amostra liv\n## 1. Identidade, Objetivo e Não-Objetivos\nPerfil: producao-editorial; guia .context/guides/producao-editorial.md.\nObjetivo: Cena de chegada. Público: Leitores de ficção breve. Voz: Terceira pessoa, foco em Lia. Uma unidade breve. Fora do escopo: publicar e ampliar o corpus.\n## 2. Árbitro\nSem runner. Quatro critérios no registro desta amostra: cobertura, sustentação/continuidade, voz e integridade da versão. Parecer local de ensaio; operação em sessão limpa ainda não avaliada.\n## 3. Fronteiras\nInsumo F-01 → texto v1 → parecer v1. Fonte/ficha sintética fornecida para teste; não representa pesquisa real. Não alterar o insumo.\n## 4. Leis\nINV-01: criação ficcional autorizada com chegada de manhã e cidade junto ao rio.\nINV-02: não inventar dado, referência ou revisão. INV-03: publicação não autorizada.\n## 5. Convenções\nTerceira pessoa, foco em Lia. Termos seguem o insumo; divergência fica pendente até decisão.\n",
+  "fontes": [
+    {
+      "id": "F-01",
+      "natureza": "insumo sintético de teste",
+      "texto": "Lia chega de manhã à estação. A cidade fica junto ao rio."
+    }
+  ],
+  "texto": "Lia chegou de manhã à estação. Pela janela, o rio devolvia a luz que ela esperara durante toda a viagem.",
+  "afirmacoes": [],
+  "continuidade": [
+    {
+      "campo": "horário da chegada",
+      "valorDecidido": "manhã",
+      "valorProduzido": "manhã",
+      "passagem": "Lia chegou de manhã à estação."
+    }
+  ],
+  "criterios": [
+    {
+      "id": "CR-01",
+      "requisito": "Cobrir a pauta da unidade",
+      "resultado": "SIM",
+      "evidencia": "Cena de chegada; texto v1 completo."
+    },
+    {
+      "id": "CR-02",
+      "requisito": "Preservar sustentação ou continuidade",
+      "resultado": "SIM",
+      "evidencia": "F-01: Lia chega de manhã à estação. A cidade fica junto ao rio."
+    },
+    {
+      "id": "CR-03",
+      "requisito": "Manter voz acordada",
+      "resultado": "SIM",
+      "evidencia": "Continuidade da chegada e localização preservadas; foco fica em Lia e sua percepção. A imagem do rio é criação autorizada, sem alegação factual externa."
+    },
+    {
+      "id": "CR-04",
+      "requisito": "Identificar versão e não publicar",
+      "resultado": "SIM",
+      "evidencia": "v1; publicacao=nao_autorizada; ensaio controlado."
+    }
+  ],
+  "parecer": {
+    "estado": "aprovado",
+    "versao": "v1",
+    "revisor": "Auditor da implementação; amostra controlada, sem independência de sessão",
+    "justificativa": "Continuidade da chegada e localização preservadas; foco fica em Lia e sua percepção. A imagem do rio é criação autorizada, sem alegação factual externa."
+  },
+  "publicacao": "nao_autorizada"
+}

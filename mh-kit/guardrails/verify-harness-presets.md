@@ -8,7 +8,15 @@
 
 ---
 
+## Seleção e prova por contexto
+
+**Desenvolvimento de sistemas:** obtenha stack/versões, arquitetura, manifestos, comandos e decisões do cliente; selecione família e opções cobertas. Cada preset exige caso inválido, controle válido, comando/diretório/saída e alcance. Configuração ausente ou dependência nova exige decisão; não instalar a lista toda.
+
+**Produção editorial:** famílias abaixo são inaplicáveis à revisão de texto, mesmo quando a obra trata de programação. Um componente técnico pode usar preset se pertence a escopo decidido e tem ambiente próprio. Para a obra, fixe critérios, fontes/fichas, versão e revisão; automação escolhida só cobre formato/contagem/referências declarados. Sem runner, não invente comando. Registre seleção/inaplicabilidade, prova e manutenção no árbitro/estado.
+
 ## 1. Stack TypeScript + Node.js
+
+Use esta família somente com TS/Node e regras de ambiente escolhidos; os exemplos não definem a stack. Cada subseção é condicional à ferramenta/decisão correspondente.
 
 ### 1.1 Perfis Estritos de Compilação (`tsconfig`)
 Segregue o ambiente de tipos para impedir em tempo de compilação que módulos puros ou serviços/CLIs headless acessem `window` ou `document`.
@@ -180,6 +188,8 @@ describe('Contrato estático de domínio', () => {
 
 ## 2. Stack Rust (Crate Único ou Workspace)
 
+Selecione somente no componente Rust e conforme política de erros/testes aprovada. Conferir compatibilidade com a versão antes de usar; não instalar Rust para texto editorial.
+
 ### 2.1 Política Estrita no `Cargo.toml` (Raiz do Workspace ou Crate)
 Nega em tempo de compilação os principais atalhos perigosos gerados por LLMs em Rust (`unwrap`, `expect`, `panic`, `todo`, `unimplemented`), forçando propagação explícita de `Result<T, E>`.
 
@@ -240,6 +250,8 @@ node scripts/harness/check-context-hygiene.mjs \
 
 ## 3. Stack Híbrida: Monorepo TypeScript/Node + Rust
 
+Selecione somente quando os contratos cruzados e a organização híbrida existirem no cliente; ferramentas de geração exigem decisão. Para outro arranjo, mantenha os gates que cobrem os componentes reais.
+
 ### 3.1 Paridade Estática de Contratos (Rust $\rightarrow$ TypeScript)
 Evite duplicar DTOs e envelopes IPC manualmente entre Rust e TypeScript. Exporte os tipos diretamente a partir das structs Rust usando `ts-rs` (ou `specta`) e valide no Árbitro Cego que os arquivos gerados não têm divergência:
 
@@ -287,8 +299,11 @@ Garanta no `.gitignore` e em `biome.json` que as pastas de build nunca colidam n
 
 ## 4. Checklist Rápido de Calibração do Preset
 
+Marque só itens selecionados; os demais têm inaplicabilidade registrada. Os exemplos técnicos permanecem condicionais à stack e à versão escolhida. Em editorial, confira critério, evidência localizada, revisor/versão/resultado e alcance das ferramentas; pendência impede aprovação do item dependente.
+
 - [ ] Compilador TS com `strict`, `exactOptionalPropertyTypes` e `noUncheckedIndexedAccess` ativos.
 - [ ] Módulos Node/CLI/Daemon compilam sem `"DOM"` em `compilerOptions.lib`.
 - [ ] `biome.json` rejeita `noExplicitAny`, `noNonNullAssertion` e imports não utilizados como `error`.
 - [ ] `Cargo.toml` nega `unwrap_used`, `expect_used`, `panic`, `todo` e `unimplemented` em código de produção.
 - [ ] O comando único `verify:harness` encadeia todas as etapas com `&&` (fail-fast) e retorna `exit 0` no estado limpo.
+Após mudança de versão, arquitetura ou regra, rever opções e executar casos afetados; preservar prova anterior e atualizar árbitro/estado. Esta matriz não valida versões atuais de ferramentas nem substitui a documentação da versão adotada.

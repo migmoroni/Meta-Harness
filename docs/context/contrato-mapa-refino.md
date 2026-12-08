@@ -4,7 +4,7 @@ Contrato fixado antes dos testes da fase 1. Referência: `6317a0945e14cdd43e5343
 
 ## Estrutura
 
-- `versao`: `1`; `baseline`: hash acima; `faseConcluida`: inteiro de 0 a 5.
+- `versao`: `1` (histórico) ou `2` (rodadas); `baseline`: hash acima; `faseConcluida`: inteiro de 0 a 5, referente à reconstrução inicial.
 - `componentes[]`: `id` único; `origem` com `commit` completo e `caminho`, ou `null` para criação; `atuais[]` e `planejados[]` de destinos; `faseMovimentacao` de 1 a 5; `tratamento` (`preservar`, `organizar`, `refinar`, `remover`); `ajustes[]` com IDs existentes.
 - Destino: `caminho` relativo ao repositório; `papel` (`guia`, `molde`, `verificador`, `historico`); `cliente` opcional, relativo à raiz do cliente. Variáveis de preenchimento são descritas no guia, não interpoladas automaticamente. O destino histórico pode ser o caminho recuperável no commit de origem.
 - `ajustes[]`: `id`, `trechoOrigem`, `problema`, `evidencia`, `mudancaMinima`, `justificativa`, `arquivos[]`, `fase` (ex.: `4.1`), `casoValido`, `casoInvalido` (texto ou `null` com inaplicabilidade explicada em `revisao`), `comando`, `revisao`, `estado` (`previsto`, `em_execucao`, `concluido`), `doador` opcional (hash completo).
@@ -20,5 +20,7 @@ Contrato fixado antes dos testes da fase 1. Referência: `6317a0945e14cdd43e5343
 Revisão: esses casos distinguem preservação, mudança ativa e criação. Exemplos de linguagens no template de invariantes e presets de ferramentas não são defeitos por si. Nenhuma mudança dos tetos ou da regra de duas falhas foi autorizada pelo inventário.
 
 ## Alcance do teste
+
+Na versão 2, `rodadas[]` é obrigatório e não vazio: `id` único, `plano` relativo existente, `revisaoPartida` (hash Git completo), `fases` (inteiro positivo), `faseConcluida` (0 até `fases`) e `estado` (`em_execucao` ou `concluida`). Conclusão exige fase final e todos os ajustes da rodada concluídos. Ajustes novos têm `rodada` existente; sua `fase` é validada contra a quantidade de fases dessa rodada. Ajustes sem `rodada` mantêm a faixa histórica 1–5. O progresso antigo não conclui a rodada atual. O contrato detalhado de dezembro está em `docs/context/direcionamento-por-tipo/contrato-registros.md`.
 
 O teste confere schema, cobertura Git, unicidade, confinamento e existência de justificativas. Casos negativos alteram cópias em memória. Não mede suficiência das explicações nem transforma uma justificativa escrita em aprovação sem revisão.

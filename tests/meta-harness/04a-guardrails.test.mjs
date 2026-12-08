@@ -33,7 +33,7 @@ test('regra selecionada rejeita violação real', () => { const r = rodar(local,
 test('controle válido e política headless não escolhida', () => { const r = rodar(local, { 'packages/nucleo/a.ts': 'export const soma = 1;', 'src/daemon/painel.ts': 'window.alert(1);' }); assert.equal(r.status, 0, r.texto); });
 test('autodiagnóstico original preservado e independente da política local', () => { const r = rodar(null, {}, ['--self-test']); assert.equal(r.status, 0, r.texto); assert.match(r.texto, /NEG-01/); assert.match(r.texto, /POS-01/); });
 test('calibração não recomenda descarte global de trabalho', () => {
-  for (const p of ['mh-kit/guardrails/adversarial-redteam.tpl.md', 'template-base/guardrails/adversarial-redteam.tpl.md']) {
+  for (const p of ['mh-kit/guardrails/adversarial-redteam.tpl.md', 'template-base/desenvolvimento-sistemas/guardrails/adversarial-redteam.tpl.md', 'template-base/producao-editorial/guardrails/adversarial-redteam.tpl.md']) {
     const t = readFileSync(join(raiz, p), 'utf8'); assert(!/git checkout -- \.|git clean -fd|git reset --hard/.test(t), p);
   }
 });

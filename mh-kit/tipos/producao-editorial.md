@@ -4,7 +4,7 @@ A produção editorial governa intenção, critérios, evidências e continuidad
 
 ## Como o perfil se encaixa
 
-O [perfil operacional](../../template-base/tipos/producao-editorial.md) complementa o núcleo e os cartões preservados. Instale em `.context/guides/producao-editorial.md` e registre o escopo nos invariantes. Os conceitos de descoberta, contrato, revisão adversa, erro-regra e handoff permanecem. A pauta e os critérios assumem o papel de contrato; a revisão rastreável assume a parte do aceite que não pode ser automatizada.
+O [perfil operacional](../../template-base/producao-editorial/perfil.md) complementa o núcleo e os cartões preservados. Instale em `.context/guides/producao-editorial.md` e registre o escopo nos invariantes. Os conceitos de descoberta, contrato, revisão adversa, erro-regra e handoff permanecem. A pauta e os critérios assumem o papel de contrato; a revisão rastreável assume a parte do aceite que não pode ser automatizada.
 
 Isso não exige transformar toda escrita em programa. O contrato de um parágrafo pode ser uma afirmação clara, seu público e a evidência necessária. Um artigo com método formal terá contratos mais exigentes. A granularidade acompanha o risco e a entrega.
 
@@ -12,11 +12,14 @@ Isso não exige transformar toda escrita em programa. O contrato de um parágraf
 
 | Obra | Decisões a explicitar | Evidência e revisão |
 | :--- | :--- | :--- |
-| Livro | Público, voz, arco/argumento, continuidade, unidade de revisão | Consistência entre capítulos, referências quando exigidas, revisão editorial |
+| Livro de ficção | Público, voz, arco, personagens, mundo, cronologia e unidade de revisão | Criação contratada, continuidade e fontes quando a política local exigir |
+| Livro de não ficção | Público, argumento, progressão entre capítulos e unidade de revisão | Sustentação das afirmações, referências pertinentes e revisão editorial |
 | Artigo científico | Pergunta, método, corpus/dados, limites e política de fontes | Relação entre método, resultado e conclusão; atribuição; critérios do destino |
 | Blog | Intenção, leitor, escopo, tom e atualização | Sustentação de afirmações, clareza, links e revisão antes da publicação |
 
 São variações de um perfil. Uma narrativa ficcional não precisa apresentar personagens como fatos comprovados; dados factuais inseridos nela seguem a política escolhida. Um artigo não pode apresentar hipótese como resultado para preencher uma lacuna. Um blog não recebe automaticamente um método de pesquisa acadêmica.
+
+Preencha os campos de cada componente usando a variante editorial: identidade e decisões nos invariantes; critério/evidência/versão/revisor no árbitro; unidade e próximo passo no estado. O perfil orienta a seleção das condições; cada molde e cartão precisa conservar o procedimento específico em seu campo ou passo. Lacuna de fonte ou decisão fica registrada, sem dado inventado para completar o molde.
 
 ## Fontes e contexto
 

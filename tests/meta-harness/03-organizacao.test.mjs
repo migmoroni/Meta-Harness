@@ -45,8 +45,8 @@ test('cópia isolada do núcleo e cartões opera sem matriz nem IDE obrigatória
   const temp = mkdtempSync(join(tmpdir(), 'mh-cliente-'));
   try {
     mkdirSync(join(temp, '.context/protocols'), { recursive: true });
-    cpSync(join(raiz, 'template-base/core/AGENTS.md'), join(temp, 'AGENTS.md'));
-    for (const p of essenciais) cpSync(join(raiz, 'template-base/protocols', p), join(temp, '.context/protocols', p));
+    cpSync(join(raiz, 'template-base/desenvolvimento-sistemas/core/AGENTS.md'), join(temp, 'AGENTS.md'));
+    for (const p of essenciais) cpSync(join(raiz, 'template-base/desenvolvimento-sistemas/protocols', p), join(temp, '.context/protocols', p));
     const nucleo = readFileSync(join(temp, 'AGENTS.md'), 'utf8'); semDependenciaReversa(nucleo);
     for (const p of essenciais) {
       assert(nucleo.includes(p), `rota ausente: ${p}`);
@@ -59,7 +59,7 @@ test('cópia isolada do núcleo e cartões opera sem matriz nem IDE obrigatória
 });
 test('rejeita dependência reversa, guia ausente e referência obrigatória quebrada', () => {
   assert.throws(() => semDependenciaReversa('Leia mh-kit/core/guia-AGENTS.md'), /dependência reversa/);
-  assert.throws(() => pares([{ id: 'sem-guia', planejados: [{ caminho: 'template-base/core/AGENTS.md', papel: 'molde' }] }]), /guia ausente/);
+  assert.throws(() => pares([{ id: 'sem-guia', planejados: [{ caminho: 'template-base/desenvolvimento-sistemas/core/AGENTS.md', papel: 'molde' }] }]), /guia ausente/);
   assert.throws(() => links('[obrigatório](nao-existe.md)', raiz), /referência quebrada/);
 });
 test('scripts instalados têm fonte única e self-test executável fora da matriz', () => {

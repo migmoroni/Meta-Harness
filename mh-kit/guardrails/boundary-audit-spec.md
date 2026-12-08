@@ -12,6 +12,8 @@ A cópia começa sem regras ativas. O exemplo de domínio puro/headless está em
 
 Sem `policyDecision` ou sem regra ativa, a execução retorna 1 indicando ausência de cobertura. Se nenhuma regra deste motor for aplicável, não o inclua no gate; registre os verificadores realmente escolhidos. Configuração declarada não prova cobertura completa: exercite a violação e seu controle no cliente e registre as sintaxes não cobertas.
 
+**Produção editorial:** este motor não verifica atribuição, voz, argumento, continuidade ou permissão de publicação. Se a obra contém código como conteúdo, isso não instala política de imports. Use o motor somente em componente técnico do escopo com regra, linguagem/sintaxe e ambiente cobertos; registre inaplicabilidade no restante. Critérios editoriais permanecem no árbitro com fonte/ficha/versão e revisão.
+
 ## 1. Os 4 Vetores que Todo Auditor de Fronteiras Deve Cobrir
 
 Ao instanciar `scripts/harness/check-boundaries.mjs` no projeto-alvo (Anel 3), configure apenas os vetores que correspondam a regras reais de `invariants.md` e `directory-topology.md`:
@@ -32,9 +34,11 @@ Ao instanciar `scripts/harness/check-boundaries.mjs` no projeto-alvo (Anel 3), c
 
 ---
 
+Cada vetor exige caminho, regra/decisão, padrão violador e controle permitido do cliente. Topologia estrutural verifica arquivo/diretório, não apoio semântico entre unidades. Vetor sem cobertura fica desativado; conflito de política exige decisão antes de editar CONFIG.
+
 ## 2. Regras Anti-Falso-Positivo (Obrigatórias)
 
-Um auditor com falsos positivos destrói a confiança no Árbitro Cego. Todo script derivado desta especificação deve:
+Inspecione falsos positivos nos casos selecionados e registre limites das sintaxes; self-test não estima taxa universal. Para os vetores técnicos adotados, o script deve:
 1. **Remover comentários antes de inspecionar código:** Retirar blocos `/* ... */` e linhas `// ...` antes de aplicar expressões regulares de importação ou símbolos proibidos (mantendo comentários intactos **apenas** na etapa de detecção de diretivas de supressão como `@ts-ignore` / `biome-ignore`).
 2. **Ignorar artefatos de build e dependências:** Nunca varrer `node_modules/`, `.git/`, `dist/`, `build/`, `.turbo/`, `coverage/`, `target/`.
 3. **Separar código de produção de testes quando necessário:** Permitir excluir `*.test-d.ts` da trava de `@ts-expect-error` e excluir `tests/` / `*.test.ts` de restrições que só se aplicam ao código de produção.
@@ -58,4 +62,5 @@ A implementação está na [fonte única copiável](../../template-base/guardrai
    ```bash
    node scripts/harness/check-boundaries.mjs --self-test
    ```
-3. Conecte-o ao comando único `verify:harness` (conforme `guardrails/verify-harness-presets.md`).
+3. Prove uma violação e um controle válido da CONFIG do cliente; registre saída, regra, cobertura e sintaxes não cobertas. Self-test isolado não aprova a política.
+4. Integre ao árbitro real escolhido (exemplo `verify:harness`); registre no guia/estado a decisão e a prova. Ao mudar regra, linguagem ou versão, revise CONFIG e repita casos afetados sem relaxar o gate.

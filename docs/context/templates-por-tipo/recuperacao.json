@@ -1,0 +1,439 @@
+{
+  "versao": 1,
+  "revisao": "b58450538bb6b41fdeb55d11f10d98b343f5debb",
+  "tipos": [
+    "desenvolvimento-sistemas",
+    "producao-editorial"
+  ],
+  "componentes": [
+    {
+      "caminho": "core/AGENTS.md",
+      "origens": {
+        "desenvolvimento-sistemas": "template-base/core/AGENTS.md",
+        "producao-editorial": "template-base/core/AGENTS.md"
+      },
+      "destinos": {
+        "desenvolvimento-sistemas": "template-base/desenvolvimento-sistemas/core/AGENTS.md",
+        "producao-editorial": "template-base/producao-editorial/core/AGENTS.md"
+      },
+      "cliente": "AGENTS.md",
+      "obrigacao": "Boot, modos, quatro altitudes, oito leis, onze rotas e fallback; núcleo ≤2200 tokens.",
+      "revisao": {
+        "desenvolvimento-sistemas": "Método e formulários conferidos contra b584505; campos e rotas próprios; teste 14. Detalhes em recuperacao.md, fase 2.",
+        "producao-editorial": "Procedimento editorial revisado contra o método integral e complemento preservado; teste 15 e amostras LIV/ART/BLOG. Ver recuperacao.md, fase 3."
+      }
+    },
+    {
+      "caminho": "core/ide-pointers.md",
+      "origens": {
+        "desenvolvimento-sistemas": "template-base/core/ide-pointers.md",
+        "producao-editorial": "template-base/core/ide-pointers.md"
+      },
+      "destinos": {
+        "desenvolvimento-sistemas": "template-base/desenvolvimento-sistemas/core/ide-pointers.md",
+        "producao-editorial": "template-base/producao-editorial/core/ide-pointers.md"
+      },
+      "cliente": "<ponteiro-do-ambiente>.md",
+      "obrigacao": "Sete ponteiros opcionais ≤150 tokens, leitura do AGENTS local.",
+      "revisao": {
+        "desenvolvimento-sistemas": "Método e formulários conferidos contra b584505; campos e rotas próprios; teste 14. Detalhes em recuperacao.md, fase 2.",
+        "producao-editorial": "Procedimento editorial revisado contra o método integral e complemento preservado; teste 15 e amostras LIV/ART/BLOG. Ver recuperacao.md, fase 3."
+      }
+    },
+    {
+      "caminho": "guardrails/adversarial-redteam.tpl.md",
+      "origens": {
+        "desenvolvimento-sistemas": "template-base/guardrails/adversarial-redteam.tpl.md",
+        "producao-editorial": "template-base/guardrails/adversarial-redteam.tpl.md"
+      },
+      "destinos": {
+        "desenvolvimento-sistemas": "template-base/desenvolvimento-sistemas/guardrails/adversarial-redteam.tpl.md",
+        "producao-editorial": "template-base/producao-editorial/guardrails/adversarial-redteam.tpl.md"
+      },
+      "cliente": ".context/calibration/adversarial-redteam.md",
+      "obrigacao": "Preservar gatilho, entradas, passos, condições, saída, verificação e tratamento de falha; preencher com decisões do contexto.",
+      "revisao": {
+        "desenvolvimento-sistemas": "Método e formulários conferidos contra b584505; campos e rotas próprios; teste 14. Detalhes em recuperacao.md, fase 2.",
+        "producao-editorial": "Procedimento editorial revisado contra o método integral e complemento preservado; teste 15 e amostras LIV/ART/BLOG. Ver recuperacao.md, fase 3."
+      }
+    },
+    {
+      "caminho": "protocols/01-descobrir.md",
+      "origens": {
+        "desenvolvimento-sistemas": "template-base/protocols/01-descobrir.md",
+        "producao-editorial": "template-base/protocols/01-descobrir.md"
+      },
+      "destinos": {
+        "desenvolvimento-sistemas": "template-base/desenvolvimento-sistemas/protocols/01-descobrir.md",
+        "producao-editorial": "template-base/producao-editorial/protocols/01-descobrir.md"
+      },
+      "cliente": ".context/protocols/01-descobrir.md",
+      "obrigacao": "Preservar gatilho, entradas, passos, condições, saída, verificação e tratamento de falha; preencher com decisões do contexto.",
+      "revisao": {
+        "desenvolvimento-sistemas": "Método e formulários conferidos contra b584505; campos e rotas próprios; teste 14. Detalhes em recuperacao.md, fase 2.",
+        "producao-editorial": "Procedimento editorial revisado contra o método integral e complemento preservado; teste 15 e amostras LIV/ART/BLOG. Ver recuperacao.md, fase 3."
+      }
+    },
+    {
+      "caminho": "protocols/02-premortem.md",
+      "origens": {
+        "desenvolvimento-sistemas": "template-base/protocols/02-premortem.md",
+        "producao-editorial": "template-base/protocols/02-premortem.md"
+      },
+      "destinos": {
+        "desenvolvimento-sistemas": "template-base/desenvolvimento-sistemas/protocols/02-premortem.md",
+        "producao-editorial": "template-base/producao-editorial/protocols/02-premortem.md"
+      },
+      "cliente": ".context/protocols/02-premortem.md",
+      "obrigacao": "Preservar gatilho, entradas, passos, condições, saída, verificação e tratamento de falha; preencher com decisões do contexto.",
+      "revisao": {
+        "desenvolvimento-sistemas": "Método e formulários conferidos contra b584505; campos e rotas próprios; teste 14. Detalhes em recuperacao.md, fase 2.",
+        "producao-editorial": "Procedimento editorial revisado contra o método integral e complemento preservado; teste 15 e amostras LIV/ART/BLOG. Ver recuperacao.md, fase 3."
+      }
+    },
+    {
+      "caminho": "protocols/03-diagnosticar.md",
+      "origens": {
+        "desenvolvimento-sistemas": "template-base/protocols/03-diagnosticar.md",
+        "producao-editorial": "template-base/protocols/03-diagnosticar.md"
+      },
+      "destinos": {
+        "desenvolvimento-sistemas": "template-base/desenvolvimento-sistemas/protocols/03-diagnosticar.md",
+        "producao-editorial": "template-base/producao-editorial/protocols/03-diagnosticar.md"
+      },
+      "cliente": ".context/protocols/03-diagnosticar.md",
+      "obrigacao": "Preservar gatilho, entradas, passos, condições, saída, verificação e tratamento de falha; preencher com decisões do contexto.",
+      "revisao": {
+        "desenvolvimento-sistemas": "Método e formulários conferidos contra b584505; campos e rotas próprios; teste 14. Detalhes em recuperacao.md, fase 2.",
+        "producao-editorial": "Procedimento editorial revisado contra o método integral e complemento preservado; teste 15 e amostras LIV/ART/BLOG. Ver recuperacao.md, fase 3."
+      }
+    },
+    {
+      "caminho": "protocols/04-executar.md",
+      "origens": {
+        "desenvolvimento-sistemas": "template-base/protocols/04-executar.md",
+        "producao-editorial": "template-base/protocols/04-executar.md"
+      },
+      "destinos": {
+        "desenvolvimento-sistemas": "template-base/desenvolvimento-sistemas/protocols/04-executar.md",
+        "producao-editorial": "template-base/producao-editorial/protocols/04-executar.md"
+      },
+      "cliente": ".context/protocols/04-executar.md",
+      "obrigacao": "Preservar gatilho, entradas, passos, condições, saída, verificação e tratamento de falha; preencher com decisões do contexto.",
+      "revisao": {
+        "desenvolvimento-sistemas": "Método e formulários conferidos contra b584505; campos e rotas próprios; teste 14. Detalhes em recuperacao.md, fase 2.",
+        "producao-editorial": "Procedimento editorial revisado contra o método integral e complemento preservado; teste 15 e amostras LIV/ART/BLOG. Ver recuperacao.md, fase 3."
+      }
+    },
+    {
+      "caminho": "protocols/05-auditar.md",
+      "origens": {
+        "desenvolvimento-sistemas": "template-base/protocols/05-auditar.md",
+        "producao-editorial": "template-base/protocols/05-auditar.md"
+      },
+      "destinos": {
+        "desenvolvimento-sistemas": "template-base/desenvolvimento-sistemas/protocols/05-auditar.md",
+        "producao-editorial": "template-base/producao-editorial/protocols/05-auditar.md"
+      },
+      "cliente": ".context/protocols/05-auditar.md",
+      "obrigacao": "Preservar gatilho, entradas, passos, condições, saída, verificação e tratamento de falha; preencher com decisões do contexto.",
+      "revisao": {
+        "desenvolvimento-sistemas": "Método e formulários conferidos contra b584505; campos e rotas próprios; teste 14. Detalhes em recuperacao.md, fase 2.",
+        "producao-editorial": "Procedimento editorial revisado contra o método integral e complemento preservado; teste 15 e amostras LIV/ART/BLOG. Ver recuperacao.md, fase 3."
+      }
+    },
+    {
+      "caminho": "protocols/06-erro-regra.md",
+      "origens": {
+        "desenvolvimento-sistemas": "template-base/protocols/06-erro-regra.md",
+        "producao-editorial": "template-base/protocols/06-erro-regra.md"
+      },
+      "destinos": {
+        "desenvolvimento-sistemas": "template-base/desenvolvimento-sistemas/protocols/06-erro-regra.md",
+        "producao-editorial": "template-base/producao-editorial/protocols/06-erro-regra.md"
+      },
+      "cliente": ".context/protocols/06-erro-regra.md",
+      "obrigacao": "Preservar gatilho, entradas, passos, condições, saída, verificação e tratamento de falha; preencher com decisões do contexto.",
+      "revisao": {
+        "desenvolvimento-sistemas": "Método e formulários conferidos contra b584505; campos e rotas próprios; teste 14. Detalhes em recuperacao.md, fase 2.",
+        "producao-editorial": "Procedimento editorial revisado contra o método integral e complemento preservado; teste 15 e amostras LIV/ART/BLOG. Ver recuperacao.md, fase 3."
+      }
+    },
+    {
+      "caminho": "protocols/07-fechar-e-podar.md",
+      "origens": {
+        "desenvolvimento-sistemas": "template-base/protocols/07-fechar-e-podar.md",
+        "producao-editorial": "template-base/protocols/07-fechar-e-podar.md"
+      },
+      "destinos": {
+        "desenvolvimento-sistemas": "template-base/desenvolvimento-sistemas/protocols/07-fechar-e-podar.md",
+        "producao-editorial": "template-base/producao-editorial/protocols/07-fechar-e-podar.md"
+      },
+      "cliente": ".context/protocols/07-fechar-e-podar.md",
+      "obrigacao": "Preservar gatilho, entradas, passos, condições, saída, verificação e tratamento de falha; preencher com decisões do contexto.",
+      "revisao": {
+        "desenvolvimento-sistemas": "Método e formulários conferidos contra b584505; campos e rotas próprios; teste 14. Detalhes em recuperacao.md, fase 2.",
+        "producao-editorial": "Procedimento editorial revisado contra o método integral e complemento preservado; teste 15 e amostras LIV/ART/BLOG. Ver recuperacao.md, fase 3."
+      }
+    },
+    {
+      "caminho": "protocols/08-pensamento-profundo.md",
+      "origens": {
+        "desenvolvimento-sistemas": "template-base/protocols/08-pensamento-profundo.md",
+        "producao-editorial": "template-base/protocols/08-pensamento-profundo.md"
+      },
+      "destinos": {
+        "desenvolvimento-sistemas": "template-base/desenvolvimento-sistemas/protocols/08-pensamento-profundo.md",
+        "producao-editorial": "template-base/producao-editorial/protocols/08-pensamento-profundo.md"
+      },
+      "cliente": ".context/protocols/08-pensamento-profundo.md",
+      "obrigacao": "Preservar gatilho, entradas, passos, condições, saída, verificação e tratamento de falha; preencher com decisões do contexto.",
+      "revisao": {
+        "desenvolvimento-sistemas": "Método e formulários conferidos contra b584505; campos e rotas próprios; teste 14. Detalhes em recuperacao.md, fase 2.",
+        "producao-editorial": "Procedimento editorial revisado contra o método integral e complemento preservado; teste 15 e amostras LIV/ART/BLOG. Ver recuperacao.md, fase 3."
+      }
+    },
+    {
+      "caminho": "protocols/09-recusa-e-parada.md",
+      "origens": {
+        "desenvolvimento-sistemas": "template-base/protocols/09-recusa-e-parada.md",
+        "producao-editorial": "template-base/protocols/09-recusa-e-parada.md"
+      },
+      "destinos": {
+        "desenvolvimento-sistemas": "template-base/desenvolvimento-sistemas/protocols/09-recusa-e-parada.md",
+        "producao-editorial": "template-base/producao-editorial/protocols/09-recusa-e-parada.md"
+      },
+      "cliente": ".context/protocols/09-recusa-e-parada.md",
+      "obrigacao": "Preservar gatilho, entradas, passos, condições, saída, verificação e tratamento de falha; preencher com decisões do contexto.",
+      "revisao": {
+        "desenvolvimento-sistemas": "Método e formulários conferidos contra b584505; campos e rotas próprios; teste 14. Detalhes em recuperacao.md, fase 2.",
+        "producao-editorial": "Procedimento editorial revisado contra o método integral e complemento preservado; teste 15 e amostras LIV/ART/BLOG. Ver recuperacao.md, fase 3."
+      }
+    },
+    {
+      "caminho": "templates/anel-1/arbiter-guide.tpl.md",
+      "origens": {
+        "desenvolvimento-sistemas": "template-base/templates/anel-1/arbiter-guide.tpl.md",
+        "producao-editorial": "template-base/templates/anel-1/arbiter-guide.tpl.md"
+      },
+      "destinos": {
+        "desenvolvimento-sistemas": "template-base/desenvolvimento-sistemas/templates/anel-1/arbiter-guide.tpl.md",
+        "producao-editorial": "template-base/producao-editorial/templates/anel-1/arbiter-guide.tpl.md"
+      },
+      "cliente": ".context/arbiter-guide.md",
+      "obrigacao": "Preservar gatilho, entradas, passos, condições, saída, verificação e tratamento de falha; preencher com decisões do contexto.",
+      "revisao": {
+        "desenvolvimento-sistemas": "Método e formulários conferidos contra b584505; campos e rotas próprios; teste 14. Detalhes em recuperacao.md, fase 2.",
+        "producao-editorial": "Procedimento editorial revisado contra o método integral e complemento preservado; teste 15 e amostras LIV/ART/BLOG. Ver recuperacao.md, fase 3."
+      }
+    },
+    {
+      "caminho": "templates/anel-1/invariants.tpl.md",
+      "origens": {
+        "desenvolvimento-sistemas": "template-base/templates/anel-1/invariants.tpl.md",
+        "producao-editorial": "template-base/templates/anel-1/invariants.tpl.md"
+      },
+      "destinos": {
+        "desenvolvimento-sistemas": "template-base/desenvolvimento-sistemas/templates/anel-1/invariants.tpl.md",
+        "producao-editorial": "template-base/producao-editorial/templates/anel-1/invariants.tpl.md"
+      },
+      "cliente": ".context/invariants.md",
+      "obrigacao": "Preservar gatilho, entradas, passos, condições, saída, verificação e tratamento de falha; preencher com decisões do contexto.",
+      "revisao": {
+        "desenvolvimento-sistemas": "Método e formulários conferidos contra b584505; campos e rotas próprios; teste 14. Detalhes em recuperacao.md, fase 2.",
+        "producao-editorial": "Procedimento editorial revisado contra o método integral e complemento preservado; teste 15 e amostras LIV/ART/BLOG. Ver recuperacao.md, fase 3."
+      }
+    },
+    {
+      "caminho": "templates/anel-1/state.tpl.md",
+      "origens": {
+        "desenvolvimento-sistemas": "template-base/templates/anel-1/state.tpl.md",
+        "producao-editorial": "template-base/templates/anel-1/state.tpl.md"
+      },
+      "destinos": {
+        "desenvolvimento-sistemas": "template-base/desenvolvimento-sistemas/templates/anel-1/state.tpl.md",
+        "producao-editorial": "template-base/producao-editorial/templates/anel-1/state.tpl.md"
+      },
+      "cliente": ".context/state.md",
+      "obrigacao": "Preservar gatilho, entradas, passos, condições, saída, verificação e tratamento de falha; preencher com decisões do contexto.",
+      "revisao": {
+        "desenvolvimento-sistemas": "Método e formulários conferidos contra b584505; campos e rotas próprios; teste 14. Detalhes em recuperacao.md, fase 2.",
+        "producao-editorial": "Procedimento editorial revisado contra o método integral e complemento preservado; teste 15 e amostras LIV/ART/BLOG. Ver recuperacao.md, fase 3."
+      }
+    },
+    {
+      "caminho": "templates/anel-2/adr.tpl.md",
+      "origens": {
+        "desenvolvimento-sistemas": "template-base/templates/anel-2/adr.tpl.md",
+        "producao-editorial": "template-base/templates/anel-2/adr.tpl.md"
+      },
+      "destinos": {
+        "desenvolvimento-sistemas": "template-base/desenvolvimento-sistemas/templates/anel-2/adr.tpl.md",
+        "producao-editorial": "template-base/producao-editorial/templates/anel-2/adr.tpl.md"
+      },
+      "cliente": ".context/adr/<numero>-<decisao>.md",
+      "obrigacao": "Preservar gatilho, entradas, passos, condições, saída, verificação e tratamento de falha; preencher com decisões do contexto.",
+      "revisao": {
+        "desenvolvimento-sistemas": "Método e formulários conferidos contra b584505; campos e rotas próprios; teste 14. Detalhes em recuperacao.md, fase 2.",
+        "producao-editorial": "Procedimento editorial revisado contra o método integral e complemento preservado; teste 15 e amostras LIV/ART/BLOG. Ver recuperacao.md, fase 3."
+      }
+    },
+    {
+      "caminho": "templates/anel-2/anti-patterns.tpl.md",
+      "origens": {
+        "desenvolvimento-sistemas": "template-base/templates/anel-2/anti-patterns.tpl.md",
+        "producao-editorial": "template-base/templates/anel-2/anti-patterns.tpl.md"
+      },
+      "destinos": {
+        "desenvolvimento-sistemas": "template-base/desenvolvimento-sistemas/templates/anel-2/anti-patterns.tpl.md",
+        "producao-editorial": "template-base/producao-editorial/templates/anel-2/anti-patterns.tpl.md"
+      },
+      "cliente": ".context/anti-patterns.md",
+      "obrigacao": "Preservar gatilho, entradas, passos, condições, saída, verificação e tratamento de falha; preencher com decisões do contexto.",
+      "revisao": {
+        "desenvolvimento-sistemas": "Método e formulários conferidos contra b584505; campos e rotas próprios; teste 14. Detalhes em recuperacao.md, fase 2.",
+        "producao-editorial": "Procedimento editorial revisado contra o método integral e complemento preservado; teste 15 e amostras LIV/ART/BLOG. Ver recuperacao.md, fase 3."
+      }
+    },
+    {
+      "caminho": "templates/anel-2/directory-topology.tpl.md",
+      "origens": {
+        "desenvolvimento-sistemas": "template-base/templates/anel-2/directory-topology.tpl.md",
+        "producao-editorial": "template-base/templates/anel-2/directory-topology.tpl.md"
+      },
+      "destinos": {
+        "desenvolvimento-sistemas": "template-base/desenvolvimento-sistemas/templates/anel-2/directory-topology.tpl.md",
+        "producao-editorial": "template-base/producao-editorial/templates/anel-2/directory-topology.tpl.md"
+      },
+      "cliente": ".context/directory-topology.md",
+      "obrigacao": "Preservar gatilho, entradas, passos, condições, saída, verificação e tratamento de falha; preencher com decisões do contexto.",
+      "revisao": {
+        "desenvolvimento-sistemas": "Método e formulários conferidos contra b584505; campos e rotas próprios; teste 14. Detalhes em recuperacao.md, fase 2.",
+        "producao-editorial": "Procedimento editorial revisado contra o método integral e complemento preservado; teste 15 e amostras LIV/ART/BLOG. Ver recuperacao.md, fase 3."
+      }
+    },
+    {
+      "caminho": "templates/anel-3/INDEX.tpl.md",
+      "origens": {
+        "desenvolvimento-sistemas": "template-base/templates/anel-3/INDEX.tpl.md",
+        "producao-editorial": "template-base/templates/anel-3/INDEX.tpl.md"
+      },
+      "destinos": {
+        "desenvolvimento-sistemas": "template-base/desenvolvimento-sistemas/templates/anel-3/INDEX.tpl.md",
+        "producao-editorial": "template-base/producao-editorial/templates/anel-3/INDEX.tpl.md"
+      },
+      "cliente": ".context/INDEX.md",
+      "obrigacao": "Preservar gatilho, entradas, passos, condições, saída, verificação e tratamento de falha; preencher com decisões do contexto.",
+      "revisao": {
+        "desenvolvimento-sistemas": "Método e formulários conferidos contra b584505; campos e rotas próprios; teste 14. Detalhes em recuperacao.md, fase 2.",
+        "producao-editorial": "Procedimento editorial revisado contra o método integral e complemento preservado; teste 15 e amostras LIV/ART/BLOG. Ver recuperacao.md, fase 3."
+      }
+    },
+    {
+      "caminho": "templates/anel-3/glossary.tpl.md",
+      "origens": {
+        "desenvolvimento-sistemas": "template-base/templates/anel-3/glossary.tpl.md",
+        "producao-editorial": "template-base/templates/anel-3/glossary.tpl.md"
+      },
+      "destinos": {
+        "desenvolvimento-sistemas": "template-base/desenvolvimento-sistemas/templates/anel-3/glossary.tpl.md",
+        "producao-editorial": "template-base/producao-editorial/templates/anel-3/glossary.tpl.md"
+      },
+      "cliente": ".context/glossary.md",
+      "obrigacao": "Preservar gatilho, entradas, passos, condições, saída, verificação e tratamento de falha; preencher com decisões do contexto.",
+      "revisao": {
+        "desenvolvimento-sistemas": "Método e formulários conferidos contra b584505; campos e rotas próprios; teste 14. Detalhes em recuperacao.md, fase 2.",
+        "producao-editorial": "Procedimento editorial revisado contra o método integral e complemento preservado; teste 15 e amostras LIV/ART/BLOG. Ver recuperacao.md, fase 3."
+      }
+    },
+    {
+      "caminho": "templates/anel-3/introspection-mcp.tpl.md",
+      "origens": {
+        "desenvolvimento-sistemas": "template-base/templates/anel-3/introspection-mcp.tpl.md",
+        "producao-editorial": "template-base/templates/anel-3/introspection-mcp.tpl.md"
+      },
+      "destinos": {
+        "desenvolvimento-sistemas": "template-base/desenvolvimento-sistemas/templates/anel-3/introspection-mcp.tpl.md",
+        "producao-editorial": "template-base/producao-editorial/templates/anel-3/introspection-mcp.tpl.md"
+      },
+      "cliente": ".context/guides/introspection-mcp.md",
+      "obrigacao": "Preservar gatilho, entradas, passos, condições, saída, verificação e tratamento de falha; preencher com decisões do contexto.",
+      "revisao": {
+        "desenvolvimento-sistemas": "Método e formulários conferidos contra b584505; campos e rotas próprios; teste 14. Detalhes em recuperacao.md, fase 2.",
+        "producao-editorial": "Procedimento editorial revisado contra o método integral e complemento preservado; teste 15 e amostras LIV/ART/BLOG. Ver recuperacao.md, fase 3."
+      }
+    },
+    {
+      "caminho": "templates/anel-3/skill.tpl.md",
+      "origens": {
+        "desenvolvimento-sistemas": "template-base/templates/anel-3/skill.tpl.md",
+        "producao-editorial": "template-base/templates/anel-3/skill.tpl.md"
+      },
+      "destinos": {
+        "desenvolvimento-sistemas": "template-base/desenvolvimento-sistemas/templates/anel-3/skill.tpl.md",
+        "producao-editorial": "template-base/producao-editorial/templates/anel-3/skill.tpl.md"
+      },
+      "cliente": ".context/skills/<nome>.md",
+      "obrigacao": "Preservar gatilho, entradas, passos, condições, saída, verificação e tratamento de falha; preencher com decisões do contexto.",
+      "revisao": {
+        "desenvolvimento-sistemas": "Método e formulários conferidos contra b584505; campos e rotas próprios; teste 14. Detalhes em recuperacao.md, fase 2.",
+        "producao-editorial": "Procedimento editorial revisado contra o método integral e complemento preservado; teste 15 e amostras LIV/ART/BLOG. Ver recuperacao.md, fase 3."
+      }
+    },
+    {
+      "caminho": "templates/anel-3/stage-evolution.tpl.md",
+      "origens": {
+        "desenvolvimento-sistemas": "template-base/templates/anel-3/stage-evolution.tpl.md",
+        "producao-editorial": "template-base/templates/anel-3/stage-evolution.tpl.md"
+      },
+      "destinos": {
+        "desenvolvimento-sistemas": "template-base/desenvolvimento-sistemas/templates/anel-3/stage-evolution.tpl.md",
+        "producao-editorial": "template-base/producao-editorial/templates/anel-3/stage-evolution.tpl.md"
+      },
+      "cliente": ".context/workflows/stage-evolution.md",
+      "obrigacao": "Preservar gatilho, entradas, passos, condições, saída, verificação e tratamento de falha; preencher com decisões do contexto.",
+      "revisao": {
+        "desenvolvimento-sistemas": "Método e formulários conferidos contra b584505; campos e rotas próprios; teste 14. Detalhes em recuperacao.md, fase 2.",
+        "producao-editorial": "Procedimento editorial revisado contra o método integral e complemento preservado; teste 15 e amostras LIV/ART/BLOG. Ver recuperacao.md, fase 3."
+      }
+    },
+    {
+      "caminho": "templates/anel-3/turn-templates.tpl.md",
+      "origens": {
+        "desenvolvimento-sistemas": "template-base/templates/anel-3/turn-templates.tpl.md",
+        "producao-editorial": "template-base/templates/anel-3/turn-templates.tpl.md"
+      },
+      "destinos": {
+        "desenvolvimento-sistemas": "template-base/desenvolvimento-sistemas/templates/anel-3/turn-templates.tpl.md",
+        "producao-editorial": "template-base/producao-editorial/templates/anel-3/turn-templates.tpl.md"
+      },
+      "cliente": ".context/workflows/turn-templates.md",
+      "obrigacao": "Cabeçalho, consistência, quatro formulários completos, saída, granularidade e causa raiz.",
+      "revisao": {
+        "desenvolvimento-sistemas": "Método e formulários conferidos contra b584505; campos e rotas próprios; teste 14. Detalhes em recuperacao.md, fase 2.",
+        "producao-editorial": "Procedimento editorial revisado contra o método integral e complemento preservado; teste 15 e amostras LIV/ART/BLOG. Ver recuperacao.md, fase 3."
+      }
+    },
+    {
+      "caminho": "perfil.md",
+      "origens": {
+        "desenvolvimento-sistemas": "template-base/tipos/desenvolvimento-sistemas.md",
+        "producao-editorial": "template-base/tipos/producao-editorial.md"
+      },
+      "destinos": {
+        "desenvolvimento-sistemas": "template-base/desenvolvimento-sistemas/perfil.md",
+        "producao-editorial": "template-base/producao-editorial/perfil.md"
+      },
+      "cliente": ".context/guides/<tipo>.md",
+      "obrigacao": "Escopo, obtenção das decisões locais, fronteiras e evidências do tipo.",
+      "revisao": {
+        "desenvolvimento-sistemas": "Método e formulários conferidos contra b584505; campos e rotas próprios; teste 14. Detalhes em recuperacao.md, fase 2.",
+        "producao-editorial": "Procedimento editorial revisado contra o método integral e complemento preservado; teste 15 e amostras LIV/ART/BLOG. Ver recuperacao.md, fase 3."
+      }
+    }
+  ],
+  "scripts": [
+    "template-base/guardrails/check-boundaries.mjs",
+    "template-base/guardrails/check-context-hygiene.mjs"
+  ]
+}

@@ -1,6 +1,6 @@
 # Guia dos ponteiros de ferramenta
 
-O ponteiro manda consultar uma fonte única: o AGENTS local. Escolha apenas a ferramenta usada; a lista de exemplos não exige instalar todas. Consulte os [trechos copiáveis](../../template-base/core/ide-pointers.md), preserve instruções já existentes e ajuste o caminho conforme o cliente.
+O ponteiro manda consultar uma fonte única: o AGENTS local. Escolha apenas a ferramenta usada; a lista de exemplos não exige instalar todas. Consulte os [trechos copiáveis de sistemas](../../template-base/desenvolvimento-sistemas/core/ide-pointers.md) ou [trechos copiáveis editorial](../../template-base/producao-editorial/core/ide-pointers.md), preserve instruções já existentes e ajuste o caminho conforme o cliente.
 
 Verifique que o ponteiro resolve AGENTS e não replica a constituição. Na troca de ferramenta, mantenha as mesmas regras locais e calibre a leitura em sessão limpa. O fluxo de Chat Web abaixo continua disponível quando não houver acesso ao disco.
 
@@ -19,16 +19,15 @@ Os arquivos específicos de cada IDE/CLI contêm **apenas um ponteiro curto** ap
 ```markdown
 # CLAUDE.md
 
-Antes de qualquer ação neste repositório, leia e obedeça integralmente o arquivo `AGENTS.md` na raiz do projeto e execute sua Rotina Obrigatória de Boot (`.context/invariants.md`, `.context/state.md` e `.context/INDEX.md` se existir).
-
-Todas as regras de Modo, Altitude, Árbitro Cego, Imutabilidade Assimétrica, *2-Strike Reset* e comandos `/...` definidos em `AGENTS.md` são mandatórios.
+Antes de planejar ou editar, leia `AGENTS.md` na raiz e execute seu boot, incluindo invariantes, estado, perfil escolhido e documentos condicionais instalados.
+Siga modos, altitudes, imutabilidade, duas falhas, rotas e formatos do núcleo. Verifique a entrega pelo aceite local: comandos/provas em sistemas; critérios, fontes/continuidade e revisão da versão em editorial. Evidência ausente fica pendente.
 ```
 
 ---
 
 ## 2. Cursor — Regra Moderna (`.cursor/rules/mh-core.mdc`)
 
-Recomendado para versões recentes do Cursor (carregamento garantido em todos os chats e Composer):
+Use no ambiente que reconhece regras `.mdc`; confira o carregamento do ponteiro na ferramenta escolhida:
 
 ```markdown
 ---
@@ -37,8 +36,8 @@ globs:
 alwaysApply: true
 ---
 
-Leia e obedeça integralmente `AGENTS.md` na raiz deste repositório antes de planejar, responder ou editar qualquer arquivo.
-Execute obrigatoriamente a Rotina de Boot (`.context/invariants.md`, `.context/state.md` e `.context/INDEX.md` quando presente) e despache todos os comandos `/...` conforme a tabela de `AGENTS.md`.
+Antes de planejar ou editar, leia `AGENTS.md` na raiz e execute seu boot, incluindo invariantes, estado, perfil escolhido e documentos condicionais instalados.
+Siga modos, altitudes, imutabilidade, duas falhas, rotas e formatos do núcleo. Verifique a entrega pelo aceite local: comandos/provas em sistemas; critérios, fontes/continuidade e revisão da versão em editorial. Evidência ausente fica pendente.
 ```
 
 ### Cursor — Fallback Legado (`.cursorrules` na raiz)
@@ -46,8 +45,8 @@ Execute obrigatoriamente a Rotina de Boot (`.context/invariants.md`, `.context/s
 Use caso sua versão ou ambiente ainda leia `.cursorrules`:
 
 ```markdown
-Leia e obedeça integralmente `AGENTS.md` na raiz deste repositório antes de qualquer análise ou edição.
-Execute a Rotina Obrigatória de Boot (`.context/invariants.md`, `.context/state.md` e `.context/INDEX.md` se existir) e aplique todas as leis de sessão e comandos `/...` definidos em `AGENTS.md`.
+Antes de planejar ou editar, leia `AGENTS.md` na raiz e execute seu boot, incluindo invariantes, estado, perfil escolhido e documentos condicionais instalados.
+Siga modos, altitudes, imutabilidade, duas falhas, rotas e formatos do núcleo. Verifique a entrega pelo aceite local: comandos/provas em sistemas; critérios, fontes/continuidade e revisão da versão em editorial. Evidência ausente fica pendente.
 ```
 
 ---
@@ -57,11 +56,8 @@ Execute a Rotina Obrigatória de Boot (`.context/invariants.md`, `.context/state
 ```markdown
 # Instruções do Repositório (Meta-Harness v2)
 
-Siga rigorosamente o protocolo operacional definido em `AGENTS.md` na raiz deste repositório.
-
-- Execute sempre a Rotina Obrigatória de Boot lendo `.context/invariants.md`, `.context/state.md` e, se existir, `.context/INDEX.md`.
-- Respeite o Modo (Descoberta vs. Execução), a Imutabilidade Assimétrica, o *2-Strike Reset* e valide toda entrega de código com o comando do Árbitro Cego no terminal.
-- Reconheça e execute todos os comandos `/descobrir`, `/premortem`, `/diagnosticar`, `/executar`, `/auditar`, `/erro-regra`, `/fechar`, `/podar`, `/extrair`, `/sintetizar` e `/dialetica` consultando `.context/protocols/` quando presente.
+Antes de planejar ou editar, leia `AGENTS.md` na raiz e execute seu boot, incluindo invariantes, estado, perfil escolhido e documentos condicionais instalados.
+Siga modos, altitudes, imutabilidade, duas falhas, rotas e formatos do núcleo. Verifique a entrega pelo aceite local: comandos/provas em sistemas; critérios, fontes/continuidade e revisão da versão em editorial. Evidência ausente fica pendente.
 ```
 
 ---
@@ -69,8 +65,8 @@ Siga rigorosamente o protocolo operacional definido em `AGENTS.md` na raiz deste
 ## 4. Windsurf (`.windsurfrules` na raiz)
 
 ```markdown
-Antes de propor mudanças ou editar arquivos neste repositório, leia e obedeça integralmente `AGENTS.md` na raiz do projeto.
-Execute a Rotina Obrigatória de Boot (`.context/invariants.md`, `.context/state.md` e `.context/INDEX.md` se existir) e siga todos os guardrails e comandos `/...` descritos em `AGENTS.md`.
+Antes de planejar ou editar, leia `AGENTS.md` na raiz e execute seu boot, incluindo invariantes, estado, perfil escolhido e documentos condicionais instalados.
+Siga modos, altitudes, imutabilidade, duas falhas, rotas e formatos do núcleo. Verifique a entrega pelo aceite local: comandos/provas em sistemas; critérios, fontes/continuidade e revisão da versão em editorial. Evidência ausente fica pendente.
 ```
 
 ---
@@ -80,8 +76,8 @@ Execute a Rotina Obrigatória de Boot (`.context/invariants.md`, `.context/state
 ```markdown
 # GEMINI.md
 
-Siga integralmente a constituição operacional definida em `AGENTS.md` na raiz deste repositório.
-Execute a Rotina Obrigatória de Boot (`.context/invariants.md`, `.context/state.md` e `.context/INDEX.md` se existir) antes de qualquer planejamento ou escrita, respeite os guardrails de sessão e despache os comandos `/...` via `.context/protocols/`.
+Antes de planejar ou editar, leia `AGENTS.md` na raiz e execute seu boot, incluindo invariantes, estado, perfil escolhido e documentos condicionais instalados.
+Siga modos, altitudes, imutabilidade, duas falhas, rotas e formatos do núcleo. Verifique a entrega pelo aceite local: comandos/provas em sistemas; critérios, fontes/continuidade e revisão da versão em editorial. Evidência ausente fica pendente.
 ```
 
 ---
@@ -89,8 +85,8 @@ Execute a Rotina Obrigatória de Boot (`.context/invariants.md`, `.context/state
 ## 6. Cline / Roo Code (`.clinerules` na raiz ou `.roo/rules/mh-core.md`)
 
 ```markdown
-Leia e obedeça integralmente `AGENTS.md` na raiz do projeto antes de qualquer passo.
-Execute a Rotina Obrigatória de Boot (`.context/invariants.md`, `.context/state.md` e `.context/INDEX.md` quando existir), respeite a Imutabilidade Assimétrica e nunca declare conclusão sem saída `0` do comando do Árbitro Cego no terminal.
+Antes de planejar ou editar, leia `AGENTS.md` na raiz e execute seu boot, incluindo invariantes, estado, perfil escolhido e documentos condicionais instalados.
+Siga modos, altitudes, imutabilidade, duas falhas, rotas e formatos do núcleo. Verifique a entrega pelo aceite local: comandos/provas em sistemas; critérios, fontes/continuidade e revisão da versão em editorial. Evidência ausente fica pendente.
 ```
 
 ---
@@ -99,20 +95,32 @@ Execute a Rotina Obrigatória de Boot (`.context/invariants.md`, `.context/state
 
 Quando precisar trabalhar em um projeto pelo Chat Web (fora de uma IDE agêntica):
 
-1. **Instruções Fixas do Projeto / Gem:** Cole o conteúdo integral de `AGENTS.md` + `.context/invariants.md`.
-2. **Abertura de Cada Novo Chat:** Cole apenas `.context/state.md` (e, se for um turno de descoberta/auditoria específico, cole o arquivo correspondente de `.context/protocols/`).
-3. **Árbitro Cego Local:** Execute o comando de validação no seu terminal local e cole **apenas o log bruto de erro** de volta no chat (nunca parafraseie o erro).
+1. **Pacote versionado de boot:** forneça AGENTS, invariantes, estado, perfil escolhido e topologia/AP/INDEX quando instalados; só depois os cartões/Skills da tarefa. Não enviar todo material irrelevante.
+2. **Material da tarefa:** sistemas fornece contrato, trecho e log reais; editorial fornece pauta, unidade/versão, fonte/passagem ou ficha e critério. Declare o que não foi consultado; falta material exige decisão/acesso antes de concluir.
+3. **Prova local:** se há runner, execute no ambiente escolhido e envie comando/diretório/saída e log bruto pertinente. Em editorial sem runner, forneça confronto localizado e revisão exigida com revisor/versão/resultado; se não ocorreu, mantenha pendente. Chat não simula acesso, teste ou independência.
+4. **Retomada:** salvar decisões/estado no cliente e conferir arquivos/versões antes de novo chat. Aprovação de texto não autoriza publicação.
 
-### Atalho de 1 Comando para Copiar o Pacote de Boot (Zero "Trabalho de Carteiro")
+### Atalho opcional para reunir o boot
 
-**Linux / macOS (Bash/Zsh):**
+Defina o caminho do perfil instalado nos invariantes e reúna o pacote. Confira o conteúdo antes de enviar, inclusive permissões das fontes. Exemplos de coleta, sem dependência obrigatória de clipboard:
+
+**Bash/Zsh:**
 ```bash
-# Copia invariants.md + state.md formatados para a área de transferência
-{ echo "# INVARIANTS"; cat .context/invariants.md; echo -e "\n---\n# STATE"; cat .context/state.md; } | (pbcopy 2>/dev/null || xclip -selection clipboard 2>/dev/null || wl-copy)
+MH_PERFIL_CAMINHO='.context/guides/<perfil-escolhido>.md'
+for MH_ARQUIVO in AGENTS.md .context/invariants.md .context/state.md "$MH_PERFIL_CAMINHO" .context/directory-topology.md .context/anti-patterns.md .context/INDEX.md; do
+  if [ -f "$MH_ARQUIVO" ]; then
+    printf '\n# %s\n' "$MH_ARQUIVO"
+    cat "$MH_ARQUIVO"
+  fi
+done
 ```
 
-**Windows (PowerShell):**
+**PowerShell:**
 ```powershell
-# Copia invariants.md + state.md formatados para a área de transferência
-@("# INVARIANTS", (Get-Content .context/invariants.md -Raw), "`n---`n# STATE", (Get-Content .context/state.md -Raw)) -join "`n" | Set-Clipboard
+$mhPerfilCaminho = '.context/guides/<perfil-escolhido>.md'
+@('AGENTS.md', '.context/invariants.md', '.context/state.md', $mhPerfilCaminho, '.context/directory-topology.md', '.context/anti-patterns.md', '.context/INDEX.md') | ForEach-Object {
+  if (Test-Path $_) { "# $_"; Get-Content $_ -Raw }
+}
 ```
+
+Ausência de AGENTS, invariantes, estado ou perfil é erro de configuração; confira antes de usar a saída. Documentos condicionais só entram quando instalados. Acrescente o cartão e material da tarefa conforme o núcleo.

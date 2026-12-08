@@ -1,10 +1,10 @@
-# Guia — Sistemas em monorepo poliglota
+# Guia — Desenvolvimento de sistemas
 
-Este contexto abrange o desenvolvimento de aplicações com partes que cooperam: interface, serviços, dados, integrações e documentação. A palavra “poliglota” indica que a governança precisa entender fronteiras e contratos mesmo quando as ferramentas de cada parte diferem. Ela não obriga a introduzir outra linguagem ou a dividir um componente que já atende ao projeto.
+Este contexto abrange o desenvolvimento de sistemas e sua documentação técnica, com organização, arquitetura e ferramentas definidas pelo projeto.
 
 ## Como o perfil se encaixa
 
-O núcleo continua definindo modos, altitude, parada e integridade da validação. Os nove protocolos continuam definindo o procedimento dos comandos. O [perfil operacional](../../template-base/tipos/desenvolvimento-sistemas.md) acrescenta as perguntas e verificações próprias de um sistema. Copie-o para `.context/guides/desenvolvimento-sistemas.md` no escopo que será registrado nos invariantes. O bootstrap seleciona esse arquivo e o núcleo o carrega pelo caminho registrado nos invariantes.
+O núcleo continua definindo modos, altitude, parada e integridade da validação. Os nove protocolos continuam definindo o procedimento dos comandos. O [perfil operacional](../../template-base/desenvolvimento-sistemas/perfil.md) acrescenta as perguntas e verificações próprias de um sistema. Copie-o para `.context/guides/desenvolvimento-sistemas.md` no escopo que será registrado nos invariantes. O bootstrap seleciona esse arquivo e o núcleo o carrega pelo caminho registrado nos invariantes.
 
 O perfil não é uma arquitetura pronta. A arquitetura pertence à instância: invariantes registram decisões e limites; topologia detalha relações quando necessário; ADRs guardam alternativas e consequências; estado permite retomar. Um exemplo de domínio puro ou aplicação headless só se transforma em regra ativa após decisão local.
 

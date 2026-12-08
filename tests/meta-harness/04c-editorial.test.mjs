@@ -40,8 +40,8 @@ test('rejeita fonte ausente e aprovação sem revisão exigida', () => {
     assert.throws(() => conferir(dir), /revisão exigida/);
   } finally { rmSync(dir, { recursive: true, force: true }); }
 });
-test('estado comum não exige terminal fictício para registrar revisão editorial', () => {
-  const estado = readFileSync(join(raiz, 'template-base/templates/anel-1/state.tpl.md'), 'utf8');
+test('estado editorial não exige terminal fictício para registrar revisão editorial', () => {
+  const estado = readFileSync(join(raiz, 'template-base/producao-editorial/templates/anel-1/state.tpl.md'), 'utf8');
   assert(!estado.includes('Atualizado exclusivamente via `/fechar` com fatos comprovados no terminal (`exit 0`).'));
   assert.match(estado, /revisão/);
 });

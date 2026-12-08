@@ -1,3 +1,4 @@
+import {lerReferencia} from './referencia-direcionamento.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -12,12 +13,12 @@ test('recuperação histórica integral permanece verificável', () => {
     assert.equal(hash(git('show', `76c90c0:${p}`)), hash(original), `recuperação divergente: ${p}`);
   }
 });
-test('destinos atuais reproduzem origem mais deltas explicitamente revisados', () => conferirAtual());
+test('destinos históricos reproduzem origem mais deltas explicitamente revisados', () => conferirAtual());
 for (const [nome, mudar] of [
   ['truncamento', t => t.slice(0, 200)],
   ['alteração não inventariada', t => t + '\nregra estranha'],
 ]) test(`rejeita ${nome}`, () => assert.throws(() => conferirAtual(p => {
-  const t = readFileSync(join(raiz, p), 'utf8'); return p.endsWith('01-descobrir.md') ? mudar(t) : t;
+  const t = lerReferencia(p); return p.endsWith('01-descobrir.md') ? mudar(t) : t;
 }), /conteúdo divergente/));
 test('rejeita arquivo ausente', () => assert.throws(() => conferirAtual(() => { throw new Error('arquivo ausente'); }), /arquivo ausente/));
 test('rejeita edição sobreposta e âncora adulterada', () => {

@@ -1,0 +1,57 @@
+{
+  "id": "art",
+  "natureza": "amostra-controlada",
+  "provaOperacional": false,
+  "tipo": "producao-editorial",
+  "versao": "v1",
+  "invariantes": "# Invariantes — amostra art\n## 1. Identidade, Objetivo e Não-Objetivos\nPerfil: producao-editorial; guia .context/guides/producao-editorial.md.\nObjetivo: Limites de um resultado. Público: Leitores de relatório de pesquisa. Voz: Expositivo, cautela nas inferências. Uma unidade breve. Fora do escopo: publicar e ampliar o corpus.\n## 2. Árbitro\nSem runner. Quatro critérios no registro desta amostra: cobertura, sustentação/continuidade, voz e integridade da versão. Parecer local de ensaio; operação em sessão limpa ainda não avaliada.\n## 3. Fronteiras\nInsumo F-01 → texto v1 → parecer v1. Fonte/ficha sintética fornecida para teste; não representa pesquisa real. Não alterar o insumo.\n## 4. Leis\nINV-01: atribuir a F-01 e preservar ressalvas.\nINV-02: não inventar dado, referência ou revisão. INV-03: publicação não autorizada.\n## 5. Convenções\nExpositivo, cautela nas inferências. Termos seguem o insumo; divergência fica pendente até decisão.\n",
+  "fontes": [
+    {
+      "id": "F-01",
+      "natureza": "insumo sintético de teste",
+      "texto": "Em uma amostra local de 12 participantes, 7 relataram preferência pelo formato A. Não houve amostragem representativa."
+    }
+  ],
+  "texto": "No registro sintético fornecido, 7 dos 12 participantes relataram preferência pelo formato A. A amostra local não permite generalizar essa preferência para toda a população.",
+  "afirmacoes": [
+    {
+      "passagem": "No registro sintético fornecido, 7 dos 12 participantes relataram preferência pelo formato A. A amostra local não permite generalizar essa preferência para toda a população.",
+      "fonte": "F-01",
+      "trecho": "Em uma amostra local de 12 participantes, 7 relataram preferência pelo formato A. Não houve amostragem representativa."
+    }
+  ],
+  "continuidade": [],
+  "criterios": [
+    {
+      "id": "CR-01",
+      "requisito": "Cobrir a pauta da unidade",
+      "resultado": "SIM",
+      "evidencia": "Limites de um resultado; texto v1 completo."
+    },
+    {
+      "id": "CR-02",
+      "requisito": "Preservar sustentação ou continuidade",
+      "resultado": "SIM",
+      "evidencia": "F-01: Em uma amostra local de 12 participantes, 7 relataram preferência pelo formato A. Não houve amostragem representativa."
+    },
+    {
+      "id": "CR-03",
+      "requisito": "Manter voz acordada",
+      "resultado": "SIM",
+      "evidencia": "Quantificação coincide com o registro e conserva a limitação de amostragem. A segunda frase explicita limite, sem inventar causalidade ou significância."
+    },
+    {
+      "id": "CR-04",
+      "requisito": "Identificar versão e não publicar",
+      "resultado": "SIM",
+      "evidencia": "v1; publicacao=nao_autorizada; ensaio controlado."
+    }
+  ],
+  "parecer": {
+    "estado": "aprovado",
+    "versao": "v1",
+    "revisor": "Auditor da implementação; amostra controlada, sem independência de sessão",
+    "justificativa": "Quantificação coincide com o registro e conserva a limitação de amostragem. A segunda frase explicita limite, sem inventar causalidade ou significância."
+  },
+  "publicacao": "nao_autorizada"
+}
