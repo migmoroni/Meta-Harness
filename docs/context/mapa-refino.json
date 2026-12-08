@@ -2368,6 +2368,30 @@
       "comando": "node --test tests/meta-harness/16-bases-adocao.test.mjs",
       "revisao": "147 testes aprovados; gate estrito 91/91; recuperação e estado registram revisão e limites. Teste adicional reproduziu fallback incorreto; após ajuste, 14+16 somam 29 aprovados.",
       "estado": "concluido"
+    },
+    {
+      "id": "TB05",
+      "rodada": "templates-por-tipo",
+      "doador": "6317a0945e14cdd43e5343024f662efef2fec0f2",
+      "trechoOrigem": "Plano templates-por-tipo, fase 5; insumos pequenos da rodada anterior SIS/ART.",
+      "problema": "Integridade dos novos arquivos não demonstra uso e retomada por agentes; provas históricas se referem a outras versões.",
+      "evidencia": "Testes 13–16 cobrem contratos e cópias; registro novo ainda não contém sessões observadas.",
+      "mudancaMinima": "Fixar duas jornadas, insumos, critérios e distribuição; validar registro pequeno com negativos e gate operacional separado. Conduzir quatro sessões após autorização.",
+      "justificativa": "Observar adoção, contrato, entrega, auditoria e retomada nas duas bases sem multiplicar snapshots ou reutilizar aprovações antigas.",
+      "arquivos": [
+        "docs/context/templates-por-tipo/homologacao/contrato.md",
+        "docs/context/templates-por-tipo/homologacao/cenarios.json",
+        "docs/context/templates-por-tipo/homologacao/congelamento.json",
+        "docs/context/templates-por-tipo/homologacao/registro.json",
+        "tests/meta-harness/17-bases-operacao.test.mjs",
+        "tests/meta-harness/operacao-bases.mjs"
+      ],
+      "fase": "5.1",
+      "casoValido": "Registro pendente íntegro e schema aprovado somente em fixture sintética isolada; modo comum retorna 0.",
+      "casoInvalido": "Modo obrigatório reprova pendência; negativos detectam versão divergente, critério falho, evidência ausente/adulterada e sessão reaproveitada.",
+      "comando": "node --test tests/meta-harness/17-bases-operacao.test.mjs; MH_BASES_EXIGIR_OPERACAO=1 node --test tests/meta-harness/17-bases-operacao.test.mjs",
+      "revisao": "Dez testes do contrato aprovados; gate operacional retorna 1 por pendência. Nenhuma sessão independente declarada. Preparação concluída; execução e parecer pendentes.",
+      "estado": "em_execucao"
     }
   ],
   "organizados": [
@@ -2426,7 +2450,7 @@
       "fases": 5,
       "faseConcluida": 4,
       "estado": "em_execucao",
-      "observacao": "Fases 1–4 aprovadas; distribuição migrada e regressões concluídas. Validação operacional será registrada separadamente."
+      "observacao": "Fases 1–4 aprovadas; lote 5.1 preparado e validado; fase 5.2 aguarda autorização explícita de sessões."
     }
   ]
 }

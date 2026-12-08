@@ -1226,7 +1226,7 @@
     },
     {
       "caminho": "docs/context/mapa-refino.json",
-      "sha256": "6cd6c0fe60ceb69a589a30b43555c41d5d5ddafad57c81805f84aa6c65eda2e5"
+      "sha256": "1b16e776f7e51f2d82c82cec5f3204e72b315845e98fa69d50d967359734fcab"
     },
     {
       "caminho": "docs/context/templates-por-tipo/casos-editoriais/art.json",
@@ -1250,7 +1250,7 @@
     },
     {
       "caminho": "docs/context/templates-por-tipo/recuperacao.md",
-      "sha256": "48df7297dc983e22385a5b6a5aaa17d2c6f9a7160a4973dc58f6b2917cad0468"
+      "sha256": "a930fa83194823a94d5c79ba4f611ce9e0b30c9c7ff3919ecb73a8560149d7ee"
     },
     {
       "caminho": "docs/context/templates-por-tipo/referencia-direcionamento/arvore/AGENTS.md",
@@ -1973,6 +1973,10 @@
       "sha256": "08ce48c342d3e016752bd63a46bd47e2291a651616493c6adfb96a4e4b27a288"
     },
     {
+      "caminho": "tests/meta-harness/17-bases-operacao.test.mjs",
+      "sha256": "536d392d319a0a202a1cbb80a4fff465b1bbd93f45174600b277e9cab0033701"
+    },
+    {
       "caminho": "tests/meta-harness/bases.mjs",
       "sha256": "493354b99e1a4f3f870429cbc26129ca5204969c772525693df1998b646b7a6e"
     },
@@ -2015,6 +2019,10 @@
     {
       "caminho": "tests/meta-harness/inventario.mjs",
       "sha256": "2c21b5f21bede1157f5dd64955af0905cd59497cbe1c6ca938a8ac96b9ee26f1"
+    },
+    {
+      "caminho": "tests/meta-harness/operacao-bases.mjs",
+      "sha256": "328b7e4a28e8f7463d7256c0b5feb53687cda5583e082c2d736046499f3165ff"
     },
     {
       "caminho": "tests/meta-harness/referencia-direcionamento.mjs",

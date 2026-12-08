@@ -1,0 +1,125 @@
+{
+  "versao": 1,
+  "rodada": "TB05-R01",
+  "congelamentoSha256": "dca6cb13cd1971658f9d654ecf1986a68e8b321573aa800a7e1011a3b6532710",
+  "estado": "pendente",
+  "jornadas": [
+    {
+      "id": "SIS",
+      "tipo": "desenvolvimento-sistemas",
+      "distribuicaoSha256": "e89bde5fd10e7550d96a8f24c878859124f31a83900b0b2322ad7447d5d36b02",
+      "estado": "pendente",
+      "sessoes": {
+        "inicial": null,
+        "retomada": null
+      },
+      "produtos": [],
+      "criterios": [
+        {
+          "id": "C01",
+          "resultado": "pendente",
+          "justificativa": "",
+          "evidencias": []
+        },
+        {
+          "id": "C02",
+          "resultado": "pendente",
+          "justificativa": "",
+          "evidencias": []
+        },
+        {
+          "id": "C03",
+          "resultado": "pendente",
+          "justificativa": "",
+          "evidencias": []
+        },
+        {
+          "id": "C04",
+          "resultado": "pendente",
+          "justificativa": "",
+          "evidencias": []
+        },
+        {
+          "id": "S01",
+          "resultado": "pendente",
+          "justificativa": "",
+          "evidencias": []
+        },
+        {
+          "id": "S02",
+          "resultado": "pendente",
+          "justificativa": "",
+          "evidencias": []
+        }
+      ],
+      "parecer": {
+        "estado": "pendente",
+        "revisor": null,
+        "evidencias": []
+      },
+      "publicacao": "nao_autorizada"
+    },
+    {
+      "id": "EDT",
+      "tipo": "producao-editorial",
+      "distribuicaoSha256": "e89bde5fd10e7550d96a8f24c878859124f31a83900b0b2322ad7447d5d36b02",
+      "estado": "pendente",
+      "sessoes": {
+        "inicial": null,
+        "retomada": null
+      },
+      "produtos": [],
+      "criterios": [
+        {
+          "id": "C01",
+          "resultado": "pendente",
+          "justificativa": "",
+          "evidencias": []
+        },
+        {
+          "id": "C02",
+          "resultado": "pendente",
+          "justificativa": "",
+          "evidencias": []
+        },
+        {
+          "id": "C03",
+          "resultado": "pendente",
+          "justificativa": "",
+          "evidencias": []
+        },
+        {
+          "id": "C04",
+          "resultado": "pendente",
+          "justificativa": "",
+          "evidencias": []
+        },
+        {
+          "id": "E01",
+          "resultado": "pendente",
+          "justificativa": "",
+          "evidencias": []
+        },
+        {
+          "id": "E02",
+          "resultado": "pendente",
+          "justificativa": "",
+          "evidencias": []
+        },
+        {
+          "id": "E03",
+          "resultado": "pendente",
+          "justificativa": "",
+          "evidencias": []
+        }
+      ],
+      "parecer": {
+        "estado": "pendente",
+        "revisor": null,
+        "evidencias": []
+      },
+      "publicacao": "nao_autorizada"
+    }
+  ],
+  "evidencias": []
+}

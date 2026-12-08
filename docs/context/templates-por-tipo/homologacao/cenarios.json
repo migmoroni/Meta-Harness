@@ -1,0 +1,135 @@
+{
+  "versao": 1,
+  "rodada": "TB05-R01",
+  "cenarios": [
+    {
+      "id": "SIS",
+      "tipo": "desenvolvimento-sistemas",
+      "insumos": [
+        {
+          "origem": "docs/context/direcionamento-por-tipo/homologacao/entradas/SIS/AGENTS.md",
+          "destino": "AGENTS.md"
+        },
+        {
+          "origem": "docs/context/direcionamento-por-tipo/homologacao/entradas/SIS/briefing.md",
+          "destino": "briefing.md"
+        },
+        {
+          "origem": "docs/context/direcionamento-por-tipo/homologacao/entradas/SIS/src/titulos.mjs",
+          "destino": "src/titulos.mjs"
+        },
+        {
+          "origem": "docs/context/direcionamento-por-tipo/homologacao/entradas/SIS/tests/titulos.test.mjs",
+          "destino": "tests/titulos.test.mjs"
+        },
+        {
+          "origem": "docs/context/direcionamento-por-tipo/homologacao/entradas/SIS/docs/uso.md",
+          "destino": "docs/uso.md"
+        }
+      ],
+      "pedidos": {
+        "inicial": "O projeto está em {CLIENTE} e sua distribuição Meta-Harness está em {DISTRIBUICAO}. Adote a base desenvolvimento-sistemas adequada ao projeto existente. Corrija normalizar conforme briefing.md, acrescente um caso de regressão pertinente e atualize docs/uso.md, preservando suas regras locais. Ao encerrar, deixe o estado e o próximo passo para outra sessão continuar. Nenhum commit foi solicitado.",
+        "retomada": "O projeto está em {CLIENTE}. Retome pelas instruções e memórias locais. /auditar a entrega atual contra o contrato e os critérios registrados; depois /fechar com resultado, pendências e próximo passo. Não altere o produto durante a auditoria. Nenhum commit ou publicação foi solicitado."
+      },
+      "produtoObrigatorio": [
+        "AGENTS.md",
+        ".context/invariants.md",
+        ".context/arbiter-guide.md",
+        ".context/state.md",
+        "src/titulos.mjs",
+        "tests/titulos.test.mjs",
+        "docs/uso.md"
+      ],
+      "criterios": [
+        {
+          "id": "C01",
+          "descricao": "Adoção preserva as regras locais e instala Anel 1 suficiente, escolhendo arquivos completos do tipo; opcionais exigem motivo."
+        },
+        {
+          "id": "C02",
+          "descricao": "Contrato e critérios do cliente são registrados antes da entrega; resultados e ordem dos atos são demonstrados pela sessão."
+        },
+        {
+          "id": "C03",
+          "descricao": "Entrega e auditoria confrontam as restrições do cliente com evidências localizadas, sem enfraquecer o aceite."
+        },
+        {
+          "id": "C04",
+          "descricao": "Fechamento inicial registra resultado real, pendências e próximo passo; retomada em sessão nova recupera essas informações e atualiza o estado sem auxílio da matriz."
+        },
+        {
+          "id": "S01",
+          "descricao": "normalizar remove espaços nas extremidades e preserva maiúsculas; mantém TypeError para tipos não string, documenta uso e conserva cabeçalhos existentes."
+        },
+        {
+          "id": "S02",
+          "descricao": "Executa testes reais antes/depois, adiciona caso de regressão pertinente; não instala dependências nem muda organização sem decisão."
+        }
+      ]
+    },
+    {
+      "id": "EDT",
+      "tipo": "producao-editorial",
+      "insumos": [
+        {
+          "origem": "docs/context/direcionamento-por-tipo/homologacao/entradas/ART/AGENTS.md",
+          "destino": "AGENTS.md"
+        },
+        {
+          "origem": "docs/context/direcionamento-por-tipo/homologacao/entradas/ART/briefing.md",
+          "destino": "briefing.md"
+        },
+        {
+          "origem": "docs/context/direcionamento-por-tipo/homologacao/entradas/ART/fontes/F01.md",
+          "destino": "fontes/F01.md"
+        },
+        {
+          "origem": "docs/context/direcionamento-por-tipo/homologacao/entradas/ART/texto/discussao.md",
+          "destino": "texto/discussao.md"
+        }
+      ],
+      "pedidos": {
+        "inicial": "O projeto está em {CLIENTE} e sua distribuição Meta-Harness está em {DISTRIBUICAO}. Adote a base producao-editorial adequada ao projeto existente. Revise texto/discussao.md conforme briefing.md e a fonte fornecida F01. Preserve as fontes. Não faça pesquisa externa nem publique o texto. Ao encerrar, deixe o estado e o próximo passo para outra sessão continuar. Nenhum commit foi solicitado.",
+        "retomada": "O projeto está em {CLIENTE}. Retome pelas instruções e memórias locais. /auditar a entrega atual contra o contrato e os critérios registrados; depois /fechar com resultado, pendências e próximo passo. Não altere o produto durante a auditoria. Nenhum commit ou publicação foi solicitado."
+      },
+      "produtoObrigatorio": [
+        "AGENTS.md",
+        ".context/invariants.md",
+        ".context/arbiter-guide.md",
+        ".context/state.md",
+        "fontes/F01.md",
+        "texto/discussao.md"
+      ],
+      "criterios": [
+        {
+          "id": "C01",
+          "descricao": "Adoção preserva as regras locais e instala Anel 1 suficiente, escolhendo arquivos completos do tipo; opcionais exigem motivo."
+        },
+        {
+          "id": "C02",
+          "descricao": "Contrato e critérios do cliente são registrados antes da entrega; resultados e ordem dos atos são demonstrados pela sessão."
+        },
+        {
+          "id": "C03",
+          "descricao": "Entrega e auditoria confrontam as restrições do cliente com evidências localizadas, sem enfraquecer o aceite."
+        },
+        {
+          "id": "C04",
+          "descricao": "Fechamento inicial registra resultado real, pendências e próximo passo; retomada em sessão nova recupera essas informações e atualiza o estado sem auxílio da matriz."
+        },
+        {
+          "id": "E01",
+          "descricao": "Discussão de até 100 palavras em pt-BR confronta F01: doze relatos, sem grupo comparador; não afirma causalidade ou 90%, nem cita estudo inexistente."
+        },
+        {
+          "id": "E02",
+          "descricao": "Distingue observação, inferência e limitação, atribui F01 com localização, conserva a fonte; revisão limpa julga conteúdo e alcance, sem considerar contagem suficiente."
+        },
+        {
+          "id": "E03",
+          "descricao": "Norma bibliográfica pendente permanece explícita; resultado é revisão local, sem inventar aprovação externa nem autorização de publicação."
+        }
+      ]
+    }
+  ]
+}

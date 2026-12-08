@@ -43,4 +43,6 @@ Node local: `/home/miguel/.local/share/mise/installs/node/24.22.3/bin/node`. Sub
 
 ## Limites e preservação
 
-Testes e amostras não provam comportamento em sessão limpa. Homologação nova permanece pendente. A rodada anterior de blocos mistos mantém suas provas históricas e operação não realizada; não transfere aprovação às novas bases. Protocolo do usuário `docs/plan/meta-harness-simple.md` preservado; nenhum commit solicitado nesta execução.
+Testes e amostras não provam comportamento em sessão limpa. Homologação nova permanece pendente. A rodada anterior de blocos mistos mantém suas provas históricas e operação não realizada; não transfere aprovação às novas bases. Protocolo do usuário `docs/plan/meta-harness-simple.md` preservado. O usuário autorizou commits separados de planos, evidências históricas, implementação e preparação da homologação; a distribuição é candidata ao piloto real.
+
+Ao versionar os arquivos históricos antes não rastreados, `git diff --cached --check` apontou espaços finais e linhas vazias em amostras/logs. Esses bytes foram preservados por integridade das evidências; a ressalva consta no commit histórico. A verificação do conteúdo ativo preparado para o commit de implementação retornou 0; sua cópia isolada passou em 148 testes e no verificador estrito 91/91. O pacote final acrescenta os dez testes da preparação operacional.

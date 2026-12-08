@@ -61,3 +61,11 @@ Gates: 147 testes, verificador estrito 91/91 e diff sem erros (saída 0). Não h
 ### Ajuste de auditoria antes da fase 5
 
 O fallback do núcleo de sistemas ainda tratava todo cartão ausente como opcional. O contrato de adoção exige os cartões 01, 03, 04, 07 e 09. Teste 16 adicional falhou nessa distinção antes da correção; a frase agora identifica os cinco essenciais e limita fallback aos opcionais. Núcleo atual: 2.169/2.200 tokens. Gates 14+16: 29 aprovados, saída 0. Nenhuma operação do fallback foi removida.
+
+## Preparação da fase 5
+
+Rodada TB05-R01: `homologacao/contrato.md`, `roteiro.md`, `cenarios.json`, `congelamento.json` e `registro.json`. Reutiliza nove arquivos de insumos SIS/ART sem transportar resultados. Congela 92 arquivos da distribuição, três documentos de avaliação e esses nove insumos. Cenários e pedidos foram fixados antes de sessões. Produto factual editorial usa fonte explicitamente sintética.
+
+Teste 17: dez testes aprovados no modo de contrato. Com `MH_BASES_EXIGIR_OPERACAO=1`, nove controles passam e o registro corrente retorna 1 por operação pendente, como exigido. Os positivos sintéticos ficam em diretórios temporários e não alteram o registro. Negativos verificam provas ausentes/adulteradas, referências fora da jornada, versões, critérios, contexto e quatro IDs distintos. A suficiência e a independência reais ainda dependem da observação e do parecer.
+
+Pedido de autorização para quatro sessões enviado ao usuário, conforme seção 6 do plano. Não houve delegação nem execução simulada apresentada como prova operacional. O estado pendente preserva essa fronteira.

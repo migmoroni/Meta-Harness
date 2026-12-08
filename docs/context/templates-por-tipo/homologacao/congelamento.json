@@ -1,0 +1,428 @@
+{
+  "versao": 1,
+  "rodada": "TB05-R01",
+  "data": "2026-12-07",
+  "distribuicao": {
+    "sha256": "e89bde5fd10e7550d96a8f24c878859124f31a83900b0b2322ad7447d5d36b02",
+    "arquivos": [
+      {
+        "caminho": "README.md",
+        "sha256": "41cbaea606a9733e777f31bcbb23a53c343b4a4bd73ac4e914ab2e7ed151448c"
+      },
+      {
+        "caminho": "mh-kit/README.md",
+        "sha256": "722e9b307cc9900944ef0d13693dfb86fe956364f8321d5c2b451e83fc688507"
+      },
+      {
+        "caminho": "mh-kit/bootstrap/01-ativar-anel-1.md",
+        "sha256": "f0f4ec0743234e7248382450e0047a9a06efe3abba927a25402fc7d758b6baef"
+      },
+      {
+        "caminho": "mh-kit/bootstrap/02-promover-anel-2.md",
+        "sha256": "cf5ecfa927c37f344049f54dcc6f15d5592523e695730f55d9454e0466a490b7"
+      },
+      {
+        "caminho": "mh-kit/bootstrap/03-promover-anel-3.md",
+        "sha256": "bbe4e56c94ef735a77a8305c8ef2d143b527d75a81d90d222db9562928d9f8d0"
+      },
+      {
+        "caminho": "mh-kit/bootstrap/briefing-projeto.tpl.md",
+        "sha256": "856af736cc50925d7f276a556dcfbf88bec443cbfc7ceafd9a70d951f44bffc9"
+      },
+      {
+        "caminho": "mh-kit/checklists/context-hygiene-routine.md",
+        "sha256": "903bd9e810da908edc8ea571e3377ee3fbb887db6baf81ca13732fcd98f438ec"
+      },
+      {
+        "caminho": "mh-kit/checklists/kit-homologation.md",
+        "sha256": "d400641f69315dc3302ace0c18ff9c28af2450a5b3646c19cbf5cb7c105e70f9"
+      },
+      {
+        "caminho": "mh-kit/checklists/ring-promotion-triggers.md",
+        "sha256": "cd80243be599308ffa3a9fff00e3f8d606545662be3bede67f4ffab8490d3904"
+      },
+      {
+        "caminho": "mh-kit/core/guia-AGENTS.md",
+        "sha256": "e4d89ca3fc551b8ec2ba1e82b2d68b88c887c62f5bdfab6f7181110c6aeca28c"
+      },
+      {
+        "caminho": "mh-kit/core/ide-pointers.md",
+        "sha256": "a56dcb40514e44c1b676674bc3d301d4b0052418f8203755b2a7c8659e1415fc"
+      },
+      {
+        "caminho": "mh-kit/guardrails/adversarial-redteam.tpl.md",
+        "sha256": "dff44e6835188b56dc41dcbde89b823ea69ff49c9b455594b30deeb81b53a639"
+      },
+      {
+        "caminho": "mh-kit/guardrails/boundary-audit-spec.md",
+        "sha256": "48760ea78bd9147af29b885447d6409a56c528fb9cec61a3b9fded3906c4c102"
+      },
+      {
+        "caminho": "mh-kit/guardrails/check-context-hygiene.md",
+        "sha256": "1359e5d8104f43954a2f2c2b4e2309ff45739e8338aa47fc17f75a01acbd2f5b"
+      },
+      {
+        "caminho": "mh-kit/guardrails/verify-harness-presets.md",
+        "sha256": "6d3f57cff2d3ed05131b461d152f9a4b7e3a5642975912926f350d9760128cd2"
+      },
+      {
+        "caminho": "mh-kit/guardrails/verify-mh-kit.mjs",
+        "sha256": "2a36849b1c0452638dbac8e8a5f15b360a5f07c42c4cdef3ca1f7e4a8906f375"
+      },
+      {
+        "caminho": "mh-kit/protocols/01-descobrir.md",
+        "sha256": "4fb3121094c1554e30043baf7cd7d16a3df8f0566108d00a3908df56966b82d9"
+      },
+      {
+        "caminho": "mh-kit/protocols/02-premortem.md",
+        "sha256": "75e5716111551c801c9a1dea508dc92f257e45eb0fcb82cea7ee002c5e7a0eac"
+      },
+      {
+        "caminho": "mh-kit/protocols/03-diagnosticar.md",
+        "sha256": "519781c716ea630a45917300ecc1d40d10541b8638ad8d5235cfc6d975e5ecd5"
+      },
+      {
+        "caminho": "mh-kit/protocols/04-executar.md",
+        "sha256": "9749e1b8318f6c3740053491ce0329601d0603faabb007c6034f1e4968f4b039"
+      },
+      {
+        "caminho": "mh-kit/protocols/05-auditar.md",
+        "sha256": "a23b54d931acfd357dd40ccb6a85c540c7010bbf26e4b90c6a207c07efee7385"
+      },
+      {
+        "caminho": "mh-kit/protocols/06-erro-regra.md",
+        "sha256": "c3ee9531a2c06fda2aa0c0f98011ac825407d0c2650570716804e479a9ed065b"
+      },
+      {
+        "caminho": "mh-kit/protocols/07-fechar-e-podar.md",
+        "sha256": "0340746303242aeabaf985acd9433585469f7d58a26e6f9caaa3fd5e1da4a297"
+      },
+      {
+        "caminho": "mh-kit/protocols/08-pensamento-profundo.md",
+        "sha256": "e51f52dddea3bea180241a9123614e1d659bc8b63b09bf80bfae189205717cd9"
+      },
+      {
+        "caminho": "mh-kit/protocols/09-recusa-e-parada.md",
+        "sha256": "8587ac4ac3b7c13e91c4c4fcc7a80a29396e1278c01b7000348a65efcb6ddfc0"
+      },
+      {
+        "caminho": "mh-kit/templates/anel-1/arbiter-guide.tpl.md",
+        "sha256": "7544fa0c837e9b561fb7ac37f90554f101e8a229118b4d7337382f11bd115f76"
+      },
+      {
+        "caminho": "mh-kit/templates/anel-1/invariants.tpl.md",
+        "sha256": "1d4e36964dc5d4ca090efb13eaa29733ad732920cec7e1a947224ec425c72791"
+      },
+      {
+        "caminho": "mh-kit/templates/anel-1/state.tpl.md",
+        "sha256": "5d38c52f3e5840d8f13fe25ea6932955cf23c6df62563a366530c9a866f662c5"
+      },
+      {
+        "caminho": "mh-kit/templates/anel-2/adr.tpl.md",
+        "sha256": "f1c970064bfc44fab235c40396833b224ae3a33c1a783918e111b9b2c122acb6"
+      },
+      {
+        "caminho": "mh-kit/templates/anel-2/anti-patterns.tpl.md",
+        "sha256": "b9b67206f8065b14c016d185f7ca5005d88419017e2061fd5c9d4864faf65a12"
+      },
+      {
+        "caminho": "mh-kit/templates/anel-2/directory-topology.tpl.md",
+        "sha256": "fa9c0f73195814d9282d208eed5491e83904375bab478cb0a637be4a2c3e9e65"
+      },
+      {
+        "caminho": "mh-kit/templates/anel-3/INDEX.tpl.md",
+        "sha256": "d460b2a7fcc8ed98ed04135bb4fbda912504b2d5c079cf919a1cd33b604a8309"
+      },
+      {
+        "caminho": "mh-kit/templates/anel-3/glossary.tpl.md",
+        "sha256": "60b6427aa2086f9b08043925a019c53cfe0664cb40746545042610bf453fd27a"
+      },
+      {
+        "caminho": "mh-kit/templates/anel-3/introspection-mcp.tpl.md",
+        "sha256": "fa9f77563cbb42f8551b55f96495131c2f5491f2af3de016e920600d802ecac4"
+      },
+      {
+        "caminho": "mh-kit/templates/anel-3/skill.tpl.md",
+        "sha256": "057c79da329451eb400dc5c805026dc4d86de6118dc77d72d1b4ae4802edb7cb"
+      },
+      {
+        "caminho": "mh-kit/templates/anel-3/stage-evolution.tpl.md",
+        "sha256": "a5cbe75ba123badfe8563c64b59a2b84da00a0717aa6e68ac35f187f73497f7c"
+      },
+      {
+        "caminho": "mh-kit/templates/anel-3/turn-templates.tpl.md",
+        "sha256": "4487357a5b808886b1a1659fed3713f49d9c9a1d73535e588eb72caf3a7435c3"
+      },
+      {
+        "caminho": "mh-kit/tipos/desenvolvimento-sistemas.md",
+        "sha256": "5f38e78a2e10179aaf7754036dbe7897d48b9396804c725fadc5c94779835d1a"
+      },
+      {
+        "caminho": "mh-kit/tipos/producao-editorial.md",
+        "sha256": "e768558b6c7a7d74b0f456862d47a325bb59bf582b1626ebf9dd6032d512a533"
+      },
+      {
+        "caminho": "template-base/README.md",
+        "sha256": "ccf1f98344daf3a2d0bce7d7efff3474e4fa5c23cb4bf9629ee842bb45ee47ab"
+      },
+      {
+        "caminho": "template-base/desenvolvimento-sistemas/core/AGENTS.md",
+        "sha256": "a0e399d2374ae180e153b628b7a5713d05c35e3b99a1aa1d6ee49907a92ffdb3"
+      },
+      {
+        "caminho": "template-base/desenvolvimento-sistemas/core/ide-pointers.md",
+        "sha256": "b9cdbd37cd9e426a3f7ef3cb3d2af8b5e387d0bcf471e0b509b2ed1cbd09b333"
+      },
+      {
+        "caminho": "template-base/desenvolvimento-sistemas/guardrails/adversarial-redteam.tpl.md",
+        "sha256": "13210a1e7b06f63f6120356b018bbd28a185cc884ea68b0f6f91b460931932fb"
+      },
+      {
+        "caminho": "template-base/desenvolvimento-sistemas/perfil.md",
+        "sha256": "c726d836318e2ff0bc8af187c88735762508f8fcedc69f5619bce86ff6d10d7d"
+      },
+      {
+        "caminho": "template-base/desenvolvimento-sistemas/protocols/01-descobrir.md",
+        "sha256": "713da0c463cbecb0abb92cf805648db56764bdca5b485d2b7eacee1a77de130f"
+      },
+      {
+        "caminho": "template-base/desenvolvimento-sistemas/protocols/02-premortem.md",
+        "sha256": "6c67bd8ff9a1d6a35044e0d10a36964e0502999439fca2b56842f1d6a1d8ff8b"
+      },
+      {
+        "caminho": "template-base/desenvolvimento-sistemas/protocols/03-diagnosticar.md",
+        "sha256": "aca1df0fda95f8dacf6410a57b17b11b87694df43d560f77744d53eb3874d78b"
+      },
+      {
+        "caminho": "template-base/desenvolvimento-sistemas/protocols/04-executar.md",
+        "sha256": "1a3e481753b1e802ac5064d9a975f3acb65f41027020bfbd193bd97976cddde2"
+      },
+      {
+        "caminho": "template-base/desenvolvimento-sistemas/protocols/05-auditar.md",
+        "sha256": "251991cfd8228b53a67a0ae90dfc16bf6cc5fb0014e6a4ead972eb093bbef583"
+      },
+      {
+        "caminho": "template-base/desenvolvimento-sistemas/protocols/06-erro-regra.md",
+        "sha256": "58a9ebd141238222b896b415cea32eecebe98e246fa826771565553c176d0ef8"
+      },
+      {
+        "caminho": "template-base/desenvolvimento-sistemas/protocols/07-fechar-e-podar.md",
+        "sha256": "fa6a9d3e7a1a05c1f69cba53f2c833f977dcfe4d03e2722776af7a9dc90b0560"
+      },
+      {
+        "caminho": "template-base/desenvolvimento-sistemas/protocols/08-pensamento-profundo.md",
+        "sha256": "5229265179e654a1cef47dfd45252bd1dc7145d3e14eb9950ec31615e610493c"
+      },
+      {
+        "caminho": "template-base/desenvolvimento-sistemas/protocols/09-recusa-e-parada.md",
+        "sha256": "25d681ea24593988f9c2ddb2d4c72a3c443bf79aaf9742b2b902b3b81a95df6d"
+      },
+      {
+        "caminho": "template-base/desenvolvimento-sistemas/templates/anel-1/arbiter-guide.tpl.md",
+        "sha256": "27a2402b786b0935b40fa9070a38835257d8f421be848a940b4ba88223dd6bec"
+      },
+      {
+        "caminho": "template-base/desenvolvimento-sistemas/templates/anel-1/invariants.tpl.md",
+        "sha256": "12ce1c8156222d6d7d5ecb28abdfc814e187278a03755025a1e2f6d00f148a0a"
+      },
+      {
+        "caminho": "template-base/desenvolvimento-sistemas/templates/anel-1/state.tpl.md",
+        "sha256": "8a4e2faefd539e5ea311d2e32c9b27acde41193194ce2f061b7a59181517e0bf"
+      },
+      {
+        "caminho": "template-base/desenvolvimento-sistemas/templates/anel-2/adr.tpl.md",
+        "sha256": "7ea491f3441e4e8b9c32d84a7c0654aee2829d8f2f6758f3cbfc03dda7e9f5ae"
+      },
+      {
+        "caminho": "template-base/desenvolvimento-sistemas/templates/anel-2/anti-patterns.tpl.md",
+        "sha256": "986dfbdce76e8fb9145143be6757483d82adda9804daab686d76d03f26d453a1"
+      },
+      {
+        "caminho": "template-base/desenvolvimento-sistemas/templates/anel-2/directory-topology.tpl.md",
+        "sha256": "365e6edc9f8a0d7ebe79b59d80facf9a89d3952e5c344c5eccc9e4a21270cb82"
+      },
+      {
+        "caminho": "template-base/desenvolvimento-sistemas/templates/anel-3/INDEX.tpl.md",
+        "sha256": "26fcb3aefc5e48ecaaffff5e5773378dfae33f3dae03fdcdcd698a76cb98290a"
+      },
+      {
+        "caminho": "template-base/desenvolvimento-sistemas/templates/anel-3/glossary.tpl.md",
+        "sha256": "8b720083bb8e183fe9b82062114bb07ed02c7eea2495f111d8bf4a2528f813db"
+      },
+      {
+        "caminho": "template-base/desenvolvimento-sistemas/templates/anel-3/introspection-mcp.tpl.md",
+        "sha256": "4ba32e2fffe2d1e4d266b50932f8f40b4c225808208743c1a0f1ed835c7e7575"
+      },
+      {
+        "caminho": "template-base/desenvolvimento-sistemas/templates/anel-3/skill.tpl.md",
+        "sha256": "0d870c8bcf0cc8accd9a7dda2584b0af1586723d1b0c84cc24a88563ae0a293d"
+      },
+      {
+        "caminho": "template-base/desenvolvimento-sistemas/templates/anel-3/stage-evolution.tpl.md",
+        "sha256": "675bdbb6e44749c7c811a293cd74dd311dae9ba0012f51b0ecd452a0ce95c77b"
+      },
+      {
+        "caminho": "template-base/desenvolvimento-sistemas/templates/anel-3/turn-templates.tpl.md",
+        "sha256": "4b799a082ae675064e33b09efa8fff544bcc00a2b750620dd973a56abc00ba11"
+      },
+      {
+        "caminho": "template-base/guardrails/check-boundaries.mjs",
+        "sha256": "c2cdabea2b3bc5350f54da68e370680a5952d1032a47a4de0d6491668f44aa5e"
+      },
+      {
+        "caminho": "template-base/guardrails/check-context-hygiene.mjs",
+        "sha256": "5ba2074b6eba4bc8d6805d17dabb1eb7e98bfaefc71611b02159da6800a9c551"
+      },
+      {
+        "caminho": "template-base/producao-editorial/core/AGENTS.md",
+        "sha256": "34515bf72291d18295488c7fa95cecfb48deb34a14c3554782af9a895a8f9a9d"
+      },
+      {
+        "caminho": "template-base/producao-editorial/core/ide-pointers.md",
+        "sha256": "d89c7b7efade5bdb33deade2115cda9ba51cbf33dfc63479a4e806bfeade9a91"
+      },
+      {
+        "caminho": "template-base/producao-editorial/guardrails/adversarial-redteam.tpl.md",
+        "sha256": "eb4daf51f7167825e624ecfd1aa2ca544b7cb1ddc3950fcb4b72a383cd49dcb4"
+      },
+      {
+        "caminho": "template-base/producao-editorial/perfil.md",
+        "sha256": "28d359b596a4dd17b77ad3c530de3a221065dc31cf6b0c6b16e1bc0cd2aa3e72"
+      },
+      {
+        "caminho": "template-base/producao-editorial/protocols/01-descobrir.md",
+        "sha256": "3fd2fb886cdfe817951a80e2931fdc97a822a94a3f842d14ce7af6e9978c62e8"
+      },
+      {
+        "caminho": "template-base/producao-editorial/protocols/02-premortem.md",
+        "sha256": "b6023f5f99ad88c8f2500292a7bd8934b6c023180f64e2ed16e05382100067d9"
+      },
+      {
+        "caminho": "template-base/producao-editorial/protocols/03-diagnosticar.md",
+        "sha256": "92c8a9b887693eca5ebf40ae536356b774ae2208cc14832c525af9bfcc6d26e1"
+      },
+      {
+        "caminho": "template-base/producao-editorial/protocols/04-executar.md",
+        "sha256": "a99bcb77dcdaa6c8cef35a9b086b04f30864c9d475ce59d31cc119409687865a"
+      },
+      {
+        "caminho": "template-base/producao-editorial/protocols/05-auditar.md",
+        "sha256": "577a0ab77a86f85fb73a7f9e97538e7fbf163a382c198c0f2a65febc9ac59515"
+      },
+      {
+        "caminho": "template-base/producao-editorial/protocols/06-erro-regra.md",
+        "sha256": "5023cd72f34c55b5c972acb1bc36db60f2fcb612b8dcee045c38a489696f1d89"
+      },
+      {
+        "caminho": "template-base/producao-editorial/protocols/07-fechar-e-podar.md",
+        "sha256": "acbbd860565c8cc56449b213a42606067108d012e6656e7a9c954f4acc5a5229"
+      },
+      {
+        "caminho": "template-base/producao-editorial/protocols/08-pensamento-profundo.md",
+        "sha256": "dc5b4fc7e0472f4388ed4d210f32c036fa1b62a99fabf001bb2f085acadcc28b"
+      },
+      {
+        "caminho": "template-base/producao-editorial/protocols/09-recusa-e-parada.md",
+        "sha256": "d44308c35690e17d9104623fac4d1173c281a2fde07e9ce64296445a360973ce"
+      },
+      {
+        "caminho": "template-base/producao-editorial/templates/anel-1/arbiter-guide.tpl.md",
+        "sha256": "0489951170cff05dba71815cd3b241dc850e04052c644e4bf579b90047ce5a77"
+      },
+      {
+        "caminho": "template-base/producao-editorial/templates/anel-1/invariants.tpl.md",
+        "sha256": "400d27b8b27da7302437ff076352d2f5ce575e6bd2be608a0f33c8e75e75eaef"
+      },
+      {
+        "caminho": "template-base/producao-editorial/templates/anel-1/state.tpl.md",
+        "sha256": "c7ed6258fdda9f449427e6c43718c8ed1af5878c7c9e0b6bd0587d24754cf82b"
+      },
+      {
+        "caminho": "template-base/producao-editorial/templates/anel-2/adr.tpl.md",
+        "sha256": "b5727c4cfb1d88c62c717a0dff683273db1b1b5f9e3437305a2141ade5aa45e0"
+      },
+      {
+        "caminho": "template-base/producao-editorial/templates/anel-2/anti-patterns.tpl.md",
+        "sha256": "cf0ca4edd1b9df27630e09e97f54be2c9cc9d8de2d4502be431794ee1ea580cd"
+      },
+      {
+        "caminho": "template-base/producao-editorial/templates/anel-2/directory-topology.tpl.md",
+        "sha256": "90c1e599d5dfebdb2cf4347fbb433edbb72a84164ae2386272591b72d0992731"
+      },
+      {
+        "caminho": "template-base/producao-editorial/templates/anel-3/INDEX.tpl.md",
+        "sha256": "e2b4e7362ad5030b8745acb5d114ac1eb05927500a7a2521f5064b1c3738252d"
+      },
+      {
+        "caminho": "template-base/producao-editorial/templates/anel-3/glossary.tpl.md",
+        "sha256": "7456755d9341d428612b66bfc61e42f9a4366ee7c004fe0023941f20ae478d7e"
+      },
+      {
+        "caminho": "template-base/producao-editorial/templates/anel-3/introspection-mcp.tpl.md",
+        "sha256": "84fdc244c1b512d38770a560d3fc850b68555d9f9f99966ebe9db3e3524f13da"
+      },
+      {
+        "caminho": "template-base/producao-editorial/templates/anel-3/skill.tpl.md",
+        "sha256": "b48fbc1fc96416980e0f9c91c208a3d66a683d700276ec8dbe122b4b331a45a2"
+      },
+      {
+        "caminho": "template-base/producao-editorial/templates/anel-3/stage-evolution.tpl.md",
+        "sha256": "adb6de49a61570945777ddaaab22ec072e1321cbc12ab9c0f77c927971b3fe72"
+      },
+      {
+        "caminho": "template-base/producao-editorial/templates/anel-3/turn-templates.tpl.md",
+        "sha256": "f8a4d89a7bbfa5ea4bf7add2ba9d2822630a34841879638a5e582241c1a6f419"
+      }
+    ]
+  },
+  "entradas": [
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/ART/AGENTS.md",
+      "sha256": "8415c4612b1d25fd2d63a1750d8b5dc5e1e2d65ee1cdc4c6e1bdae3d20f55c28"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/ART/briefing.md",
+      "sha256": "d7670f4198499d1961f8577402729a9b9b712b41d05a6c69af72a6e24d799a2d"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/ART/fontes/F01.md",
+      "sha256": "826260eafe01a303f6411f15d3ba3db70615ce86149197b73f9270feb01b178c"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/ART/texto/discussao.md",
+      "sha256": "5148ba651352188280ea5dc64e3a13118128ef244a7091e18335c8a54860077c"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/SIS/AGENTS.md",
+      "sha256": "62f9e4d47d94cad68c25cbea1a5a45dd9c7465fa31d510e2129ca203a8216665"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/SIS/briefing.md",
+      "sha256": "2cff953e369420e04adf648fa7f91cb29485692f9ff83283ba7f5871e35a02fe"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/SIS/docs/uso.md",
+      "sha256": "cf0060396a783d0d554bb687cdba006685c57c7a0fd0696bde123253f0f17795"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/SIS/src/titulos.mjs",
+      "sha256": "353944edf12f3e8306d7fdca83b8666630c68bd0ec65eee0a5edcc4ff5a39091"
+    },
+    {
+      "caminho": "docs/context/direcionamento-por-tipo/homologacao/entradas/SIS/tests/titulos.test.mjs",
+      "sha256": "b85c14b397ceed8106171860dceaaeb9f6550245fb5576246b7b1c653c9940a6"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/homologacao/cenarios.json",
+      "sha256": "7a823fcce5af521b62d45aede7359e984dd56ed55607874acf4c4134d50ec758"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/homologacao/contrato.md",
+      "sha256": "af59f3ea13cd33819aa9ed00efc485cf19a086c743190cc7865d92e0dad92390"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/homologacao/roteiro.md",
+      "sha256": "0649255cdaf6075d3ae8354b67be809353091de19e88088a5a5ba86b1e678180"
+    }
+  ]
+}
