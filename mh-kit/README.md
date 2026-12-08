@@ -66,6 +66,7 @@ mh-kit/                         # Matriz explicativa
   README.md                     # Manual operacional
   core/                         # Guias do núcleo e dos ponteiros
   bootstrap/                    # Inspeção, adoção e promoção
+  configuracao/                 # Ambiente, proteção e integração com ferramentas
   protocols/                    # Guias e conceitos dos nove cartões
   templates/anel-{1,2,3}/        # Guias de preenchimento e manutenção
   guardrails/                   # Especificações, presets didáticos e verificador
@@ -73,6 +74,7 @@ mh-kit/                         # Matriz explicativa
   tipos/                        # Guias de sistemas e produção editorial
 
 template-base/                  # Catálogo e duas bases completas
+  configuracao/                 # Instrução para proteger os arquivos da instância
   README.md                     # Seleção e mapa de cópia
   desenvolvimento-sistemas/     # Perfil, núcleo, cartões, moldes e calibração
   producao-editorial/            # Mesma organização, instruções editoriais próprias
@@ -101,7 +103,7 @@ O roteiro completo passo a passo está em `checklists/kit-homologation.md`. Em r
 ### Projeto novo ou existente
 1. Faça **inspeção** de instruções, árvore e entrega; use `bootstrap/briefing-projeto.tpl.md` e `bootstrap/01-ativar-anel-1.md`. Sistemas inclui sua documentação técnica; obra independente recebe escopo explícito.
 2. Selecione tipo e insumos por campo. Apresente **checkpoint** com riscos, lacunas, fontes das decisões e diff previsto; preserve AGENTS e regras locais. Aguarde aprovação que faltar.
-3. Copie os arquivos completos da base escolhida conforme o [catálogo](../template-base/README.md). Instale núcleo, perfil, cinco essenciais e os três artefatos do Anel 1; preencha decisões reais e preserve procedimentos, rotas e formulários. Opcionais seguem seus gatilhos.
+3. Prepare a [configuração da instalação](configuracao/guia-instalacao.md), incorporando exclusões e verificando as integrações usadas. Copie os arquivos completos da base escolhida conforme o [catálogo](../template-base/README.md). Instale núcleo, perfil, cinco essenciais e os três artefatos do Anel 1; preencha decisões reais e preserve procedimentos, rotas e formulários. Opcionais seguem seus gatilhos.
 4. Materialize somente o aprovado e confira caminhos, tetos e prova do tipo: comandos reais em sistemas; critérios/evidências/revisão da versão em editorial. Instalação não aprova produto nem publicação.
 5. Na reaplicação, compare distribuição, fonte anterior e personalizações; sem diferença, nenhuma escrita. Conflito de regra/perfil ou mudança de tipo exige decisão/migração revisada. Erro-regra recebe somente incidente real; não crie AP para preencher catálogo.
 

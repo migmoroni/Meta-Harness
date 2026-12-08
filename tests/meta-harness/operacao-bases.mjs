@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
-import {raiz,caminho} from './inventario.mjs';
+import {raiz,caminho,git} from './inventario.mjs';
 import {hash} from './conservacao.mjs';
 
 const estados=['pendente','reprovado','aprovado'];
@@ -16,7 +16,10 @@ export const lerPacoteBases=base=>Object.fromEntries(['cenarios','congelamento',
 
 export function validarCongelamentoBases(p,base){
  const f=p.congelamento,c=p.cenarios;
- assert.equal(f.versao,1);assert.equal(c.versao,1);assert.equal(f.rodada,'TB05-R01');assert.equal(c.rodada,f.rodada);
+ assert.equal(f.versao,1);assert.equal(c.versao,1);assert.equal(f.rodada,'TB05-R02');assert.equal(c.rodada,f.rodada);
+ assert.equal(f.anterior?.rodada,'TB05-R01','rodada anterior divergente');
+ assert.equal(f.anterior.revisao,'4b5ceba0d6c0876887d9b35159286f3909b5ebb7','revisão anterior divergente');
+ assert.equal(f.anterior.congelamentoSha256,hash(git('show',`${f.anterior.revisao}:docs/context/templates-por-tipo/homologacao/congelamento.json`)),'congelamento anterior divergente');
  iguais(c.cenarios.map(x=>x.id),['SIS','EDT'],'cenários divergentes');
  for(const x of c.cenarios){
   assert.equal(x.tipo,x.id==='SIS'?'desenvolvimento-sistemas':'producao-editorial');

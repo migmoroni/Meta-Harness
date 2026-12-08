@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync,unlinkSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
-import {raiz} from './inventario.mjs';
+import {raiz,git} from './inventario.mjs';
 import {hash} from './conservacao.mjs';
 import {lerPacoteBases,validarCongelamentoBases,validarOperacaoBases,digestBases} from './operacao-bases.mjs';
 
@@ -30,6 +30,17 @@ function exemploSchema(fn){
 }
 
 test('congelamento fixa distribuição, insumos, pedidos e critérios da rodada nova',()=>validarCongelamentoBases(pacote(),base));
+test('revisão de configuração preserva a rodada anterior e seus critérios',()=>{
+ const p=pacote(),prefixo='docs/context/templates-por-tipo/homologacao/';
+ const anterior=p.congelamento.anterior;
+ assert.equal(p.congelamento.rodada,'TB05-R02');assert.equal(anterior.rodada,'TB05-R01');
+ assert.equal(anterior.revisao,git('rev-parse','4b5ceba').trim());
+ const ler=n=>JSON.parse(git('show',`${anterior.revisao}:${prefixo}${n}.json`));
+ assert.deepEqual(p.cenarios.cenarios,ler('cenarios').cenarios,'critérios ou insumos alterados');
+ assert.equal(ler('registro').estado,'pendente');
+ const q=structuredClone(p);q.congelamento.anterior.congelamentoSha256='0'.repeat(64);
+ assert.throws(()=>validarCongelamentoBases(q,base),/congelamento anterior/);
+});
 test('registro corrente íntegro; modo obrigatório exige jornadas e retomadas reais',()=>{
  const p=pacote();validarOperacaoBases(p,base,{exigirOperacao:process.env.MH_BASES_EXIGIR_OPERACAO==='1'});
 });

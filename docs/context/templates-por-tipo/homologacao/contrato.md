@@ -1,6 +1,8 @@
 # Contrato — Observação de uso das duas bases
 
-Rodada `TB05-R01`, definida antes das sessões em 2026-12-07. Executa o lote 5.1 do plano `docs/plan/templates-por-tipo/`. Duas jornadas pequenas, SIS e EDT; cada uma tem sessão inicial e retomada em sessão nova. Este pacote permanece pendente até haver observação real.
+Rodada `TB05-R02`, definida antes das sessões em 2026-12-08. Executa o lote 5.1 do plano `docs/plan/templates-por-tipo/`. Duas jornadas pequenas, SIS e EDT; cada uma tem sessão inicial e retomada em sessão nova. Este pacote permanece pendente até haver observação real.
+
+A revisão inclui a configuração da instalação CF01, que delimita os caminhos a proteger e instrui a IA a configurar as ferramentas existentes. Pedidos, insumos e critérios permanecem iguais. A rodada `TB05-R01`, sem sessões e sem aprovação operacional, está preservada no commit `4b5ceba0d6c0876887d9b35159286f3909b5ebb7`; `congelamento.json` registra sua referência e hash em `anterior`. A verificação documental não substitui estas jornadas.
 
 ## Entradas e versão
 

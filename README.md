@@ -10,6 +10,7 @@ Não é uma biblioteca de runtime nem um plugin preso a uma única IDE. É um co
 
 - **[Matriz explicativa](mh-kit/README.md):** ensina conceitos, escolhas, aplicação, verificação e manutenção. Seus guias conservam o método original e apontam para os moldes correspondentes.
 - **[Bases operacionais](template-base/README.md):** cada tipo contém o núcleo, cartões, moldes e scripts que dão origem à instância do cliente. Preencha com fatos locais; exemplos não se tornam regras automaticamente.
+- **[Configuração da instalação](mh-kit/configuracao/guia-instalacao.md):** delimita os arquivos do Meta-Harness que as ferramentas devem ignorar na reescrita automática, nos dois tipos de projeto.
 - **Instância local:** `AGENTS.md`, `.context/` e scripts selecionados. Opera sem depender deste repositório. O `AGENTS.md` da raiz deste kit orienta sua manutenção; o copiável é `template-base/<tipo>/core/AGENTS.md`.
 
 A adoção segue inspeção → decisões → cópia/preenchimento → verificação → operação → manutenção. Em repositório existente, compare instruções, preserve personalizações e apresente conflitos antes de alterar regras locais. Não copie árvores inteiras indiscriminadamente.
@@ -103,6 +104,7 @@ O `mh-kit` não existe para transformar o desenvolvedor em redator de Markdown. 
 | `mh-kit/README.md` | Manual operacional completo, árvore integral dos arquivos e tetos de contexto. |
 | `mh-kit/core/` | Guias do núcleo e dos ponteiros; conteúdo copiável em `template-base/<tipo>/core/`. |
 | `mh-kit/bootstrap/` | Briefing de 6 coordenadas e prompts automáticos para ativar o Anel 1 e promover aos Anéis 2 e 3. |
+| `mh-kit/configuracao/` + `template-base/configuracao/` | Explicação da proteção e instrução para a IA excluir os arquivos do Meta-Harness da reescrita automática. |
 | `template-base/<tipo>/templates/` | Moldes limpos e versionáveis para instanciar os artefatos de `.context/` em cada Anel (`anel-1/`, `anel-2/`, `anel-3/`). |
 | `template-base/<tipo>/protocols/` | Os 9 Cartões Cognitivos que definem o comportamento exato dos comandos `/...` e dos freios automáticos. |
 | `mh-kit/guardrails/` + `template-base/guardrails/` | Presets TS/Node/Rust, auditor de higiene de contexto, esqueleto de auditoria de fronteiras, suíte *Red-Teaming* e validador deste kit. |
@@ -124,7 +126,7 @@ O comando valida a presença de todos os arquivos, a paridade entre `template-ba
 ### 2. Instancie o Anel 1
 1. Inicie pela **inspeção** do cliente e de suas instruções; use [briefing](mh-kit/bootstrap/briefing-projeto.tpl.md) e [bootstrap](mh-kit/bootstrap/01-ativar-anel-1.md). Escolha desenvolvimento de sistemas ou produção editorial por escopo.
 2. Revise o **checkpoint**: fatos, lacunas, diferenças e plano de arquivos. Preserve AGENTS, decisões, fontes e personalizações; autorizações existentes valem para seu escopo.
-3. Copie os arquivos completos da base escolhida conforme o [catálogo](template-base/README.md). Instale núcleo, perfil, cinco essenciais e os três artefatos do Anel 1; preencha decisões reais e preserve procedimentos, rotas e formulários. Opcionais seguem seus gatilhos.
+3. Prepare a [configuração da instalação](mh-kit/configuracao/guia-instalacao.md) e copie os arquivos completos da base escolhida conforme o [catálogo](template-base/README.md). Instale núcleo, perfil, cinco essenciais e os três artefatos do Anel 1; preencha decisões reais e preserve procedimentos, rotas e formulários. Opcionais seguem seus gatilhos.
 4. Confira caminhos, seleção, tetos e aceite real do tipo. Estado distingue instalação, produto e revisão pendente. Reaplicação compara diferenças sem sobrescrever personalizações; mudança de tipo exige migração aprovada.
 
 ### 3. Opere no dia a dia

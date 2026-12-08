@@ -28,7 +28,8 @@
         "R02",
         "R03",
         "R10",
-        "DT06"
+        "DT06",
+        "CF01"
       ]
     },
     {
@@ -56,7 +57,8 @@
         "R02",
         "R03",
         "R10",
-        "DT06"
+        "DT06",
+        "CF01"
       ]
     },
     {
@@ -84,7 +86,8 @@
         "R03",
         "R09",
         "R05",
-        "DT06"
+        "DT06",
+        "CF01"
       ]
     },
     {
@@ -508,7 +511,8 @@
       "ajustes": [
         "R01",
         "R03",
-        "DT06"
+        "DT06",
+        "CF01"
       ]
     },
     {
@@ -1712,6 +1716,43 @@
         "R03",
         "DT01"
       ]
+    },
+    {
+      "id": "configuracao-instalacao",
+      "origem": null,
+      "atuais": [
+        {
+          "caminho": "mh-kit/configuracao/guia-instalacao.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "mh-kit/configuracao/protecao-dos-arquivos.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/configuracao/protecao-dos-arquivos.md",
+          "papel": "molde"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/configuracao/guia-instalacao.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "mh-kit/configuracao/protecao-dos-arquivos.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "template-base/configuracao/protecao-dos-arquivos.md",
+          "papel": "molde"
+        }
+      ],
+      "faseMovimentacao": 1,
+      "tratamento": "refinar",
+      "ajustes": [
+        "CF01"
+      ]
     }
   ],
   "ajustes": [
@@ -2392,6 +2433,42 @@
       "comando": "node --test tests/meta-harness/17-bases-operacao.test.mjs; MH_BASES_EXIGIR_OPERACAO=1 node --test tests/meta-harness/17-bases-operacao.test.mjs",
       "revisao": "Dez testes do contrato aprovados; gate operacional retorna 1 por pendência. Nenhuma sessão independente declarada. Preparação concluída; execução e parecer pendentes.",
       "estado": "em_execucao"
+    },
+    {
+      "id": "CF01",
+      "rodada": "configuracao-instalacao",
+      "trechoOrigem": "Configuração de adoção transversal às duas bases; pedido do usuário em 2026-12-08.",
+      "problema": "Arquivos do harness podem ser reescritos por automações do projeto sem um escopo de proteção declarado.",
+      "evidencia": "A distribuição 4b5ceba não declara essa proteção. O usuário rejeitou as tentativas com tutoriais e catálogo de formatadores e definiu que o kit deve informar os caminhos a ignorar; a IA configura as ferramentas locais. Correção de organização: documentos de configuração devem ter nomes descritivos, em vez de README.",
+      "mudancaMinima": "Documentar os caminhos na matriz e fornecer instrução autônoma para a IA no template; encaminhar adoção e reaplicação. Remover receitas, exemplos de exclusão e prova específica de formatador criados nas tentativas anteriores.",
+      "justificativa": "Preparar o ambiente na adoção e preservar os procedimentos completos das duas bases.",
+      "arquivos": [
+        "README.md",
+        "mh-kit/README.md",
+        "mh-kit/bootstrap/01-ativar-anel-1.md",
+        "mh-kit/guardrails/verify-mh-kit.mjs",
+        "template-base/README.md",
+        "mh-kit/configuracao/guia-instalacao.md",
+        "mh-kit/configuracao/protecao-dos-arquivos.md",
+        "template-base/configuracao/protecao-dos-arquivos.md",
+        "tests/meta-harness/18-configuracao.test.mjs",
+        "docs/context/templates-por-tipo/configuracao-instalacao.md",
+        "docs/context/templates-por-tipo/homologacao/contrato.md",
+        "docs/context/templates-por-tipo/homologacao/roteiro.md",
+        "docs/context/templates-por-tipo/homologacao/cenarios.json",
+        "docs/context/templates-por-tipo/homologacao/congelamento.json",
+        "docs/context/templates-por-tipo/homologacao/registro.json",
+        "tests/meta-harness/17-bases-operacao.test.mjs",
+        "tests/meta-harness/operacao-bases.mjs",
+        "docs/plan/templates-por-tipo/state.md",
+        "docs/context/direcionamento-por-tipo/manifesto-atual.json"
+      ],
+      "fase": "1",
+      "casoValido": "Documentos cobrem os caminhos do harness; instrução da instância é autônoma e preserva escopo do produto, edições intencionais e verificações de leitura. As 50 fontes das bases permanecem iguais.",
+      "casoInvalido": "Gate rejeita documento obrigatório ausente; testes detectam caminho omitido, dependência da matriz ou artefato específico residual.",
+      "comando": "node --test tests/meta-harness/*.test.mjs; (cd mh-kit && node guardrails/verify-mh-kit.mjs --strict); git diff --check",
+      "revisao": "Nomenclatura corrigida: guia-instalacao.md na matriz e protecao-dos-arquivos.md no template. Auditor conferiu conteúdo preservado, rotas, ausência dos nomes antigos e inventários. 163 testes, gate 94/94 e diff aprovados. R02 sem sessões; configuração e verificação de ferramentas cabem à instalação cliente.",
+      "estado": "concluido"
     }
   ],
   "organizados": [
@@ -2431,7 +2508,8 @@
     "mh-kit/guardrails/verify-mh-kit.mjs",
     "manutencao-kit",
     "perfil-desenvolvimento-sistemas",
-    "perfil-producao-editorial"
+    "perfil-producao-editorial",
+    "configuracao-instalacao"
   ],
   "rodadas": [
     {
@@ -2451,6 +2529,14 @@
       "faseConcluida": 4,
       "estado": "em_execucao",
       "observacao": "Fases 1–4 aprovadas; lote 5.1 preparado e validado; fase 5.2 aguarda autorização explícita de sessões."
+    },
+    {
+      "id": "configuracao-instalacao",
+      "plano": "docs/context/templates-por-tipo/configuracao-instalacao.md",
+      "revisaoPartida": "4b5ceba0d6c0876887d9b35159286f3909b5ebb7",
+      "fases": 1,
+      "faseConcluida": 1,
+      "estado": "concluida"
     }
   ]
 }

@@ -1,21 +1,21 @@
 {
   "versao": 1,
-  "rodada": "TB05-R01",
-  "data": "2026-12-07",
+  "rodada": "TB05-R02",
+  "data": "2026-12-08",
   "distribuicao": {
-    "sha256": "e89bde5fd10e7550d96a8f24c878859124f31a83900b0b2322ad7447d5d36b02",
+    "sha256": "a3a6bc9e54657320a5ea63b28eb93e2928862726dc3a9e3e9ca812246a84fcb2",
     "arquivos": [
       {
         "caminho": "README.md",
-        "sha256": "41cbaea606a9733e777f31bcbb23a53c343b4a4bd73ac4e914ab2e7ed151448c"
+        "sha256": "092714d7b6f2fc02d45b875778529d281a181fff2508bbc3c72caae31516bbbb"
       },
       {
         "caminho": "mh-kit/README.md",
-        "sha256": "722e9b307cc9900944ef0d13693dfb86fe956364f8321d5c2b451e83fc688507"
+        "sha256": "e6a3fd6e0cc21ddc87596c6ba80f7745b9bbb3500aaaea300af0a56fdc434ce3"
       },
       {
         "caminho": "mh-kit/bootstrap/01-ativar-anel-1.md",
-        "sha256": "f0f4ec0743234e7248382450e0047a9a06efe3abba927a25402fc7d758b6baef"
+        "sha256": "acdaa4f71b92f0571537762fc6bb52d1f2139ae53e368839e614a121e9dec558"
       },
       {
         "caminho": "mh-kit/bootstrap/02-promover-anel-2.md",
@@ -40,6 +40,14 @@
       {
         "caminho": "mh-kit/checklists/ring-promotion-triggers.md",
         "sha256": "cd80243be599308ffa3a9fff00e3f8d606545662be3bede67f4ffab8490d3904"
+      },
+      {
+        "caminho": "mh-kit/configuracao/guia-instalacao.md",
+        "sha256": "ee5bc77b32385a8c4ec62781ae3bad2f9fcee8a44c43157ded00ae0ec1bb880b"
+      },
+      {
+        "caminho": "mh-kit/configuracao/protecao-dos-arquivos.md",
+        "sha256": "49da7d2aabda8ddfabe6ba2cf0118bf4dbfd8e255b9cd1a31bf836c65971e195"
       },
       {
         "caminho": "mh-kit/core/guia-AGENTS.md",
@@ -67,7 +75,7 @@
       },
       {
         "caminho": "mh-kit/guardrails/verify-mh-kit.mjs",
-        "sha256": "2a36849b1c0452638dbac8e8a5f15b360a5f07c42c4cdef3ca1f7e4a8906f375"
+        "sha256": "4da7d8cfe3b13c776c5eb76970da58c25c6828566cbb3cecfebb1b9b5832f4de"
       },
       {
         "caminho": "mh-kit/protocols/01-descobrir.md",
@@ -163,7 +171,11 @@
       },
       {
         "caminho": "template-base/README.md",
-        "sha256": "ccf1f98344daf3a2d0bce7d7efff3474e4fa5c23cb4bf9629ee842bb45ee47ab"
+        "sha256": "c13f4073f2af028d5367abc1b32442c9f5607fdade2de8967e0ff5659c640746"
+      },
+      {
+        "caminho": "template-base/configuracao/protecao-dos-arquivos.md",
+        "sha256": "5b4a337e6505357e2c6467c835177febb109453704d870f9e19db848d01392c8"
       },
       {
         "caminho": "template-base/desenvolvimento-sistemas/core/AGENTS.md",
@@ -414,15 +426,20 @@
     },
     {
       "caminho": "docs/context/templates-por-tipo/homologacao/cenarios.json",
-      "sha256": "7a823fcce5af521b62d45aede7359e984dd56ed55607874acf4c4134d50ec758"
+      "sha256": "62ccb53a1e486a3a25a9f2f8413744c8783432706ac45c503222df44062f1cae"
     },
     {
       "caminho": "docs/context/templates-por-tipo/homologacao/contrato.md",
-      "sha256": "af59f3ea13cd33819aa9ed00efc485cf19a086c743190cc7865d92e0dad92390"
+      "sha256": "46a4bdade847d4526fa5f1d1177a26372395d8fa7980eb067b4bf02910396513"
     },
     {
       "caminho": "docs/context/templates-por-tipo/homologacao/roteiro.md",
-      "sha256": "0649255cdaf6075d3ae8354b67be809353091de19e88088a5a5ba86b1e678180"
+      "sha256": "8164759c752306a94e06f5b0b9d6e3d4519fc3b3b7ff0ba5e2f73b20e6b8c0c4"
     }
-  ]
+  ],
+  "anterior": {
+    "rodada": "TB05-R01",
+    "revisao": "4b5ceba0d6c0876887d9b35159286f3909b5ebb7",
+    "congelamentoSha256": "dca6cb13cd1971658f9d654ecf1986a68e8b321573aa800a7e1011a3b6532710"
+  }
 }

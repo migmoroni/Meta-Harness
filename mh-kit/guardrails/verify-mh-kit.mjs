@@ -22,6 +22,8 @@ const STRICT_MODE = process.argv.includes('--strict');
 
 const EXPECTED_FILES = [
   'README.md',
+  'configuracao/guia-instalacao.md',
+  'configuracao/protecao-dos-arquivos.md',
   'core/AGENTS.md',
   'core/ide-pointers.md',
   'bootstrap/briefing-projeto.tpl.md',
@@ -91,7 +93,7 @@ const SHARED_SCRIPTS = {
   "check-boundaries.mjs": "c2cdabea2b3bc5350f54da68e370680a5952d1032a47a4de0d6491668f44aa5e",
   "check-context-hygiene.mjs": "5ba2074b6eba4bc8d6805d17dabb1eb7e98bfaefc71611b02159da6800a9c551"
 };
-const COPY_FILES = [...TYPES.flatMap(tipo => BASE_FILES.map(p => `${tipo}/${p}`)), ...Object.keys(SHARED_SCRIPTS).map(p => `guardrails/${p}`), 'README.md'];
+const COPY_FILES = [...TYPES.flatMap(tipo => BASE_FILES.map(p => `${tipo}/${p}`)), ...Object.keys(SHARED_SCRIPTS).map(p => `guardrails/${p}`), 'README.md', 'configuracao/protecao-dos-arquivos.md'];
 function readOperational(p, tipo) { return readNormalized(`../template-base/${tipo}/${p}`); }
 EXPECTED_FILES.push(...COPY_FILES.map(p => `../template-base/${p}`));
 EXPECTED_FILES.push(...TYPES.map(tipo => `tipos/${tipo}.md`));

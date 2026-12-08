@@ -13,7 +13,7 @@ Sistemas abrange construção, evolução, documentação e manutenção de sist
 
 1. Inspecione instruções, arquivos, decisões e aceite existentes. Use o [bootstrap](../mh-kit/bootstrap/01-ativar-anel-1.md) e a [matriz explicativa](../mh-kit/README.md) durante a adoção.
 2. Fixe tipo e escopo, lacunas, plano de arquivos e diferenças. Conflitos estruturais exigem decisão; autorização já dada vale para seu escopo.
-3. Copie núcleo, perfil, cinco cartões essenciais e três artefatos do Anel 1 da base escolhida. Preencha campos com fatos e decisões rastreáveis. Preserve os procedimentos; remova comentários de preenchimento e exemplos não adotados depois da conferência.
+3. Aplique a [proteção dos arquivos da instância](configuracao/protecao-dos-arquivos.md) às ferramentas existentes. Copie núcleo, perfil, cinco cartões essenciais e três artefatos do Anel 1 da base escolhida. Preencha campos com fatos e decisões rastreáveis. Preserve os procedimentos; remova comentários de preenchimento e exemplos não adotados depois da conferência.
 4. Valide rotas, limites e aceite real. A cópia local opera com seus arquivos; não depende da matriz, dos testes ou da outra base.
 
 ## Mapa de Cópia

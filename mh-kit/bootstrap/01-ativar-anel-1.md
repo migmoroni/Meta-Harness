@@ -9,6 +9,7 @@ Antes de perguntar ou criar qualquer arquivo:
 1. Inspecione a árvore de diretórios atual (ignorando `node_modules`, `.git`, `dist`, `target`, `.venv`, `bin`, `obj`).
 2. Leia manifestos, configurações de compilador/linter e scripts já existentes (`package.json`, `Cargo.toml`, `pyproject.toml`, `*.csproj`, `Makefile`, `tsconfig.json`, `biome.json`, etc.), se houver.
 3. Verifique se já existem arquivos de governança (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `.context/`).
+   Inspecione também formatadores, correções automáticas, hooks e ações ao salvar que alcançam esses arquivos, incluindo seus ignores e diretórios de execução. Consulte a [configuração da instalação](../configuracao/guia-instalacao.md).
 4. Identifique a entrega principal e o perfil pertinente, usando evidências do repositório/briefing. Leia texto, pauta, fontes e critérios existentes quando editorial; não espere manifestos de software nesse caso.
    - Desenvolvimento de sistemas: `template-base/desenvolvimento-sistemas/perfil.md`.
    - Produção editorial: `template-base/producao-editorial/perfil.md`.
@@ -26,6 +27,7 @@ Com base na inspeção acima e no Briefing colado abaixo (se fornecido):
    - Primeiro passo atômico (em Modo Descoberta ou Execução).
    *(Se o briefing já responder, apresente plano de arquivos, seleção de arquivos completos, diff e prova previstos; peça apenas a aprovação que ainda faltar.)*
 4. Apresente checkpoint com diferenças, preservação e pendências materiais. Aguarde a aprovação necessária antes de escrever; autorização já dada vale para seu escopo. Conflito de perfil/regra exige decisão e migração revisada, sem sobrescrever a instância.
+   Inclua ferramentas de reescrita identificadas, caminhos a proteger, regras a incorporar e conflitos com configurações existentes.
 
 ## Política de cópia, preenchimento e reaplicação
 
@@ -40,6 +42,7 @@ Os caminhos de origem abaixo partem da raiz da distribuição. Durante adoção,
 | `template-base/<tipo>/templates/anel-1/invariants.tpl.md` | Preencher campos com fatos/origem; retirar exemplos não adotados | `.context/invariants.md` |
 | `template-base/<tipo>/templates/anel-1/state.tpl.md` | Preencher campos da base; registrar versão/prova/pendência, sem marco fictício | `.context/state.md` |
 | `template-base/<tipo>/templates/anel-1/arbiter-guide.tpl.md` | Instalar e preencher o contrato do aceite real | `.context/arbiter-guide.md` |
+| `template-base/configuracao/protecao-dos-arquivos.md` | Identificar os caminhos instalados e excluí-los da reescrita automática | Configurações das ferramentas existentes e registro local da proteção |
 
 **Registro obrigatório de adoção:** anote `base/arquivo e versão → decisão/fato e origem local → destino → verificação/pendência`. Copie arquivos completos da base escolhida; leia suas instruções de preenchimento e preserve leis, ordem, quantidades, rotas e formulários. Não resuma procedimentos nem complete lacunas por suposição. Registre campos inaplicáveis e opcionais não ativados com motivo. O [catálogo](../../template-base/README.md) contém o mapa completo de destinos.
 
@@ -47,6 +50,9 @@ Na reaplicação, apresente diferenças entre distribuição e arquivos locais. 
 
 ## Fase 3 — Materialização do Anel 1 (Mecânico Primeiro)
 Após o checkpoint aprovado na Fase 2, crie ou atualize diretamente no disco:
+
+Prepare a proteção contra reescrita automática conforme a [instrução operacional](../../template-base/configuracao/protecao-dos-arquivos.md): exclua núcleo, contexto, ponteiros e scripts do harness instalados, resolvendo seus caminhos reais nas ferramentas existentes. Preserve configurações locais e registre integrações ainda não verificadas como pendentes.
+
 1. **Motor Comportamental e Ponteiro Único:**
    - `AGENTS.md` na raiz com o método de `template-base/<tipo>/core/AGENTS.md` da base escolhida e instruções anteriores reconciliadas; nenhuma personalização é apagada para caber no molde.
    - O ponteiro mínimo da IDE declarada (`CLAUDE.md`, `.cursor/rules/mh-core.mdc`, `.github/copilot-instructions.md`, `.windsurfrules` ou `GEMINI.md`) mandando ler `AGENTS.md`.
@@ -65,6 +71,7 @@ Antes de encerrar:
 1. Execute o gate automatizado declarado, quando aplicável, com saída `0`. Em editorial sem runner, confira critérios/evidências e registre a revisão exigida; se ela não ocorreu, marque pendente. Sem entrega ainda, validar configuração não equivale a homologar o produto.
 2. Confira cópia e preservação por arquivo: sem mistura de bases, placeholder, exemplo não adotado, referência obrigatória ausente ou dependência da matriz. Preserve ordem/leis/rotas e instruções pessoais; confronte fatos preenchidos com origem.
 3. Estime e informe a contagem aproximada de tokens de `.context/invariants.md` (`≤ 1.000`) e `.context/state.md` (`≤ 1.500`).
+   Confira também se as exclusões cobrem os caminhos instalados nas integrações usadas; registre o resultado da verificação local e suas pendências.
 4. Reporte: (a) arquivos criados/alterados, (b) resultado real dos comandos ou da revisão e pendências e (c) o comando sugerido para iniciarmos o primeiro trabalho real (`/descobrir` ou `/executar`).
 
 ---

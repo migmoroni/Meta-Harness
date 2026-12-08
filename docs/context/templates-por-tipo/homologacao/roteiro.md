@@ -1,4 +1,4 @@
-# Roteiro das sessões — TB05-R01
+# Roteiro das sessões — TB05-R02
 
 ## Preparação pelo mantenedor
 
