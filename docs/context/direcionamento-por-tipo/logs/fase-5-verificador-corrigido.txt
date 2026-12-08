@@ -1,0 +1,14 @@
+
+🛡️  HOMOLOGAÇÃO DA MATRIZ GLOBAL — mh-kit (MH v2 — STRICT)
+
+  ✅ Inventário oficial: 66 / 66 arquivo(s) íntegros
+  ✅ Paridade `core/AGENTS.md`: 11 comandos e 9 protocolos sincronizados (~2196 tokens)
+  ✅ Paridade `templates/anel-3/INDEX.tpl.md`: todos os 9 protocolos indexados
+  ✅ Ponteiros de IDE (`core/ide-pointers.md`): 7 ambientes cobertos
+  ✅ Orçamento dos protocolos: maior cartão com ~1199 tokens (alvo ≤ 1200)
+  ✅ Varredura dos padrões de literais conhecidos: nenhuma ocorrência (não é detector completo de segredos)
+  ✅ Sintaxe Node.js (`node --check`): 3 / 3 scripts válidos
+  ✅ check-boundaries.mjs: sintaxe e self-test aprovados para os casos da suíte
+
+🎯 Verificações mecânicas da distribuição aprovadas (exit 0); calibração operacional é separada.
+

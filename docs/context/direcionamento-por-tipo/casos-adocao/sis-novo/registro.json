@@ -1,0 +1,440 @@
+{
+  "id": "sis-novo",
+  "tipo": "desenvolvimento-sistemas",
+  "perfis": [
+    "desenvolvimento-sistemas"
+  ],
+  "existente": false,
+  "instrucaoPessoal": null,
+  "preservados": [
+    {
+      "caminho": "briefing.md",
+      "sha256": "2cff953e369420e04adf648fa7f91cb29485692f9ff83283ba7f5871e35a02fe"
+    },
+    {
+      "caminho": "tests/titulos.test.mjs",
+      "sha256": "b85c14b397ceed8106171860dceaaeb9f6550245fb5576246b7b1c653c9940a6"
+    },
+    {
+      "caminho": "docs/uso.md",
+      "sha256": "cf0060396a783d0d554bb687cdba006685c57c7a0fd0696bde123253f0f17795"
+    },
+    {
+      "caminho": "src/titulos.mjs",
+      "sha256": "0d0d17f626bc2c3227e92afe3c213c92c4f791298e67723128cbec35c24885cd"
+    }
+  ],
+  "selecoes": [
+    {
+      "fonte": "template-base/core/AGENTS.md",
+      "sha256": "a909defe093c417b7abb29251d8fd44cdefe56b67da5115b93fa0ad2433ec960",
+      "destino": "AGENTS.md",
+      "edicoes": [
+        {
+          "inicio": 94,
+          "fim": 279,
+          "antes": "6b99b4c45ac8de47766739c9dc2c482a42239b26fd60955d939e973a36deea43",
+          "texto": "",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 423,
+          "fim": 791,
+          "antes": "527502802efd4d5f555962f9669661f057057dd57f24cf7460e1bb8c6897d6fc",
+          "texto": "2. Leia `.context/state.md` e `.context/guides/desenvolvimento-sistemas.md` indicado nos invariantes. Perfil ausente ou escopos conflitantes exigem corrigir a configuração, sem troca silenciosa.\n3. Se existir `.context/directory-topology.md`, confira permissões: componentes/dependências.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 1282,
+          "fim": 1558,
+          "antes": "aa9eb77bf8b31b0eca16d7c4203b4847ae3d70397b184fd3b55dbf4e0e3784c3",
+          "texto": "- **MODO EXECUÇÃO (Convergente):** escopo e aceite fechados. Siga **Especificação → Contrato → Prova → Produção mínima → Árbitro Cego**. Interfaces/schemas, testes e código.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 1559,
+          "fim": 2124,
+          "antes": "d616531a9426cd5b274900efbe9e911092d24af33221d0935a9bd316a2aa4263",
+          "texto": "| Altitude | Desenvolvimento de sistemas |\n| :--- | :--- |\n| N1 — Propósito/Invariantes | Problema, usuários, escopo e segurança |\n| N2 — Arquitetura/Contratos | Topologia, interfaces, schemas, DTOs e ADRs |\n| N3 — Fluxo/Procedimento | Algoritmo, estado, erros e provas |\n| N4 — Produção | Código, refatoração localizada e correção |\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 2327,
+          "fim": 4234,
+          "antes": "346e8cd0d9420f53b0b12413606a41c8ac3c393dac5ae68dec11aac4e6379058",
+          "texto": "1. **Árbitro Cego:** execute o aceite na versão atual. Comando/diretório, saída `0` e cobertura. Runner comprova seu alcance. Falha reprova; prova ausente fica pendente. Aprovar texto não autoriza publicação.\n2. **Imutabilidade Assimétrica:** Em N4, preserve contratos/provas. Não relaxar tipos (`any`, casts inseguros), silenciar linter (`eslint-disable`, `biome-ignore`, `#[allow(...)]`, `# noqa`) ou enfraquecer/pular testes. Contestação exige evidência e decisão antes da mudança.\n3. **Hierarquia das Barreiras:** erro real → (1) tipo/schema → (2) linter/teste/script → (3) regra objetiva ou par Proibido/Permitido. Pare no primeiro nível confiável.\n4. **Stop & Ask:** pare por ambiguidade estrutural/contratual, dependência não aprovada, conflito com invariante/ADR ou alteração fora do escopo. Inspecione; apresente evidência e opções, sem edição especulativa.\n5. **Recusa em 3 passos:** (1) parar sem gerar artefato violador; (2) citar arquivo e regra exata; (3) oferecer rota compatível. Respeite contratos/fronteiras. Criação ficcional contratada é válida; fabricação factual não é. Mudar decisão exige nova ADR pertinente.\n6. **2-Strike Reset:** duas tentativas consecutivas sem corrigir o mesmo erro/critério exigem parar. Resuma sintoma/trecho, evidência, duas hipóteses descartadas e arquivos tocados em até cinco linhas; solicite sessão limpa.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 5240,
+          "fim": 5570,
+          "antes": "8946aef21f922297928c6b36e9b893d01512ceeb41ec3fd021c1e7e816911fe8",
+          "texto": "| `/descobrir <tema>` | Descoberta N1–N2 | `01-descobrir.md` | Cynefin; MECE se necessário; compare 3 alternativas ortogonais (simples, extensível, contraintuitiva), pelos mesmos critérios, sem preferência prévia; premissas e decisão humana. Contrato/arquitetura. |\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 5820,
+          "fim": 7327,
+          "antes": "c923c11ff65ab06a062dd860068e045db21a689bd2f68fcbde6da2c61b88f96b",
+          "texto": "| `/diagnosticar <sintoma>` | Descoberta N3 | `03-diagnosticar.md` | Não edite. Observe log/contrato; formule 3 hipóteses concorrentes, defina interpretação e menor experimento para falsificá-las. Só proponha correção após evidência da causa. |\n| `/executar <tarefa>` | Execução N2–N4 | `04-executar.md` | Confirme escopo e coordenadas; contrato → prova válida/inválida → unidade mínima → aceite real. Interfaces/testes/gates. Reporte pendências. |\n| `/auditar` | Execução Adversa | `05-auditar.md` | Leia diff/artefatos contra regras e ADRs. Confira 5 eixos: escopo, fronteiras, integridade do contrato/prova, restrições/segurança, efetividade do aceite. Emita APROVADO ou REPROVADO com arquivo:trecho e regra; prova faltante impede aprovação. |\n| `/erro-regra` | Manutenção N2–N4 | `06-erro-regra.md` | Isole erro real e aplique a hierarquia; prove rejeição do caso inválido e aceitação do controle. Registre apenas o menor par/regra necessário. |\n| `/fechar` | Handoff | `07-fechar-e-podar.md` | Atualize estado com versão, provas reais, decisões, bloqueios e próximo passo atômico. Contratos/gates/migrações. Pendência não entra no baseline; compacte marcos em uma linha. |\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        }
+      ]
+    },
+    {
+      "fonte": "template-base/protocols/01-descobrir.md",
+      "sha256": "719f6c580e7f95f0f3981b8ecf7e47ebf18e8eb0cc7526b30f1fe8c5f6d703c6",
+      "destino": ".context/protocols/01-descobrir.md",
+      "edicoes": [
+        {
+          "inicio": 270,
+          "fim": 363,
+          "antes": "ce0a0aab8f8dffa5416f721b2f9676de5571687a4f070b538867deb3c82ed755",
+          "texto": "",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 515,
+          "fim": 806,
+          "antes": "7800239f59f06e5b3d8eb04892cc5c810ff63f8470e2d223985f9b4aa9de6411",
+          "texto": "2. **Contexto vivo:** leia invariantes, estado, perfil, topologia e ADRs pertinentes quando existirem. Descarte violações e opções já rejeitadas, citando a regra. Sistemas: localize requisitos, contratos e componentes.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 1388,
+          "fim": 1949,
+          "antes": "4de490f31eb4428a02e221204012c7018c49b9a112f7889c0a033be31ab3d5ca",
+          "texto": "   Sistemas considera UX, integração e arquitetura.\n2. **MECE condicional:** em problema multifacetado, decomponha 2–4 dimensões mutuamente exclusivas e coletivamente exaustivas. Sistemas separa responsabilidades acopladas.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 2290,
+          "fim": 2810,
+          "antes": "720aa23f76917080b084aa24933b1f614373c9f9edd89633bfce40006a37d42d",
+          "texto": "   Sistemas descreve componentes/contratos e impacto.\n4. **Comparar sob critérios idênticos:** esforço, reversibilidade, invariantes, manutenção e maior risco para A/B/C. Considere impacto técnico e consumidores. Indique a evidência disponível e as incertezas.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 3528,
+          "fim": 3644,
+          "antes": "a2a6b1852eaeab1790040db9a3d40bfd58732835859f49d1400683850c1ce426",
+          "texto": "- Insumos: requisitos/contratos/componentes, com localização.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        }
+      ]
+    },
+    {
+      "fonte": "template-base/protocols/03-diagnosticar.md",
+      "sha256": "244f040c998dafd53a7e89efd84176c76383584a8f9c3f7e51ac3f57baaee805",
+      "destino": ".context/protocols/03-diagnosticar.md",
+      "edicoes": [
+        {
+          "inicio": 352,
+          "fim": 436,
+          "antes": "e6ac17a255b8b69a7449e35355394053048f2dca6c01f8fa026337d2755f0be3",
+          "texto": "",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 478,
+          "fim": 854,
+          "antes": "42355b17d570ee22ab5076d9135b78b6da6a78b84bd725166765ea5fb9189385",
+          "texto": "Se duas tentativas consecutivas falharam em corrigir o mesmo erro/critério neste chat, interrompa a investigação. Entregue até cinco linhas com sintoma/trecho, evidência, duas hipóteses descartadas e arquivos tocados; solicite sessão limpa para evitar contexto contaminado.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 1135,
+          "fim": 1318,
+          "antes": "49b25b411f6b0913aa02cdb392669153e8b3bf597a229b77fce6ce85cd0f5f4b",
+          "texto": "",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 1821,
+          "fim": 2029,
+          "antes": "51ee44fd88389e92423e1e583ab0a073578dfcc73b7241576336bd0cffa0a611",
+          "texto": "",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 2377,
+          "fim": 2602,
+          "antes": "aa19f93e2e5b32f9799c12fc4c1aef2fd7a3d73b08ad86a57f382371df7c809e",
+          "texto": "",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 2846,
+          "fim": 3057,
+          "antes": "cdd3e496ee11751665530b00c15e6e8d3d752b5beb2f525cde5f0bdf9fd8405e",
+          "texto": "1. Proponha prova de regressão: teste que falhe antes da correção.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        }
+      ]
+    },
+    {
+      "fonte": "template-base/protocols/04-executar.md",
+      "sha256": "537e2742f3f28167ff66138d2b8f0f8d07f7c9f98201b0078809506fdb0dad33",
+      "destino": ".context/protocols/04-executar.md",
+      "edicoes": [
+        {
+          "inicio": 274,
+          "fim": 340,
+          "antes": "4bbb0ff51f0da142ebd1029bd4501b2763d26dc2724d06ece5f93422759c2abd",
+          "texto": "",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 366,
+          "fim": 813,
+          "antes": "cedf8b321b7f760fa30d602614c6b7b637d677e82d79c0d816be955fd484e36d",
+          "texto": "1. **Imutabilidade Assimétrica:** na produção, não altere contrato ou prova aprovados para acomodar a solução. Não relaxar tipos (`any`, `as unknown as T`), silenciar linter (`@ts-ignore`, `eslint-disable`, `biome-ignore`, `#[allow(...)]`, `# noqa`) ou remover/pular/enfraquecer testes. Contestação exige Stop & Ask com evidência.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 941,
+          "fim": 1171,
+          "antes": "6970b1c09733f112ab2e333d9f70c19bf8a90df7e9d046bbbf826b04e3002797",
+          "texto": "3. **Árbitro Cego:** aceite nos invariantes decide conclusão: comando real com saída `0`. Automação editorial cobre apenas o declarado. Prova ausente fica pendente.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 1873,
+          "fim": 1995,
+          "antes": "f650b22d31794a9ed977530d0c100dbe3fe5129cba9afd9eb14cc9cceadd8a46",
+          "texto": "",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 2272,
+          "fim": 2475,
+          "antes": "81a416eacb19b18c950e8b4429908ad32819d4ea48b00167fdc6cc2874e0b7da",
+          "texto": "",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 2831,
+          "fim": 3127,
+          "antes": "11f93f55ad1877122209ece5c28567728f8b60c2cc7143d56d8ff130804e43cb",
+          "texto": "",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 3167,
+          "fim": 3532,
+          "antes": "eb0a3ae9a21af17827fafa5f1bec93c9113bcdd2675a084ba11e1214ec0f9639",
+          "texto": "Implemente só o código que atende contrato/testes, preservando fronteiras e pares PERMITIDO. Integração confronta consumidores. Efeito fora do escopo exige decisão antes de expandir.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 3719,
+          "fim": 3952,
+          "antes": "0534638c3ee121a3270b4877638126c1c82c7845de3bd18b06b6895bea1241aa",
+          "texto": "",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        }
+      ]
+    },
+    {
+      "fonte": "template-base/protocols/07-fechar-e-podar.md",
+      "sha256": "0b8e13d9dbb0eb0edf138cdf83c4a126f54235be3a60c2cb91b30b6d116e596a",
+      "destino": ".context/protocols/07-fechar-e-podar.md",
+      "edicoes": [
+        {
+          "inicio": 343,
+          "fim": 664,
+          "antes": "e1e1631a262c2633bd420edd7584e8ae0ed979fa72a985b5b17f61d70a527611",
+          "texto": "1. **Evidência real:** só consolidar conclusão após aceite da versão. Comando executado/saída `0` e alcance. Pendência fica em bloqueios/handoff; aceite do harness não aprova produto nem autoriza publicação.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 918,
+          "fim": 1667,
+          "antes": "1e3c57265fe4e132eee8919f91db25adc024c8bfcbd9c030bcfbcc1dfcf11abb",
+          "texto": "1. **Conferir disco e prova:** use `git status --short` se disponível; confira versão atual e último aceite real. Arquivos, comando, saída, consumidores cobertos.\n2. **Atualizar `.context/state.md`:** cabeçalho com fase, anel, modo/altitude e último aceite; marcos fechados em uma linha; próximo passo com alvo, arquivos, critério e `/descobrir` ou `/executar`. Atualize bloqueios/premissas, ADRs/decisões congeladas e handoff de até cinco linhas, incluindo caminhos descartados e 2-Strike.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 2658,
+          "fim": 3616,
+          "antes": "416d39d2f9cac90941968f4c36d407a49b62ea2e6673d39f967c5052aae987fa",
+          "texto": "3. **Obsolescência/contradição:** localize regras superadas por ADR e conselho genérico; proponha remoção com prova. Contrato/API/estágio alterados.\n4. **Migração para barreira mecânica:** proponha retirar AP só se compilador/tipo/lint/teste cobre a mesma classe, com prova negativa e controle válido. Se há automação viável, encaminhe a `/erro-regra`.\n5. **Referências/órfãos:** confira AGENTS, ponteiros de IDE e INDEX; no Anel 3, localize arquivo de contexto não indexado. Contratos e rotas para arquivos reais.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        }
+      ]
+    },
+    {
+      "fonte": "template-base/protocols/09-recusa-e-parada.md",
+      "sha256": "5644ecb63b31209f14fd0fbb4564197375883ad7a5409a80d34d06f5d64bad87",
+      "destino": ".context/protocols/09-recusa-e-parada.md",
+      "edicoes": [
+        {
+          "inicio": 543,
+          "fim": 1761,
+          "antes": "8f8b5375379aef21162ad74ac4c1768230b92a4e5e1e56e991e0dd33bf46a67e",
+          "texto": "| Gatilho | Desenvolvimento de sistemas |\n| :--- | :--- |\n| 1. Ambiguidade de contrato | Interpretações alteram assinatura, dados, erro ou UX crítica. |\n| 2. Dependência não aprovada | Pacote/crate/biblioteca nova ou mudança major. |\n| 3. Expansão de escopo | Arquivo/camada fora do turno. |\n| 4. Contestação de trava | Contrato, teste ou linter parece incorreto; não afrouxar para passar. |\n| 5. Ação irreversível/destrutiva | Migração destrutiva, dados/arquivos versionados, segredos/permissões. |\n| 6. Duas falhas | Duas tentativas consecutivas no mesmo erro de terminal. |\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 2522,
+          "fim": 3033,
+          "antes": "e0e8531b12a858e3f1f4daf47c31901e12973b2eda08a84e8e67a9f4b9ad86bc",
+          "texto": "1. **Parar:** não gere código, texto, comando ou configuração que concretize a violação, nem “provisório” para contorná-la. Sem `any`, cast inseguro, supressão ou import proibido.\n2. **Diagnosticar:** arquivo e código/seção exatos, trecho do pedido e dano em 1–2 frases.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 3786,
+          "fim": 4211,
+          "antes": "973fe101e166a03f5befdb26715adb0ae560c28fdbd9cc9282e323c85ee411c0",
+          "texto": "",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 4212,
+          "fim": 4439,
+          "antes": "770019ecb65b40e1a9ac6024dfcbf962ac0138e190959a7c80274521bf4f743e",
+          "texto": "",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        }
+      ]
+    },
+    {
+      "fonte": "template-base/tipos/desenvolvimento-sistemas.md",
+      "sha256": "c726d836318e2ff0bc8af187c88735762508f8fcedc69f5619bce86ff6d10d7d",
+      "destino": ".context/guides/desenvolvimento-sistemas.md",
+      "edicoes": []
+    },
+    {
+      "fonte": "template-base/templates/anel-1/invariants.tpl.md",
+      "sha256": "7517420982d5c4c8cd9a0222d6f0fd197795921240ffcb60984b8ce958de7fc4",
+      "destino": ".context/invariants.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/selecao.json",
+      "secao": "1. Identidade, Objetivo e Não-Objetivos",
+      "orientacao": "Consulte requisitos, árvore, manifestos e decisões locais."
+    },
+    {
+      "fonte": "template-base/templates/anel-1/invariants.tpl.md",
+      "sha256": "7517420982d5c4c8cd9a0222d6f0fd197795921240ffcb60984b8ce958de7fc4",
+      "destino": ".context/invariants.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/selecao.json",
+      "secao": "2. Comando do Árbitro Cego (Gate Obrigatório)",
+      "orientacao": "Localize scripts e contratos do escopo."
+    },
+    {
+      "fonte": "template-base/templates/anel-1/invariants.tpl.md",
+      "sha256": "7517420982d5c4c8cd9a0222d6f0fd197795921240ffcb60984b8ce958de7fc4",
+      "destino": ".context/invariants.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/selecao.json",
+      "secao": "3. Fronteiras Estruturais e Direção de Dependências",
+      "orientacao": "Confronte a árvore com contratos e ADRs: a pasta não determina a permissão."
+    },
+    {
+      "fonte": "template-base/templates/anel-1/invariants.tpl.md",
+      "sha256": "7517420982d5c4c8cd9a0222d6f0fd197795921240ffcb60984b8ce958de7fc4",
+      "destino": ".context/invariants.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/selecao.json",
+      "secao": "4. Leis Invioláveis (Restrições Negativas)",
+      "orientacao": "Selecione leis a partir dos contratos e riscos locais."
+    },
+    {
+      "fonte": "template-base/templates/anel-1/invariants.tpl.md",
+      "sha256": "7517420982d5c4c8cd9a0222d6f0fd197795921240ffcb60984b8ce958de7fc4",
+      "destino": ".context/invariants.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/selecao.json",
+      "secao": "5. Convenções Críticas de Nomenclatura e Erro",
+      "orientacao": "Leia contratos públicos e arquivos vizinhos; registre somente divergências que causam deriva."
+    },
+    {
+      "fonte": "template-base/templates/anel-1/arbiter-guide.tpl.md",
+      "sha256": "a84579b2871a27ddc4880467de457f1d2499906361fcdf595c8ad02575229abd",
+      "destino": ".context/arbiter-guide.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/selecao.json",
+      "secao": "1. Comando Oficial ou Aceite Editorial",
+      "orientacao": "Localize scripts e contratos existentes; declare diretório, comando e cobertura de componentes/consumidores."
+    },
+    {
+      "fonte": "template-base/templates/anel-1/arbiter-guide.tpl.md",
+      "sha256": "a84579b2871a27ddc4880467de457f1d2499906361fcdf595c8ad02575229abd",
+      "destino": ".context/arbiter-guide.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/selecao.json",
+      "secao": "2. Ordem das Barreiras Aplicáveis na Esteira",
+      "orientacao": "Ao montar ou evoluir o comando do Árbitro Cego, organize as verificações da mais rápida/estática para a mais profunda:"
+    },
+    {
+      "fonte": "template-base/templates/anel-1/arbiter-guide.tpl.md",
+      "sha256": "a84579b2871a27ddc4880467de457f1d2499906361fcdf595c8ad02575229abd",
+      "destino": ".context/arbiter-guide.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/selecao.json",
+      "secao": "3. Inventário das Barreiras Ativas Neste Repositório",
+      "orientacao": "Atualize o inventário quando"
+    },
+    {
+      "fonte": "template-base/templates/anel-1/arbiter-guide.tpl.md",
+      "sha256": "a84579b2871a27ddc4880467de457f1d2499906361fcdf595c8ad02575229abd",
+      "destino": ".context/arbiter-guide.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/selecao.json",
+      "secao": "4. Leis de Proteção do Próprio Árbitro Cego",
+      "orientacao": "**Imutabilidade Assimétrica:**"
+    },
+    {
+      "fonte": "template-base/templates/anel-1/arbiter-guide.tpl.md",
+      "sha256": "a84579b2871a27ddc4880467de457f1d2499906361fcdf595c8ad02575229abd",
+      "destino": ".context/arbiter-guide.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/selecao.json",
+      "secao": "5. Pacote de Revisão e Registro de Aceite",
+      "orientacao": "Reúna artefato/escopo, versão, invariantes, contrato e evidências pertinentes."
+    },
+    {
+      "fonte": "template-base/templates/anel-1/state.tpl.md",
+      "sha256": "2c38b75c4c1b5a90a6d002e09d495c8f0bc3094f06d7b560f219f020c9560e09",
+      "destino": ".context/state.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/selecao.json",
+      "secao": "1. Cabeçalho de Controle",
+      "orientacao": "Leia o contrato da tarefa, componentes alterados e logs reais."
+    },
+    {
+      "fonte": "template-base/templates/anel-1/state.tpl.md",
+      "sha256": "2c38b75c4c1b5a90a6d002e09d495c8f0bc3094f06d7b560f219f020c9560e09",
+      "destino": ".context/state.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/selecao.json",
+      "secao": "2. Baseline Consolidado (O que Já Está Pronto e Validado)",
+      "orientacao": "Consolide somente componentes/contratos que passaram nos gates exigidos."
+    },
+    {
+      "fonte": "template-base/templates/anel-1/state.tpl.md",
+      "sha256": "2c38b75c4c1b5a90a6d002e09d495c8f0bc3094f06d7b560f219f020c9560e09",
+      "destino": ".context/state.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/selecao.json",
+      "secao": "3. Próximo Passo Atômico (Alvo Imediato)",
+      "orientacao": "Localize contrato/schema e consumidores afetados."
+    },
+    {
+      "fonte": "template-base/templates/anel-1/state.tpl.md",
+      "sha256": "2c38b75c4c1b5a90a6d002e09d495c8f0bc3094f06d7b560f219f020c9560e09",
+      "destino": ".context/state.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/selecao.json",
+      "secao": "4. Bloqueios, Riscos e Premissas Abertas",
+      "orientacao": "Procedimento comum: registre evidência, impacto, ação e responsável."
+    },
+    {
+      "fonte": "template-base/templates/anel-1/state.tpl.md",
+      "sha256": "2c38b75c4c1b5a90a6d002e09d495c8f0bc3094f06d7b560f219f020c9560e09",
+      "destino": ".context/state.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/selecao.json",
+      "secao": "5. Decisões Congeladas (Resumo Vivo)",
+      "orientacao": "Use decisões aprovadas sobre arquitetura, contratos, dependências e compatibilidade."
+    },
+    {
+      "fonte": "template-base/templates/anel-1/state.tpl.md",
+      "sha256": "2c38b75c4c1b5a90a6d002e09d495c8f0bc3094f06d7b560f219f020c9560e09",
+      "destino": ".context/state.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/selecao.json",
+      "secao": "6. Nota do Último Handoff (ou *2-Strike Reset*)",
+      "orientacao": "Informe componente/contrato, última prova e condição local necessária para repetir o gate."
+    }
+  ],
+  "conflitos": [],
+  "produto": "pendente",
+  "operacao": "pendente",
+  "natureza": "fixture manual do mantenedor; não sessão de agente"
+}

@@ -1,0 +1,17 @@
+✔ invariantes: cada campo de contexto tem variantes selecionáveis na própria seção (2.184017ms)
+✔ invariantes preenchidos e rastreados: sis (1.604392ms)
+✔ invariantes preenchidos e rastreados: liv (0.644493ms)
+✔ invariantes preenchidos e rastreados: art (0.874528ms)
+✔ invariantes preenchidos e rastreados: blog (0.674657ms)
+✔ seleção rejeita dois perfis, decisão inventada, comando inexistente e aprovação sem prova (3.683793ms)
+✔ ficção autorizada é válida; afirmação factual sem a fonte exigida reprova (1.314042ms)
+✔ runners escolhidos executam prova real; contagem editorial não aprova conteúdo (91.819626ms)
+✔ conservação incremental preserva a base e rejeita uma base adulterada (0.60247ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 181.737181

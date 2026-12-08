@@ -1,0 +1,36 @@
+✖ árbitro: seleção nas quatro seções de operação e inventário sem ativações fictícias (1.016984ms)
+✔ invariantes: cada campo de contexto tem variantes selecionáveis na própria seção (1.098714ms)
+✔ invariantes preenchidos e rastreados: sis (1.197247ms)
+✔ invariantes preenchidos e rastreados: liv (0.641158ms)
+✔ invariantes preenchidos e rastreados: art (0.531472ms)
+✔ invariantes preenchidos e rastreados: blog (0.519295ms)
+✔ seleção rejeita dois perfis, decisão inventada, comando inexistente e aprovação sem prova (2.485122ms)
+✔ ficção autorizada é válida; afirmação factual sem a fonte exigida reprova (0.881404ms)
+✔ runners escolhidos executam prova real; contagem editorial não aprova conteúdo (77.495692ms)
+✔ conservação incremental preserva a base e rejeita uma base adulterada (0.649202ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 9
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 138.99194
+
+✖ failing tests:
+
+test at tests/meta-harness/07-direcionamento-anel-1.test.mjs:14:1
+✖ árbitro: seleção nas quatro seções de operação e inventário sem ativações fictícias (1.016984ms)
+  AssertionError [ERR_ASSERTION]: template-base: ## 1. Comando Oficial ou Aceite Editorial
+      at TestContext.<anonymous> (file:///home/miguel/Projects/proprios/mh-kit/tests/meta-harness/07-direcionamento-anel-1.test.mjs:20:7)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

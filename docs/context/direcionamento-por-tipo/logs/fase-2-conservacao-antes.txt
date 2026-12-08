@@ -1,0 +1,33 @@
+✔ invariantes: cada campo de contexto tem variantes selecionáveis na própria seção (2.813316ms)
+✖ conservação incremental preserva a base e rejeita uma base adulterada (0.907808ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 57.539958
+
+✖ failing tests:
+
+test at tests/meta-harness/07-direcionamento-anel-1.test.mjs:24:1
+✖ conservação incremental preserva a base e rejeita uma base adulterada (0.907808ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  'abc' !== 'axc'
+  
+      at TestContext.<anonymous> (file:///home/miguel/Projects/proprios/mh-kit/tests/meta-harness/07-direcionamento-anel-1.test.mjs:26:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'abc',
+    expected: 'axc',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

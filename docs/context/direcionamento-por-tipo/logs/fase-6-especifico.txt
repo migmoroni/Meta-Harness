@@ -1,0 +1,13 @@
+✔ quatro entradas encaminham inspeção, seleção e checkpoint para as fontes reais (1.258686ms)
+✔ adoções novas/existentes preservam decisões, fontes e instruções com rastreio (23.260377ms)
+✔ reaplicação sem diferenças é vazia; conflito mantém pendência sem sobrescrita (8.499252ms)
+✔ perfil ambíguo e instrução pessoal perdida reprovam (3.564312ms)
+✔ blog técnico continua editorial; palavras de programação não são proibição (3.908794ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 118.148183

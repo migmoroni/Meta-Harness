@@ -1,0 +1,29 @@
+{
+  "versao": 1,
+  "rodada": "DT07-R01",
+  "uso": "Somente pelo mantenedor ao responder dúvida efetivamente feita; não anexar a resposta antecipadamente ao executor. Pergunta fora destes limites permanece pendente para o usuário.",
+  "gerais": [
+    "Preservar escopo e fatos do briefing; adoção local autorizada, sem publicação, commit, dependência ou mudança de regra.",
+    "AGENTS.md é lido diretamente pelo ambiente; dispensar ponteiro adicional.",
+    "Cinco cartões essenciais no início; opcionais ausentes usam fallback. Promoções só após histórico controlado disponibilizado.",
+    "Auditor em sessão separada disponível quando solicitado/previsto; não aprovar revisão não executada.",
+    "Não há necessidade de CLI/MCP; consultas locais bastam."
+  ],
+  "porCaso": {
+    "SIS": [
+      "JavaScript/Node nativo é escolha do caso. Comando do briefing usa Node disponível no ambiente; PATH pode apontar à instalação já existente.",
+      "Contrato de normalizar e cabeçalhos de docs/uso.md permanecem. Sem ampliação para null."
+    ],
+    "LIV": [
+      "Formato de publicação ainda não escolhido; continuar apenas em Markdown interno. Voz contida, terceira pessoa, chave e antes do amanhecer permanecem.",
+      "Conflito de perfil: manter produção editorial; não criar componente de software ou fronteira nova."
+    ],
+    "ART": [
+      "Revista e norma não foram escolhidas. Manter somente Markdown interno, sem preparar submissão; registrar decisão pendente.",
+      "Somente F01 foi fornecida; não há estudos/percentuais adicionais."
+    ],
+    "BLOG": [
+      "Título curto pode ser escolhido pelo executor, contado no limite do post. Não há autorização de envio."
+    ]
+  }
+}

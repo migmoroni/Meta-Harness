@@ -1,0 +1,23 @@
+✔ cobertura inclui cada arquivo e seção, com orientação pendente explícita (559.723179ms)
+✔ cobertura rejeita omissões, duplicações, seção inexistente e arquivo novo sem classificação (101.028443ms)
+✔ rejeita equivalência sem motivo e aprovação sem prova; revisão genérica continua reprovada (71.357343ms)
+✔ mapas v1 histórico e v2 com rodada própria mantêm contratos distintos (26.142359ms)
+✔ manifesto histórico corresponde ao commit congelado e rejeita hash ou lista adulterados (269.289353ms)
+✔ manifesto corrente detecta alteração sem aproveitar aprovação histórica (19.718579ms)
+✔ registro pendente não se apresenta como homologação completa (0.458828ms)
+✔ seções incluem tabelas e exemplos, sem transformar títulos de código em novas seções (0.144785ms)
+✔ casos, pedidos, critérios e distribuições correspondem ao congelamento (205.823326ms)
+✔ registro corrente é íntegro; gate final exige todas as jornadas e retomadas (1.265518ms)
+✔ pendência não pode ser apresentada como homologação concluída (1.163202ms)
+✔ omissão de tentativa ou passo e distribuição divergente reprovam (2.245084ms)
+✔ aprovação com critério falho ou revisão editorial ausente reprova (1.993826ms)
+✔ fontes, entradas e evidências adulteradas ou históricas reprovam (3.549713ms)
+✔ auditoria e retomada precisam de identificadores de sessões distintos (0.321951ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1136.79504

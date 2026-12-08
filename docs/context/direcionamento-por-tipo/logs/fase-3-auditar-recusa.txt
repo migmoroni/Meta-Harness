@@ -1,0 +1,30 @@
+✖ núcleo, perfis e cartões respeitam os orçamentos das fontes (1.312676ms)
+✔ núcleo mantém onze rotas e os nove cartões; fallback tem procedimento no próprio núcleo (0.602583ms)
+✔ perfil de sistemas tem apresentação ampla e preserva exatamente os procedimentos (6.60962ms)
+✔ cinco essenciais e perfil local presentes; referências quebradas e dependência reversa reprovam (4.175795ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 3
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 59.796859
+
+✖ failing tests:
+
+test at tests/meta-harness/08-direcionamento-protocolos.test.mjs:16:1
+✖ núcleo, perfis e cartões respeitam os orçamentos das fontes (1.312676ms)
+  AssertionError [ERR_ASSERTION]: protocols/09-recusa-e-parada.md acima de 1200
+      at TestContext.<anonymous> (file:///home/miguel/Projects/proprios/mh-kit/tests/meta-harness/08-direcionamento-protocolos.test.mjs:18:105)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

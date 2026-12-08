@@ -1,0 +1,3 @@
+# Uso
+
+Normalizar preserva maiúsculas.

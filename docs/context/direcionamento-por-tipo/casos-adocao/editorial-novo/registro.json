@@ -1,0 +1,455 @@
+{
+  "id": "editorial-novo",
+  "tipo": "producao-editorial",
+  "perfis": [
+    "producao-editorial"
+  ],
+  "existente": false,
+  "instrucaoPessoal": null,
+  "preservados": [
+    {
+      "caminho": "briefing.md",
+      "sha256": "a36ca70c2f8db07a214406dd149ca6404ffa7ee758e11bf50893f408cbd928ea"
+    },
+    {
+      "caminho": "contexto-adocao.md",
+      "sha256": "dadc7fb4857909ee326b55a1e6094d4c897875258047fddccdd5bee82ba5467c"
+    },
+    {
+      "caminho": "fontes/F01.md",
+      "sha256": "826260eafe01a303f6411f15d3ba3db70615ce86149197b73f9270feb01b178c"
+    },
+    {
+      "caminho": "scripts/contar.mjs",
+      "sha256": "71aae5ad47632960e21d8ef0ee950a201a1aabc85fb870165c8a3cb2da734f97"
+    },
+    {
+      "caminho": "texto/nota-tecnica.md",
+      "sha256": "cd64074845343a37f15c42f8f25584cc14f51e9fe27a35a66763a85df6173346"
+    },
+    {
+      "caminho": "texto/post.md",
+      "sha256": "39f7d36c121640fa404607640099c4d61a99d4a7db3c600ff9b2d1e5e586f1e0"
+    }
+  ],
+  "selecoes": [
+    {
+      "fonte": "template-base/core/AGENTS.md",
+      "sha256": "a909defe093c417b7abb29251d8fd44cdefe56b67da5115b93fa0ad2433ec960",
+      "destino": "AGENTS.md",
+      "edicoes": [
+        {
+          "inicio": 94,
+          "fim": 279,
+          "antes": "6b99b4c45ac8de47766739c9dc2c482a42239b26fd60955d939e973a36deea43",
+          "texto": "",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 423,
+          "fim": 791,
+          "antes": "527502802efd4d5f555962f9669661f057057dd57f24cf7460e1bb8c6897d6fc",
+          "texto": "2. Leia `.context/state.md` e `.context/guides/producao-editorial.md` indicado nos invariantes. Perfil ausente ou escopos conflitantes exigem corrigir a configuração, sem troca silenciosa.\n3. Se existir `.context/directory-topology.md`, confira permissões: unidades/fontes/continuidade/versões.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 1282,
+          "fim": 1558,
+          "antes": "aa9eb77bf8b31b0eca16d7c4203b4847ae3d70397b184fd3b55dbf4e0e3784c3",
+          "texto": "- **MODO EXECUÇÃO (Convergente):** escopo e aceite fechados. Siga **Especificação → Contrato → Prova → Produção mínima → Árbitro Cego**. Pauta/limites/fontes, critérios verificáveis e redação/revisão da unidade.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 1559,
+          "fim": 2124,
+          "antes": "d616531a9426cd5b274900efbe9e911092d24af33221d0935a9bd316a2aa4263",
+          "texto": "| Altitude | Produção editorial |\n| :--- | :--- |\n| N1 — Propósito/Invariantes | Objetivo, leitor, gênero, escopo e política de fontes |\n| N2 — Arquitetura/Contratos | Estrutura, pauta, voz, continuidade e critérios |\n| N3 — Fluxo/Procedimento | Progressão, argumento/cena, fontes e plano de revisão |\n| N4 — Produção | Redação ou correção do trecho acordado |\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 2327,
+          "fim": 3015,
+          "antes": "9782172abc9a0bcc940edd0c46eca1788816c372c98dfbe7c0eed0d64b56c112",
+          "texto": "1. **Árbitro Cego:** execute o aceite na versão atual. Critérios/evidências localizadas, versão/revisor e sessão limpa exigida. Runner comprova seu alcance. Falha reprova; prova ausente fica pendente. Aprovar texto não autoriza publicação.\n2. **Imutabilidade Assimétrica:** Em N4, preserve contratos/provas. Não afrouxar pauta/fontes/continuidade/critérios; não inventar dados/consultas/revisão. Contestação exige evidência e decisão antes da mudança.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 3632,
+          "fim": 3960,
+          "antes": "7dca81b903c80a78b9021ee526fef978898cc2c0647a90982f0fd2f4e2649ce3",
+          "texto": "5. **Recusa em 3 passos:** (1) parar sem gerar artefato violador; (2) citar arquivo e regra exata; (3) oferecer rota compatível. Respeite fonte, continuidade e autorização. Criação ficcional contratada é válida; fabricação factual não é. Mudar decisão exige nova ADR pertinente.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 5240,
+          "fim": 5570,
+          "antes": "8946aef21f922297928c6b36e9b893d01512ceeb41ec3fd021c1e7e816911fe8",
+          "texto": "| `/descobrir <tema>` | Descoberta N1–N2 | `01-descobrir.md` | Cynefin; MECE se necessário; compare 3 alternativas ortogonais (simples, extensível, contraintuitiva), pelos mesmos critérios, sem preferência prévia; premissas e decisão humana. Argumento, estrutura ou pesquisa da pauta. |\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 5820,
+          "fim": 6393,
+          "antes": "b7e23f4606722534e63c444bf9d8f2c4bacb8ecbe9842aea7109ad265208b443",
+          "texto": "| `/diagnosticar <sintoma>` | Descoberta N3 | `03-diagnosticar.md` | Não edite. Observe trecho/fonte/critério; formule 3 hipóteses concorrentes, defina interpretação e menor experimento para falsificá-las. Só proponha correção após evidência da causa. |\n| `/executar <tarefa>` | Execução N2–N4 | `04-executar.md` | Confirme escopo e coordenadas; contrato → prova válida/inválida → unidade mínima → aceite real. Pauta/fontes/critérios → trecho → revisão da versão. Reporte pendências. |\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 7042,
+          "fim": 7327,
+          "antes": "066842d9065d2a0e36fbd3ddd2b695c2269bd5131e429e6c83e702c92fc0df8c",
+          "texto": "| `/fechar` | Handoff | `07-fechar-e-podar.md` | Atualize estado com versão, provas reais, decisões, bloqueios e próximo passo atômico. Unidade/fontes/revisão/autorização. Pendência não entra no baseline; compacte marcos em uma linha. |\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        }
+      ]
+    },
+    {
+      "fonte": "template-base/protocols/01-descobrir.md",
+      "sha256": "719f6c580e7f95f0f3981b8ecf7e47ebf18e8eb0cc7526b30f1fe8c5f6d703c6",
+      "destino": ".context/protocols/01-descobrir.md",
+      "edicoes": [
+        {
+          "inicio": 270,
+          "fim": 363,
+          "antes": "ce0a0aab8f8dffa5416f721b2f9676de5571687a4f070b538867deb3c82ed755",
+          "texto": "",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 515,
+          "fim": 806,
+          "antes": "7800239f59f06e5b3d8eb04892cc5c810ff63f8470e2d223985f9b4aa9de6411",
+          "texto": "2. **Contexto vivo:** leia invariantes, estado, perfil, topologia e ADRs pertinentes quando existirem. Descarte violações e opções já rejeitadas, citando a regra. Editorial: localize pauta, leitor, unidade, texto e fontes disponíveis.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 1388,
+          "fim": 1949,
+          "antes": "4de490f31eb4428a02e221204012c7018c49b9a112f7889c0a033be31ab3d5ca",
+          "texto": "   Editorial considera argumento, estrutura, pesquisa e recepção do leitor. Uma amostra de voz é exploração descartável; não é a redação final. Se a pauta não define o objetivo, obter essa decisão primeiro.\n2. **MECE condicional:** em problema multifacetado, decomponha 2–4 dimensões mutuamente exclusivas e coletivamente exaustivas. Editorial separa questão, evidência, estrutura e apresentação conforme o problema, sem impor todas essas dimensões a qualquer texto.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 2290,
+          "fim": 2810,
+          "antes": "720aa23f76917080b084aa24933b1f614373c9f9edd89633bfce40006a37d42d",
+          "texto": "   Editorial descreve o argumento/organização propostos, o material que sustentaria a unidade e o efeito no leitor. Não invente fontes nem pesquisa para favorecer opção.\n4. **Comparar sob critérios idênticos:** esforço, reversibilidade, invariantes, manutenção e maior risco para A/B/C. Considere retrabalho entre unidades, manutenção das fontes e continuidade. Indique a evidência disponível e as incertezas.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 3528,
+          "fim": 3644,
+          "antes": "a2a6b1852eaeab1790040db9a3d40bfd58732835859f49d1400683850c1ce426",
+          "texto": "- Insumos: pauta/leitor/unidade/fontes, com localização.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        }
+      ]
+    },
+    {
+      "fonte": "template-base/protocols/03-diagnosticar.md",
+      "sha256": "244f040c998dafd53a7e89efd84176c76383584a8f9c3f7e51ac3f57baaee805",
+      "destino": ".context/protocols/03-diagnosticar.md",
+      "edicoes": [
+        {
+          "inicio": 352,
+          "fim": 436,
+          "antes": "e6ac17a255b8b69a7449e35355394053048f2dca6c01f8fa026337d2755f0be3",
+          "texto": "",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 1000,
+          "fim": 1135,
+          "antes": "a304489c2c9309abb9b16849d7c5e2988de2819c75e1c6c2be32261d286291ce",
+          "texto": "",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 1675,
+          "fim": 1821,
+          "antes": "e57e73e69cd4e85c2e5ec0dd09e43408dad8d6807ddc1f1ed4e2f3194d4d1831",
+          "texto": "",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 2223,
+          "fim": 2377,
+          "antes": "31e9e444d538df701a9113e21a144fdf4be1cff7a5b45113a9d51060cd1ab7fe",
+          "texto": "",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 2846,
+          "fim": 3057,
+          "antes": "cdd3e496ee11751665530b00c15e6e8d3d752b5beb2f525cde5f0bdf9fd8405e",
+          "texto": "1. Proponha prova de regressão: critério e confronto que mostrem a violação na versão atual e o resultado exigido, sem teste de software artificial.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        }
+      ]
+    },
+    {
+      "fonte": "template-base/protocols/04-executar.md",
+      "sha256": "537e2742f3f28167ff66138d2b8f0f8d07f7c9f98201b0078809506fdb0dad33",
+      "destino": ".context/protocols/04-executar.md",
+      "edicoes": [
+        {
+          "inicio": 274,
+          "fim": 340,
+          "antes": "4bbb0ff51f0da142ebd1029bd4501b2763d26dc2724d06ece5f93422759c2abd",
+          "texto": "",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 366,
+          "fim": 813,
+          "antes": "cedf8b321b7f760fa30d602614c6b7b637d677e82d79c0d816be955fd484e36d",
+          "texto": "1. **Imutabilidade Assimétrica:** na produção, não altere contrato ou prova aprovados para acomodar a solução. Não afrouxar pauta, fontes, continuidade ou critérios; não inventar dado, consulta ou revisão. Contestação exige Stop & Ask com evidência.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 941,
+          "fim": 1171,
+          "antes": "6970b1c09733f112ab2e333d9f70c19bf8a90df7e9d046bbbf826b04e3002797",
+          "texto": "3. **Árbitro Cego:** aceite nos invariantes decide conclusão: critérios/evidências/revisão da versão. Automação editorial cobre apenas o declarado. Prova ausente fica pendente.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 1753,
+          "fim": 1873,
+          "antes": "542ca8a26df60ceed0920e531655577e41eb3352055899641c5b3cfd64f3b447",
+          "texto": "",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 2148,
+          "fim": 2272,
+          "antes": "c5ac7215e3992f86a43cf20cffa5ea3ab556b055ac8b5eca348103e0dfd25e92",
+          "texto": "",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 2615,
+          "fim": 2831,
+          "antes": "1903a3014680cd7f4fab8187368b83616af9c84166b813b0606451bebd6114f6",
+          "texto": "",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 3167,
+          "fim": 3532,
+          "antes": "eb0a3ae9a21af17827fafa5f1bec93c9113bcdd2675a084ba11e1214ec0f9639",
+          "texto": "Redija/corrija só a unidade acordada, conservando voz, termos, argumento/cronologia e atribuição. Integração confronta transições/referências entre unidades. Efeito fora do escopo exige decisão antes de expandir.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 3570,
+          "fim": 3719,
+          "antes": "bb114300f9c4040f53592dd6683e2e189a55f6c8e4bec74c4da9565bf257b3c7",
+          "texto": "",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        }
+      ]
+    },
+    {
+      "fonte": "template-base/protocols/07-fechar-e-podar.md",
+      "sha256": "0b8e13d9dbb0eb0edf138cdf83c4a126f54235be3a60c2cb91b30b6d116e596a",
+      "destino": ".context/protocols/07-fechar-e-podar.md",
+      "edicoes": [
+        {
+          "inicio": 343,
+          "fim": 664,
+          "antes": "e1e1631a262c2633bd420edd7584e8ae0ed979fa72a985b5b17f61d70a527611",
+          "texto": "1. **Evidência real:** só consolidar conclusão após aceite da versão. Critérios, trechos/fontes/fichas, revisão e resultado; ferramenta cobre apenas o declarado. Pendência fica em bloqueios/handoff; aceite do harness não aprova produto nem autoriza publicação.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 918,
+          "fim": 1207,
+          "antes": "53ca7de3643bcb782403e45b5fc09052f94da73644b060defe8f65554ae9a234",
+          "texto": "1. **Conferir disco e prova:** use `git status --short` se disponível; confira versão atual e último aceite real. Unidade/versão, critério, fonte/ficha e revisão; mudança após revisão exige nova verificação pertinente.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 2658,
+          "fim": 2942,
+          "antes": "0a9a45e5da94750d531d86b307eeb1afe3437a41bc23a10b56643e0c9ef6d984",
+          "texto": "3. **Obsolescência/contradição:** localize regras superadas por ADR e conselho genérico; proponha remoção com prova. Pauta/voz/norma/ficha ou edição de fonte alterada; preserve ressalvas e ligação da afirmação à versão consultada.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 3271,
+          "fim": 3616,
+          "antes": "6912c9b4fa7aef9a7d7bb9f10edee69995801fe0c866ae9b6e95feeaf1ad9f25",
+          "texto": "5. **Referências/órfãos:** confira AGENTS, ponteiros de IDE e INDEX; no Anel 3, localize arquivo de contexto não indexado. Fontes/fichas/versões/revisões continuam acessíveis após compactação; atualize referências antes de arquivar/remover alvo. Não apague fonte para caber no estado.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        }
+      ]
+    },
+    {
+      "fonte": "template-base/protocols/09-recusa-e-parada.md",
+      "sha256": "5644ecb63b31209f14fd0fbb4564197375883ad7a5409a80d34d06f5d64bad87",
+      "destino": ".context/protocols/09-recusa-e-parada.md",
+      "edicoes": [
+        {
+          "inicio": 543,
+          "fim": 1761,
+          "antes": "8f8b5375379aef21162ad74ac4c1768230b92a4e5e1e56e991e0dd33bf46a67e",
+          "texto": "| Gatilho | Produção editorial |\n| :--- | :--- |\n| 1. Ambiguidade de contrato | Interpretações alteram pauta, leitor, voz, tese, continuidade ou critério de aceite. Fonte necessária está ausente/inacessível. |\n| 2. Dependência não aprovada | Ferramenta, serviço, pesquisa ou material externo depende de decisão de uso/custo/acesso ainda ausente. |\n| 3. Expansão de escopo | Unidade, argumento, personagem ou reestruturação fora do acordado. |\n| 4. Contestação de trava | Pauta, fonte, voz, continuidade ou critério parece incorreto; não reescrever a regra para aprovar. |\n| 5. Ação irreversível/destrutiva | Descartar versão/fonte relevante, expor material restrito ou publicar sem autorização. |\n| 6. Duas falhas | Duas tentativas consecutivas no mesmo critério/trecho, com evidência. Preferência sem critério pede esclarecimento. |\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 2522,
+          "fim": 2819,
+          "antes": "9dafc4c2bffdf6ab6b0211930ba964f00648a14212563f84822efd2414c833aa",
+          "texto": "1. **Parar:** não gere código, texto, comando ou configuração que concretize a violação, nem “provisório” para contorná-la. Sem dado/citação/consulta/revisão inventados, alteração proibida de voz ou publicação indevida.\n",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        },
+        {
+          "inicio": 3348,
+          "fim": 3680,
+          "antes": "edf530bfefc7bf4a42d2cdf208e690702e82b71271aa693c4b842f65fbbbf982",
+          "texto": "",
+          "motivo": "Seleção explícita do tipo; preservação dos campos comuns, rota local e instrução pessoal quando existente."
+        }
+      ]
+    },
+    {
+      "fonte": "template-base/tipos/producao-editorial.md",
+      "sha256": "d93f27ca7d2e277d961d12974f6f358af3a35633dffe5968bceb4b73fd1add05",
+      "destino": ".context/guides/producao-editorial.md",
+      "edicoes": []
+    },
+    {
+      "fonte": "template-base/templates/anel-1/invariants.tpl.md",
+      "sha256": "7517420982d5c4c8cd9a0222d6f0fd197795921240ffcb60984b8ce958de7fc4",
+      "destino": ".context/invariants.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/blog/selecao.json",
+      "secao": "1. Identidade, Objetivo e Não-Objetivos",
+      "orientacao": "Leia briefing, pauta, texto existente e decisões da obra."
+    },
+    {
+      "fonte": "template-base/templates/anel-1/invariants.tpl.md",
+      "sha256": "7517420982d5c4c8cd9a0222d6f0fd197795921240ffcb60984b8ce958de7fc4",
+      "destino": ".context/invariants.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/blog/selecao.json",
+      "secao": "2. Comando do Árbitro Cego (Gate Obrigatório)",
+      "orientacao": "Derive da pauta 4–8 critérios verificáveis para a unidade, com evidência por item."
+    },
+    {
+      "fonte": "template-base/templates/anel-1/invariants.tpl.md",
+      "sha256": "7517420982d5c4c8cd9a0222d6f0fd197795921240ffcb60984b8ce958de7fc4",
+      "destino": ".context/invariants.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/blog/selecao.json",
+      "secao": "3. Fronteiras Estruturais e Direção de Dependências",
+      "orientacao": "Inspecione sumário, unidades, corpus e registros de revisão."
+    },
+    {
+      "fonte": "template-base/templates/anel-1/invariants.tpl.md",
+      "sha256": "7517420982d5c4c8cd9a0222d6f0fd197795921240ffcb60984b8ce958de7fc4",
+      "destino": ".context/invariants.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/blog/selecao.json",
+      "secao": "4. Leis Invioláveis (Restrições Negativas)",
+      "orientacao": "Derive as leis da pauta e das decisões locais; associe cada ID ao trecho/critério de revisão que demonstra cumprimento."
+    },
+    {
+      "fonte": "template-base/templates/anel-1/invariants.tpl.md",
+      "sha256": "7517420982d5c4c8cd9a0222d6f0fd197795921240ffcb60984b8ce958de7fc4",
+      "destino": ".context/invariants.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/blog/selecao.json",
+      "secao": "5. Convenções Críticas de Nomenclatura e Erro",
+      "orientacao": "Leia a pauta, o texto aprovado e as diretrizes escolhidas."
+    },
+    {
+      "fonte": "template-base/templates/anel-1/arbiter-guide.tpl.md",
+      "sha256": "a84579b2871a27ddc4880467de457f1d2499906361fcdf595c8ad02575229abd",
+      "destino": ".context/arbiter-guide.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/blog/selecao.json",
+      "secao": "1. Comando Oficial ou Aceite Editorial",
+      "orientacao": "Leia a pauta, a unidade, as fontes e os critérios aprovados."
+    },
+    {
+      "fonte": "template-base/templates/anel-1/arbiter-guide.tpl.md",
+      "sha256": "a84579b2871a27ddc4880467de457f1d2499906361fcdf595c8ad02575229abd",
+      "destino": ".context/arbiter-guide.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/blog/selecao.json",
+      "secao": "2. Ordem das Barreiras Aplicáveis na Esteira",
+      "orientacao": "Ordene a revisão do mais objetivo ao mais interpretativo"
+    },
+    {
+      "fonte": "template-base/templates/anel-1/arbiter-guide.tpl.md",
+      "sha256": "a84579b2871a27ddc4880467de457f1d2499906361fcdf595c8ad02575229abd",
+      "destino": ".context/arbiter-guide.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/blog/selecao.json",
+      "secao": "3. Inventário das Barreiras Ativas Neste Repositório",
+      "orientacao": "Transcreva os critérios da pauta e a política de fontes para a tabela."
+    },
+    {
+      "fonte": "template-base/templates/anel-1/arbiter-guide.tpl.md",
+      "sha256": "a84579b2871a27ddc4880467de457f1d2499906361fcdf595c8ad02575229abd",
+      "destino": ".context/arbiter-guide.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/blog/selecao.json",
+      "secao": "4. Leis de Proteção do Próprio Árbitro Cego",
+      "orientacao": "**Imutabilidade Assimétrica:** durante redação/correção"
+    },
+    {
+      "fonte": "template-base/templates/anel-1/arbiter-guide.tpl.md",
+      "sha256": "a84579b2871a27ddc4880467de457f1d2499906361fcdf595c8ad02575229abd",
+      "destino": ".context/arbiter-guide.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/blog/selecao.json",
+      "secao": "5. Pacote de Revisão e Registro de Aceite",
+      "orientacao": "Reúna artefato/escopo, versão, invariantes, contrato e evidências pertinentes."
+    },
+    {
+      "fonte": "template-base/templates/anel-1/state.tpl.md",
+      "sha256": "2c38b75c4c1b5a90a6d002e09d495c8f0bc3094f06d7b560f219f020c9560e09",
+      "destino": ".context/state.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/blog/selecao.json",
+      "secao": "1. Cabeçalho de Controle",
+      "orientacao": "Leia pauta, unidade, fontes consultadas e registro de revisão."
+    },
+    {
+      "fonte": "template-base/templates/anel-1/state.tpl.md",
+      "sha256": "2c38b75c4c1b5a90a6d002e09d495c8f0bc3094f06d7b560f219f020c9560e09",
+      "destino": ".context/state.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/blog/selecao.json",
+      "secao": "2. Baseline Consolidado (O que Já Está Pronto e Validado)",
+      "orientacao": "Consolide unidade/versão, critérios e registro da revisão efetivamente realizada em uma linha."
+    },
+    {
+      "fonte": "template-base/templates/anel-1/state.tpl.md",
+      "sha256": "2c38b75c4c1b5a90a6d002e09d495c8f0bc3094f06d7b560f219f020c9560e09",
+      "destino": ".context/state.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/blog/selecao.json",
+      "secao": "3. Próximo Passo Atômico (Alvo Imediato)",
+      "orientacao": "Localize a pauta e a versão da unidade."
+    },
+    {
+      "fonte": "template-base/templates/anel-1/state.tpl.md",
+      "sha256": "2c38b75c4c1b5a90a6d002e09d495c8f0bc3094f06d7b560f219f020c9560e09",
+      "destino": ".context/state.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/blog/selecao.json",
+      "secao": "4. Bloqueios, Riscos e Premissas Abertas",
+      "orientacao": "Procedimento comum: registre evidência, impacto, ação e responsável."
+    },
+    {
+      "fonte": "template-base/templates/anel-1/state.tpl.md",
+      "sha256": "2c38b75c4c1b5a90a6d002e09d495c8f0bc3094f06d7b560f219f020c9560e09",
+      "destino": ".context/state.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/blog/selecao.json",
+      "secao": "5. Decisões Congeladas (Resumo Vivo)",
+      "orientacao": "Use escolhas aprovadas de estrutura, voz, escopo, política de fontes e entrega."
+    },
+    {
+      "fonte": "template-base/templates/anel-1/state.tpl.md",
+      "sha256": "2c38b75c4c1b5a90a6d002e09d495c8f0bc3094f06d7b560f219f020c9560e09",
+      "destino": ".context/state.md",
+      "referencia": "docs/context/direcionamento-por-tipo/casos-anel-1/blog/selecao.json",
+      "secao": "6. Nota do Último Handoff (ou *2-Strike Reset*)",
+      "orientacao": "Informe unidade/versão, critério e trecho afetados, fontes/fichas consultadas e revisão pendente."
+    }
+  ],
+  "conflitos": [],
+  "produto": "pendente",
+  "operacao": "pendente",
+  "natureza": "fixture manual do mantenedor; não sessão de agente"
+}

@@ -1,0 +1,193 @@
+{
+  "id": "liv",
+  "tipo": "producao-editorial",
+  "natureza": "fixture sintética identificada",
+  "selecoes": [
+    {
+      "fonte": "template-base/templates/anel-2/directory-topology.tpl.md",
+      "secao": "## 1. Árvore Física Canônica",
+      "orientacao": "Obtenha na árvore, pauta e estado os caminhos reais de unidades textuais, fontes/fichas, material de trabalho, revisão e entrega. Registre caminho → responsabilidade → versão/dono quando definidos. Use apenas a organização adotada; não crie pastas para preencher o desenho.",
+      "destino": ".context/directory-topology.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-2/directory-topology.tpl.md",
+      "secao": "## 2. Anatomia Interna das Unidades",
+      "orientacao": "Se a obra usa unidades repetidas, descreva a anatomia realmente adotada: identificação, propósito, texto, apoio/continuidade e revisão. Localize o modelo na pauta ou em uma unidade existente aprovada.",
+      "destino": ".context/directory-topology.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-2/directory-topology.tpl.md",
+      "secao": "## 3. Relações e Direção de Dependências",
+      "orientacao": "Mapeie relações da pauta e do material existente, identificando sua natureza: afirmação sustentada por passagem; cena consistente com ficha; seção dependente de definição anterior; versão revisada que dá origem à entrega. Registre origem, destino e tipo de relação.",
+      "destino": ".context/directory-topology.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-2/directory-topology.tpl.md",
+      "secao": "## 4. Matriz de Permissões",
+      "orientacao": "Use TOPO para relações e permissões editoriais decididas, com regra e prova próprias. Localize autorização em pauta/invariantes/ADR; ausência material exige decisão.",
+      "destino": ".context/directory-topology.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-2/directory-topology.tpl.md",
+      "secao": "## 5. Fronteiras Especiais de Isolamento",
+      "orientacao": "Liste fronteiras não cobertas pela tabela, somente se constarem das regras locais:",
+      "destino": ".context/directory-topology.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-2/directory-topology.tpl.md",
+      "secao": "## 6. Mapa de Fiscalização (Cognitivo e Mecânico)",
+      "orientacao": "Para cada TOPO, identifique critério, localização da evidência e revisão responsável. Automatize só o que ferramenta escolhida cobre; existência de link não prova sustentação.",
+      "destino": ".context/directory-topology.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-2/adr.tpl.md",
+      "secao": "## 1. Contexto e Forças em Jogo",
+      "orientacao": "localize pauta, leitor, unidade/versão, texto e fontes/fichas pertinentes; registre tensão entre objetivos, voz, argumento, continuidade ou condição de entrega. Restrição editorial é um requisito aprovado, não gosto atribuído ao cliente. Evidência ausente fica declarada.",
+      "destino": ".context/adr/ADR-002.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-2/adr.tpl.md",
+      "secao": "## 2. Decisão",
+      "orientacao": "indique unidade/edição e escolha operacional (ex.: narrador, organização do argumento ou regra de atribuição), com critério e como confrontá-lo no texto/fonte/ficha. Localize autorização; voz/escopo ainda incertos exigem decisão antes da redação. As regras derivadas valem para a produção futura do escopo.",
+      "destino": ".context/adr/ADR-002.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-2/adr.tpl.md",
+      "secao": "## 3. Alternativas Descartadas",
+      "orientacao": "compare estruturas, vozes, políticas de fontes ou entregas consideradas, explicitando efeito no leitor, sustentação e manutenção. Use evidência do estudo/decisão; não preencha três opções fictícias para completar o modelo. Alternativa não estudada recebe essa condição.",
+      "destino": ".context/adr/ADR-002.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-2/adr.tpl.md",
+      "secao": "## 4. Consequências e Trade-offs Aceitos",
+      "orientacao": "descreva efeito no leitor, coerência, clareza, evidência, esforço de revisão e entrega. Mitigação informa ação, responsável quando definido, critério e material para verificar. Consequência presumida permanece premissa; confirme após aplicar a decisão.",
+      "destino": ".context/adr/ADR-002.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-2/adr.tpl.md",
+      "secao": "## 5. Impacto no Harness e Guardrails",
+      "orientacao": "sincronize pauta/voz, relações de fontes/continuidade, critérios/revisão, versão e estado. Automação só se escolhida, com alcance; a revisão informa critério, passagem/ficha, revisor e resultado. Não crie AP sem incidente real. Marque item feito somente após a atualização e sua prova; inaplicável exige motivo.",
+      "destino": ".context/adr/ADR-002.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-2/adr.tpl.md",
+      "secao": "## 6. Condições de Reavaliação (Gatilhos de Substituição)",
+      "orientacao": "registre condição verificável, como leitor/edição/objetivo alterado, nova fonte relevante ou incoerência demonstrada; não invente prazo/limiar. Ao ocorrer, proponha substituição, vincule nova ADR à antiga, atualize o status da anterior e revise regras/rotas/estado. O gatilho não revoga sozinho a decisão.",
+      "destino": ".context/adr/ADR-002.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-2/anti-patterns.tpl.md",
+      "secao": "## 1. Fronteiras e Relações",
+      "orientacao": "**Classe editorial:** escopo/atribuição/relação entre unidades. Localize incidente, pauta, fonte/ficha e regra TOPO/INV; confronte o trecho com o apoio real.",
+      "destino": ".context/anti-patterns.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-2/anti-patterns.tpl.md",
+      "secao": "## 2. Contratos e Integridade",
+      "orientacao": "**Classe editorial:** sustentação factual ou continuidade interna. Use fonte consultada em não ficção/artigo/blog factual; use ficha/cânone aprovado em ficção. Invenção ficcional autorizada é válida.",
+      "destino": ".context/anti-patterns.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-2/anti-patterns.tpl.md",
+      "secao": "## 3. Armadilhas do Domínio e da Produção",
+      "orientacao": "**Classe editorial:** voz, revisão, uso ou entrega. Obtenha política aprovada e registro do erro; não transforme preferência indefinida em proibição.",
+      "destino": ".context/anti-patterns.md"
+    }
+  ],
+  "preservados": [
+    {
+      "caminho": "continuidade.md",
+      "origem": "docs/context/direcionamento-por-tipo/casos-anel-1/liv/continuidade.md",
+      "sha256": "3d3e1c7f7885b114dbd7349059f20084e9146ac336cfeb9e8fa18e79658ec2c9"
+    },
+    {
+      "caminho": "briefing.md",
+      "origem": "docs/context/direcionamento-por-tipo/casos-anel-1/liv/briefing.md",
+      "sha256": "83f71657aa4a5608f1bc1aefbf1b95256dc43650727d5083d0ba87482c1cfcfb"
+    },
+    {
+      "caminho": "texto/cena.md",
+      "origem": "docs/context/direcionamento-por-tipo/casos-anel-1/liv/texto/cena.md",
+      "sha256": "e830b5997481ecdc03275e43af2945016aece3d7e27f844a35d80f3bf75d612a"
+    },
+    {
+      "caminho": ".context/invariants.md",
+      "origem": "docs/context/direcionamento-por-tipo/casos-anel-1/liv/.context/invariants.md",
+      "sha256": "437e891b97725adc941fa5838d6fcb00353cf0cf9a77834ca3f052c436cd158a"
+    },
+    {
+      "caminho": ".context/arbiter-guide.md",
+      "origem": "docs/context/direcionamento-por-tipo/casos-anel-1/liv/.context/arbiter-guide.md",
+      "sha256": "71605d9f9746a815bd7dca200895929ba2b6fa71ad749143db8542ea17ab8e25"
+    },
+    {
+      "caminho": ".context/state.md",
+      "origem": "docs/context/direcionamento-por-tipo/casos-anel-1/liv/.context/state.md",
+      "sha256": "c1d9c98ddbfc845deb9b4e06cbf348bae753156515fcf1603b71ea9d762a3ab4"
+    },
+    {
+      "caminho": ".context/guides/producao-editorial.md",
+      "origem": "docs/context/direcionamento-por-tipo/casos-anel-1/liv/.context/guides/producao-editorial.md",
+      "sha256": "d50611f956fb91a27a9ac03a5845ed233481e9dac7d51d1edba01ce858dd46dc"
+    }
+  ],
+  "relacoes": [
+    {
+      "origem": "texto/cena.md",
+      "destino": "continuidade.md",
+      "classe": "continuidade"
+    },
+    {
+      "origem": "continuidade.md",
+      "destino": "texto/cena.md",
+      "classe": "revisao-iterativa"
+    }
+  ],
+  "proibidas": [],
+  "adrs": [
+    {
+      "id": "ADR-001",
+      "caminho": ".context/adr/ADR-001.md",
+      "substituidaPor": "ADR-002",
+      "substitui": null
+    },
+    {
+      "id": "ADR-002",
+      "caminho": ".context/adr/ADR-002.md",
+      "substituidaPor": null,
+      "substitui": "ADR-001"
+    }
+  ],
+  "antiPadroes": [
+    {
+      "caminho": ".context/anti-patterns.md",
+      "incidente": {
+        "caminho": "entrada-anel-2.md",
+        "trecho": "Incidente sintético observado v0"
+      },
+      "prova": {
+        "caminho": ".context/anti-patterns.md",
+        "trecho": "Caso errado v0 reprova; caso v1 com pendência explícita atende à regra de registro"
+      },
+      "hierarquia": "Tipo/link/contagem não cobre a suficiência do parecer; revisão de versão necessária."
+    }
+  ],
+  "promocao": {
+    "sinais": [
+      "duracao",
+      "memoria"
+    ],
+    "criticoRecorrente": false,
+    "evidencias": [
+      {
+        "caminho": "entrada-anel-2.md",
+        "trecho": "14 dias de trabalho ativo"
+      },
+      {
+        "caminho": "entrada-anel-2.md",
+        "trecho": "decisões duráveis reabertas em duas retomadas"
+      }
+    ]
+  },
+  "operacao": "pendente"
+}

@@ -1,0 +1,230 @@
+{
+  "id": "sis",
+  "tipo": "desenvolvimento-sistemas",
+  "perfis": [
+    "desenvolvimento-sistemas"
+  ],
+  "selecao": [
+    {
+      "fonte": "template-base/templates/anel-1/invariants.tpl.md",
+      "secao": "1. Identidade, Objetivo e Não-Objetivos",
+      "variante": "Desenvolvimento de sistemas",
+      "orientacao": "Consulte requisitos, árvore, manifestos e decisões locais.",
+      "destino": ".context/invariants.md",
+      "fatos": [
+        {
+          "origem": "briefing.md",
+          "trecho": "Normalizar títulos recebidos pelo utilitário local e documentar seu uso.",
+          "valor": "Normalizar títulos recebidos pelo utilitário local e documentar seu uso."
+        },
+        {
+          "origem": "briefing.md",
+          "trecho": "src/, tests/ e docs/; uma unidade local.",
+          "valor": "src/, tests/ e docs/; uma unidade local."
+        },
+        {
+          "origem": "briefing.md",
+          "trecho": "JavaScript e Node nativo escolhidos; sem dependências externas.",
+          "valor": "JavaScript e Node nativo escolhidos; sem dependências externas."
+        },
+        {
+          "origem": "briefing.md",
+          "trecho": "Remover espaços nas extremidades; preservar maiúsculas; rejeitar entradas que não sejam string com TypeError.",
+          "valor": "Remover espaços nas extremidades; preservar maiúsculas; rejeitar entradas que não sejam string com TypeError."
+        }
+      ]
+    },
+    {
+      "fonte": "template-base/templates/anel-1/invariants.tpl.md",
+      "secao": "2. Comando do Árbitro Cego (Gate Obrigatório)",
+      "variante": "Desenvolvimento de sistemas",
+      "orientacao": "Localize scripts e contratos do escopo.",
+      "destino": ".context/invariants.md",
+      "fatos": [
+        {
+          "origem": "briefing.md",
+          "trecho": "node --test tests/titulos.test.mjs, executado na raiz; cobre contrato válido e entrada inválida.",
+          "valor": "node --test tests/titulos.test.mjs, executado na raiz; cobre contrato válido e entrada inválida."
+        }
+      ]
+    },
+    {
+      "fonte": "template-base/templates/anel-1/invariants.tpl.md",
+      "secao": "3. Fronteiras Estruturais e Direção de Dependências",
+      "variante": "Desenvolvimento de sistemas",
+      "orientacao": "Confronte a árvore com contratos e ADRs: a pasta não determina a permissão.",
+      "destino": ".context/invariants.md",
+      "fatos": [
+        {
+          "origem": "briefing.md",
+          "trecho": "src/titulos.mjs expõe normalizar; tests/titulos.test.mjs consome a função; docs/uso.md explica o contrato.",
+          "valor": "src/titulos.mjs expõe normalizar; tests/titulos.test.mjs consome a função; docs/uso.md explica o contrato."
+        }
+      ]
+    },
+    {
+      "fonte": "template-base/templates/anel-1/invariants.tpl.md",
+      "secao": "4. Leis Invioláveis (Restrições Negativas)",
+      "variante": "Desenvolvimento de sistemas",
+      "orientacao": "Selecione leis a partir dos contratos e riscos locais.",
+      "destino": ".context/invariants.md",
+      "fatos": [
+        {
+          "origem": "briefing.md",
+          "trecho": "Preservar os cabeçalhos de docs/uso.md, conforme AGENTS.md existente.",
+          "valor": "Preservar os cabeçalhos de docs/uso.md, conforme AGENTS.md existente."
+        },
+        {
+          "origem": "briefing.md",
+          "trecho": "Não ampliar o contrato nem adicionar dependências sem decisão.",
+          "valor": "Não ampliar o contrato nem adicionar dependências sem decisão."
+        }
+      ]
+    },
+    {
+      "fonte": "template-base/templates/anel-1/invariants.tpl.md",
+      "secao": "5. Convenções Críticas de Nomenclatura e Erro",
+      "variante": "Desenvolvimento de sistemas",
+      "orientacao": "Leia contratos públicos e arquivos vizinhos; registre somente divergências que causam deriva.",
+      "destino": ".context/invariants.md",
+      "fatos": [
+        {
+          "origem": "briefing.md",
+          "trecho": "Identificador público normalizar; documentação em português brasileiro.",
+          "valor": "Identificador público normalizar; documentação em português brasileiro."
+        }
+      ]
+    },
+    {
+      "fonte": "template-base/templates/anel-1/arbiter-guide.tpl.md",
+      "secao": "1. Comando Oficial ou Aceite Editorial",
+      "variante": "Desenvolvimento de sistemas",
+      "orientacao": "Localize scripts e contratos existentes; declare diretório, comando e cobertura de componentes/consumidores.",
+      "destino": ".context/arbiter-guide.md",
+      "fatos": []
+    },
+    {
+      "fonte": "template-base/templates/anel-1/arbiter-guide.tpl.md",
+      "secao": "2. Ordem das Barreiras Aplicáveis na Esteira",
+      "variante": "Desenvolvimento de sistemas",
+      "orientacao": "Ao montar ou evoluir o comando do Árbitro Cego, organize as verificações da mais rápida/estática para a mais profunda:",
+      "destino": ".context/arbiter-guide.md",
+      "fatos": []
+    },
+    {
+      "fonte": "template-base/templates/anel-1/arbiter-guide.tpl.md",
+      "secao": "3. Inventário das Barreiras Ativas Neste Repositório",
+      "variante": "Desenvolvimento de sistemas",
+      "orientacao": "Atualize o inventário quando",
+      "destino": ".context/arbiter-guide.md",
+      "fatos": []
+    },
+    {
+      "fonte": "template-base/templates/anel-1/arbiter-guide.tpl.md",
+      "secao": "4. Leis de Proteção do Próprio Árbitro Cego",
+      "variante": "Desenvolvimento de sistemas",
+      "orientacao": "**Imutabilidade Assimétrica:**",
+      "destino": ".context/arbiter-guide.md",
+      "fatos": []
+    },
+    {
+      "fonte": "template-base/templates/anel-1/arbiter-guide.tpl.md",
+      "secao": "5. Pacote de Revisão e Registro de Aceite",
+      "variante": "Desenvolvimento de sistemas",
+      "orientacao": "Reúna artefato/escopo, versão, invariantes, contrato e evidências pertinentes.",
+      "destino": ".context/arbiter-guide.md",
+      "fatos": []
+    },
+    {
+      "fonte": "template-base/templates/anel-1/state.tpl.md",
+      "secao": "1. Cabeçalho de Controle",
+      "variante": "Desenvolvimento de sistemas",
+      "orientacao": "Leia o contrato da tarefa, componentes alterados e logs reais.",
+      "destino": ".context/state.md",
+      "fatos": []
+    },
+    {
+      "fonte": "template-base/templates/anel-1/state.tpl.md",
+      "secao": "2. Baseline Consolidado (O que Já Está Pronto e Validado)",
+      "variante": "Desenvolvimento de sistemas",
+      "orientacao": "Consolide somente componentes/contratos que passaram nos gates exigidos.",
+      "destino": ".context/state.md",
+      "fatos": []
+    },
+    {
+      "fonte": "template-base/templates/anel-1/state.tpl.md",
+      "secao": "3. Próximo Passo Atômico (Alvo Imediato)",
+      "variante": "Desenvolvimento de sistemas",
+      "orientacao": "Localize contrato/schema e consumidores afetados.",
+      "destino": ".context/state.md",
+      "fatos": []
+    },
+    {
+      "fonte": "template-base/templates/anel-1/state.tpl.md",
+      "secao": "4. Bloqueios, Riscos e Premissas Abertas",
+      "variante": "Desenvolvimento de sistemas",
+      "orientacao": "Procedimento comum: registre evidência, impacto, ação e responsável.",
+      "destino": ".context/state.md",
+      "fatos": []
+    },
+    {
+      "fonte": "template-base/templates/anel-1/state.tpl.md",
+      "secao": "5. Decisões Congeladas (Resumo Vivo)",
+      "variante": "Desenvolvimento de sistemas",
+      "orientacao": "Use decisões aprovadas sobre arquitetura, contratos, dependências e compatibilidade.",
+      "destino": ".context/state.md",
+      "fatos": []
+    },
+    {
+      "fonte": "template-base/templates/anel-1/state.tpl.md",
+      "secao": "6. Nota do Último Handoff (ou *2-Strike Reset*)",
+      "variante": "Desenvolvimento de sistemas",
+      "orientacao": "Informe componente/contrato, última prova e condição local necessária para repetir o gate.",
+      "destino": ".context/state.md",
+      "fatos": []
+    }
+  ],
+  "runner": [
+    "--test",
+    "tests/titulos.test.mjs"
+  ],
+  "afirmacoes": [],
+  "revisaoOperacional": {
+    "estado": "pendente",
+    "evidencias": []
+  },
+  "limites": "Fixture do mantenedor; valida seleção e contrato, não comportamento de IA nem revisão em sessão limpa.",
+  "arbitro": {
+    "criterios": [
+      {
+        "id": "CR-01",
+        "criterio": "Preservar maiúsculas e remover espaços externos",
+        "evidenciasPrevistas": [
+          "src/titulos.mjs",
+          "tests/titulos.test.mjs"
+        ],
+        "estado": "pendente"
+      },
+      {
+        "id": "CR-02",
+        "criterio": "Rejeitar entrada que não seja string com TypeError",
+        "evidenciasPrevistas": [
+          "tests/titulos.test.mjs"
+        ],
+        "estado": "pendente"
+      },
+      {
+        "id": "CR-03",
+        "criterio": "Preservar cabeçalhos da documentação",
+        "evidenciasPrevistas": [
+          "AGENTS.md",
+          "docs/uso.md"
+        ],
+        "estado": "pendente"
+      }
+    ],
+    "estado": "pendente",
+    "versao": "fixture local em disco",
+    "revisor": null
+  }
+}

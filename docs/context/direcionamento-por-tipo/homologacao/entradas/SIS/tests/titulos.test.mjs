@@ -1,0 +1,1 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import {normalizar} from '../src/titulos.mjs'; test('contrato',()=>{assert.equal(normalizar('  Olá  '),'Olá'); assert.throws(()=>normalizar(null),TypeError);});

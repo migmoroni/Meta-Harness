@@ -1,0 +1,207 @@
+{
+  "id": "sis",
+  "tipo": "desenvolvimento-sistemas",
+  "modulos": [
+    ".context/INDEX.md",
+    ".context/glossary.md",
+    ".context/skills/tarefa.md",
+    ".context/workflows/turn-templates.md",
+    ".context/workflows/stage-evolution.md",
+    ".context/guides/introspection-mcp.md"
+  ],
+  "selecoes": [
+    {
+      "fonte": "template-base/templates/anel-3/INDEX.tpl.md",
+      "secao": "## 1. Camadas de Contexto",
+      "orientacao": "| Camada | Conteúdo | Carregamento e limite |",
+      "destino": ".context/INDEX.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-3/INDEX.tpl.md",
+      "secao": "## 2. Inventário de Arquivos Instalados",
+      "orientacao": "Liste caminhos exatos, incluindo este índice, árbitro, perfil escolhido e todos os cartões instalados. No Anel 3, a conferência de órfãos considera os arquivos reais. A lista abaixo é modelo de campos, não ordem de criar arquivos:",
+      "destino": ".context/INDEX.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-3/INDEX.tpl.md",
+      "secao": "## 3. Rotas por Caminho e Intenção",
+      "orientacao": "Para cada tarefa, registre prefixo/intenção → arquivos locais necessários → comando/turno. As referências obrigatórias precisam existir. Sem módulo opcional, mantenha procedimento/fallback do AGENTS, sem criar rota quebrada.",
+      "destino": ".context/INDEX.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-3/INDEX.tpl.md",
+      "secao": "## 4. Manutenção e Verificação",
+      "orientacao": "1. Turno típico: boot + uma Skill pertinente + regras aplicáveis; não carregar toda referência por estar indexada.",
+      "destino": ".context/INDEX.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-3/glossary.tpl.md",
+      "secao": "## 1. Conceitos Canônicos",
+      "orientacao": "Obtenha entidades, domínio, superfícies e privilégios reais. Registre `termo → definição precisa (1–2 frases) → sinônimos a evitar → contrato/ADR de origem`. Compare usos no código/documentação; não proíba sinônimo sem risco concreto de confusão.",
+      "destino": ".context/glossary.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-3/glossary.tpl.md",
+      "secao": "## 2. Convenções de Nomeação e Uso",
+      "orientacao": "Selecione somente ecossistemas presentes e padrões aprovados. Tabela de exemplos, a substituir pelos valores do cliente:",
+      "destino": ".context/glossary.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-3/glossary.tpl.md",
+      "secao": "## 3. Códigos e Identificadores",
+      "orientacao": "Registre códigos reais de API/IPC/CLI, significado, domínio, recuperação e ação. Exemplo de taxonomia (não instalá-la automaticamente):",
+      "destino": ".context/glossary.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-3/glossary.tpl.md",
+      "secao": "## 4. Comandos e Verificações Adotados",
+      "orientacao": "Registre `comando exato/diretório → função/cobertura → quando executar → prova`. Exemplos condicionais: árbitro `pnpm verify:harness`; higiene `node scripts/harness/check-context-hygiene.mjs`; introspecção `pnpm harness:inspect`; build/dev/test escolhidos. Confirme executável/configuração antes de marcar disponível.",
+      "destino": ".context/glossary.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-3/glossary.tpl.md",
+      "secao": "## 5. Termos Aposentados",
+      "orientacao": "Tabela: `termo/conceito → substituto → decisão/ADR e data → referências afetadas`. Sistemas: pacote/camada/API aposentados. Editorial: nome, conceito, grafia ou convenção substituídos por decisão. Preserve histórico e fonte; atualize usos/rotas após decisão, sem recriar termo banido nem apagar citação histórica legítima. Confira consistência e tamanho após cada mudança.",
+      "destino": ".context/glossary.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-3/skill.tpl.md",
+      "secao": "## 1. Metadados e Acionamento",
+      "orientacao": "- **ID:** `SKILL-<slug>`; **tipo/escopo:** `<perfil e caminhos/intenção que acionam leitura>`.",
+      "destino": ".context/skills/tarefa.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-3/skill.tpl.md",
+      "secao": "## 2. Quatro Regras Invioláveis",
+      "orientacao": "Preencha com regras reais, ID/origem e prova, mantendo imutabilidade:",
+      "destino": ".context/skills/tarefa.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-3/skill.tpl.md",
+      "secao": "## 3. Procedimento — Cinco Passos",
+      "orientacao": "Preencha os passos com caminhos, ações e provas do cliente. Não pule 1–3 antes de produzir.",
+      "destino": ".context/skills/tarefa.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-3/skill.tpl.md",
+      "secao": "## 4. Padrão Canônico de Referência",
+      "orientacao": "Trecho mínimo real aprovado (15–30 linhas), com localização/origem: imports permitidos, assinatura/schema de fronteira e tratamento de erro. Preencha com código do cliente; não escolha linguagem ou arquitetura pelo exemplo do kit.",
+      "destino": ".context/skills/tarefa.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-3/skill.tpl.md",
+      "secao": "## 5. Armadilhas e Stop & Ask",
+      "orientacao": "- **Sistemas:** AP local, dependência nova, contrato congelado, invasão de camada ou erro de borda não especificado.",
+      "destino": ".context/skills/tarefa.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-3/skill.tpl.md",
+      "secao": "## 6. Checklist de Saída",
+      "orientacao": "- [ ] Escopo e regras do tipo preservados, com referência exata.",
+      "destino": ".context/skills/tarefa.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-3/turn-templates.tpl.md",
+      "secao": "## 1. TASK-HEADER Obrigatório",
+      "orientacao": "Se o pedido omitir coordenadas, resolva pelo contexto local e apresente antes da edição. Liste somente Skills instaladas pertinentes.",
+      "destino": ".context/workflows/turn-templates.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-3/turn-templates.tpl.md",
+      "secao": "## 2. Quatro Ordens de Serviço",
+      "orientacao": "Preencha os campos do template escolhido e mantenha as regras comuns. Na saída, identifique arquivos, versão, prova real, cobertura, pendências e próximo passo; não registre aceite ainda não obtido.",
+      "destino": ".context/workflows/turn-templates.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-3/turn-templates.tpl.md",
+      "secao": "## 3. Granularidade e Memória",
+      "orientacao": "Um turno = um entregável. Fatie contrato → produção → integração quando necessário. Mais de 5–8 arquivos ou mais de duas camadas/unidades de escopo: peça decisão de fatiamento antes de editar. Zero carona; registre melhoria externa como pendência. Após aceite/pendência real, mantenha estado e referências para retomada sem reconstruir a conversa.",
+      "destino": ".context/workflows/turn-templates.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-3/stage-evolution.tpl.md",
+      "secao": "## 1. Quatro Princípios",
+      "orientacao": "1. **Restrição declarada:** registre capacidades autorizadas agora e as que exigem gate futuro. Decisão pertence ao cliente; lacuna material exige Stop & Ask.",
+      "destino": ".context/workflows/stage-evolution.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-3/stage-evolution.tpl.md",
+      "secao": "## 2. Visão Geral dos Estágios",
+      "orientacao": "Preencha `ID/nome → entrada → escopo liberado/travas → gate/evidência → versão/baseline → estado`. Use pendente/em execução/concluído conforme fatos, sem marcar concluído por existir tabela.",
+      "destino": ".context/workflows/stage-evolution.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-3/stage-evolution.tpl.md",
+      "secao": "## 3. Detalhamento das Travas",
+      "orientacao": "Para cada estágio, informe escopo, dependências/APIs bloqueadas ou liberadas por caminho, novas barreiras, comando acumulado real e baseline. Exemplos técnicos:",
+      "destino": ".context/workflows/stage-evolution.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-3/stage-evolution.tpl.md",
+      "secao": "## 4. Transição — Cinco Passos",
+      "orientacao": "1. **Verificar acumulado:** sistemas executa gates atuais/anteriores; editorial confronta critérios com fontes/fichas e revisão da versão, executando só ferramentas escolhidas. Qualquer pendência impede concluir o marco que depende dela.",
+      "destino": ".context/workflows/stage-evolution.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-3/introspection-mcp.tpl.md",
+      "secao": "## 1. Núcleo de Leitura e Interfaces Escolhidas",
+      "orientacao": "Um núcleo somente leitura, interfaces finas quando aprovadas. Exemplo técnico de organização, sem criar estes arquivos pelo molde:",
+      "destino": ".context/guides/introspection-mcp.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-3/introspection-mcp.tpl.md",
+      "secao": "## 2. Catálogo de Consultas",
+      "orientacao": "Exemplo de quatro consultas a implementar somente por decisão posterior:",
+      "destino": ".context/guides/introspection-mcp.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-3/introspection-mcp.tpl.md",
+      "secao": "## 3. Contrato MCP — Somente se Escolhido",
+      "orientacao": "Exemplo de servidor stdio/JSON-RPC 2.0 com mensagens NDJSON. Antes de implementar, fixar versão do protocolo e compatibilidade do cliente no plano local.",
+      "destino": ".context/guides/introspection-mcp.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-3/introspection-mcp.tpl.md",
+      "secao": "## 4. Integração e Configuração",
+      "orientacao": "**Desenvolvimento de sistemas:** manifesto/ambiente local escolhido fornece comandos e diretório. **Produção editorial:** só registrar comando/interface quando ferramenta/ambiente foram escolhidos e instalados; navegação nativa continua válida.",
+      "destino": ".context/guides/introspection-mcp.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-3/introspection-mcp.tpl.md",
+      "secao": "## 5. Gate e Manutenção",
+      "orientacao": "Antes de declarar ativo: consulta válida retorna origem/versão/campos esperados; caminho fora da raiz e material não autorizado são rejeitados; ausência é explícita; zero escrita/rede/dependência indevida. Se MCP escolhido, provar initialize/list/call e stdout limpo. Sistemas compara topologia/contrato/gate com disco; editorial compara unidade/fonte/ficha/parecer com registros, sem afirmar validação de conteúdo. Registre comandos ou inspeções reais, resultado e pendências; mudança de estrutura/acesso atualiza catálogo, provas, INDEX e estado.",
+      "destino": ".context/guides/introspection-mcp.md"
+    }
+  ],
+  "estagios": [
+    {
+      "id": "E1",
+      "estado": "pendente",
+      "versao": "v1",
+      "publicacao": false,
+      "criterios": [
+        {
+          "id": "C1",
+          "estado": "pendente",
+          "evidencia": null
+        }
+      ]
+    },
+    {
+      "id": "E2",
+      "estado": "pendente",
+      "versao": "v1",
+      "publicacao": true,
+      "autorizacao": null,
+      "ato": null,
+      "criterios": [
+        {
+          "id": "C2",
+          "estado": "pendente",
+          "evidencia": null
+        }
+      ]
+    }
+  ],
+  "operacao": "pendente"
+}

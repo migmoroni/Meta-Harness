@@ -1,0 +1,12 @@
+✔ núcleo, perfis e cartões respeitam os orçamentos das fontes (0.986989ms)
+✔ núcleo mantém onze rotas e os nove cartões; fallback tem procedimento no próprio núcleo (0.628524ms)
+✔ perfil de sistemas tem apresentação ampla e preserva exatamente os procedimentos (5.76701ms)
+✔ cinco essenciais e perfil local presentes; referências quebradas e dependência reversa reprovam (5.32985ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 61.987116

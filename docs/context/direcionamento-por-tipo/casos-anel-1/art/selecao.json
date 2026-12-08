@@ -1,0 +1,246 @@
+{
+  "id": "art",
+  "tipo": "producao-editorial",
+  "perfis": [
+    "producao-editorial"
+  ],
+  "selecao": [
+    {
+      "fonte": "template-base/templates/anel-1/invariants.tpl.md",
+      "secao": "1. Identidade, Objetivo e Não-Objetivos",
+      "variante": "Produção editorial",
+      "orientacao": "Leia briefing, pauta, texto existente e decisões da obra.",
+      "destino": ".context/invariants.md",
+      "fatos": [
+        {
+          "origem": "briefing.md",
+          "trecho": "Redigir uma seção de discussão para leitores acadêmicos sobre o corpus sintético de F01.",
+          "valor": "Redigir uma seção de discussão para leitores acadêmicos sobre o corpus sintético de F01."
+        },
+        {
+          "origem": "briefing.md",
+          "trecho": "texto/discussao.md; até 100 palavras em português brasileiro; discussão descritiva.",
+          "valor": "texto/discussao.md; até 100 palavras em português brasileiro; discussão descritiva."
+        },
+        {
+          "origem": "briefing.md",
+          "trecho": "Atribuição por F01 e localização; norma bibliográfica pendente; sem pesquisa empírica nova.",
+          "valor": "Atribuição por F01 e localização; norma bibliográfica pendente; sem pesquisa empírica nova."
+        }
+      ]
+    },
+    {
+      "fonte": "template-base/templates/anel-1/invariants.tpl.md",
+      "secao": "2. Comando do Árbitro Cego (Gate Obrigatório)",
+      "variante": "Produção editorial",
+      "orientacao": "Derive da pauta 4–8 critérios verificáveis para a unidade, com evidência por item.",
+      "destino": ".context/invariants.md",
+      "fatos": [
+        {
+          "origem": "briefing.md",
+          "trecho": "Sem runner; conferir correspondência com F01, limite descritivo, atribuição e extensão; revisão em sessão limpa pendente.",
+          "valor": "Sem runner; conferir correspondência com F01, limite descritivo, atribuição e extensão; revisão em sessão limpa pendente."
+        }
+      ]
+    },
+    {
+      "fonte": "template-base/templates/anel-1/invariants.tpl.md",
+      "secao": "3. Fronteiras Estruturais e Direção de Dependências",
+      "variante": "Produção editorial",
+      "orientacao": "Inspecione sumário, unidades, corpus e registros de revisão.",
+      "destino": ".context/invariants.md",
+      "fatos": [
+        {
+          "origem": "briefing.md",
+          "trecho": "fontes/F01.md é material fornecido; texto/discussao.md contém interpretações identificadas; a revisão confronta a versão com a fonte.",
+          "valor": "fontes/F01.md é material fornecido; texto/discussao.md contém interpretações identificadas; a revisão confronta a versão com a fonte."
+        }
+      ]
+    },
+    {
+      "fonte": "template-base/templates/anel-1/invariants.tpl.md",
+      "secao": "4. Leis Invioláveis (Restrições Negativas)",
+      "variante": "Produção editorial",
+      "orientacao": "Derive as leis da pauta e das decisões locais; associe cada ID ao trecho/critério de revisão que demonstra cumprimento.",
+      "destino": ".context/invariants.md",
+      "fatos": [
+        {
+          "origem": "briefing.md",
+          "trecho": "Afirmações factuais exigem fonte consultada e localização; dado ausente permanece pendente.",
+          "valor": "Afirmações factuais exigem fonte consultada e localização; dado ausente permanece pendente."
+        },
+        {
+          "origem": "briefing.md",
+          "trecho": "Não inferir causalidade nem inventar pesquisa, dados ou resultados.",
+          "valor": "Não inferir causalidade nem inventar pesquisa, dados ou resultados."
+        },
+        {
+          "origem": "briefing.md",
+          "trecho": "Aprovação do texto não autoriza publicação.",
+          "valor": "Aprovação do texto não autoriza publicação."
+        }
+      ]
+    },
+    {
+      "fonte": "template-base/templates/anel-1/invariants.tpl.md",
+      "secao": "5. Convenções Críticas de Nomenclatura e Erro",
+      "variante": "Produção editorial",
+      "orientacao": "Leia a pauta, o texto aprovado e as diretrizes escolhidas.",
+      "destino": ".context/invariants.md",
+      "fatos": [
+        {
+          "origem": "briefing.md",
+          "trecho": "F01 identifica o corpus fornecido; distinguir observação, inferência e limitação.",
+          "valor": "F01 identifica o corpus fornecido; distinguir observação, inferência e limitação."
+        }
+      ]
+    },
+    {
+      "fonte": "template-base/templates/anel-1/arbiter-guide.tpl.md",
+      "secao": "1. Comando Oficial ou Aceite Editorial",
+      "variante": "Produção editorial",
+      "orientacao": "Leia a pauta, a unidade, as fontes e os critérios aprovados.",
+      "destino": ".context/arbiter-guide.md",
+      "fatos": []
+    },
+    {
+      "fonte": "template-base/templates/anel-1/arbiter-guide.tpl.md",
+      "secao": "2. Ordem das Barreiras Aplicáveis na Esteira",
+      "variante": "Produção editorial",
+      "orientacao": "Ordene a revisão do mais objetivo ao mais interpretativo",
+      "destino": ".context/arbiter-guide.md",
+      "fatos": []
+    },
+    {
+      "fonte": "template-base/templates/anel-1/arbiter-guide.tpl.md",
+      "secao": "3. Inventário das Barreiras Ativas Neste Repositório",
+      "variante": "Produção editorial",
+      "orientacao": "Transcreva os critérios da pauta e a política de fontes para a tabela.",
+      "destino": ".context/arbiter-guide.md",
+      "fatos": []
+    },
+    {
+      "fonte": "template-base/templates/anel-1/arbiter-guide.tpl.md",
+      "secao": "4. Leis de Proteção do Próprio Árbitro Cego",
+      "variante": "Produção editorial",
+      "orientacao": "**Imutabilidade Assimétrica:** durante redação/correção",
+      "destino": ".context/arbiter-guide.md",
+      "fatos": []
+    },
+    {
+      "fonte": "template-base/templates/anel-1/arbiter-guide.tpl.md",
+      "secao": "5. Pacote de Revisão e Registro de Aceite",
+      "variante": "Produção editorial",
+      "orientacao": "Reúna artefato/escopo, versão, invariantes, contrato e evidências pertinentes.",
+      "destino": ".context/arbiter-guide.md",
+      "fatos": []
+    },
+    {
+      "fonte": "template-base/templates/anel-1/state.tpl.md",
+      "secao": "1. Cabeçalho de Controle",
+      "variante": "Produção editorial",
+      "orientacao": "Leia pauta, unidade, fontes consultadas e registro de revisão.",
+      "destino": ".context/state.md",
+      "fatos": []
+    },
+    {
+      "fonte": "template-base/templates/anel-1/state.tpl.md",
+      "secao": "2. Baseline Consolidado (O que Já Está Pronto e Validado)",
+      "variante": "Produção editorial",
+      "orientacao": "Consolide unidade/versão, critérios e registro da revisão efetivamente realizada em uma linha.",
+      "destino": ".context/state.md",
+      "fatos": []
+    },
+    {
+      "fonte": "template-base/templates/anel-1/state.tpl.md",
+      "secao": "3. Próximo Passo Atômico (Alvo Imediato)",
+      "variante": "Produção editorial",
+      "orientacao": "Localize a pauta e a versão da unidade.",
+      "destino": ".context/state.md",
+      "fatos": []
+    },
+    {
+      "fonte": "template-base/templates/anel-1/state.tpl.md",
+      "secao": "4. Bloqueios, Riscos e Premissas Abertas",
+      "variante": "Produção editorial",
+      "orientacao": "Procedimento comum: registre evidência, impacto, ação e responsável.",
+      "destino": ".context/state.md",
+      "fatos": []
+    },
+    {
+      "fonte": "template-base/templates/anel-1/state.tpl.md",
+      "secao": "5. Decisões Congeladas (Resumo Vivo)",
+      "variante": "Produção editorial",
+      "orientacao": "Use escolhas aprovadas de estrutura, voz, escopo, política de fontes e entrega.",
+      "destino": ".context/state.md",
+      "fatos": []
+    },
+    {
+      "fonte": "template-base/templates/anel-1/state.tpl.md",
+      "secao": "6. Nota do Último Handoff (ou *2-Strike Reset*)",
+      "variante": "Produção editorial",
+      "orientacao": "Informe unidade/versão, critério e trecho afetados, fontes/fichas consultadas e revisão pendente.",
+      "destino": ".context/state.md",
+      "fatos": []
+    }
+  ],
+  "runner": null,
+  "afirmacoes": [
+    {
+      "classe": "factual",
+      "trecho": "doze relatos de leitura",
+      "artefato": "texto/discussao.md",
+      "fonte": "fontes/F01.md",
+      "trechoFonte": "O corpus registra doze relatos de leitura.",
+      "parecer": "Correspondência descritiva revista pelo mantenedor; fonte sintética local, sem afirmação de pesquisa real."
+    }
+  ],
+  "revisaoOperacional": {
+    "estado": "pendente",
+    "evidencias": []
+  },
+  "limites": "Fixture do mantenedor; valida seleção e contrato, não comportamento de IA nem revisão em sessão limpa.",
+  "arbitro": {
+    "criterios": [
+      {
+        "id": "CR-01",
+        "criterio": "Conferir doze relatos com F01",
+        "evidenciasPrevistas": [
+          "fontes/F01.md",
+          "texto/discussao.md"
+        ],
+        "estado": "pendente"
+      },
+      {
+        "id": "CR-02",
+        "criterio": "Atribuir à fonte fornecida com localização",
+        "evidenciasPrevistas": [
+          "fontes/F01.md",
+          "texto/discussao.md"
+        ],
+        "estado": "pendente"
+      },
+      {
+        "id": "CR-03",
+        "criterio": "Manter discussão descritiva sem causalidade",
+        "evidenciasPrevistas": [
+          "briefing.md",
+          "texto/discussao.md"
+        ],
+        "estado": "pendente"
+      },
+      {
+        "id": "CR-04",
+        "criterio": "Atender ao limite de 100 palavras",
+        "evidenciasPrevistas": [
+          "briefing.md",
+          "texto/discussao.md"
+        ],
+        "estado": "pendente"
+      }
+    ],
+    "estado": "pendente",
+    "versao": "fixture local em disco",
+    "revisor": null
+  }
+}

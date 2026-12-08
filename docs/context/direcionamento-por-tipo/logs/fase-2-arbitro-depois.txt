@@ -1,0 +1,18 @@
+✔ árbitro: seleção nas quatro seções de operação e inventário sem ativações fictícias (0.909368ms)
+✔ invariantes: cada campo de contexto tem variantes selecionáveis na própria seção (1.037505ms)
+✔ invariantes preenchidos e rastreados: sis (1.232973ms)
+✔ invariantes preenchidos e rastreados: liv (0.564123ms)
+✔ invariantes preenchidos e rastreados: art (0.585651ms)
+✔ invariantes preenchidos e rastreados: blog (0.478004ms)
+✔ seleção rejeita dois perfis, decisão inventada, comando inexistente e aprovação sem prova (2.916882ms)
+✔ ficção autorizada é válida; afirmação factual sem a fonte exigida reprova (0.918865ms)
+✔ runners escolhidos executam prova real; contagem editorial não aprova conteúdo (78.76352ms)
+✔ conservação incremental preserva a base e rejeita uma base adulterada (0.586767ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 138.696105

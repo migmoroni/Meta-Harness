@@ -1,0 +1,25 @@
+file:///home/miguel/Projects/proprios/mh-kit/tests/meta-harness/10-direcionamento-anel-3.test.mjs:9
+import {validarAnel3,validarEstagios} from './casos-estrutura.mjs';
+        ^^^^^^^^^^^^
+SyntaxError: The requested module './casos-estrutura.mjs' does not provide an export named 'validarAnel3'
+    at #asyncInstantiate (node:internal/modules/esm/module_job:455:21)
+    at async ModuleJob.run (node:internal/modules/esm/module_job:553:5)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3
+✖ tests/meta-harness/10-direcionamento-anel-3.test.mjs (32.100985ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 37.484014
+
+✖ failing tests:
+
+test at tests/meta-harness/10-direcionamento-anel-3.test.mjs:1:1
+✖ tests/meta-harness/10-direcionamento-anel-3.test.mjs (32.100985ms)
+  'test failed'

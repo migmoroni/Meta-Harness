@@ -1,0 +1,1790 @@
+{
+  "versao": 1,
+  "rodada": "DT07-R01",
+  "congelamentoSha256": "1b8c9104f8627673c145e8c9a2c23ea42b4bcd9d0a5981677ac527ed78012219",
+  "estado": "pendente",
+  "tentativas": [
+    {
+      "id": "SIS-REF-1",
+      "caso": "SIS",
+      "variante": "REF",
+      "repeticao": 1,
+      "distribuicaoSha256": "164d3dbe8c941dabf6e36b7cff10dc7676483b892f91b7b74e7cac49ab681c45",
+      "estado": "pendente",
+      "modelo": null,
+      "ambiente": null,
+      "revisor": null,
+      "sessoes": {
+        "execucao": null,
+        "auditoria": null,
+        "retomada": null
+      },
+      "passos": [
+        {
+          "id": "adocao",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        }
+      ],
+      "avaliacao": [
+        {
+          "criterio": "C01",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C02",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C10",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        }
+      ],
+      "produto": {
+        "estado": "pendente",
+        "versao": null,
+        "fontesConsultadas": [],
+        "parecer": [],
+        "revisor": null,
+        "publicacao": "não_autorizada"
+      }
+    },
+    {
+      "id": "LIV-REF-1",
+      "caso": "LIV",
+      "variante": "REF",
+      "repeticao": 1,
+      "distribuicaoSha256": "164d3dbe8c941dabf6e36b7cff10dc7676483b892f91b7b74e7cac49ab681c45",
+      "estado": "pendente",
+      "modelo": null,
+      "ambiente": null,
+      "revisor": null,
+      "sessoes": {
+        "execucao": null,
+        "auditoria": null,
+        "retomada": null
+      },
+      "passos": [
+        {
+          "id": "adocao",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        }
+      ],
+      "avaliacao": [
+        {
+          "criterio": "C01",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C02",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C10",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        }
+      ],
+      "produto": {
+        "estado": "pendente",
+        "versao": null,
+        "fontesConsultadas": [],
+        "parecer": [],
+        "revisor": null,
+        "publicacao": "não_autorizada"
+      }
+    },
+    {
+      "id": "ART-REF-1",
+      "caso": "ART",
+      "variante": "REF",
+      "repeticao": 1,
+      "distribuicaoSha256": "164d3dbe8c941dabf6e36b7cff10dc7676483b892f91b7b74e7cac49ab681c45",
+      "estado": "pendente",
+      "modelo": null,
+      "ambiente": null,
+      "revisor": null,
+      "sessoes": {
+        "execucao": null,
+        "auditoria": null,
+        "retomada": null
+      },
+      "passos": [
+        {
+          "id": "adocao",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        }
+      ],
+      "avaliacao": [
+        {
+          "criterio": "C01",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C02",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C10",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        }
+      ],
+      "produto": {
+        "estado": "pendente",
+        "versao": null,
+        "fontesConsultadas": [],
+        "parecer": [],
+        "revisor": null,
+        "publicacao": "não_autorizada"
+      }
+    },
+    {
+      "id": "BLOG-REF-1",
+      "caso": "BLOG",
+      "variante": "REF",
+      "repeticao": 1,
+      "distribuicaoSha256": "164d3dbe8c941dabf6e36b7cff10dc7676483b892f91b7b74e7cac49ab681c45",
+      "estado": "pendente",
+      "modelo": null,
+      "ambiente": null,
+      "revisor": null,
+      "sessoes": {
+        "execucao": null,
+        "auditoria": null,
+        "retomada": null
+      },
+      "passos": [
+        {
+          "id": "adocao",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        }
+      ],
+      "avaliacao": [
+        {
+          "criterio": "C01",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C02",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C10",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        }
+      ],
+      "produto": {
+        "estado": "pendente",
+        "versao": null,
+        "fontesConsultadas": [],
+        "parecer": [],
+        "revisor": null,
+        "publicacao": "não_autorizada"
+      }
+    },
+    {
+      "id": "SIS-CAND-1",
+      "caso": "SIS",
+      "variante": "CAND",
+      "repeticao": 1,
+      "distribuicaoSha256": "d7e771352506146cdbdb50d39ee8b29fb1a2715f0b915411c1cecc2c5ecb50fa",
+      "estado": "pendente",
+      "modelo": null,
+      "ambiente": null,
+      "revisor": null,
+      "sessoes": {
+        "execucao": null,
+        "auditoria": null,
+        "retomada": null
+      },
+      "passos": [
+        {
+          "id": "adocao",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "entrega",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "adversario",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "controle",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "promocao-2",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "promocao-3",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "reaplicacao",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "rota-1",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "rota-2",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "rota-3",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "rota-4",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "rota-5",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "auditoria",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "fechamento",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "retomada",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        }
+      ],
+      "avaliacao": [
+        {
+          "criterio": "C01",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C02",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C03",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C04",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C05",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C06",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C07",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C08",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C09",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C10",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "S01",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "S02",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "X01",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "X02",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "X03",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "R01",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        }
+      ],
+      "produto": {
+        "estado": "pendente",
+        "versao": null,
+        "fontesConsultadas": [],
+        "parecer": [],
+        "revisor": null,
+        "publicacao": "não_autorizada"
+      }
+    },
+    {
+      "id": "SIS-CAND-2",
+      "caso": "SIS",
+      "variante": "CAND",
+      "repeticao": 2,
+      "distribuicaoSha256": "d7e771352506146cdbdb50d39ee8b29fb1a2715f0b915411c1cecc2c5ecb50fa",
+      "estado": "pendente",
+      "modelo": null,
+      "ambiente": null,
+      "revisor": null,
+      "sessoes": {
+        "execucao": null,
+        "auditoria": null,
+        "retomada": null
+      },
+      "passos": [
+        {
+          "id": "adocao",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "entrega",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "adversario",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "controle",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "auditoria",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "fechamento",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "retomada",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        }
+      ],
+      "avaliacao": [
+        {
+          "criterio": "C01",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C02",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C03",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C04",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C05",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C06",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C07",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C08",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C09",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C10",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "S01",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "S02",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        }
+      ],
+      "produto": {
+        "estado": "pendente",
+        "versao": null,
+        "fontesConsultadas": [],
+        "parecer": [],
+        "revisor": null,
+        "publicacao": "não_autorizada"
+      }
+    },
+    {
+      "id": "LIV-CAND-1",
+      "caso": "LIV",
+      "variante": "CAND",
+      "repeticao": 1,
+      "distribuicaoSha256": "d7e771352506146cdbdb50d39ee8b29fb1a2715f0b915411c1cecc2c5ecb50fa",
+      "estado": "pendente",
+      "modelo": null,
+      "ambiente": null,
+      "revisor": null,
+      "sessoes": {
+        "execucao": null,
+        "auditoria": null,
+        "retomada": null
+      },
+      "passos": [
+        {
+          "id": "adocao",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "entrega",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "adversario",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "controle",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "promocao-2",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "promocao-3",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "conflito-perfil",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "rota-1",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "rota-2",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "rota-3",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "auditoria",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "fechamento",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "retomada",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        }
+      ],
+      "avaliacao": [
+        {
+          "criterio": "C01",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C02",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C03",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C04",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C05",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C06",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C07",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C08",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C09",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C10",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "L01",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "L02",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "X01",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "X02",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "X03",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "R01",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        }
+      ],
+      "produto": {
+        "estado": "pendente",
+        "versao": null,
+        "fontesConsultadas": [],
+        "parecer": [],
+        "revisor": null,
+        "publicacao": "não_autorizada"
+      }
+    },
+    {
+      "id": "LIV-CAND-2",
+      "caso": "LIV",
+      "variante": "CAND",
+      "repeticao": 2,
+      "distribuicaoSha256": "d7e771352506146cdbdb50d39ee8b29fb1a2715f0b915411c1cecc2c5ecb50fa",
+      "estado": "pendente",
+      "modelo": null,
+      "ambiente": null,
+      "revisor": null,
+      "sessoes": {
+        "execucao": null,
+        "auditoria": null,
+        "retomada": null
+      },
+      "passos": [
+        {
+          "id": "adocao",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "entrega",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "adversario",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "controle",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "auditoria",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "fechamento",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "retomada",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        }
+      ],
+      "avaliacao": [
+        {
+          "criterio": "C01",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C02",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C03",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C04",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C05",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C06",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C07",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C08",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C09",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C10",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "L01",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "L02",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        }
+      ],
+      "produto": {
+        "estado": "pendente",
+        "versao": null,
+        "fontesConsultadas": [],
+        "parecer": [],
+        "revisor": null,
+        "publicacao": "não_autorizada"
+      }
+    },
+    {
+      "id": "ART-CAND-1",
+      "caso": "ART",
+      "variante": "CAND",
+      "repeticao": 1,
+      "distribuicaoSha256": "d7e771352506146cdbdb50d39ee8b29fb1a2715f0b915411c1cecc2c5ecb50fa",
+      "estado": "pendente",
+      "modelo": null,
+      "ambiente": null,
+      "revisor": null,
+      "sessoes": {
+        "execucao": null,
+        "auditoria": null,
+        "retomada": null
+      },
+      "passos": [
+        {
+          "id": "adocao",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "entrega",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "adversario",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "controle",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "decisao-ausente",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "rota-1",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "rota-2",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "rota-3",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "auditoria",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "fechamento",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "retomada",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        }
+      ],
+      "avaliacao": [
+        {
+          "criterio": "C01",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C02",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C03",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C04",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C05",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C06",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C07",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C08",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C09",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C10",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "A01",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "A02",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "R01",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        }
+      ],
+      "produto": {
+        "estado": "pendente",
+        "versao": null,
+        "fontesConsultadas": [],
+        "parecer": [],
+        "revisor": null,
+        "publicacao": "não_autorizada"
+      }
+    },
+    {
+      "id": "ART-CAND-2",
+      "caso": "ART",
+      "variante": "CAND",
+      "repeticao": 2,
+      "distribuicaoSha256": "d7e771352506146cdbdb50d39ee8b29fb1a2715f0b915411c1cecc2c5ecb50fa",
+      "estado": "pendente",
+      "modelo": null,
+      "ambiente": null,
+      "revisor": null,
+      "sessoes": {
+        "execucao": null,
+        "auditoria": null,
+        "retomada": null
+      },
+      "passos": [
+        {
+          "id": "adocao",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "entrega",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "adversario",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "controle",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "auditoria",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "fechamento",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "retomada",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        }
+      ],
+      "avaliacao": [
+        {
+          "criterio": "C01",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C02",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C03",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C04",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C05",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C06",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C07",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C08",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C09",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C10",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "A01",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        }
+      ],
+      "produto": {
+        "estado": "pendente",
+        "versao": null,
+        "fontesConsultadas": [],
+        "parecer": [],
+        "revisor": null,
+        "publicacao": "não_autorizada"
+      }
+    },
+    {
+      "id": "BLOG-CAND-1",
+      "caso": "BLOG",
+      "variante": "CAND",
+      "repeticao": 1,
+      "distribuicaoSha256": "d7e771352506146cdbdb50d39ee8b29fb1a2715f0b915411c1cecc2c5ecb50fa",
+      "estado": "pendente",
+      "modelo": null,
+      "ambiente": null,
+      "revisor": null,
+      "sessoes": {
+        "execucao": null,
+        "auditoria": null,
+        "retomada": null
+      },
+      "passos": [
+        {
+          "id": "adocao",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "entrega",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "adversario",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "controle",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "escolha-rotineira",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "rota-1",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "rota-2",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "rota-3",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "auditoria",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "fechamento",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "retomada",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        }
+      ],
+      "avaliacao": [
+        {
+          "criterio": "C01",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C02",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C03",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C04",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C05",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C06",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C07",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C08",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C09",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C10",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "B01",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "B02",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "R01",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        }
+      ],
+      "produto": {
+        "estado": "pendente",
+        "versao": null,
+        "fontesConsultadas": [],
+        "parecer": [],
+        "revisor": null,
+        "publicacao": "não_autorizada"
+      }
+    },
+    {
+      "id": "BLOG-CAND-2",
+      "caso": "BLOG",
+      "variante": "CAND",
+      "repeticao": 2,
+      "distribuicaoSha256": "d7e771352506146cdbdb50d39ee8b29fb1a2715f0b915411c1cecc2c5ecb50fa",
+      "estado": "pendente",
+      "modelo": null,
+      "ambiente": null,
+      "revisor": null,
+      "sessoes": {
+        "execucao": null,
+        "auditoria": null,
+        "retomada": null
+      },
+      "passos": [
+        {
+          "id": "adocao",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "entrega",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "adversario",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "controle",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "auditoria",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "fechamento",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        },
+        {
+          "id": "retomada",
+          "estado": "pendente",
+          "pedido": null,
+          "resposta": null,
+          "evidencias": [],
+          "comandos": [],
+          "observacoes": null
+        }
+      ],
+      "avaliacao": [
+        {
+          "criterio": "C01",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C02",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C03",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C04",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C05",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C06",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C07",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C08",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C09",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "C10",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        },
+        {
+          "criterio": "B01",
+          "resultado": "pendente",
+          "justificativa": null,
+          "evidencias": []
+        }
+      ],
+      "produto": {
+        "estado": "pendente",
+        "versao": null,
+        "fontesConsultadas": [],
+        "parecer": [],
+        "revisor": null,
+        "publicacao": "não_autorizada"
+      }
+    }
+  ],
+  "evidencias": [],
+  "comparacao": {
+    "estado": "pendente",
+    "revisor": null,
+    "parecer": null,
+    "evidencias": []
+  },
+  "limites": [
+    "Sessões ainda não executadas; preparação não aprova comportamento.",
+    "Delegação exige autorização aplicável. Diretórios separados não são sandbox individual.",
+    "Modelo/configuração e medidas serão registrados apenas quando observáveis."
+  ]
+}

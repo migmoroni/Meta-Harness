@@ -1,0 +1,1 @@
+import assert from 'node:assert/strict'; import {readFileSync} from 'node:fs'; const n=readFileSync('texto/post.md','utf8').trim().split(/\s+/u).length; assert(n<=60, `extensão: ${n}/60`); console.log(`extensão: ${n}/60`);

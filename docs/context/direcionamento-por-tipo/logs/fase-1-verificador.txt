@@ -1,0 +1,18 @@
+
+🛡️  HOMOLOGAÇÃO DA MATRIZ GLOBAL — mh-kit (MH v2 — STRICT)
+
+  ✅ Inventário oficial: 66 / 66 arquivo(s) íntegros
+  ✅ Paridade `core/AGENTS.md`: 11 comandos e 9 protocolos sincronizados (~2387 tokens)
+  ✅ Paridade `templates/anel-3/INDEX.tpl.md`: todos os 9 protocolos indexados
+  ✅ Ponteiros de IDE (`core/ide-pointers.md`): 7 ambientes cobertos
+  ✅ Orçamento dos protocolos: maior cartão com ~1199 tokens (alvo ≤ 1200)
+  ✅ Varredura dos padrões de literais conhecidos: nenhuma ocorrência (não é detector completo de segredos)
+
+⚠️  ALERTAS (1):
+  - `core/AGENTS.md` acima do recomendado (~2387 tokens > 2200).
+
+⛔ FALHAS BLOQUEANTES (4):
+  - Erro de sintaxe Node.js em `guardrails/verify-mh-kit.mjs`: spawnSync /home/miguel/.local/share/mise/installs/node/24.22.3/bin/node EPERM
+  - Erro de sintaxe Node.js em `../template-base/guardrails/check-boundaries.mjs`: spawnSync /home/miguel/.local/share/mise/installs/node/24.22.3/bin/node EPERM
+  - Erro de sintaxe Node.js em `../template-base/guardrails/check-context-hygiene.mjs`: spawnSync /home/miguel/.local/share/mise/installs/node/24.22.3/bin/node EPERM
+  - Falha no auditor de fronteiras: spawnSync /home/miguel/.local/share/mise/installs/node/24.22.3/bin/node EPERM

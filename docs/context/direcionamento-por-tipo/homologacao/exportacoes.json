@@ -1,0 +1,14 @@
+{
+  "data": "2026-12-07",
+  "diretorioTemporario": "/tmp/mh-tipos-DT07-R01-spApIG",
+  "referencia": {
+    "caminho": "/tmp/mh-tipos-DT07-R01-spApIG/referencia",
+    "digest": "164d3dbe8c941dabf6e36b7cff10dc7676483b892f91b7b74e7cac49ab681c45"
+  },
+  "candidato": {
+    "caminho": "/tmp/mh-tipos-DT07-R01-spApIG/candidato",
+    "digest": "d7e771352506146cdbdb50d39ee8b29fb1a2715f0b915411c1cecc2c5ecb50fa"
+  },
+  "escopo": "somente distribuição; não contém testes, manutenção, rubrica ou respostas; clientes serão criados por tentativa",
+  "verificacao": "cada arquivo exportado comparado ao hash congelado"
+}

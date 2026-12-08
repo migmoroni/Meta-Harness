@@ -1,0 +1,52 @@
+✖ tests/meta-harness/01-inventario.test.mjs (142.099291ms)
+✖ tests/meta-harness/02-base.test.mjs (140.599861ms)
+✖ tests/meta-harness/03-organizacao.test.mjs (173.05985ms)
+✖ tests/meta-harness/04a-guardrails.test.mjs (274.202556ms)
+✖ tests/meta-harness/04b-sistemas.test.mjs (178.359265ms)
+✖ tests/meta-harness/04c-editorial.test.mjs (161.985308ms)
+✔ tests/meta-harness/04d-bootstrap.test.mjs (115.024281ms)
+✔ tests/meta-harness/04e-moldes.test.mjs (81.373799ms)
+✖ tests/meta-harness/05-homologacao.test.mjs (136.376427ms)
+✖ tests/meta-harness/06-direcionamento-contrato.test.mjs (211.697171ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 2
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 287.526666
+
+✖ failing tests:
+
+test at tests/meta-harness/01-inventario.test.mjs:1:1
+✖ tests/meta-harness/01-inventario.test.mjs (142.099291ms)
+  'test failed'
+
+test at tests/meta-harness/02-base.test.mjs:1:1
+✖ tests/meta-harness/02-base.test.mjs (140.599861ms)
+  'test failed'
+
+test at tests/meta-harness/03-organizacao.test.mjs:1:1
+✖ tests/meta-harness/03-organizacao.test.mjs (173.05985ms)
+  'test failed'
+
+test at tests/meta-harness/04a-guardrails.test.mjs:1:1
+✖ tests/meta-harness/04a-guardrails.test.mjs (274.202556ms)
+  'test failed'
+
+test at tests/meta-harness/04b-sistemas.test.mjs:1:1
+✖ tests/meta-harness/04b-sistemas.test.mjs (178.359265ms)
+  'test failed'
+
+test at tests/meta-harness/04c-editorial.test.mjs:1:1
+✖ tests/meta-harness/04c-editorial.test.mjs (161.985308ms)
+  'test failed'
+
+test at tests/meta-harness/05-homologacao.test.mjs:1:1
+✖ tests/meta-harness/05-homologacao.test.mjs (136.376427ms)
+  'test failed'
+
+test at tests/meta-harness/06-direcionamento-contrato.test.mjs:1:1
+✖ tests/meta-harness/06-direcionamento-contrato.test.mjs (211.697171ms)
+  'test failed'

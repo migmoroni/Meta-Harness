@@ -1,0 +1,15 @@
+✖ tests/meta-harness/06-direcionamento-contrato.test.mjs (107.510127ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 112.811944
+
+✖ failing tests:
+
+test at tests/meta-harness/06-direcionamento-contrato.test.mjs:1:1
+✖ tests/meta-harness/06-direcionamento-contrato.test.mjs (107.510127ms)
+  'test failed'

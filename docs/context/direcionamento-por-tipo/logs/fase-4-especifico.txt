@@ -1,0 +1,13 @@
+✔ Anel 2 selecionado: topologia, ADRs, incidentes e orçamentos em sistemas/editorial (3.5482ms)
+✔ política contraditória e rota ausente reprovam; iteração editorial é válida (3.832687ms)
+✔ substituição de ADR sem referência recíproca reprova (1.095612ms)
+✔ anti-padrão sem incidente observado não entra na memória (1.15575ms)
+✔ promoção exige dois sinais ou erro crítico recorrente; sem gatilho não muda artefatos (1.922168ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 56.571051

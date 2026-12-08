@@ -1,0 +1,36 @@
+✔ casos, pedidos, critérios e distribuições correspondem ao congelamento (173.649476ms)
+✖ registro corrente é íntegro; gate final exige todas as jornadas e retomadas (1.2477ms)
+✔ pendência não pode ser apresentada como homologação concluída (0.780944ms)
+✔ omissão de tentativa ou passo e distribuição divergente reprovam (2.14364ms)
+✔ aprovação com critério falho ou revisão editorial ausente reprova (2.004439ms)
+✔ fontes, entradas e evidências adulteradas ou históricas reprovam (3.217356ms)
+✔ auditoria e retomada precisam de identificadores de sessões distintos (0.295454ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 6
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 232.121832
+
+✖ failing tests:
+
+test at tests/meta-harness/12-direcionamento-homologacao.test.mjs:13:1
+✖ registro corrente é íntegro; gate final exige todas as jornadas e retomadas (1.2477ms)
+  AssertionError [ERR_ASSERTION]: conclusão operacional pendente: referências, jornadas, retomadas ou comparação
+      at validarHomologacao (file:///home/miguel/Projects/proprios/mh-kit/tests/meta-harness/homologacao-tipos.mjs:50:43)
+      at TestContext.<anonymous> (file:///home/miguel/Projects/proprios/mh-kit/tests/meta-harness/12-direcionamento-homologacao.test.mjs:14:19)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

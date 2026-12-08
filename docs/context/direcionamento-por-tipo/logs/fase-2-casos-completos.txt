@@ -1,0 +1,20 @@
+✔ estado: cinco seções com insumos próprios e tabela comum de bloqueios preservada (0.900216ms)
+✔ árbitro: seleção nas quatro seções de operação e inventário sem ativações fictícias (0.298736ms)
+✔ invariantes: cada campo de contexto tem variantes selecionáveis na própria seção (1.040961ms)
+✔ invariantes preenchidos e rastreados: sis (1.803821ms)
+✔ invariantes preenchidos e rastreados: liv (1.163767ms)
+✔ invariantes preenchidos e rastreados: art (1.453308ms)
+✔ invariantes preenchidos e rastreados: blog (1.031303ms)
+✔ seleção rejeita dois perfis, decisão inventada, comando inexistente e aprovação sem prova (3.759567ms)
+✔ ficção autorizada é válida; afirmação factual sem a fonte exigida reprova (1.799562ms)
+✔ árbitro rejeita marco aprovado com critério pendente (1.240006ms)
+✔ runners escolhidos executam prova real; contagem editorial não aprova conteúdo (78.537735ms)
+✔ conservação incremental preserva a base e rejeita uma base adulterada (0.53995ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 142.553211

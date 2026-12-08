@@ -1,0 +1,14 @@
+✔ casos, pedidos, critérios e distribuições correspondem ao congelamento (190.85152ms)
+✔ registro corrente é íntegro; gate final exige todas as jornadas e retomadas (1.247542ms)
+✔ pendência não pode ser apresentada como homologação concluída (1.350072ms)
+✔ omissão de tentativa ou passo e distribuição divergente reprovam (2.363664ms)
+✔ aprovação com critério falho ou revisão editorial ausente reprova (1.981201ms)
+✔ fontes, entradas e evidências adulteradas ou históricas reprovam (3.528436ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 252.032022

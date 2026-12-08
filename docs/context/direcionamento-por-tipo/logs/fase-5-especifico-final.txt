@@ -1,0 +1,12 @@
+✔ seis módulos selecionados, rotas e orçamentos conferem em sistemas/editorial (3.011062ms)
+✔ arquivo órfão, rota quebrada e opcional ausente reprovam em cópia própria (2.646058ms)
+✔ estágio pendente e publicação sem autorização não viram concluídos (0.322533ms)
+✔ higiene real passa e rejeita órfão; script original não é alterado (50.885869ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 106.050637

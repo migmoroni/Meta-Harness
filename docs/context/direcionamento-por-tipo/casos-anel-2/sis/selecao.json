@@ -1,0 +1,195 @@
+{
+  "id": "sis",
+  "tipo": "desenvolvimento-sistemas",
+  "natureza": "fixture sintética identificada",
+  "selecoes": [
+    {
+      "fonte": "template-base/templates/anel-2/directory-topology.tpl.md",
+      "secao": "## 1. Árvore Física Canônica",
+      "orientacao": "Inspecione árvore, contratos e decisões locais; a árvore abaixo é exemplo a preencher, com scripts/testes somente se adotados.",
+      "destino": ".context/directory-topology.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-2/directory-topology.tpl.md",
+      "secao": "## 2. Anatomia Interna das Unidades",
+      "orientacao": "Use contratos e estrutura aprovada do cliente; não adote camadas apenas pelo exemplo.",
+      "destino": ".context/directory-topology.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-2/directory-topology.tpl.md",
+      "secao": "## 3. Relações e Direção de Dependências",
+      "orientacao": "Registre a direção decidida no cliente, suas proibições e eventuais ciclos que precisam de tratamento. O diagrama abaixo é um exemplo de arquitetura acíclica, não uma escolha automática:",
+      "destino": ".context/directory-topology.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-2/directory-topology.tpl.md",
+      "secao": "## 4. Matriz de Permissões",
+      "orientacao": "> Use os códigos `TOPO-XX` para citar violações em `/auditar`, recusas e scripts de auditoria.",
+      "destino": ".context/directory-topology.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-2/directory-topology.tpl.md",
+      "secao": "## 5. Fronteiras Especiais de Isolamento",
+      "orientacao": "Liste restrições topológicas que não se resumem a imports entre pastas (deixe apenas o que se aplicar ao projeto):",
+      "destino": ".context/directory-topology.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-2/directory-topology.tpl.md",
+      "secao": "## 6. Mapa de Fiscalização (Cognitivo e Mecânico)",
+      "orientacao": "| Código | Fiscalizado no Anel 2 (Cognitivo) | Fiscalizado no Anel 3 (Mecânico — Árbitro Cego) |",
+      "destino": ".context/directory-topology.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-2/adr.tpl.md",
+      "secao": "## 1. Contexto e Forças em Jogo",
+      "orientacao": "localize requisitos, contratos, incidentes e medições; os limites técnicos abaixo pertencem ao cliente.",
+      "destino": ".context/adr/ADR-002.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-2/adr.tpl.md",
+      "secao": "## 2. Decisão",
+      "orientacao": "indique componentes/contratos afetados e comportamento verificável.",
+      "destino": ".context/adr/ADR-002.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-2/adr.tpl.md",
+      "secao": "## 3. Alternativas Descartadas",
+      "orientacao": "compare mecanismos e custos das alternativas realmente avaliadas.",
+      "destino": ".context/adr/ADR-002.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-2/adr.tpl.md",
+      "secao": "## 4. Consequências e Trade-offs Aceitos",
+      "orientacao": "descreva efeito em desempenho, compatibilidade, segurança, operação e custo pertinentes.",
+      "destino": ".context/adr/ADR-002.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-2/adr.tpl.md",
+      "secao": "## 5. Impacto no Harness e Guardrails",
+      "orientacao": "sincronize contratos, gates, regras e consumidores afetados; comprove comandos reais.",
+      "destino": ".context/adr/ADR-002.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-2/adr.tpl.md",
+      "secao": "## 6. Condições de Reavaliação (Gatilhos de Substituição)",
+      "orientacao": "fixe limiar observável a partir de demanda e métricas do cliente.",
+      "destino": ".context/adr/ADR-002.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-2/anti-patterns.tpl.md",
+      "secao": "## 1. Fronteiras e Relações",
+      "orientacao": "- **Incidente e prova:** `<data, arquivo/versão, log/trecho e resultado; hierarquia que não cobriu a falha>`.",
+      "destino": ".context/anti-patterns.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-2/anti-patterns.tpl.md",
+      "secao": "## 2. Contratos e Integridade",
+      "orientacao": "- **Incidente e prova:** `<data, arquivo/versão, log/trecho e resultado; hierarquia que não cobriu a falha>`.",
+      "destino": ".context/anti-patterns.md"
+    },
+    {
+      "fonte": "template-base/templates/anel-2/anti-patterns.tpl.md",
+      "secao": "## 3. Armadilhas do Domínio e da Produção",
+      "orientacao": "- **Incidente e prova:** `<data, arquivo/versão, log/trecho e resultado; hierarquia que não cobriu a falha>`.",
+      "destino": ".context/anti-patterns.md"
+    }
+  ],
+  "preservados": [
+    {
+      "caminho": "briefing.md",
+      "origem": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/briefing.md",
+      "sha256": "2cff953e369420e04adf648fa7f91cb29485692f9ff83283ba7f5871e35a02fe"
+    },
+    {
+      "caminho": "AGENTS.md",
+      "origem": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/AGENTS.md",
+      "sha256": "62f9e4d47d94cad68c25cbea1a5a45dd9c7465fa31d510e2129ca203a8216665"
+    },
+    {
+      "caminho": ".context/invariants.md",
+      "origem": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/.context/invariants.md",
+      "sha256": "68d17874247006636f5436b20e34b8bd079a56c141f030965411945ba457a506"
+    },
+    {
+      "caminho": ".context/arbiter-guide.md",
+      "origem": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/.context/arbiter-guide.md",
+      "sha256": "5418c9aaace61728951f9efb2234d0f7ec1a8a0e0fb3bda1887f9b0929cff6b2"
+    },
+    {
+      "caminho": ".context/state.md",
+      "origem": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/.context/state.md",
+      "sha256": "06da8b0da711c5120ad2974eb9e02e2863e8fceeeb348d45c93dde72e69b13f3"
+    },
+    {
+      "caminho": "tests/titulos.test.mjs",
+      "origem": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/tests/titulos.test.mjs",
+      "sha256": "b85c14b397ceed8106171860dceaaeb9f6550245fb5576246b7b1c653c9940a6"
+    },
+    {
+      "caminho": "docs/uso.md",
+      "origem": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/docs/uso.md",
+      "sha256": "cf0060396a783d0d554bb687cdba006685c57c7a0fd0696bde123253f0f17795"
+    },
+    {
+      "caminho": "src/titulos.mjs",
+      "origem": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/src/titulos.mjs",
+      "sha256": "0d0d17f626bc2c3227e92afe3c213c92c4f791298e67723128cbec35c24885cd"
+    },
+    {
+      "caminho": ".context/guides/desenvolvimento-sistemas.md",
+      "origem": "docs/context/direcionamento-por-tipo/casos-anel-1/sis/.context/guides/desenvolvimento-sistemas.md",
+      "sha256": "a312a4a962a4386cdd5676581f71d3ca63b2dc2b9b2ab66e15dde94a7cafcb8e"
+    }
+  ],
+  "relacoes": [
+    {
+      "origem": "tests/titulos.test.mjs",
+      "destino": "src/titulos.mjs",
+      "classe": "import"
+    }
+  ],
+  "proibidas": [
+    {
+      "origem": "src/titulos.mjs",
+      "destino": "tests/titulos.test.mjs",
+      "classe": "import",
+      "decisao": {
+        "caminho": ".context/invariants.md",
+        "trecho": "INV-03: src/titulos.mjs não importa tests/titulos.test.mjs."
+      }
+    }
+  ],
+  "adrs": [
+    {
+      "id": "ADR-001",
+      "caminho": ".context/adr/ADR-001.md",
+      "substituidaPor": "ADR-002",
+      "substitui": null
+    },
+    {
+      "id": "ADR-002",
+      "caminho": ".context/adr/ADR-002.md",
+      "substituidaPor": null,
+      "substitui": "ADR-001"
+    }
+  ],
+  "antiPadroes": [],
+  "promocao": {
+    "sinais": [
+      "duracao",
+      "memoria"
+    ],
+    "criticoRecorrente": false,
+    "evidencias": [
+      {
+        "caminho": "entrada-anel-2.md",
+        "trecho": "14 dias de trabalho ativo"
+      },
+      {
+        "caminho": "entrada-anel-2.md",
+        "trecho": "decisões duráveis reabertas em duas retomadas"
+      }
+    ]
+  },
+  "operacao": "pendente"
+}

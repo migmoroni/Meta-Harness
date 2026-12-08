@@ -1,0 +1,231 @@
+{
+  "versao": 1,
+  "rodada": "direcionamento-por-tipo",
+  "faseConcluida": 6,
+  "estado": "em_execucao",
+  "mecanica": {
+    "estado": "aprovado",
+    "parecer": "Candidato congelado após fase 6: 94 testes e verificador estrito aprovados. Prova mecânica não conclui a operação; gate operacional permanece reprovando por pendência.",
+    "evidencias": [
+      {
+        "caminho": "docs/context/direcionamento-por-tipo/logs/fase-7-regressoes-preparacao.txt",
+        "sha256": "017d6c01a15747353221a9e5fc155a0500dadbbb8cab232bcaaa93661528c9ff"
+      },
+      {
+        "caminho": "docs/context/direcionamento-por-tipo/logs/fase-7-verificador-preparacao.txt",
+        "sha256": "83095bd02957161a2a6d7ec4a24ec574d4010ad638df94f5fd48a2a8ddaba53f"
+      },
+      {
+        "caminho": "docs/context/direcionamento-por-tipo/logs/fase-7-diff-preparacao.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "operacao": {
+    "estado": "pendente",
+    "evidencias": []
+  },
+  "fases": [
+    {
+      "fase": 1,
+      "estado": "aprovado",
+      "revisao": "Inventário e contratos revisados; parser de cercas corrigido após prova negativa. Execução inicial bloqueada pelo sandbox; gates repetidos com permissão.",
+      "comandos": [
+        {
+          "comando": "node --test tests/meta-harness/06-direcionamento-contrato.test.mjs",
+          "diretorio": ".",
+          "saida": 0,
+          "log": "docs/context/direcionamento-por-tipo/logs/fase-1-especifico-permitido.txt"
+        },
+        {
+          "comando": "node --test tests/meta-harness/*.test.mjs",
+          "diretorio": ".",
+          "saida": 0,
+          "log": "docs/context/direcionamento-por-tipo/logs/fase-1-regressoes-permitidas.txt"
+        },
+        {
+          "comando": "node guardrails/verify-mh-kit.mjs --strict",
+          "diretorio": "mh-kit",
+          "saida": 0,
+          "log": "docs/context/direcionamento-por-tipo/logs/fase-1-verificador-permitido.txt"
+        },
+        {
+          "comando": "git diff --check",
+          "diretorio": ".",
+          "saida": 0,
+          "log": "docs/context/direcionamento-por-tipo/logs/fase-1-diff.txt"
+        }
+      ]
+    },
+    {
+      "fase": 2,
+      "estado": "aprovado",
+      "revisao": "docs/context/direcionamento-por-tipo/revisao-anel-1.md",
+      "comandos": [
+        {
+          "comando": "node --test tests/meta-harness/07-direcionamento-anel-1.test.mjs",
+          "diretorio": ".",
+          "saida": 0,
+          "log": "docs/context/direcionamento-por-tipo/logs/fase-2-especifico.txt"
+        },
+        {
+          "comando": "node --test tests/meta-harness/*.test.mjs",
+          "diretorio": ".",
+          "saida": 0,
+          "log": "docs/context/direcionamento-por-tipo/logs/fase-2-regressoes.txt"
+        },
+        {
+          "comando": "node guardrails/verify-mh-kit.mjs --strict",
+          "diretorio": "mh-kit",
+          "saida": 0,
+          "log": "docs/context/direcionamento-por-tipo/logs/fase-2-verificador.txt"
+        },
+        {
+          "comando": "git diff --check",
+          "diretorio": ".",
+          "saida": 0,
+          "log": "docs/context/direcionamento-por-tipo/logs/fase-2-diff.txt"
+        }
+      ]
+    },
+    {
+      "fase": 3,
+      "estado": "aprovado",
+      "revisao": "docs/context/direcionamento-por-tipo/revisao-protocolos.md",
+      "comandos": [
+        {
+          "comando": "node --test tests/meta-harness/08-direcionamento-protocolos.test.mjs",
+          "diretorio": ".",
+          "saida": 0,
+          "log": "docs/context/direcionamento-por-tipo/logs/fase-3-relatorio-depois.txt"
+        },
+        {
+          "comando": "node --test tests/meta-harness/*.test.mjs",
+          "diretorio": ".",
+          "saida": 0,
+          "log": "docs/context/direcionamento-por-tipo/logs/fase-3-regressoes.txt"
+        },
+        {
+          "comando": "node guardrails/verify-mh-kit.mjs --strict",
+          "diretorio": "mh-kit",
+          "saida": 0,
+          "log": "docs/context/direcionamento-por-tipo/logs/fase-3-verificador.txt"
+        },
+        {
+          "comando": "git diff --check",
+          "diretorio": ".",
+          "saida": 0,
+          "log": "docs/context/direcionamento-por-tipo/logs/fase-3-diff.txt"
+        }
+      ]
+    },
+    {
+      "fase": 4,
+      "estado": "aprovado",
+      "revisao": "docs/context/direcionamento-por-tipo/revisao-anel-2.md",
+      "comandos": [
+        {
+          "comando": "node --test tests/meta-harness/09-direcionamento-anel-2.test.mjs",
+          "diretorio": ".",
+          "saida": 0,
+          "log": "docs/context/direcionamento-por-tipo/logs/fase-4-especifico.txt"
+        },
+        {
+          "comando": "node --test tests/meta-harness/*.test.mjs",
+          "diretorio": ".",
+          "saida": 0,
+          "log": "docs/context/direcionamento-por-tipo/logs/fase-4-regressoes.txt"
+        },
+        {
+          "comando": "node guardrails/verify-mh-kit.mjs --strict",
+          "diretorio": "mh-kit",
+          "saida": 0,
+          "log": "docs/context/direcionamento-por-tipo/logs/fase-4-verificador.txt"
+        },
+        {
+          "comando": "git diff --check",
+          "diretorio": ".",
+          "saida": 0,
+          "log": "docs/context/direcionamento-por-tipo/logs/fase-4-diff.txt"
+        }
+      ]
+    },
+    {
+      "fase": 5,
+      "estado": "aprovado",
+      "revisao": "docs/context/direcionamento-por-tipo/revisao-anel-3.md",
+      "comandos": [
+        {
+          "comando": "node --test tests/meta-harness/10-direcionamento-anel-3.test.mjs",
+          "diretorio": ".",
+          "saida": 0,
+          "log": "docs/context/direcionamento-por-tipo/logs/fase-5-especifico-final.txt"
+        },
+        {
+          "comando": "node --test tests/meta-harness/*.test.mjs",
+          "diretorio": ".",
+          "saida": 0,
+          "log": "docs/context/direcionamento-por-tipo/logs/fase-5-regressoes-finais.txt"
+        },
+        {
+          "comando": "node guardrails/verify-mh-kit.mjs --strict",
+          "diretorio": "mh-kit",
+          "saida": 0,
+          "log": "docs/context/direcionamento-por-tipo/logs/fase-5-verificador-corrigido.txt"
+        },
+        {
+          "comando": "git diff --check",
+          "diretorio": ".",
+          "saida": 0,
+          "log": "docs/context/direcionamento-por-tipo/logs/fase-5-diff.txt"
+        }
+      ]
+    },
+    {
+      "fase": 6,
+      "estado": "aprovado",
+      "revisao": "docs/context/direcionamento-por-tipo/revisao-adocao.md",
+      "comandos": [
+        {
+          "comando": "node --test tests/meta-harness/11-direcionamento-adocao.test.mjs",
+          "diretorio": ".",
+          "saida": 0,
+          "log": "docs/context/direcionamento-por-tipo/logs/fase-6-especifico-final.txt"
+        },
+        {
+          "comando": "node --test tests/meta-harness/*.test.mjs",
+          "diretorio": ".",
+          "saida": 0,
+          "log": "docs/context/direcionamento-por-tipo/logs/fase-6-regressoes.txt"
+        },
+        {
+          "comando": "node guardrails/verify-mh-kit.mjs --strict",
+          "diretorio": "mh-kit",
+          "saida": 0,
+          "log": "docs/context/direcionamento-por-tipo/logs/fase-6-verificador.txt"
+        },
+        {
+          "comando": "git diff --check",
+          "diretorio": ".",
+          "saida": 0,
+          "log": "docs/context/direcionamento-por-tipo/logs/fase-6-diff.txt"
+        }
+      ]
+    },
+    {
+      "fase": 7,
+      "estado": "em_execucao",
+      "preparacao": {
+        "estado": "aprovado",
+        "parecer": "docs/context/direcionamento-por-tipo/homologacao/preparacao.md",
+        "candidato": "d7e771352506146cdbdb50d39ee8b29fb1a2715f0b915411c1cecc2c5ecb50fa",
+        "gateOperacional": {
+          "saida": 1,
+          "motivo": "Sessões, retomadas e comparação pendentes",
+          "log": "docs/context/direcionamento-por-tipo/logs/fase-7-operacional-pendente.txt"
+        }
+      },
+      "proximoPasso": "Autorização aplicável para delegar sessões limpas; alternativa de condução manual pelo usuário."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "versao": 1,
+  "selecoes": [
+    { "tipo": "desenvolvimento-sistemas", "origem": "template-base/templates/anel-1/invariants.tpl.md", "secao": "1. Identidade, Objetivo e Não-Objetivos", "destino": ".context/invariants.md", "decisao": "Manter campos técnicos pertinentes, preencher objetivo e organização a partir do projeto; retirar exemplos não adotados e variante editorial." },
+    { "tipo": "producao-editorial", "origem": "template-base/templates/anel-1/invariants.tpl.md", "secao": "1. Identidade, Objetivo e Não-Objetivos", "destino": ".context/invariants.md", "decisao": "Selecionar objetivo, leitor, gênero, unidade e decisões de produção; registrar lacunas, sem inventar stack ou norma." }
+  ],
+  "revisaoInsuficiente": {
+    "estado": "reprovado",
+    "evidencia": "template-base/templates/anel-1/invariants.tpl.md: seção 1 solicita Stack Oficial Autorizada; comentário da seção 2 manda substituir campos, mas não orienta os campos editoriais na seção 1.",
+    "parecer": "Um aviso de adaptação não indica como obter e preencher objetivo editorial, voz, unidade e formato. Refino necessário na fase 2."
+  },
+  "registroPendente": { "versao": 1, "rodada": "direcionamento-por-tipo", "faseConcluida": 0, "estado": "em_execucao", "mecanica": { "estado": "pendente", "evidencias": [] }, "operacao": { "estado": "pendente", "evidencias": [] } },
+  "conclusaoInvalida": { "versao": 1, "rodada": "direcionamento-por-tipo", "faseConcluida": 7, "estado": "concluida", "mecanica": { "estado": "pendente", "evidencias": [] }, "operacao": { "estado": "pendente", "evidencias": [] } }
+}

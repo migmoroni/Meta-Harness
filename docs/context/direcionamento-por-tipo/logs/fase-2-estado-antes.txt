@@ -1,0 +1,38 @@
+✖ estado: cinco seções com insumos próprios e tabela comum de bloqueios preservada (1.029308ms)
+✔ árbitro: seleção nas quatro seções de operação e inventário sem ativações fictícias (0.328028ms)
+✔ invariantes: cada campo de contexto tem variantes selecionáveis na própria seção (1.086401ms)
+✔ invariantes preenchidos e rastreados: sis (1.544672ms)
+✔ invariantes preenchidos e rastreados: liv (0.825535ms)
+✔ invariantes preenchidos e rastreados: art (1.026018ms)
+✔ invariantes preenchidos e rastreados: blog (1.432663ms)
+✔ seleção rejeita dois perfis, decisão inventada, comando inexistente e aprovação sem prova (2.970106ms)
+✔ ficção autorizada é válida; afirmação factual sem a fonte exigida reprova (1.81804ms)
+✔ árbitro rejeita marco aprovado com critério pendente (0.786963ms)
+✔ runners escolhidos executam prova real; contagem editorial não aprova conteúdo (76.030285ms)
+✔ conservação incremental preserva a base e rejeita uma base adulterada (0.52549ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 11
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 144.994157
+
+✖ failing tests:
+
+test at tests/meta-harness/07-direcionamento-anel-1.test.mjs:14:1
+✖ estado: cinco seções com insumos próprios e tabela comum de bloqueios preservada (1.029308ms)
+  AssertionError [ERR_ASSERTION]: template-base: ## 1. Cabeçalho de Controle
+      at TestContext.<anonymous> (file:///home/miguel/Projects/proprios/mh-kit/tests/meta-harness/07-direcionamento-anel-1.test.mjs:19:7)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
