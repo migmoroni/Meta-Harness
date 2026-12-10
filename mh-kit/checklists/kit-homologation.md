@@ -31,7 +31,7 @@ Execute os 4 passos abaixo na raiz do repositório `mh-kit/` sempre que finaliza
    ```bash
    node guardrails/verify-mh-kit.mjs
    ```
-   *(Use `--strict` para reprovar também qualquer protocolo acima de 1.200 tokens.)*
+   *(Use `--strict` para reprovar também qualquer protocolo acima de 1.400 tokens.)*
 2. **Critérios Obrigatórios Validados pelo Script (`exit 0`):**
    - [ ] `39 / 39` arquivos presentes e não vazios;
    - [ ] `skills/mh-kit/SKILL.md` com frontmatter YAML (`name: mh-kit` e `description:`) apontando para `bootstrap/00-operar-harness.md`;

@@ -23,7 +23,8 @@ const BUDGETS = {
   RING_1_INVARIANTS_MAX: 1000,
   TIER_0_COMBINED_MAX: 2500,
   STATE_MAX: 1500,
-  MODULAR_DOC_MAX: 1200, // Skills, guides, workflows, glossary, protocols
+  MODULAR_DOC_MAX: 1200, // Skills, guides, workflows, glossary
+  PROTOCOL_DOC_MAX: 1400, // Cartões cognitivos em .context/protocols/
 };
 
 const ESSENTIAL_PROTOCOLS = [
@@ -258,10 +259,13 @@ function main() {
       relPath === '.context/glossary.md' || modularPrefixes.some((prefix) => relPath.startsWith(prefix));
     if (!isModular) continue;
 
+    const isProtocol = relPath.startsWith('.context/protocols/');
+    const maxTokens = isProtocol ? BUDGETS.PROTOCOL_DOC_MAX : BUDGETS.MODULAR_DOC_MAX;
     const content = readFileSync(join(ROOT_DIR, relPath), 'utf8');
     const tokens = estimateTokens(content);
-    if (tokens > BUDGETS.MODULAR_DOC_MAX) {
-      const msg = `Documento modular acima do teto recomendado: \`${relPath}\` (~${tokens} tokens > ${BUDGETS.MODULAR_DOC_MAX}).`;
+    if (tokens > maxTokens) {
+      const label = isProtocol ? 'Protocolo' : 'Documento modular';
+      const msg = `${label} acima do teto recomendado: \`${relPath}\` (~${tokens} tokens > ${maxTokens}).`;
       if (strictTier1) {
         errors.push(msg);
       } else {

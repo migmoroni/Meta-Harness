@@ -107,9 +107,9 @@ const ALLOWED_EXTRA_FILES = new Set([
 
 const IGNORED_DIRS = new Set(['.git', 'node_modules']);
 
-const PROTOCOL_SOFT_MAX_TOKENS = 1200;
+const PROTOCOL_SOFT_MAX_TOKENS = 1400;
 const PROTOCOL_HARD_MAX_TOKENS = 1600;
-const AGENTS_MAX_TOKENS = 2200;
+const AGENTS_MAX_TOKENS = 2500;
 
 function toPosix(p) {
   return p.replaceAll('\\', '/');

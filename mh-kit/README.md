@@ -151,8 +151,10 @@ Auditados automaticamente por `guardrails/check-context-hygiene.mjs` (`1 token �
 | **Tier 0 — Anel 1 (`.context/invariants.md`)** | `≤ 1.000 tokens` | Apenas axiomas, fronteiras e proibições verificáveis. |
 | **Tier 0 — Anéis 2 e 3 (`invariants.md` + `directory-topology.md`)** | `≤ 2.500 tokens` | Detalhes de subdomínio migram para Tier 1/2. |
 | **Livro-Razão (`.context/state.md`)** | `≤ 1.500 tokens` | Compactar marcos encerrados em 1 linha de baseline via `/podar`. |
+| **Constituição Operacional (`AGENTS.md`)** | `≤ 2.500 tokens` | Núcleo universal; regras específicas do projeto vivem em `.context/`. |
 | **Ponteiros de IDE (`CLAUDE.md`, `.cursorrules`, etc.)** | `≤ 150 tokens` | Apenas o Ponteiro Único mínimo apontando para `AGENTS.md`. |
-| **Documentos Modulares (`skills/*`, `guides/*`, `workflows/*`, `glossary.md`, `protocols/*`)** | `≤ 1.200 tokens` | Carregamento cirúrgico sob demanda; nunca carregar todos juntos. |
+| **Cartões Cognitivos (`.context/protocols/*`)** | `≤ 1.400 tokens` | Carregamento sob demanda pelo comando `/...` (teto rígido na matriz: `1.600`). |
+| **Documentos Modulares (`skills/*`, `guides/*`, `workflows/*`, `glossary.md`)** | `≤ 1.200 tokens` | Carregamento cirúrgico sob demanda; nunca carregar todos juntos. |
 
 ---
 

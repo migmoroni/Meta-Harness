@@ -14,7 +14,8 @@ Estimativa padrão usada por `guardrails/check-context-hygiene.mjs`: **`1 token 
 | **Tier 0 — Anéis 2 e 3** (`invariants.md` + `directory-topology.md`) | **`≤ 2.500 tokens`** | ≤ 10.000 chars | `/podar` + `check-context-hygiene.mjs` |
 | **Livro-Razão Vivo** (`.context/state.md`) | **`≤ 1.500 tokens`** | ≤ 6.000 chars | Todo `/fechar` + `check-context-hygiene.mjs` |
 | **Ponteiros de IDE** (`CLAUDE.md`, `.cursorrules`, etc.) | **`≤ 150 tokens`** | ≤ 600 chars | Ponteiro Único mínimo para `AGENTS.md` |
-| **Documentos Modulares** (`skills/*`, `guides/*`, `workflows/*`, `glossary.md`, `protocols/*`) | **`≤ 1.200 tokens`** (cada) | ≤ 4.800 chars (cada) | `/podar` + `check-context-hygiene.mjs` |
+| **Cartões Cognitivos** (`protocols/*`) | **`≤ 1.400 tokens`** (cada) | ≤ 5.600 chars (cada) | `/podar` + `check-context-hygiene.mjs` |
+| **Documentos Modulares** (`skills/*`, `guides/*`, `workflows/*`, `glossary.md`) | **`≤ 1.200 tokens`** (cada) | ≤ 4.800 chars (cada) | `/podar` + `check-context-hygiene.mjs` |
 
 ---
 
