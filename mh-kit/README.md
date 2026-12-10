@@ -10,7 +10,7 @@ Seu objetivo é transformar modelos de linguagem probabilísticos em colaborador
 
 Nunca misture regras genéricas com decisões específicas de um projeto. O sistema opera com separação estrita entre dois espaços:
 
-- **Matriz Global (`mh-kit/`):** Este repositório (36 arquivos homologados). É agnóstico de negócio e nunca guarda segredos ou regras de um projeto privado. Reúne o motor comportamental (`AGENTS.md`), acionadores de bootstrap, templates dos 3 Anéis, Cartões Cognitivos (`protocols/`), guardrails mecânicos e checklists de manutenção.
+- **Matriz Global (`mh-kit/`):** Este repositório (38 arquivos homologados). É agnóstico de negócio e nunca guarda segredos ou regras de um projeto privado. Reúne o motor comportamental (`AGENTS.md`), acionadores de bootstrap, templates dos 3 Anéis, Cartões Cognitivos (`protocols/`), guardrails mecânicos e checklists de manutenção.
 - **Instância Local (`<projeto>/.context/` + `AGENTS.md`):** Versionada no Git junto ao código de cada projeto. Contém apenas verdades, contratos e restrições daquele repositório, crescendo exclusivamente por demanda real (*Pull, not Push*).
 
 ---
@@ -46,11 +46,11 @@ A IA nunca deve misturar exploração aberta com edição de código de produç�
 
 ---
 
-## 3. Mapa Completo do Repositório `mh-kit/` (36 Arquivos)
+## 3. Mapa Completo do Repositório `mh-kit/` (38 Arquivos)
 
 ```text
 mh-kit/
-├── MANUAL.md                              # Este manual mestre
+├── README.md                              # Este manual mestre
 │
 ├── core/
 │   ├── AGENTS.md                          # Motor comportamental universal (11 comandos /...)
@@ -58,6 +58,7 @@ mh-kit/
 │
 ├── bootstrap/
 │   ├── briefing-projeto.tpl.md            # Formulário de 6 coordenadas para abrir projeto
+│   ├── 00-triagem-e-ingestao.md           # Fase 0 (somente-leitura): triagem de projetos existentes
 │   ├── 01-ativar-anel-1.md                # Prompt automático de bootstrap do Anel 1 (MVH)
 │   ├── 02-promover-anel-2.md              # Prompt de promoção controlada para o Anel 2
 │   └── 03-promover-anel-3.md              # Prompt de promoção modular para o Anel 3
@@ -93,7 +94,8 @@ mh-kit/
 ├── guardrails/
 │   ├── verify-harness-presets.md          # Presets de Árbitro Cego (TypeScript, Node.js e Rust)
 │   ├── check-context-hygiene.mjs          # Auditor executável de tokens, links e órfãos (Node puro)
-│   ├── boundary-audit-spec.md             # Especificação e esqueleto executável `check-boundaries.mjs`
+│   ├── check-boundaries.mjs               # Auditor executável de fronteiras arquiteturais (Node puro)
+│   ├── boundary-audit-spec.md             # Especificação e guia de configuração de `check-boundaries.mjs`
 │   ├── adversarial-redteam.tpl.md         # Suíte de calibração adversária (chat + terminal)
 │   └── verify-mh-kit.mjs                  # Árbitro Cego executável desta Matriz Global
 │
@@ -126,8 +128,10 @@ O roteiro completo passo a passo está em `checklists/kit-homologation.md`. Em r
 4. Responda às perguntas objetivas da IA, revise `invariants.md` com "caneta vermelha" e confirme que o comando único do **Árbitro Cego** (presets TS/Node/Rust em `guardrails/verify-harness-presets.md`) retorna `exit 0`.
 
 ### Projeto Existente / Legado
-1. Execute os passos 1 a 4 acima — `bootstrap/01-ativar-anel-1.md` inspeciona a árvore e os manifestos existentes antes de perguntar.
-2. Liste os 2 ou 3 erros que a IA mais repete nesse repositório e rode `/erro-regra` logo após o bootstrap para convertê-los em travas mecânicas ou pares em `anti-patterns.md`.
+1. Copie `core/AGENTS.md`, o ponteiro da IDE e `protocols/` para o repositório-alvo.
+2. Se o repositório já tiver planos, rascunhos ou documentação espalhada, execute primeiro **`bootstrap/00-triagem-e-ingestao.md`** (somente-leitura até o Checkpoint) para mapear o acervo, expor contradições e aprovar a organização antes de gerar `.context/`.
+3. Com o diagnóstico aprovado (ou direto em `bootstrap/01-ativar-anel-1.md` se o acervo for mínimo), materialize o Anel 1 preservando personalizações locais e validando o Árbitro Cego.
+4. Liste os 2 ou 3 erros que a IA mais repete nesse repositório e rode `/erro-regra` logo após o bootstrap para convertê-los em travas mecânicas ou pares em `anti-patterns.md`.
 
 ### Ritmo Diário (4 Momentos)
 1. **Abertura (1 min):** A IA lê `AGENTS.md` + `invariants.md` + `state.md`. Você escolhe o modo: `/descobrir` (se incerto) ou `/executar` (se fechado).
@@ -159,4 +163,4 @@ Antes de versionar qualquer mudança neste repositório — ou após incorporar 
 node guardrails/verify-mh-kit.mjs
 ```
 
-O comando comprova `exit 0` validando a presença dos 36 arquivos, a paridade entre `core/AGENTS.md`, `protocols/` e `templates/anel-3/INDEX.tpl.md`, ausência de vazamentos privados, sintaxe dos scripts `.mjs` e o `--self-test` do auditor de fronteiras.
+O comando comprova `exit 0` validando a presença dos 38 arquivos, a paridade entre `core/AGENTS.md`, `protocols/` e `templates/anel-3/INDEX.tpl.md`, ausência de vazamentos privados, sintaxe dos scripts `.mjs` e o `--self-test` + bloqueio de política vazia do `check-boundaries.mjs`.

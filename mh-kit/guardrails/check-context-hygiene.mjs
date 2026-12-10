@@ -26,6 +26,21 @@ const BUDGETS = {
   MODULAR_DOC_MAX: 1200, // Skills, guides, workflows, glossary, protocols
 };
 
+const ESSENTIAL_PROTOCOLS = [
+  '.context/protocols/01-descobrir.md',
+  '.context/protocols/03-diagnosticar.md',
+  '.context/protocols/04-executar.md',
+  '.context/protocols/07-fechar-e-podar.md',
+  '.context/protocols/09-recusa-e-parada.md',
+];
+
+const OPTIONAL_RING_1_PROTOCOLS = new Set([
+  '.context/protocols/02-premortem.md',
+  '.context/protocols/05-auditar.md',
+  '.context/protocols/06-erro-regra.md',
+  '.context/protocols/08-pensamento-profundo.md',
+]);
+
 const IDE_POINTER_CANDIDATES = [
   'AGENTS.md',
   'CLAUDE.md',
@@ -166,6 +181,18 @@ function main() {
     errors.push('Arquivo obrigatório ausente: `.context/state.md`.');
   }
 
+  let presentEssentialProtos = 0;
+  for (const protoPath of ESSENTIAL_PROTOCOLS) {
+    if (readOptional(protoPath) === null) {
+      errors.push(`Protocolo essencial ausente: \`${protoPath}\`.`);
+    } else {
+      presentEssentialProtos += 1;
+    }
+  }
+  report.push(
+    `${presentEssentialProtos === ESSENTIAL_PROTOCOLS.length ? '✅' : '⛔'} Protocolos essenciais (.context/protocols/): ${presentEssentialProtos} / ${ESSENTIAL_PROTOCOLS.length} presentes`,
+  );
+
   // 2. Auditar orçamentos de tokens de Tier 0 e state.md
   if (invariantsContent !== null) {
     const invTokens = estimateTokens(invariantsContent);
@@ -265,13 +292,13 @@ function main() {
         continue;
       }
       if (!existsSync(targetAbs)) {
-        // No Anel 1/2, referências condicionais ("Se existir .context/INDEX.md") em AGENTS.md são toleradas
+        // No Anel 1/2, referências condicionais ("Se existir .context/INDEX.md") e protocolos opcionais em AGENTS.md são tolerados
         const isOptionalInAgents =
           relPath === 'AGENTS.md' &&
           (ref === '.context/INDEX.md' ||
             ref === '.context/directory-topology.md' ||
             ref === '.context/anti-patterns.md' ||
-            ref.startsWith('.context/protocols/'));
+            OPTIONAL_RING_1_PROTOCOLS.has(ref));
 
         if (isOptionalInAgents) continue;
         errors.push(`Link quebrado em \`${relPath}\`: \`${ref}\` não existe no disco.`);

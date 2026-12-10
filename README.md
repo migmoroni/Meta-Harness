@@ -81,13 +81,13 @@ O `mh-kit` não existe para transformar o desenvolvedor em redator de Markdown. 
 | Pasta / Arquivo | Papel na Matriz Global |
 | :--- | :--- |
 | `README.md` | Visão geral, problema resolvido, filosofia e início rápido *(este arquivo)*. |
-| `MANUAL.md` | Manual operacional completo, árvore integral dos arquivos e tetos de contexto. |
-| `core/` | Motor comportamental universal (`AGENTS.md`) e ponteiros mínimos por IDE (`ide-pointers.md`). |
-| `bootstrap/` | Briefing de 6 coordenadas e prompts automáticos para ativar o Anel 1 e promover aos Anéis 2 e 3. |
-| `templates/` | Moldes limpos e versionáveis para instanciar os artefatos de `.context/` em cada Anel (`anel-1/`, `anel-2/`, `anel-3/`). |
-| `protocols/` | Os 9 Cartões Cognitivos que definem o comportamento exato dos comandos `/...` e dos freios automáticos. |
-| `guardrails/` | Presets TS/Node/Rust, auditor de higiene de contexto, esqueleto de auditoria de fronteiras, suíte *Red-Teaming* e validador deste kit. |
-| `checklists/` | Gatilhos de promoção de Anel, rotina de higiene contra *context rot* e guia de homologação. |
+| `mh-kit/README.md` | Manual operacional completo, árvore integral dos arquivos e tetos de contexto. |
+| `mh-kit/core/` | Motor comportamental universal (`AGENTS.md`) e ponteiros mínimos por IDE (`ide-pointers.md`). |
+| `mh-kit/bootstrap/` | Fase 0 (triagem de repos existentes), briefing de 6 coordenadas e prompts para ativar o Anel 1 e promover aos Anéis 2 e 3. |
+| `mh-kit/templates/` | Moldes limpos e versionáveis para instanciar os artefatos de `.context/` em cada Anel (`anel-1/`, `anel-2/`, `anel-3/`). |
+| `mh-kit/protocols/` | Os 9 Cartões Cognitivos que definem o comportamento exato dos comandos `/...` e dos freios automáticos. |
+| `mh-kit/guardrails/` | Presets TS/Node/Rust, auditor de higiene de contexto, auditor de fronteiras (`check-boundaries.mjs`), suíte *Red-Teaming* e validador deste kit. |
+| `mh-kit/checklists/` | Gatilhos de promoção de Anel, rotina de higiene contra *context rot* e guia de homologação. |
 
 ---
 
@@ -97,16 +97,17 @@ O `mh-kit` não existe para transformar o desenvolvedor em redator de Markdown. 
 Na raiz deste repositório (requer Node.js `>= 18`):
 
 ```bash
-node guardrails/verify-mh-kit.mjs
+(cd mh-kit && node guardrails/verify-mh-kit.mjs)
 ```
 
 O comando valida a presença de todos os arquivos, a paridade entre `core/AGENTS.md` e `protocols/`, ausência de vazamentos privados, sintaxe dos scripts e o `--self-test` do auditor de fronteiras (`exit 0`).
 
 ### 2. Instancie o Anel 1 em um projeto real (~15 minutos)
-1. Copie `core/AGENTS.md` para a raiz do seu projeto e crie o ponteiro da sua IDE usando `core/ide-pointers.md`.
-2. Copie `protocols/` para `.context/protocols/` no projeto-alvo.
-3. Preencha `bootstrap/briefing-projeto.tpl.md` e cole junto com `bootstrap/01-ativar-anel-1.md` no chat da sua IDE/CLI agêntica.
-4. Aprove os arquivos gerados (`invariants.md`, `state.md` e comando do Árbitro Cego) e confirme `exit 0` no terminal.
+1. Copie `mh-kit/core/AGENTS.md` para a raiz do seu projeto e crie o ponteiro da sua IDE usando `mh-kit/core/ide-pointers.md`.
+2. Copie `mh-kit/protocols/` para `.context/protocols/` no projeto-alvo.
+3. **Se o repositório já tiver planos, docs ou código em andamento:** cole primeiro `mh-kit/bootstrap/00-triagem-e-ingestao.md` para fazer a triagem somente-leitura, expor contradições e aprovar a organização antes de gerar `.context/`.
+4. **Em projeto novo (ou após o OK da Fase 0):** preencha `mh-kit/bootstrap/briefing-projeto.tpl.md` e cole junto com `mh-kit/bootstrap/01-ativar-anel-1.md` no chat da sua IDE/CLI agêntica.
+5. Aprove os arquivos gerados (`invariants.md`, `state.md` e comando do Árbitro Cego) e confirme `exit 0` no terminal.
 
 ### 3. Opere no dia a dia
 * **Antes de codar algo aberto:** `/descobrir <tema>` e, se for crítico, `/premortem`.
@@ -120,7 +121,8 @@ O comando valida a presença de todos os arquivos, a paridade entre `core/AGENTS
 
 ## Para Onde Ir Agora
 
-* **[Manual Operacional Completo (`MANUAL.md`)](MANUAL.md):** Referência completa dos 4 pilares, mapa integral de arquivos e orçamentos de tokens.
-* **[Roteiro dos Primeiros 15 Minutos (`checklists/kit-homologation.md`)](checklists/kit-homologation.md):** Passo a passo prático de bootstrap e critérios de homologação.
-* **[Quando Subir de Anel (`checklists/ring-promotion-triggers.md`)](checklists/ring-promotion-triggers.md):** Gatilhos objetivos para evoluir (ou simplificar) a governança do projeto.
-* **[Rotina de Higiene (`checklists/context-hygiene-routine.md`)](checklists/context-hygiene-routine.md):** Como manter `.context/` enxuto e promover aprendizados de volta para o `mh-kit/`.
+* **[Manual Operacional Completo (`mh-kit/README.md`)](mh-kit/README.md):** Referência completa dos 4 pilares, mapa integral de arquivos e orçamentos de tokens.
+* **[Fase 0 — Projetos Existentes (`mh-kit/bootstrap/00-triagem-e-ingestao.md`)](mh-kit/bootstrap/00-triagem-e-ingestao.md):** Triagem somente-leitura, detecção de contradições e organização antes de ativar o Anel 1.
+* **[Roteiro dos Primeiros 15 Minutos (`mh-kit/checklists/kit-homologation.md`)](mh-kit/checklists/kit-homologation.md):** Passo a passo prático de bootstrap e critérios de homologação.
+* **[Quando Subir de Anel (`mh-kit/checklists/ring-promotion-triggers.md`)](mh-kit/checklists/ring-promotion-triggers.md):** Gatilhos objetivos para evoluir (ou simplificar) a governança do projeto.
+* **[Rotina de Higiene (`mh-kit/checklists/context-hygiene-routine.md`)](mh-kit/checklists/context-hygiene-routine.md):** Como manter `.context/` enxuto e promover aprendizados de volta para o `mh-kit/`.

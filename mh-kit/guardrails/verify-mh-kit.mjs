@@ -13,8 +13,7 @@
  */
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 const ROOT_DIR = process.cwd();
@@ -25,6 +24,7 @@ const EXPECTED_FILES = [
   'core/AGENTS.md',
   'core/ide-pointers.md',
   'bootstrap/briefing-projeto.tpl.md',
+  'bootstrap/00-triagem-e-ingestao.md',
   'bootstrap/01-ativar-anel-1.md',
   'bootstrap/02-promover-anel-2.md',
   'bootstrap/03-promover-anel-3.md',
@@ -51,6 +51,7 @@ const EXPECTED_FILES = [
   'protocols/09-recusa-e-parada.md',
   'guardrails/verify-harness-presets.md',
   'guardrails/check-context-hygiene.mjs',
+  'guardrails/check-boundaries.mjs',
   'guardrails/boundary-audit-spec.md',
   'guardrails/adversarial-redteam.tpl.md',
   'guardrails/verify-mh-kit.mjs',
@@ -148,7 +149,7 @@ function main() {
   const warnings = [];
   const report = [];
 
-  // 1. Verificar completude dos 36 arquivos oficiais
+  // 1. Verificar completude dos 38 arquivos oficiais
   let presentCount = 0;
   for (const relPath of EXPECTED_FILES) {
     const content = readNormalized(relPath);
@@ -268,7 +269,11 @@ function main() {
   }
 
   // 6. Validação sintática (`node --check`) dos scripts executáveis `.mjs`
-  const mjsFiles = ['guardrails/check-context-hygiene.mjs', 'guardrails/verify-mh-kit.mjs'];
+  const mjsFiles = [
+    'guardrails/check-context-hygiene.mjs',
+    'guardrails/check-boundaries.mjs',
+    'guardrails/verify-mh-kit.mjs',
+  ];
   let mjsOk = 0;
   for (const rel of mjsFiles) {
     const abs = join(ROOT_DIR, rel);
@@ -284,30 +289,39 @@ function main() {
     report.push(`✅ Sintaxe Node.js (\`node --check\`): ${mjsOk} / ${mjsFiles.length} scripts válidos`);
   }
 
-  // 7. Extrair, validar sintaxe e executar `--self-test` do esqueleto `check-boundaries.mjs`
+  // 7. Validar `guardrails/check-boundaries.mjs` (`--self-test` + bloqueio de política vazia) e sua especificação
   const boundarySpec = readNormalized('guardrails/boundary-audit-spec.md');
-  if (boundarySpec !== null) {
-    const match = /```javascript\n([\s\S]*?)```/.exec(boundarySpec);
-    if (!match?.[1]) {
-      errors.push('Esqueleto `javascript` de `check-boundaries.mjs` não encontrado em `guardrails/boundary-audit-spec.md`.');
-    } else {
-      const tempDir = mkdtempSync(join(tmpdir(), 'mh-kit-boundary-'));
-      const tempScript = join(tempDir, 'check-boundaries.mjs');
+  if (boundarySpec !== null && !boundarySpec.includes('check-boundaries.mjs')) {
+    errors.push('`guardrails/boundary-audit-spec.md` não referencia `check-boundaries.mjs`.');
+  }
+
+  const boundaryScript = join(ROOT_DIR, 'guardrails/check-boundaries.mjs');
+  if (existsSync(boundaryScript)) {
+    try {
+      execFileSync(process.execPath, [boundaryScript, '--self-test'], {
+        stdio: 'pipe',
+        encoding: 'utf8',
+      });
+      let blockedEmptyPolicy = false;
       try {
-        writeFileSync(tempScript, match[1], 'utf8');
-        runNodeCheck(tempScript);
-        execFileSync(process.execPath, [tempScript, '--self-test'], {
+        execFileSync(process.execPath, [boundaryScript], {
           stdio: 'pipe',
           encoding: 'utf8',
         });
-        report.push('✅ Esqueleto `check-boundaries.mjs` extraído: sintaxe válida + `--self-test` aprovado (100% detecção / 0% FP)');
       } catch (err) {
-        errors.push(
-          `Falha ao validar esqueleto \`check-boundaries.mjs\` de \`guardrails/boundary-audit-spec.md\`: ${err.stderr || err.stdout || err.message}`,
-        );
-      } finally {
-        rmSync(tempDir, { recursive: true, force: true });
+        blockedEmptyPolicy = err.status === 1 && /Política local não configurada/.test(err.stderr || '');
       }
+      if (!blockedEmptyPolicy) {
+        errors.push('`guardrails/check-boundaries.mjs` não bloqueou execução sem política local configurada.');
+      } else {
+        report.push(
+          '✅ Auditor `check-boundaries.mjs`: `--self-test` aprovado e política vazia bloqueada deterministicamente',
+        );
+      }
+    } catch (err) {
+      errors.push(
+        `Falha ao validar \`guardrails/check-boundaries.mjs\`: ${err.stderr || err.stdout || err.message}`,
+      );
     }
   }
 
