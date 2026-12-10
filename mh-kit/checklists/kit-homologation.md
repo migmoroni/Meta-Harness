@@ -4,15 +4,16 @@
 
 ---
 
-## 1. Inventário Oficial do `mh-kit/` (38 Arquivos)
+## 1. Inventário Oficial do `mh-kit/` (39 Arquivos)
 
-O repositório `mh-kit/` está íntegro quando contém todos os 38 arquivos abaixo, validados automaticamente por `node guardrails/verify-mh-kit.mjs`:
+O repositório `mh-kit/` está íntegro quando contém todos os 39 arquivos abaixo, validados automaticamente por `node guardrails/verify-mh-kit.mjs`:
 
 | Pasta | Arquivos Obrigatórios | Qtd. |
 | :--- | :--- | :---: |
 | **Raiz** | `README.md` | 1 |
+| **`skills/mh-kit/`** | `SKILL.md` | 1 |
 | **`core/`** | `AGENTS.md`, `ide-pointers.md` | 2 |
-| **`bootstrap/`** | `briefing-projeto.tpl.md`, `00-triagem-e-ingestao.md`, `01-ativar-anel-1.md`, `02-promover-anel-2.md`, `03-promover-anel-3.md` | 5 |
+| **`bootstrap/`** | `00-operar-harness.md`, `00-triagem-e-ingestao.md`, `01-ativar-anel-1.md`, `02-promover-anel-2.md`, `03-promover-anel-3.md` | 5 |
 | **`templates/anel-1/`** | `invariants.tpl.md`, `state.tpl.md`, `arbiter-guide.tpl.md` | 3 |
 | **`templates/anel-2/`** | `anti-patterns.tpl.md`, `adr.tpl.md`, `directory-topology.tpl.md` | 3 |
 | **`templates/anel-3/`** | `INDEX.tpl.md`, `glossary.tpl.md`, `skill.tpl.md`, `turn-templates.tpl.md`, `stage-evolution.tpl.md`, `introspection-mcp.tpl.md` | 6 |
@@ -32,7 +33,8 @@ Execute os 4 passos abaixo na raiz do repositório `mh-kit/` sempre que finaliza
    ```
    *(Use `--strict` para reprovar também qualquer protocolo acima de 1.200 tokens.)*
 2. **Critérios Obrigatórios Validados pelo Script (`exit 0`):**
-   - [ ] `38 / 38` arquivos presentes e não vazios;
+   - [ ] `39 / 39` arquivos presentes e não vazios;
+   - [ ] `skills/mh-kit/SKILL.md` com frontmatter YAML (`name: mh-kit` e `description:`) apontando para `bootstrap/00-operar-harness.md`;
    - [ ] Todos os 11 comandos (`/descobrir` até `/dialetica`) e os 9 protocolos em paridade exata entre `core/AGENTS.md`, `protocols/` e `templates/anel-3/INDEX.tpl.md`;
    - [ ] Todos os blocos de IDE em `core/ide-pointers.md` obedecendo ao padrão **Ponteiro Único** (`AGENTS.md`);
    - [ ] Zero vazamentos de projetos privados (caminhos absolutos locais, segredos ou resíduos de citação);
@@ -46,46 +48,44 @@ Execute os 4 passos abaixo na raiz do repositório `mh-kit/` sempre que finaliza
 
 ## 3. Roteiro Operacional: Primeiros 15 Minutos em um Projeto Real
 
-Sempre que abrir um projeto novo (ou adotar o MH v2 em um projeto existente), siga exatamente esta sequência — **nunca copie todos os 38 arquivos do kit para o projeto-alvo**:
+Sempre que abrir um projeto novo (ou adotar o MH v2 em um projeto existente), deixe o agente conduzir via skill `mh-kit` ou `bootstrap/00-operar-harness.md` — **nunca copie todos os 39 arquivos do kit para o projeto-alvo**:
 
-### Minutos 0–3: Preparar o Terreno (Anel 1 — MVH)
-1. Copie `mh-kit/core/AGENTS.md` para `<projeto>/AGENTS.md`.
-2. Crie o ponteiro mínimo da sua IDE na raiz de `<projeto>/` usando `mh-kit/core/ide-pointers.md` (ex.: `CLAUDE.md` ou `.cursor/rules/mh-core.mdc`).
-3. Copie os protocolos essenciais para `<projeto>/.context/protocols/`:
-   - **Mínimo absoluto (5 arquivos):** `01-descobrir.md`, `03-diagnosticar.md`, `04-executar.md`, `07-fechar-e-podar.md`, `09-recusa-e-parada.md`.
-   - **Ou todos os 9 arquivos** se já quiser usar `/premortem`, `/auditar`, `/erro-regra` e `/dialetica` desde o Dia 1.
+### Minutos 0–3: Acionar o Agente no Projeto-Alvo
+1. Com o symlink de `mh-kit/skills/mh-kit` configurado na sua IDE/CLI (ou informando o caminho de `mh-kit/bootstrap/00-operar-harness.md`), peça no chat do projeto: **"Ative o meta-harness aqui"** (em projeto novo, acrescente 2–3 frases com o objetivo).
+2. O agente inspeciona o repositório em modo somente-leitura e escolhe automaticamente a rota (**Fase 0** se houver planos/docs prévios; **Anel 1** direto se o repo for novo/limpo).
 
-### Minutos 3–8: Fase 0 (se legado com docs) + Bootstrap Automático pela IA
-4. **Se o projeto já possui planos, rascunhos ou documentação prévia:** rode primeiro `mh-kit/bootstrap/00-triagem-e-ingestao.md` em modo somente-leitura para mapear o acervo, expor contradições e aprovar a organização; após o OK, ela segue direto para as Fases 3 e 4 de `01-ativar-anel-1.md` (dispensando o briefing).
-5. **Em projeto novo (sem acervo prévio):** preencha opcionalmente `mh-kit/bootstrap/briefing-projeto.tpl.md` (6 tópicos curtos, ou descreva em texto livre), abra o chat da sua IDE/CLI agêntica em `<projeto>/` e cole `mh-kit/bootstrap/01-ativar-anel-1.md`.
-6. Responda apenas às eventuais perguntas de esclarecimento (máximo 5) e aprove a criação de:
-   - `.context/invariants.md` (`≤ 1.000 tokens`);
-   - `.context/state.md` (`≤ 1.500 tokens`);
-   - Exclusão de `AGENTS.md`, `.context/` e `scripts/harness/` nos formatadores/linters automáticos do projeto;
+### Minutos 3–8: Checkpoint + Materialização pela IA
+3. Responda no chat às decisões pontuais apresentadas pelo agente (máximo 5 perguntas) — em projetos existentes, aprove também a proposta de organização documental antes de qualquer movimentação.
+4. Após seu "OK", o agente copia direto da matriz e gera no projeto-alvo:
+   - `AGENTS.md` (reconciliado se já existir) e o ponteiro mínimo da sua IDE;
+   - `.context/protocols/` com os 5 protocolos essenciais (`01`, `03`, `04`, `07`, `09`) — ou todos os 9 se solicitado;
+   - `.context/invariants.md` (`≤ 1.000 tokens`) e `.context/state.md` (`≤ 1.500 tokens`), marcando eventuais lacunas estruturadas com `TODO(decidir):`;
+   - Exclusão de `AGENTS.md`, `.context/`, ponteiro da IDE e `scripts/harness/` nos formatadores/linters automáticos do projeto;
    - Configuração inicial do **Árbitro Cego** (usando as receitas de `mh-kit/guardrails/verify-harness-presets.md` para TS/Node/Rust).
 
 ### Minutos 8–12: Curadoria Humana + Prova de Verde
-7. Leia `.context/invariants.md` com "caneta vermelha" (1 minuto) e apague qualquer frase genérica que a IA tenha escrito.
-8. Confirme no terminal que o comando único do **Árbitro Cego** (`verify:harness`) retorna **`exit 0`**.
-9. Faça o commit fundacional: `chore(harness): activate MH v2 ring 1`.
+5. Revise `.context/invariants.md` (resolvendo qualquer `TODO(decidir):` e apagando qualquer frase genérica).
+6. Confirme no terminal que o comando único do **Árbitro Cego** (`verify:harness`) retorna **`exit 0`**.
+7. Faça o commit fundacional: `chore(harness): activate MH v2 ring 1`.
 
 ### Minutos 12–15: Primeiro Turno Real
-10. Se a arquitetura ou contratos ainda estiverem abertos, digite:
+8. Se a arquitetura ou contratos ainda estiverem abertos, digite:
     ```text
     /descobrir <problema central ou arquitetura da primeira entrega>
     ```
-11. Se o contrato já estiver claro, digite:
+9. Se o contrato já estiver claro, digite:
     ```text
     /executar <próximo passo atômico listado em .context/state.md>
     ```
-12. Ao encerrar o bloco de trabalho, digite `/fechar`, revise o *diff* curto de `.context/state.md` e faça `git commit`.
+10. Ao encerrar o bloco de trabalho, digite `/fechar`, revise o *diff* curto de `.context/state.md` e faça `git commit`.
 
 ---
 
 ## 4. Mapa Rápido de Evolução (Quando Voltar ao `mh-kit/`)
 
-| Situação no Projeto | Arquivo do `mh-kit/` a Usar |
+| Situação no Projeto | Arquivo do `mh-kit/` a Usar (via skill `mh-kit` ou direto) |
 | :--- | :--- |
+| Instalar ou migrar projeto (novo ou existente com docs) | `bootstrap/00-operar-harness.md` (`00-triagem-e-ingestao.md` / `01-ativar-anel-1.md`) |
 | IA começou a repetir erros ou esquecer decisões (> 1 semana / > 10 arquivos) | `bootstrap/02-promover-anel-2.md` + `templates/anel-2/*` |
 | `.context/` passou de ~2.000 tokens ou tarefa repetiu 3+ vezes | `bootstrap/03-promover-anel-3.md` + `templates/anel-3/*` |
 | Precisa bloquear imports entre camadas ou evasão de linter no terminal | `guardrails/check-boundaries.mjs` + `guardrails/boundary-audit-spec.md` + `guardrails/check-context-hygiene.mjs` |

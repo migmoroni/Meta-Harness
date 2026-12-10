@@ -70,7 +70,7 @@ O `mh-kit` não existe para transformar o desenvolvedor em redator de Markdown. 
 
 ## Compatibilidade e Escopo
 
-* **Ambientes Agênticos (Padrão *Ponteiro Único* via `AGENTS.md`):** Claude Code, Cursor, GitHub Copilot / VS Code Agent, Windsurf, Gemini CLI, Cline e Roo Code — além de fluxo adaptado para Chat Web.
+* **Ambientes Agênticos em IDE / CLI (Padrão *Ponteiro Único* via `AGENTS.md`):** Claude Code, Cursor, GitHub Copilot / VS Code Agent, Windsurf, Gemini CLI, Antigravity, Cline e Roo Code.
 * **Guardrails Mecânicos Prontos:** Presets aprofundados para **TypeScript**, **Node.js**, **Rust** e monorepos híbridos (TS + Rust), além de adaptação formal para projetos não-código (pesquisa, estratégia, escrita).
 * **Zero Dependências nos Scripts:** Todos os auditores executáveis (`guardrails/*.mjs`) rodam em **Node.js `>= 18`** puro (ESM).
 
@@ -83,7 +83,8 @@ O `mh-kit` não existe para transformar o desenvolvedor em redator de Markdown. 
 | `README.md` | Visão geral, problema resolvido, filosofia e início rápido *(este arquivo)*. |
 | `mh-kit/README.md` | Manual operacional completo, árvore integral dos arquivos e tetos de contexto. |
 | `mh-kit/core/` | Motor comportamental universal (`AGENTS.md`) e ponteiros mínimos por IDE (`ide-pointers.md`). |
-| `mh-kit/bootstrap/` | Fase 0 (triagem de repos existentes), briefing de 6 coordenadas e prompts para ativar o Anel 1 e promover aos Anéis 2 e 3. |
+| `mh-kit/bootstrap/` | Orquestrador único (`00-operar-harness.md`), Fase 0 (repos existentes), ativação do Anel 1 e promoção aos Anéis 2 e 3. |
+| `mh-kit/skills/mh-kit/` | `SKILL.md` portável para acionar e operar a matriz diretamente de qualquer projeto na IDE/CLI. |
 | `mh-kit/templates/` | Moldes limpos e versionáveis para instanciar os artefatos de `.context/` em cada Anel (`anel-1/`, `anel-2/`, `anel-3/`). |
 | `mh-kit/protocols/` | Os 9 Cartões Cognitivos que definem o comportamento exato dos comandos `/...` e dos freios automáticos. |
 | `mh-kit/guardrails/` | Presets TS/Node/Rust, auditor de higiene de contexto, auditor de fronteiras (`check-boundaries.mjs`), suíte *Red-Teaming* e validador deste kit. |
@@ -102,14 +103,20 @@ Na raiz deste repositório (requer Node.js `>= 18`):
 
 O comando valida a presença de todos os arquivos, a paridade entre `core/AGENTS.md` e `protocols/`, ausência de vazamentos privados, sintaxe dos scripts e o `--self-test` do auditor de fronteiras (`exit 0`).
 
-### 2. Instancie o Anel 1 em um projeto real (~15 minutos)
-1. Copie `mh-kit/core/AGENTS.md` para a raiz do seu projeto e crie o ponteiro da sua IDE usando `mh-kit/core/ide-pointers.md`.
-2. Copie `mh-kit/protocols/` para `.context/protocols/` no projeto-alvo.
-3. **Se o repositório já tiver planos, docs ou código em andamento:** cole primeiro `mh-kit/bootstrap/00-triagem-e-ingestao.md` para fazer a triagem somente-leitura, expor contradições e aprovar a organização; após o OK, ela já aciona direto as Fases 3 e 4 de `01-ativar-anel-1.md` (sem precisar preencher briefing).
-4. **Em projeto novo (sem acervo prévio):** preencha opcionalmente `mh-kit/bootstrap/briefing-projeto.tpl.md` (ou descreva o projeto em texto livre) e cole junto com `mh-kit/bootstrap/01-ativar-anel-1.md` no chat da sua IDE/CLI agêntica.
-5. Aprove os arquivos gerados (`invariants.md`, `state.md` e comando do Árbitro Cego) e confirme `exit 0` no terminal.
+### 2. Registre a Skill global (uma única vez, opcional — recomendado)
+Crie um symlink de `mh-kit/skills/mh-kit` para a pasta global de skills da sua IDE/CLI (ex.: `~/.gemini/config/skills/mh-kit`, `~/.claude/skills/mh-kit` ou `~/.cursor/skills/mh-kit`). Como o vínculo preserva o caminho real da matriz, o agente localiza tudo automaticamente sem copiar arquivos.
 
-### 3. Opere no dia a dia
+```bash
+ln -s /caminho/absoluto/para/mh-kit/skills/mh-kit ~/.gemini/config/skills/mh-kit
+```
+
+### 3. Ative ou evolua em qualquer projeto (guiado pela IA)
+1. Abra o repositório-alvo na sua IDE/CLI agêntica e peça ao agente: **"Ative o meta-harness aqui"** (usando a skill `mh-kit`) — ou aponte diretamente para `mh-kit/bootstrap/00-operar-harness.md`.
+2. O agente inspeciona o projeto sozinho, decide automaticamente entre **Fase 0** (se já houver planos/docs espalhados) e **Anel 1** (se for projeto novo), lê os arquivos direto da matriz e para no **Checkpoint**.
+3. Responda apenas às decisões pontuais no chat (ou ajuste eventuais `TODO(decidir):` pré-preenchidos direto no arquivo indicado, como `.context/invariants.md`).
+4. Após seu "OK", o agente grava os arquivos, protege o harness contra os formatadores locais e comprova `exit 0` no Árbitro Cego.
+
+### 4. Opere no dia a dia
 * **Antes de codar algo aberto:** `/descobrir <tema>` e, se for crítico, `/premortem`.
 * **Para construir:** `/executar <próximo passo do state.md>`.
 * **Diante de um bug difícil:** `/diagnosticar <log bruto>`.
@@ -121,8 +128,9 @@ O comando valida a presença de todos os arquivos, a paridade entre `core/AGENTS
 
 ## Para Onde Ir Agora
 
+* **[Orquestrador Guiado (`mh-kit/bootstrap/00-operar-harness.md`)](mh-kit/bootstrap/00-operar-harness.md):** Ponto único de entrada para a IA instalar, migrar, promover ou podar o harness direto na IDE.
+* **[Skill Portável (`mh-kit/skills/mh-kit/SKILL.md`)](mh-kit/skills/mh-kit/SKILL.md):** Definição de skill para acionar o `mh-kit` em qualquer repositório sem copiar arquivos manualmente.
 * **[Manual Operacional Completo (`mh-kit/README.md`)](mh-kit/README.md):** Referência completa dos 4 pilares, mapa integral de arquivos e orçamentos de tokens.
-* **[Fase 0 — Projetos Existentes (`mh-kit/bootstrap/00-triagem-e-ingestao.md`)](mh-kit/bootstrap/00-triagem-e-ingestao.md):** Triagem somente-leitura, detecção de contradições e organização antes de ativar o Anel 1.
 * **[Roteiro dos Primeiros 15 Minutos (`mh-kit/checklists/kit-homologation.md`)](mh-kit/checklists/kit-homologation.md):** Passo a passo prático de bootstrap e critérios de homologação.
 * **[Quando Subir de Anel (`mh-kit/checklists/ring-promotion-triggers.md`)](mh-kit/checklists/ring-promotion-triggers.md):** Gatilhos objetivos para evoluir (ou simplificar) a governança do projeto.
 * **[Rotina de Higiene (`mh-kit/checklists/context-hygiene-routine.md`)](mh-kit/checklists/context-hygiene-routine.md):** Como manter `.context/` enxuto e promover aprendizados de volta para o `mh-kit/`.

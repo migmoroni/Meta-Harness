@@ -85,3 +85,14 @@ Ao concluir qualquer turno em **Modo Execução**, reporte de forma objetiva e c
 1. **Arquivos criados/alterados** (lista direta de caminhos).
 2. **Comando do Árbitro Cego executado** e seu resultado real (`exit 0` ou log bruto de falha).
 3. **Pendências ou próximo passo atômico** (sem floreios nem autoelogios).
+
+---
+
+## 6. Condução Proativa do Rito
+
+Conduza o fluxo sem esperar que o humano memorize comandos ou manipule arquivos manualmente:
+- **Pedido aberto ou ambíguo:** proponha iniciar em **Modo Descoberta (`/descobrir`)** antes de editar código.
+- **Após corrigir falha real cometida pela IA:** sugira em 1 linha rodar `/erro-regra` para blindar recorrência.
+- **Ao concluir entrega relevante:** sugira `/auditar` (se estrutural/sensível) ou `/fechar` para atualizar `.context/state.md`.
+- **No `/fechar`:** sinalize em 1 linha se `invariants.md`/`state.md` estiver próximo do teto (`/podar`) ou se algum gatilho do próximo Anel tiver disparado (ex.: erro recorrente ou amnésia de decisão).
+- **Canal de entrada humana:** pergunte decisões pontuais no chat; para curadoria estruturada (ex.: invariantes, topologia, `CONFIG`), pré-preencha o arquivo com `TODO(decidir):` e indique o caminho para edição direta.

@@ -21,9 +21,10 @@ const STRICT_MODE = process.argv.includes('--strict');
 
 const EXPECTED_FILES = [
   'README.md',
+  'skills/mh-kit/SKILL.md',
   'core/AGENTS.md',
   'core/ide-pointers.md',
-  'bootstrap/briefing-projeto.tpl.md',
+  'bootstrap/00-operar-harness.md',
   'bootstrap/00-triagem-e-ingestao.md',
   'bootstrap/01-ativar-anel-1.md',
   'bootstrap/02-promover-anel-2.md',
@@ -149,7 +150,7 @@ function main() {
   const warnings = [];
   const report = [];
 
-  // 1. Verificar completude dos 38 arquivos oficiais
+  // 1. Verificar completude dos 39 arquivos oficiais
   let presentCount = 0;
   for (const relPath of EXPECTED_FILES) {
     const content = readNormalized(relPath);
@@ -219,6 +220,22 @@ function main() {
       errors.push(`Ponteiros de IDE ausentes em \`core/ide-pointers.md\`: ${missingIdes.join(', ')}.`);
     } else {
       report.push(`✅ Ponteiros de IDE (\`core/ide-pointers.md\`): ${EXPECTED_IDE_MARKERS.length} ambientes cobertos`);
+    }
+  }
+
+  // 3b. Verificar integridade da Skill (`skills/mh-kit/SKILL.md`)
+  const skillContent = readNormalized('skills/mh-kit/SKILL.md');
+  if (skillContent !== null) {
+    const hasFrontmatter = /^---\n[\s\S]*?\n---\n/.test(skillContent);
+    const hasName = /^name:\s*mh-kit\s*$/m.test(skillContent);
+    const hasDescription = /^description:\s*\S+/m.test(skillContent);
+    const refsOrchestrator = skillContent.includes('bootstrap/00-operar-harness.md');
+    if (!hasFrontmatter || !hasName || !hasDescription) {
+      errors.push('`skills/mh-kit/SKILL.md` deve conter frontmatter YAML válido com `name: mh-kit` e `description:`.');
+    } else if (!refsOrchestrator) {
+      errors.push('`skills/mh-kit/SKILL.md` não referencia `bootstrap/00-operar-harness.md`.');
+    } else {
+      report.push('✅ Skill portável (`skills/mh-kit/SKILL.md`): frontmatter válido e integrada ao orquestrador');
     }
   }
 

@@ -10,7 +10,7 @@ Seu objetivo é transformar modelos de linguagem probabilísticos em colaborador
 
 Nunca misture regras genéricas com decisões específicas de um projeto. O sistema opera com separação estrita entre dois espaços:
 
-- **Matriz Global (`mh-kit/`):** Este repositório (38 arquivos homologados). É agnóstico de negócio e nunca guarda segredos ou regras de um projeto privado. Reúne o motor comportamental (`AGENTS.md`), acionadores de bootstrap, templates dos 3 Anéis, Cartões Cognitivos (`protocols/`), guardrails mecânicos e checklists de manutenção.
+- **Matriz Global (`mh-kit/`):** Este repositório (39 arquivos homologados). É agnóstico de negócio e nunca guarda segredos ou regras de um projeto privado. Reúne o motor comportamental (`AGENTS.md`), skill e orquestrador guiado para IDE, templates dos 3 Anéis, Cartões Cognitivos (`protocols/`), guardrails mecânicos e checklists de manutenção.
 - **Instância Local (`<projeto>/.context/` + `AGENTS.md`):** Versionada no Git junto ao código de cada projeto. Contém apenas verdades, contratos e restrições daquele repositório, crescendo exclusivamente por demanda real (*Pull, not Push*).
 
 ---
@@ -46,22 +46,26 @@ A IA nunca deve misturar exploração aberta com edição de código de produç�
 
 ---
 
-## 3. Mapa Completo do Repositório `mh-kit/` (38 Arquivos)
+## 3. Mapa Completo do Repositório `mh-kit/` (39 Arquivos)
 
 ```text
 mh-kit/
 ├── README.md                              # Este manual mestre
 │
+├── skills/
+│   └── mh-kit/
+│       └── SKILL.md                       # Skill global/portável para acionar a matriz na IDE
+│
 ├── core/
 │   ├── AGENTS.md                          # Motor comportamental universal (11 comandos /...)
-│   └── ide-pointers.md                    # Ponteiro Único por IDE/CLI e adaptação Chat Web
+│   └── ide-pointers.md                    # Ponteiro Único por IDE/CLI
 │
 ├── bootstrap/
-│   ├── briefing-projeto.tpl.md            # Formulário de 6 coordenadas para abrir projeto
+│   ├── 00-operar-harness.md               # Orquestrador único IDE-first (roteia Fase 0 e Anéis 1–3)
 │   ├── 00-triagem-e-ingestao.md           # Fase 0 (somente-leitura): triagem de projetos existentes
-│   ├── 01-ativar-anel-1.md                # Prompt automático de bootstrap do Anel 1 (MVH)
-│   ├── 02-promover-anel-2.md              # Prompt de promoção controlada para o Anel 2
-│   └── 03-promover-anel-3.md              # Prompt de promoção modular para o Anel 3
+│   ├── 01-ativar-anel-1.md                # Ativação do Anel 1 (MVH)
+│   ├── 02-promover-anel-2.md              # Promoção controlada para o Anel 2
+│   └── 03-promover-anel-3.md              # Promoção modular para o Anel 3
 │
 ├── templates/
 │   ├── anel-1/
@@ -121,17 +125,14 @@ O MH v2 foi desenhado para que o humano atue **85%–90% como orquestrador, deci
 
 O roteiro completo passo a passo está em `checklists/kit-homologation.md`. Em resumo:
 
-### Projeto Novo (IDE / CLI Agêntica)
-1. Copie `core/AGENTS.md` para a raiz do novo repositório e crie o ponteiro da sua IDE usando `core/ide-pointers.md`.
-2. Copie `protocols/` para `.context/protocols/` (os 5 essenciais `01`, `03`, `04`, `07`, `09` ou todos os 9 arquivos).
-3. Preencha `bootstrap/briefing-projeto.tpl.md` e cole `bootstrap/01-ativar-anel-1.md` no chat da IDE.
-4. Responda às perguntas objetivas da IA, revise `invariants.md` com "caneta vermelha" e confirme que o comando único do **Árbitro Cego** (presets TS/Node/Rust em `guardrails/verify-harness-presets.md`) retorna `exit 0`.
-
-### Projeto Existente / Legado
-1. Copie `core/AGENTS.md`, o ponteiro da IDE e `protocols/` para o repositório-alvo.
-2. Se o repositório já tiver planos, rascunhos ou documentação espalhada, execute primeiro **`bootstrap/00-triagem-e-ingestao.md`** (somente-leitura até o Checkpoint) para mapear o acervo, expor contradições e aprovar a organização antes de gerar `.context/`.
-3. Com o diagnóstico aprovado (ou direto em `bootstrap/01-ativar-anel-1.md` se o acervo for mínimo), materialize o Anel 1 preservando personalizações locais e validando o Árbitro Cego.
-4. Liste os 2 ou 3 erros que a IA mais repete nesse repositório e rode `/erro-regra` logo após o bootstrap para convertê-los em travas mecânicas ou pares em `anti-patterns.md`.
+### Fluxo Único em IDE / CLI (Projeto Novo ou Existente)
+1. Com a skill `skills/mh-kit/SKILL.md` vinculada na IDE (ou apontando direto para `bootstrap/00-operar-harness.md`), peça ao agente para **ativar o meta-harness** no repositório-alvo.
+2. O agente inspeciona o projeto em modo somente-leitura e escolhe a rota automaticamente:
+   - **Existente com planos/docs:** executa `bootstrap/00-triagem-e-ingestao.md` para mapear o acervo, expor contradições e propor organização antes de gravar `.context/`.
+   - **Novo ou acervo mínimo:** segue direto para `bootstrap/01-ativar-anel-1.md`.
+3. Responda apenas às decisões pontuais no chat (máximo 5 perguntas) ou revise eventuais `TODO(decidir):` pré-preenchidos diretamente no arquivo indicado (ex.: `.context/invariants.md`).
+4. Após o "OK", o agente copia `AGENTS.md`, ponteiro da IDE e protocolos direto da matriz, configura a proteção contra formatadores locais e comprova o **Árbitro Cego** (`exit 0`).
+5. **Em projeto existente com erros recorrentes da IA:** liste os 2 ou 3 principais e peça `/erro-regra` logo após a ativação para convertê-los em travas mecânicas ou pares em `anti-patterns.md`.
 
 ### Ritmo Diário (4 Momentos)
 1. **Abertura (1 min):** A IA lê `AGENTS.md` + `invariants.md` + `state.md`. Você escolhe o modo: `/descobrir` (se incerto) ou `/executar` (se fechado).
@@ -163,4 +164,4 @@ Antes de versionar qualquer mudança neste repositório — ou após incorporar 
 node guardrails/verify-mh-kit.mjs
 ```
 
-O comando comprova `exit 0` validando a presença dos 38 arquivos, a paridade entre `core/AGENTS.md`, `protocols/` e `templates/anel-3/INDEX.tpl.md`, ausência de vazamentos privados, sintaxe dos scripts `.mjs` e o `--self-test` + bloqueio de política vazia do `check-boundaries.mjs`.
+O comando comprova `exit 0` validando a presença dos 39 arquivos, o frontmatter da skill `skills/mh-kit/SKILL.md`, a paridade entre `core/AGENTS.md`, `protocols/` e `templates/anel-3/INDEX.tpl.md`, ausência de vazamentos privados, sintaxe dos scripts `.mjs` e o `--self-test` + bloqueio de política vazia do `check-boundaries.mjs`.

@@ -1,8 +1,8 @@
-# Ponteiros Mínimos por IDE / CLI e Adaptação para Chat Web
+# Ponteiros Mínimos por IDE / CLI
 
 Para evitar duplicação e deriva de regras entre ferramentas diferentes, toda a constituição operacional vive em **`AGENTS.md`** na raiz do projeto.
 
-Os arquivos específicos de cada IDE/CLI contêm **apenas um ponteiro curto** apontando para `AGENTS.md`. Copie apenas o(s) bloco(s) correspondente(s) às ferramentas usadas no seu projeto.
+Os arquivos específicos de cada IDE/CLI contêm **apenas um ponteiro curto** apontando para `AGENTS.md`. O agente deve gravar apenas o(s) bloco(s) correspondente(s) às ferramentas usadas no projeto.
 
 ---
 
@@ -83,28 +83,4 @@ Execute a Rotina Obrigatória de Boot (`.context/invariants.md`, `.context/state
 ```markdown
 Leia e obedeça integralmente `AGENTS.md` na raiz do projeto antes de qualquer passo.
 Execute a Rotina Obrigatória de Boot (`.context/invariants.md`, `.context/state.md` e `.context/INDEX.md` quando existir), respeite a Imutabilidade Assimétrica e nunca declare conclusão sem saída `0` do comando do Árbitro Cego no terminal.
-```
-
----
-
-## 7. Adaptação para Chat Web (Gemini / Claude / ChatGPT)
-
-Quando precisar trabalhar em um projeto pelo Chat Web (fora de uma IDE agêntica):
-
-1. **Instruções Fixas do Projeto / Gem:** Cole o conteúdo integral de `AGENTS.md` + `.context/invariants.md`.
-2. **Abertura de Cada Novo Chat:** Cole apenas `.context/state.md` (e, se for um turno de descoberta/auditoria específico, cole o arquivo correspondente de `.context/protocols/`).
-3. **Árbitro Cego Local:** Execute o comando de validação no seu terminal local e cole **apenas o log bruto de erro** de volta no chat (nunca parafraseie o erro).
-
-### Atalho de 1 Comando para Copiar o Pacote de Boot (Zero "Trabalho de Carteiro")
-
-**Linux / macOS (Bash/Zsh):**
-```bash
-# Copia invariants.md + state.md formatados para a área de transferência
-{ echo "# INVARIANTS"; cat .context/invariants.md; echo -e "\n---\n# STATE"; cat .context/state.md; } | (pbcopy 2>/dev/null || xclip -selection clipboard 2>/dev/null || wl-copy)
-```
-
-**Windows (PowerShell):**
-```powershell
-# Copia invariants.md + state.md formatados para a área de transferência
-@("# INVARIANTS", (Get-Content .context/invariants.md -Raw), "`n---`n# STATE", (Get-Content .context/state.md -Raw)) -join "`n" | Set-Clipboard
 ```
