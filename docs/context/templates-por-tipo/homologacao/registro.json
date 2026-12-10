@@ -1,13 +1,13 @@
 {
   "versao": 1,
-  "rodada": "TB05-R02",
-  "congelamentoSha256": "5e506bcde1134aa1bfe2123052e8a445f894bb9ec98487c899ba4c769fdfb128",
+  "rodada": "TB05-R03",
+  "congelamentoSha256": "7687fc874dee7d9f66705b084cc1ba671a78bc58eb9b0d6ac709991304627b32",
   "estado": "pendente",
   "jornadas": [
     {
       "id": "SIS",
       "tipo": "desenvolvimento-sistemas",
-      "distribuicaoSha256": "a3a6bc9e54657320a5ea63b28eb93e2928862726dc3a9e3e9ca812246a84fcb2",
+      "distribuicaoSha256": "152e1ef2c666c3d153dd5e24f93261f84150a37b4b045f46c9e8cdf6bf9b198b",
       "estado": "pendente",
       "sessoes": {
         "inicial": null,
@@ -62,7 +62,7 @@
     {
       "id": "EDT",
       "tipo": "producao-editorial",
-      "distribuicaoSha256": "a3a6bc9e54657320a5ea63b28eb93e2928862726dc3a9e3e9ca812246a84fcb2",
+      "distribuicaoSha256": "152e1ef2c666c3d153dd5e24f93261f84150a37b4b045f46c9e8cdf6bf9b198b",
       "estado": "pendente",
       "sessoes": {
         "inicial": null,

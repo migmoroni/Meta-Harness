@@ -4,8 +4,16 @@ Atue como **Engenheiro de Governança do Meta-Harness v2** e ative o **Anel 1 (M
 
 ---
 
+## Entrada — Projeto com acervo existente
+
+Se houver planos, documentação ou histórico de trabalho com IA relevantes à adoção, use a [Fase 0 — Triagem, Organização e Posicionamento](00-triagem-e-posicionamento.md) e seu [modelo de dossiê](dossie-adocao.tpl.md) antes do preenchimento. Aproveite dossiê suficiente já produzido, conferindo mudanças nas fontes/pedido e seus limites. Diagnóstico anterior pode ser aproveitado para completar o modelo com seus dados rastreáveis, sem repetir a investigação ainda válida. Sem esse acervo, siga a inspeção abaixo.
+
+Receba o dossiê com escopo/cobertura, conhecimento por IDs, posicionamento, organização realizada, mapa de preenchimento e progresso/pendências. Confira caminho, versões, verificações e referências atuais; se houve restrição à persistência ou à escrita, receba essa limitação explícita. Leia as linhas do mapa e os registros pertinentes, consultando as fontes quando uma mudança ou dúvida exigir. Material não examinado ou ainda dependente de validação não vira fato confirmado. Bloqueio material suspende somente o recorte dependente; plano futuro não se torna tarefa autorizada. Se nenhum conteúdo for aproveitável, obtenha os insumos necessários antes de preencher.
+
+Retome nas fases 1 e 2: reutilize decisões e evidências atuais, confira os deltas sem refazer ajustes documentais concluídos e complete lacunas de instalação no mapa. **Disponível** permite uso conforme natureza, autoridade e alcance; **Não aplicável** exige motivo; **Pendente** impede preencher o campo obrigatório dependente. Resolva a decisão que faltar antes dessa escrita e prossiga nas atividades independentes. A Fase 0 não substitui inspeção de ferramentas, reconciliação de instruções, proteção dos arquivos ou checkpoint de escrita.
+
 ## Fase 1 — Inspeção Silenciosa do Repositório (Somente Leitura)
-Antes de perguntar ou criar qualquer arquivo:
+Antes de novas perguntas ou de criar arquivos da instalação:
 1. Inspecione a árvore de diretórios atual (ignorando `node_modules`, `.git`, `dist`, `target`, `.venv`, `bin`, `obj`).
 2. Leia manifestos, configurações de compilador/linter e scripts já existentes (`package.json`, `Cargo.toml`, `pyproject.toml`, `*.csproj`, `Makefile`, `tsconfig.json`, `biome.json`, etc.), se houver.
 3. Verifique se já existem arquivos de governança (`AGENTS.md`, `CLAUDE.md`, `.cursorrules`, `.context/`).
@@ -44,7 +52,9 @@ Os caminhos de origem abaixo partem da raiz da distribuição. Durante adoção,
 | `template-base/<tipo>/templates/anel-1/arbiter-guide.tpl.md` | Instalar e preencher o contrato do aceite real | `.context/arbiter-guide.md` |
 | `template-base/configuracao/protecao-dos-arquivos.md` | Identificar os caminhos instalados e excluí-los da reescrita automática | Configurações das ferramentas existentes e registro local da proteção |
 
-**Registro obrigatório de adoção:** anote `base/arquivo e versão → decisão/fato e origem local → destino → verificação/pendência`. Copie arquivos completos da base escolhida; leia suas instruções de preenchimento e preserve leis, ordem, quantidades, rotas e formulários. Não resuma procedimentos nem complete lacunas por suposição. Registre campos inaplicáveis e opcionais não ativados com motivo. O [catálogo](../../template-base/README.md) contém o mapa completo de destinos.
+**Registro obrigatório de adoção:** anote `base/arquivo e versão → decisão/fato e origem local → destino → verificação/pendência`. Quando houver dossiê, registre o consumo por IDs e campo/destino na parte 6, usando o mapa para localizar a origem; sem dossiê, use o registro local da instalação. Copie arquivos completos da base escolhida; leia suas instruções de preenchimento e preserve leis, ordem, quantidades, rotas e formulários. Não resuma procedimentos nem complete lacunas por suposição. Registre campos inaplicáveis e opcionais não ativados com motivo. O [catálogo](../../template-base/README.md) contém o mapa completo de destinos.
+
+Com o dossiê da Fase 0, preencha os campos a partir das informações disponíveis para o uso previsto. Qualificar uma proposta não a aprova; inferência e decisão são registradas com sua natureza. Preserve identidade, IDs e autoridade dos planos/ADRs existentes; use os caminhos atuais e as relações de origem → destino registradas, em vez de recriar decisões. Restrições temporárias mantêm seu alcance e provas históricas sua versão. O estado local sintetiza a continuidade e aponta às fontes; o dossiê fica fora do núcleo diário. Confira a evidência de preservação e links das alterações realizadas e trate apenas as pendências ainda pertinentes. Instalar Anel 1 não reinicia o estágio do projeto nem promove anéis por quantidade de documentos.
 
 Na reaplicação, apresente diferenças entre distribuição e arquivos locais. Preserve decisões, histórico e personalizações; não substitua silenciosamente AGENTS, invariantes ou estado. Conflitos materiais vão ao checkpoint; conteúdo idêntico não exige nova escrita. Remova placeholders e referências a opcionais não instalados dos documentos preenchidos. Não substitua protocolos por links para a matriz. Compare fonte anterior, fonte nova e personalizações locais; se iguais, não reescreva. Se o tipo mudar, proponha migração por componente preservando decisões, fontes/versões e histórico, e aguarde decisão explícita. Escopos independentes precisam de fronteiras; documentação técnica integrante continua no escopo de sistemas.
 
@@ -73,6 +83,7 @@ Antes de encerrar:
 3. Estime e informe a contagem aproximada de tokens de `.context/invariants.md` (`≤ 1.000`) e `.context/state.md` (`≤ 1.500`).
    Confira também se as exclusões cobrem os caminhos instalados nas integrações usadas; registre o resultado da verificação local e suas pendências.
 4. Reporte: (a) arquivos criados/alterados, (b) resultado real dos comandos ou da revisão e pendências e (c) o comando sugerido para iniciarmos o primeiro trabalho real (`/descobrir` ou `/executar`).
+5. Se houver dossiê, confira mapa e consumo por IDs/destinos, registre resultado, pendências e referências à memória corrente e encerre-o como registro da adoção. O estado posterior é mantido nos artefatos locais e fontes canônicas do projeto; a rotina não depende de atualizar o dossiê em paralelo.
 
 ---
 

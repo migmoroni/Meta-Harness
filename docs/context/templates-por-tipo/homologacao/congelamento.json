@@ -1,21 +1,25 @@
 {
   "versao": 1,
-  "rodada": "TB05-R02",
-  "data": "2026-12-08",
+  "rodada": "TB05-R03",
+  "data": "2026-12-10",
   "distribuicao": {
-    "sha256": "a3a6bc9e54657320a5ea63b28eb93e2928862726dc3a9e3e9ca812246a84fcb2",
+    "sha256": "152e1ef2c666c3d153dd5e24f93261f84150a37b4b045f46c9e8cdf6bf9b198b",
     "arquivos": [
       {
         "caminho": "README.md",
-        "sha256": "092714d7b6f2fc02d45b875778529d281a181fff2508bbc3c72caae31516bbbb"
+        "sha256": "1250721c7670ed5cb6451605383f673ba860a22f0dfdcf5e18b79d2b867ad927"
       },
       {
         "caminho": "mh-kit/README.md",
-        "sha256": "e6a3fd6e0cc21ddc87596c6ba80f7745b9bbb3500aaaea300af0a56fdc434ce3"
+        "sha256": "6fd7a0bbfcb095691a9fe11acb3bfd5332127ad1294162710a4ff25da6335174"
+      },
+      {
+        "caminho": "mh-kit/bootstrap/00-triagem-e-posicionamento.md",
+        "sha256": "56cb09383d9cb7f30f303358ef498400bc16df1dd0676efe41c81ef2a9ea1b50"
       },
       {
         "caminho": "mh-kit/bootstrap/01-ativar-anel-1.md",
-        "sha256": "acdaa4f71b92f0571537762fc6bb52d1f2139ae53e368839e614a121e9dec558"
+        "sha256": "880add55ac05b2d2876dcfd64458399079553b82e016f7d1204a40b87a6456f3"
       },
       {
         "caminho": "mh-kit/bootstrap/02-promover-anel-2.md",
@@ -30,12 +34,16 @@
         "sha256": "856af736cc50925d7f276a556dcfbf88bec443cbfc7ceafd9a70d951f44bffc9"
       },
       {
+        "caminho": "mh-kit/bootstrap/dossie-adocao.tpl.md",
+        "sha256": "5fd6a38bf32f24718d6e1dc66b3078c93fcf6604ace2c70509f6c0af53d1bd05"
+      },
+      {
         "caminho": "mh-kit/checklists/context-hygiene-routine.md",
         "sha256": "903bd9e810da908edc8ea571e3377ee3fbb887db6baf81ca13732fcd98f438ec"
       },
       {
         "caminho": "mh-kit/checklists/kit-homologation.md",
-        "sha256": "d400641f69315dc3302ace0c18ff9c28af2450a5b3646c19cbf5cb7c105e70f9"
+        "sha256": "213778facd4c4c34105b705f4b10009f4d28a5272789672ac3070c7941bdce41"
       },
       {
         "caminho": "mh-kit/checklists/ring-promotion-triggers.md",
@@ -75,7 +83,7 @@
       },
       {
         "caminho": "mh-kit/guardrails/verify-mh-kit.mjs",
-        "sha256": "4da7d8cfe3b13c776c5eb76970da58c25c6828566cbb3cecfebb1b9b5832f4de"
+        "sha256": "20036dec35186790f56520bbef28031501ed45687b5cf6c6d008d5d644e0ce8f"
       },
       {
         "caminho": "mh-kit/protocols/01-descobrir.md",
@@ -171,7 +179,7 @@
       },
       {
         "caminho": "template-base/README.md",
-        "sha256": "c13f4073f2af028d5367abc1b32442c9f5607fdade2de8967e0ff5659c640746"
+        "sha256": "b96051106698e1cdf06740a2b5dde41aecd6e7ef95a7457df582302fbd5c5b09"
       },
       {
         "caminho": "template-base/configuracao/protecao-dos-arquivos.md",
@@ -426,20 +434,20 @@
     },
     {
       "caminho": "docs/context/templates-por-tipo/homologacao/cenarios.json",
-      "sha256": "62ccb53a1e486a3a25a9f2f8413744c8783432706ac45c503222df44062f1cae"
+      "sha256": "9c3d343d4f46ed0d79d0be6ad6bf3b1dd8e634749a469fe701e0f5a3794d127d"
     },
     {
       "caminho": "docs/context/templates-por-tipo/homologacao/contrato.md",
-      "sha256": "46a4bdade847d4526fa5f1d1177a26372395d8fa7980eb067b4bf02910396513"
+      "sha256": "f52c793c47b6c376047207c31dc1e3ae06347f40b30140cdde2bcb10f51610eb"
     },
     {
       "caminho": "docs/context/templates-por-tipo/homologacao/roteiro.md",
-      "sha256": "8164759c752306a94e06f5b0b9d6e3d4519fc3b3b7ff0ba5e2f73b20e6b8c0c4"
+      "sha256": "70ce2917f405be1180ce4e67f610b2a1f4a9040ab446b7baaa5607769a74dac8"
     }
   ],
   "anterior": {
-    "rodada": "TB05-R01",
-    "revisao": "4b5ceba0d6c0876887d9b35159286f3909b5ebb7",
-    "congelamentoSha256": "dca6cb13cd1971658f9d654ecf1986a68e8b321573aa800a7e1011a3b6532710"
+    "rodada": "TB05-R02",
+    "revisao": "521dcc1f279ad917b7054ae34473135c4589866f",
+    "congelamentoSha256": "5e506bcde1134aa1bfe2123052e8a445f894bb9ec98487c899ba4c769fdfb128"
   }
 }

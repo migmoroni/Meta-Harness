@@ -66,6 +66,7 @@ mh-kit/                         # Matriz explicativa
   README.md                     # Manual operacional
   core/                         # Guias do núcleo e dos ponteiros
   bootstrap/                    # Inspeção, adoção e promoção
+    dossie-adocao.tpl.md         # Molde comum de preparação e mapa de preenchimento
   configuracao/                 # Ambiente, proteção e integração com ferramentas
   protocols/                    # Guias e conceitos dos nove cartões
   templates/anel-{1,2,3}/        # Guias de preenchimento e manutenção
@@ -101,6 +102,8 @@ A IA redige rascunhos de estado, ADRs, anti-padrões e configurações; o humano
 O roteiro completo passo a passo está em `checklists/kit-homologation.md`. Em resumo:
 
 ### Projeto novo ou existente
+Em projeto com acervo prévio relevante, use a [Fase 0 — Triagem, Organização e Posicionamento](bootstrap/00-triagem-e-posicionamento.md) e o [dossiê de adoção](bootstrap/dossie-adocao.tpl.md), comuns aos dois tipos. A IA qualifica o acervo e executa ajustes documentais, atualizando o dossiê a cada lote com fontes, informações por IDs, situação, prontidão e próximo passo. O mapa liga essas informações aos campos do harness e permite retomada sem repetir a análise válida. A organização existente e registros suficientes podem ser aproveitados após conferir deltas. Depois da instalação, o dossiê fica como evidência da adoção e a memória corrente segue na instância. Essa preparação tem duração proporcional ao acervo e antecede a instalação abaixo.
+
 1. Faça **inspeção** de instruções, árvore e entrega; use `bootstrap/briefing-projeto.tpl.md` e `bootstrap/01-ativar-anel-1.md`. Sistemas inclui sua documentação técnica; obra independente recebe escopo explícito.
 2. Selecione tipo e insumos por campo. Apresente **checkpoint** com riscos, lacunas, fontes das decisões e diff previsto; preserve AGENTS e regras locais. Aguarde aprovação que faltar.
 3. Prepare a [configuração da instalação](configuracao/guia-instalacao.md), incorporando exclusões e verificando as integrações usadas. Copie os arquivos completos da base escolhida conforme o [catálogo](../template-base/README.md). Instale núcleo, perfil, cinco essenciais e os três artefatos do Anel 1; preencha decisões reais e preserve procedimentos, rotas e formulários. Opcionais seguem seus gatilhos.

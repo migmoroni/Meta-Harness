@@ -30,11 +30,11 @@ function exemploSchema(fn){
 }
 
 test('congelamento fixa distribuição, insumos, pedidos e critérios da rodada nova',()=>validarCongelamentoBases(pacote(),base));
-test('revisão de configuração preserva a rodada anterior e seus critérios',()=>{
+test('revisão da Fase 0 preserva a rodada anterior e seus critérios',()=>{
  const p=pacote(),prefixo='docs/context/templates-por-tipo/homologacao/';
  const anterior=p.congelamento.anterior;
- assert.equal(p.congelamento.rodada,'TB05-R02');assert.equal(anterior.rodada,'TB05-R01');
- assert.equal(anterior.revisao,git('rev-parse','4b5ceba').trim());
+ assert.equal(p.congelamento.rodada,'TB05-R03');assert.equal(anterior.rodada,'TB05-R02');
+ assert.equal(anterior.revisao,git('rev-parse','521dcc1').trim());
  const ler=n=>JSON.parse(git('show',`${anterior.revisao}:${prefixo}${n}.json`));
  assert.deepEqual(p.cenarios.cenarios,ler('cenarios').cenarios,'critérios ou insumos alterados');
  assert.equal(ler('registro').estado,'pendente');

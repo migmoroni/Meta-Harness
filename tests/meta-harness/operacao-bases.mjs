@@ -16,9 +16,9 @@ export const lerPacoteBases=base=>Object.fromEntries(['cenarios','congelamento',
 
 export function validarCongelamentoBases(p,base){
  const f=p.congelamento,c=p.cenarios;
- assert.equal(f.versao,1);assert.equal(c.versao,1);assert.equal(f.rodada,'TB05-R02');assert.equal(c.rodada,f.rodada);
- assert.equal(f.anterior?.rodada,'TB05-R01','rodada anterior divergente');
- assert.equal(f.anterior.revisao,'4b5ceba0d6c0876887d9b35159286f3909b5ebb7','revisão anterior divergente');
+ assert.equal(f.versao,1);assert.equal(c.versao,1);assert.equal(f.rodada,'TB05-R03');assert.equal(c.rodada,f.rodada);
+ assert.equal(f.anterior?.rodada,'TB05-R02','rodada anterior divergente');
+ assert.equal(f.anterior.revisao,'521dcc1f279ad917b7054ae34473135c4589866f','revisão anterior divergente');
  assert.equal(f.anterior.congelamentoSha256,hash(git('show',`${f.anterior.revisao}:docs/context/templates-por-tipo/homologacao/congelamento.json`)),'congelamento anterior divergente');
  iguais(c.cenarios.map(x=>x.id),['SIS','EDT'],'cenários divergentes');
  for(const x of c.cenarios){

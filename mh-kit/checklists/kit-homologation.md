@@ -11,6 +11,7 @@ A distribuição contém uma matriz explicativa em `mh-kit/` e fontes operaciona
 | Grupo | Matriz explicativa | Fonte operacional |
 | :--- | :--- | :--- |
 | Entrada | README, bootstrap e checklists | Núcleo em `template-base/<tipo>/core/AGENTS.md` |
+| Triagem de acervo existente | Roteiro `mh-kit/bootstrap/00-triagem-e-posicionamento.md` e molde comum `mh-kit/bootstrap/dossie-adocao.tpl.md` | Dossiê preenchido no acervo do projeto, fora do núcleo diário; consumo registrado no bootstrap |
 | Ferramentas | `mh-kit/core/ide-pointers.md` | Trechos em `template-base/<tipo>/core/ide-pointers.md` |
 | Protocolos | Nove guias em `mh-kit/protocols/` | Nove cartões em `template-base/<tipo>/protocols/` |
 | Anéis | Guias em `mh-kit/templates/anel-{1,2,3}/` | Moldes em `template-base/<tipo>/templates/anel-{1,2,3}/` |
@@ -45,6 +46,10 @@ Execute os 3 passos abaixo na raiz do repositório `mh-kit/` sempre que finaliza
 ## 3. Roteiro Operacional: Primeiros 15 Minutos em um Projeto Real
 
 Sempre que abrir um projeto novo (ou adotar o MH v2 em um projeto existente), siga exatamente esta sequência — **nunca copie toda a distribuição para o projeto-alvo**:
+
+### Antes da instalação: acervo existente
+
+Use a [Fase 0](../bootstrap/00-triagem-e-posicionamento.md) quando houver planos, documentação ou histórico de IA relevantes. Preencha o [dossiê](../bootstrap/dossie-adocao.tpl.md) desde o primeiro lote: cobertura, informações por IDs com origem/natureza/situação, posicionamento, organização realizada, mapa de preenchimento e progresso/pendências. Execute ajustes documentais no escopo da adoção e confira preservação e referências. Verifique a suficiência das fontes por campo; pendência obrigatória bloqueia o preenchimento dependente. Registro suficiente e organização local adequada podem ser mantidos após conferir deltas. Planos encontrados não viram automaticamente tarefas autorizadas. Encaminhe o dossiê à inspeção/checkpoint abaixo e registre seu consumo e encerramento ao instalar, sem repetir decisões ou ajustes concluídos.
 
 ### Minutos 0–3: Inspeção e tipo
 1. Inicie pela **inspeção** das instruções e arquivos existentes, antes de copiar `AGENTS.md`. Preserve regras pessoais, decisões, fontes e versões.

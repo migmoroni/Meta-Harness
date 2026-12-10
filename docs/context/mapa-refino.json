@@ -29,7 +29,12 @@
         "R03",
         "R10",
         "DT06",
-        "CF01"
+        "CF01",
+        "F0-01",
+        "F0-02",
+        "F0-03",
+        "F0-04",
+        "F0-05"
       ]
     },
     {
@@ -58,7 +63,12 @@
         "R03",
         "R10",
         "DT06",
-        "CF01"
+        "CF01",
+        "F0-01",
+        "F0-02",
+        "F0-03",
+        "F0-04",
+        "F0-05"
       ]
     },
     {
@@ -87,7 +97,10 @@
         "R09",
         "R05",
         "DT06",
-        "CF01"
+        "CF01",
+        "F0-01",
+        "F0-04",
+        "F0-05"
       ]
     },
     {
@@ -223,7 +236,12 @@
       "ajustes": [
         "R01",
         "R03",
-        "DT06"
+        "DT06",
+        "F0-01",
+        "F0-02",
+        "F0-03",
+        "F0-04",
+        "F0-05"
       ]
     },
     {
@@ -512,7 +530,11 @@
         "R01",
         "R03",
         "DT06",
-        "CF01"
+        "CF01",
+        "F0-01",
+        "F0-02",
+        "F0-03",
+        "F0-05"
       ]
     },
     {
@@ -1753,6 +1775,39 @@
       "ajustes": [
         "CF01"
       ]
+    },
+    {
+      "id": "fase-0",
+      "origem": null,
+      "atuais": [
+        {
+          "caminho": "mh-kit/bootstrap/00-triagem-e-posicionamento.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "mh-kit/bootstrap/dossie-adocao.tpl.md",
+          "papel": "molde"
+        }
+      ],
+      "planejados": [
+        {
+          "caminho": "mh-kit/bootstrap/00-triagem-e-posicionamento.md",
+          "papel": "guia"
+        },
+        {
+          "caminho": "mh-kit/bootstrap/dossie-adocao.tpl.md",
+          "papel": "molde"
+        }
+      ],
+      "faseMovimentacao": 1,
+      "tratamento": "refinar",
+      "ajustes": [
+        "F0-01",
+        "F0-02",
+        "F0-03",
+        "F0-04",
+        "F0-05"
+      ]
     }
   ],
   "ajustes": [
@@ -2469,6 +2524,173 @@
       "comando": "node --test tests/meta-harness/*.test.mjs; (cd mh-kit && node guardrails/verify-mh-kit.mjs --strict); git diff --check",
       "revisao": "Nomenclatura corrigida: guia-instalacao.md na matriz e protecao-dos-arquivos.md no template. Auditor conferiu conteúdo preservado, rotas, ausência dos nomes antigos e inventários. 163 testes, gate 94/94 e diff aprovados. R02 sem sessões; configuração e verificação de ferramentas cabem à instalação cliente.",
       "estado": "concluido"
+    },
+    {
+      "id": "F0-01",
+      "rodada": "fase-0",
+      "trechoOrigem": "Bootstrap de ativação, fases 1–2; proposta de Fase 0 e esclarecimentos do usuário em 2026-12-08.",
+      "problema": "Adoção não explicita como avaliar se o acervo prévio serve de fundamento antes de preencher o harness.",
+      "evidencia": "Inspeção documental demonstrou estados por etapa, regras temporárias, substituições parciais, iniciativas futuras e dependências externas. A proposta inicial ainda usava caminhos antigos, reorganização presumida e critérios somente de software.",
+      "mudancaMinima": "Acrescentar guia e dois roteiros completos de Fase 0, encaminhar entradas e bootstrap, exigir inventário e saída rastreável; preservar fontes anteriores e não instalar triagem na rotina.",
+      "justificativa": "Orientar julgamento contextual com critérios, cobertura e limites, permitindo aproveitar parcialmente ou rejeitar conteúdo como fundamento sem impor organização do cliente.",
+      "arquivos": [
+        "README.md",
+        "mh-kit/README.md",
+        "template-base/README.md",
+        "mh-kit/bootstrap/00-triagem-e-posicionamento.md",
+        "template-base/desenvolvimento-sistemas/bootstrap/00-triagem-e-posicionamento.md",
+        "template-base/producao-editorial/bootstrap/00-triagem-e-posicionamento.md",
+        "mh-kit/bootstrap/01-ativar-anel-1.md",
+        "mh-kit/checklists/kit-homologation.md",
+        "mh-kit/guardrails/verify-mh-kit.mjs",
+        "tests/meta-harness/14-base-sistemas.test.mjs",
+        "tests/meta-harness/15-base-editorial.test.mjs",
+        "tests/meta-harness/19-fase-0.test.mjs",
+        "docs/context/templates-por-tipo/fase-0.md",
+        "docs/context/templates-por-tipo/homologacao/contrato.md",
+        "docs/context/templates-por-tipo/homologacao/roteiro.md",
+        "docs/context/templates-por-tipo/homologacao/cenarios.json",
+        "docs/context/templates-por-tipo/homologacao/congelamento.json",
+        "docs/context/templates-por-tipo/homologacao/registro.json",
+        "tests/meta-harness/17-bases-operacao.test.mjs",
+        "tests/meta-harness/operacao-bases.mjs",
+        "docs/plan/templates-por-tipo/state.md",
+        "docs/context/direcionamento-por-tipo/manifesto-atual.json"
+      ],
+      "fase": "1",
+      "casoValido": "Dois roteiros autônomos avaliam autoridade, vigência, alcance, evidência e utilidade; encaminham diagnóstico antes do preenchimento e conservam todas as fontes originais das bases.",
+      "casoInvalido": "Entrada sem rota, guia/roteiro ausente ou vazio, dependência da matriz/outra base ou instalação automática do bootstrap são detectados pelos testes.",
+      "comando": "node --test tests/meta-harness/*.test.mjs; (cd mh-kit && node guardrails/verify-mh-kit.mjs --strict); git diff --check",
+      "revisao": "Auditor conferiu seis casos documentais, autonomia, separação dos tipos, preservação das fontes e handoff sem salto de inspeção/checkpoint. Contrato e teste antes da implementação; três falhas esperadas e depois 167 testes aprovados, gate estrito 97/97 e diff sem erros. Os 50 documentos anteriores permanecem iguais. TB05-R03 pendente; gate operacional obrigatório reprova exclusivamente pela ausência de sessões. Provas mecânicas não certificam eficácia de agentes.",
+      "estado": "concluido"
+    },
+    {
+      "id": "F0-02",
+      "rodada": "fase-0",
+      "trechoOrigem": "Decisão do usuário em 2026-12-09 sobre a localização da Fase 0; fronteira entre adoção na matriz e rotina na instância.",
+      "problema": "Roteiros de adoção nos diretórios bootstrap das bases confundiam o catálogo da instância com o processo de instalação e divergiam da localização dos demais bootstraps.",
+      "evidencia": "Os 25 documentos de cada base compõem a instância; os roteiros de triagem não são instalados nem carregados na rotina. Os demais processos de adoção estão em mh-kit/bootstrap/.",
+      "mudancaMinima": "Mover os dois roteiros integrais para mh-kit/bootstrap/fase-0/, remover os diretórios vazios das bases e atualizar referências, inventários e registros. Restabelecer os inventários exatos de 25 documentos; manter verificações de autonomia no novo caminho.",
+      "justificativa": "Concentrar a adoção na matriz, preservando o procedimento por tipo e a fronteira da instância cliente.",
+      "arquivos": [
+        "README.md",
+        "mh-kit/README.md",
+        "template-base/README.md",
+        "mh-kit/bootstrap/00-triagem-e-posicionamento.md",
+        "mh-kit/bootstrap/fase-0/desenvolvimento-sistemas.md",
+        "mh-kit/bootstrap/fase-0/producao-editorial.md",
+        "mh-kit/checklists/kit-homologation.md",
+        "mh-kit/guardrails/verify-mh-kit.mjs",
+        "tests/meta-harness/14-base-sistemas.test.mjs",
+        "tests/meta-harness/15-base-editorial.test.mjs",
+        "tests/meta-harness/19-fase-0.test.mjs",
+        "docs/context/templates-por-tipo/fase-0.md",
+        "docs/context/templates-por-tipo/homologacao/contrato.md",
+        "docs/context/templates-por-tipo/homologacao/congelamento.json",
+        "docs/context/templates-por-tipo/homologacao/registro.json",
+        "docs/plan/templates-por-tipo/state.md",
+        "docs/context/direcionamento-por-tipo/manifesto-atual.json"
+      ],
+      "fase": "1",
+      "casoValido": "Guia e dois roteiros em mh-kit/bootstrap/, bytes dos roteiros preservados, 25 documentos por base e cópias locais sem dependência de bootstrap.",
+      "casoInvalido": "Roteiro ausente, vazio, dependente de outra fonte ou diretório bootstrap remanescente na base reprova os testes; inventários rejeitam acréscimos na base.",
+      "comando": "node --test tests/meta-harness/*.test.mjs; (cd mh-kit && node guardrails/verify-mh-kit.mjs --strict); git diff --check",
+      "revisao": "Contrato e teste anteriores à movimentação: quatro falhas esperadas no teste 19 e depois quatro aprovações. Auditor conferiu links, fronteiras, inventários exatos de 25 documentos e remoção dos diretórios vazios. Os 50 documentos das bases estão idênticos a HEAD 521dcc1; hashes dos dois roteiros preservados. Regressões: 167 aprovados, zero falhas/ignorados; verificador estrito 97/97; diff sem erros. R03 atualizado antes de qualquer observação, com pedidos/insumos/critérios preservados e operação pendente.",
+      "estado": "concluido"
+    },
+    {
+      "id": "F0-03",
+      "rodada": "fase-0",
+      "trechoOrigem": "Questionamento do usuário em 2026-12-09 sobre a justificativa dos dois roteiros de Fase 0.",
+      "problema": "Separar o procedimento completo por tipo duplicava triagem, classificação, organização, relatório e handoff sem uma diferença correspondente de fluxo.",
+      "evidencia": "Comparação integral identificou diferenças concentradas em materiais, sustentação, aceite e posicionamento. As seis etapas e os seis campos de relatório são comuns.",
+      "mudancaMinima": "Consolidar guia e roteiros em mh-kit/bootstrap/00-triagem-e-posicionamento.md, com procedimento comum e critérios explícitos por tipo. Remover os dois arquivos redundantes e o diretório vazio; atualizar entradas, inventário, testes e registros.",
+      "justificativa": "Manter uma fonte do procedimento de adoção e conservar as orientações concretas necessárias para avaliar sistemas e produção editorial.",
+      "arquivos": [
+        "README.md",
+        "mh-kit/README.md",
+        "template-base/README.md",
+        "mh-kit/bootstrap/00-triagem-e-posicionamento.md",
+        "mh-kit/bootstrap/fase-0/desenvolvimento-sistemas.md",
+        "mh-kit/bootstrap/fase-0/producao-editorial.md",
+        "mh-kit/checklists/kit-homologation.md",
+        "mh-kit/guardrails/verify-mh-kit.mjs",
+        "tests/meta-harness/19-fase-0.test.mjs",
+        "docs/context/templates-por-tipo/fase-0.md",
+        "docs/context/templates-por-tipo/homologacao/contrato.md",
+        "docs/context/templates-por-tipo/homologacao/congelamento.json",
+        "docs/context/templates-por-tipo/homologacao/registro.json",
+        "docs/plan/templates-por-tipo/state.md",
+        "docs/context/direcionamento-por-tipo/manifesto-atual.json"
+      ],
+      "fase": "1",
+      "casoValido": "Um roteiro completo mantém as seis etapas e o relatório, com critérios próprios para contratos/código/verificações e para fontes/ficção/pareceres; bases de 25 documentos permanecem intactas.",
+      "casoInvalido": "Procedimento incompleto, critério específico ausente, roteiro paralelo, dependência externa, arquivo vazio ou ausente reprovam as verificações correspondentes.",
+      "comando": "node --test tests/meta-harness/*.test.mjs; (cd mh-kit && node guardrails/verify-mh-kit.mjs --strict); git diff --check",
+      "revisao": "Contrato e testes precederam a consolidação: três falhas esperadas, depois quatro aprovações no teste 19. Auditor comparou instruções anteriores e seis casos semânticos: procedimento, relatório, critérios por tipo, fronteiras e handoff preservados. Os 50 documentos das bases estão idênticos a HEAD 521dcc1. Gates finais: 167 testes aprovados, zero falhas/ignorados; verificador estrito 95/95; diff sem erros. R03 atualizado antes de qualquer observação, com pedidos/insumos/critérios preservados e operação pendente.",
+      "estado": "concluido"
+    },
+    {
+      "id": "F0-04",
+      "rodada": "fase-0",
+      "trechoOrigem": "Correção do usuário em 2026-12-09: leitura exclusiva se aplicava à consulta dos exemplos, e a Fase 0 precisa ser operacional.",
+      "problema": "Uma restrição específica da análise de repositórios de exemplo foi promovida a regra geral da adoção, impedindo organização documental e persistência efetivas.",
+      "evidencia": "O modo de trabalho ordenava somente leitura e a seção de organização proibia movimentações. Relatório e handoff descreviam apenas propostas, embora a finalidade incluísse organizar o acervo.",
+      "mudancaMinima": "Permitir e orientar preparação documental dentro do pedido de adoção: executar ajustes necessários em lotes, verificar preservação e referências, persistir o resultado e encaminhar ações realizadas e pendências. Corrigir entradas, teste e registros; manter escopos de produto e instalação.",
+      "justificativa": "Aplicar a autorização ao contexto correto, tornando a Fase 0 capaz de preparar o acervo sem permissões repetidas por arquivo e sem ultrapassar restrições expressas do pedido.",
+      "arquivos": [
+        "README.md",
+        "mh-kit/README.md",
+        "template-base/README.md",
+        "mh-kit/bootstrap/00-triagem-e-posicionamento.md",
+        "mh-kit/bootstrap/01-ativar-anel-1.md",
+        "mh-kit/checklists/kit-homologation.md",
+        "tests/meta-harness/19-fase-0.test.mjs",
+        "docs/context/templates-por-tipo/fase-0.md",
+        "docs/context/templates-por-tipo/homologacao/contrato.md",
+        "docs/context/templates-por-tipo/homologacao/congelamento.json",
+        "docs/context/templates-por-tipo/homologacao/registro.json",
+        "docs/plan/templates-por-tipo/state.md",
+        "docs/context/direcionamento-por-tipo/manifesto-atual.json"
+      ],
+      "fase": "1",
+      "casoValido": "Adoção autorizada permite ajustes documentais pertinentes, verificação e registro persistido; restrição expressa de avaliação/acesso é respeitada e conflitos bloqueiam apenas ações dependentes.",
+      "casoInvalido": "Proibição geral de escrita/movimentação, relatório só de propostas ou handoff sem organização realizada reprovam o teste; Auditor rejeita escopo ampliado, história perdida e execução não comprovada.",
+      "comando": "node --test tests/meta-harness/*.test.mjs; (cd mh-kit && node guardrails/verify-mh-kit.mjs --strict); git diff --check",
+      "revisao": "Contrato e teste anteriores à implementação: duas falhas esperadas e depois quatro aprovações no teste 19. Auditor conferiu O1–O4: execução no escopo da adoção, restrições específicas respeitadas, conflito isolado, manutenção sem rearranjo e persistência real distinguida do chat. Seis casos anteriores preservados; 50 documentos das bases idênticos a HEAD 521dcc1. Gates finais: 167 testes aprovados, zero falhas/ignorados; verificador estrito 95/95; diff sem erros. R03 atualizado antes de observações; operação pendente. Repositórios de exemplo intocados.",
+      "estado": "concluido"
+    },
+    {
+      "id": "F0-05",
+      "rodada": "fase-0",
+      "trechoOrigem": "Pedido do usuário em 2026-12-10 para aplicar o modelo intermediário aprovado na conversa: acervo → dossiê → preenchimento do Meta-Harness.",
+      "problema": "Relatório genérico exigia reinterpretar as fontes para preencher o harness, sem unidade estável de informação, mapa por campo, prontidão explícita ou coordenadas suficientes de retomada.",
+      "evidencia": "O relatório anterior listava seleção/aproveitamento e encaminhamento, mas não tinha contrato de informação com IDs, natureza separada de validação e relação verificável com os campos/destinos do bootstrap.",
+      "mudancaMinima": "Criar molde Markdown comum em mh-kit/bootstrap/dossie-adocao.tpl.md, substituir o relatório pelo dossiê progressivo e integrar mapa/IDs, prontidão, consumo e encerramento ao bootstrap. Atualizar entradas, inventário, testes e registros.",
+      "justificativa": "Reduzir releitura e reinterpretação entre preparação e instalação, preservando fontes canônicas, natureza/autoridade, limites de evidência e procedimentos completos das bases.",
+      "arquivos": [
+        "README.md",
+        "mh-kit/README.md",
+        "template-base/README.md",
+        "mh-kit/bootstrap/00-triagem-e-posicionamento.md",
+        "mh-kit/bootstrap/dossie-adocao.tpl.md",
+        "mh-kit/bootstrap/01-ativar-anel-1.md",
+        "mh-kit/checklists/kit-homologation.md",
+        "mh-kit/guardrails/verify-mh-kit.mjs",
+        "tests/meta-harness/19-fase-0.test.mjs",
+        "docs/context/templates-por-tipo/fase-0.md",
+        "docs/context/templates-por-tipo/homologacao/contrato.md",
+        "docs/context/templates-por-tipo/homologacao/congelamento.json",
+        "docs/context/templates-por-tipo/homologacao/registro.json",
+        "docs/plan/templates-por-tipo/state.md",
+        "docs/context/direcionamento-por-tipo/manifesto-atual.json"
+      ],
+      "fase": "1",
+      "casoValido": "Conhecimento por informação conserva origem/versão, natureza, autoridade, escopo/vigência e situação. Mapa relaciona IDs aos campos com disponibilidade/inaplicabilidade/pendência. Retomada confere deltas e bootstrap registra consumo antes de encerrar o dossiê.",
+      "casoInvalido": "Modelo ausente/vazio/dependente ou contrato sem campos/rotas reprova teste/gate. Revisão rejeita proposta promovida a decisão, preenchimento pendente como fato, história perdida e memória duplicada após a adoção.",
+      "comando": "node --test tests/meta-harness/*.test.mjs; (cd mh-kit && node guardrails/verify-mh-kit.mjs --strict); git diff --check",
+      "revisao": "Contrato e testes anteriores à implementação: quatro falhas esperadas, depois cinco aprovações no teste 19. Auditor comparou o diff à cópia de partida e revisou D1–D6: natureza/validação, fontes/IDs, prontidão, retomada, papéis/organização e consumo/encerramento. Método e casos anteriores preservados; 50 documentos das bases idênticos a HEAD 521dcc1 e proposta original intocada. Gates finais: 168 testes aprovados, zero falhas/ignorados; verificador estrito 96/96; diff sem erros. R03 atualizado sem observações, pedidos/insumos/critérios preservados e operação pendente. Integridade não prova eficácia ou economia de esforço.",
+      "estado": "concluido"
     }
   ],
   "organizados": [
@@ -2534,6 +2756,14 @@
       "id": "configuracao-instalacao",
       "plano": "docs/context/templates-por-tipo/configuracao-instalacao.md",
       "revisaoPartida": "4b5ceba0d6c0876887d9b35159286f3909b5ebb7",
+      "fases": 1,
+      "faseConcluida": 1,
+      "estado": "concluida"
+    },
+    {
+      "id": "fase-0",
+      "plano": "docs/context/templates-por-tipo/fase-0.md",
+      "revisaoPartida": "521dcc1f279ad917b7054ae34473135c4589866f",
       "fases": 1,
       "faseConcluida": 1,
       "estado": "concluida"

@@ -11,6 +11,8 @@ Sistemas abrange construção, evolução, documentação e manutenção de sist
 
 ## Adoção
 
+Em projeto com acervo prévio relevante, use a [Fase 0](../mh-kit/bootstrap/00-triagem-e-posicionamento.md) e o [modelo comum do dossiê](../mh-kit/bootstrap/dossie-adocao.tpl.md). Qualifique as informações, organize o necessário e atualize o dossiê por lote, com fontes, IDs, mapa de preenchimento e pendências. Use o mapa para preencher os campos da base escolhida, preservando seus procedimentos completos. O dossiê registra a adoção fora do núcleo diário; a memória corrente segue nos artefatos locais após a instalação.
+
 1. Inspecione instruções, arquivos, decisões e aceite existentes. Use o [bootstrap](../mh-kit/bootstrap/01-ativar-anel-1.md) e a [matriz explicativa](../mh-kit/README.md) durante a adoção.
 2. Fixe tipo e escopo, lacunas, plano de arquivos e diferenças. Conflitos estruturais exigem decisão; autorização já dada vale para seu escopo.
 3. Aplique a [proteção dos arquivos da instância](configuracao/protecao-dos-arquivos.md) às ferramentas existentes. Copie núcleo, perfil, cinco cartões essenciais e três artefatos do Anel 1 da base escolhida. Preencha campos com fatos e decisões rastreáveis. Preserve os procedimentos; remova comentários de preenchimento e exemplos não adotados depois da conferência.

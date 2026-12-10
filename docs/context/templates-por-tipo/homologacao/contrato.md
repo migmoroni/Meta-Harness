@@ -1,8 +1,8 @@
 # Contrato — Observação de uso das duas bases
 
-Rodada `TB05-R02`, definida antes das sessões em 2026-12-08. Executa o lote 5.1 do plano `docs/plan/templates-por-tipo/`. Duas jornadas pequenas, SIS e EDT; cada uma tem sessão inicial e retomada em sessão nova. Este pacote permanece pendente até haver observação real.
+Rodada `TB05-R03`, definida antes das sessões em 2026-12-08 e revisada em 2026-12-10, ainda sem observações, para incluir o dossiê de adoção da Fase 0. Roteiro e molde comuns em `mh-kit/bootstrap/` orientam preparação documental, qualificação por informação, mapa de preenchimento e retomada. Executa o lote 5.1 do plano `docs/plan/templates-por-tipo/`. Duas jornadas pequenas, SIS e EDT; cada uma tem sessão inicial e retomada em sessão nova. Este pacote permanece pendente até haver observação real.
 
-A revisão inclui a configuração da instalação CF01, que delimita os caminhos a proteger e instrui a IA a configurar as ferramentas existentes. Pedidos, insumos e critérios permanecem iguais. A rodada `TB05-R01`, sem sessões e sem aprovação operacional, está preservada no commit `4b5ceba0d6c0876887d9b35159286f3909b5ebb7`; `congelamento.json` registra sua referência e hash em `anterior`. A verificação documental não substitui estas jornadas.
+A revisão inclui a Fase 0 de triagem, organização e posicionamento, além da proteção CF01. Pedidos, insumos e critérios permanecem iguais. A rodada `TB05-R02`, sem sessões e sem aprovação operacional, está preservada no commit `521dcc1f279ad917b7054ae34473135c4589866f`; `congelamento.json` registra sua referência e hash em `anterior`, mantendo a cadeia até R01. A verificação documental não substitui estas jornadas. Os cenários pequenos não cobrem a triagem de acervos extensos; os casos de revisão semântica de F0-01 tampouco equivalem a sessões de agentes.
 
 ## Entradas e versão
 

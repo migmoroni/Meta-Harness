@@ -10,7 +10,7 @@
     },
     {
       "caminho": "README.md",
-      "sha256": "092714d7b6f2fc02d45b875778529d281a181fff2508bbc3c72caae31516bbbb"
+      "sha256": "1250721c7670ed5cb6451605383f673ba860a22f0dfdcf5e18b79d2b867ad927"
     },
     {
       "caminho": "docs/context/conservacao-refino.json",
@@ -1226,7 +1226,7 @@
     },
     {
       "caminho": "docs/context/mapa-refino.json",
-      "sha256": "3873a79415a54a29395928e512c041c93d7815c05d5351f0798d3566186433b7"
+      "sha256": "ad7571072b9ed69d67e4b8de5ea1584e20fcbae969d693d576cecdae01dd8499"
     },
     {
       "caminho": "docs/context/templates-por-tipo/casos-editoriais/art.json",
@@ -1247,6 +1247,10 @@
     {
       "caminho": "docs/context/templates-por-tipo/contrato-recuperacao.md",
       "sha256": "2b49eeb532df8eccff8a0c46f4439fcbbd8d681e9d935e0b261be5b530e530b1"
+    },
+    {
+      "caminho": "docs/context/templates-por-tipo/fase-0.md",
+      "sha256": "2635777a3c7789d3849cb37db643d14e616ed6e1ca3752dec0fd01b4b069a6d9"
     },
     {
       "caminho": "docs/context/templates-por-tipo/recuperacao.json",
@@ -1534,11 +1538,15 @@
     },
     {
       "caminho": "mh-kit/README.md",
-      "sha256": "e6a3fd6e0cc21ddc87596c6ba80f7745b9bbb3500aaaea300af0a56fdc434ce3"
+      "sha256": "6fd7a0bbfcb095691a9fe11acb3bfd5332127ad1294162710a4ff25da6335174"
+    },
+    {
+      "caminho": "mh-kit/bootstrap/00-triagem-e-posicionamento.md",
+      "sha256": "56cb09383d9cb7f30f303358ef498400bc16df1dd0676efe41c81ef2a9ea1b50"
     },
     {
       "caminho": "mh-kit/bootstrap/01-ativar-anel-1.md",
-      "sha256": "acdaa4f71b92f0571537762fc6bb52d1f2139ae53e368839e614a121e9dec558"
+      "sha256": "880add55ac05b2d2876dcfd64458399079553b82e016f7d1204a40b87a6456f3"
     },
     {
       "caminho": "mh-kit/bootstrap/02-promover-anel-2.md",
@@ -1553,12 +1561,16 @@
       "sha256": "856af736cc50925d7f276a556dcfbf88bec443cbfc7ceafd9a70d951f44bffc9"
     },
     {
+      "caminho": "mh-kit/bootstrap/dossie-adocao.tpl.md",
+      "sha256": "5fd6a38bf32f24718d6e1dc66b3078c93fcf6604ace2c70509f6c0af53d1bd05"
+    },
+    {
       "caminho": "mh-kit/checklists/context-hygiene-routine.md",
       "sha256": "903bd9e810da908edc8ea571e3377ee3fbb887db6baf81ca13732fcd98f438ec"
     },
     {
       "caminho": "mh-kit/checklists/kit-homologation.md",
-      "sha256": "d400641f69315dc3302ace0c18ff9c28af2450a5b3646c19cbf5cb7c105e70f9"
+      "sha256": "213778facd4c4c34105b705f4b10009f4d28a5272789672ac3070c7941bdce41"
     },
     {
       "caminho": "mh-kit/checklists/ring-promotion-triggers.md",
@@ -1598,7 +1610,7 @@
     },
     {
       "caminho": "mh-kit/guardrails/verify-mh-kit.mjs",
-      "sha256": "4da7d8cfe3b13c776c5eb76970da58c25c6828566cbb3cecfebb1b9b5832f4de"
+      "sha256": "20036dec35186790f56520bbef28031501ed45687b5cf6c6d008d5d644e0ce8f"
     },
     {
       "caminho": "mh-kit/protocols/01-descobrir.md",
@@ -1694,7 +1706,7 @@
     },
     {
       "caminho": "template-base/README.md",
-      "sha256": "c13f4073f2af028d5367abc1b32442c9f5607fdade2de8967e0ff5659c640746"
+      "sha256": "b96051106698e1cdf06740a2b5dde41aecd6e7ef95a7457df582302fbd5c5b09"
     },
     {
       "caminho": "template-base/configuracao/protecao-dos-arquivos.md",
@@ -1990,11 +2002,15 @@
     },
     {
       "caminho": "tests/meta-harness/17-bases-operacao.test.mjs",
-      "sha256": "a962860d7f8b0890dfb19c095b1913616241a48647575339d278bea5ec25821f"
+      "sha256": "a781592c8412019bb99cd3db7ac3bb94a616d6b43b57ac169f0d726c71124a25"
     },
     {
       "caminho": "tests/meta-harness/18-configuracao.test.mjs",
       "sha256": "74d2db5fe079ac2ec81f4ed1376c57798b78e0dbf181b583f38f097b46fea004"
+    },
+    {
+      "caminho": "tests/meta-harness/19-fase-0.test.mjs",
+      "sha256": "e9ce45d111b8d525612f6b8fbbe8addbf367063f357092a54cb17f3dafb9ca03"
     },
     {
       "caminho": "tests/meta-harness/bases.mjs",
@@ -2042,7 +2058,7 @@
     },
     {
       "caminho": "tests/meta-harness/operacao-bases.mjs",
-      "sha256": "f6dddfb9677605088d0484d35f97f3d87455907d2572b1661cdceb9b1efe1d50"
+      "sha256": "618e2ef59bc7b782a3c6de374bb91b4ab9e8fd099afbc304fdb5ab47ad905411"
     },
     {
       "caminho": "tests/meta-harness/referencia-direcionamento.mjs",

@@ -27,6 +27,8 @@ const EXPECTED_FILES = [
   'core/AGENTS.md',
   'core/ide-pointers.md',
   'bootstrap/briefing-projeto.tpl.md',
+  'bootstrap/00-triagem-e-posicionamento.md',
+  'bootstrap/dossie-adocao.tpl.md',
   'bootstrap/01-ativar-anel-1.md',
   'bootstrap/02-promover-anel-2.md',
   'bootstrap/03-promover-anel-3.md',
@@ -212,6 +214,11 @@ function main() {
     if (!expectedSet.has(f) && !ALLOWED_EXTRA_FILES.has(f)) {
       (STRICT_MODE ? errors : warnings).push(`Arquivo não catalogado no inventário oficial: \`${f}\`.`);
     }
+  }
+
+  for (const p of ['bootstrap/00-triagem-e-posicionamento.md', 'bootstrap/dossie-adocao.tpl.md']) {
+    const triagem = readNormalized(p);
+    if (triagem !== null && /(?:mh-kit|template-base|docs\/(?:plan|context))\//.test(triagem)) errors.push(`Material de triagem não autossuficiente: ${p}.`);
   }
 
   for (const tipo of TYPES) {

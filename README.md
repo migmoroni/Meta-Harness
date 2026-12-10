@@ -15,6 +15,8 @@ Não é uma biblioteca de runtime nem um plugin preso a uma única IDE. É um co
 
 A adoção segue inspeção → decisões → cópia/preenchimento → verificação → operação → manutenção. Em repositório existente, compare instruções, preserve personalizações e apresente conflitos antes de alterar regras locais. Não copie árvores inteiras indiscriminadamente.
 
+Para projetos com planos, documentação ou histórico de trabalho com IA, comece pela [Fase 0 — Triagem, Organização e Posicionamento](mh-kit/bootstrap/00-triagem-e-posicionamento.md). Ela avalia o acervo, executa os ajustes documentais necessários e preenche progressivamente um [dossiê de adoção](mh-kit/bootstrap/dossie-adocao.tpl.md). O dossiê liga informações qualificadas e suas fontes aos campos do harness, com prontidão e coordenadas de retomada; após a instalação, permanece como registro da adoção.
+
 ## Dois contextos, um método comum
 
 | Entrega principal | Orientação |
@@ -103,7 +105,7 @@ O `mh-kit` não existe para transformar o desenvolvedor em redator de Markdown. 
 | `README.md` | Visão geral, problema resolvido, filosofia e início rápido *(este arquivo)*. |
 | `mh-kit/README.md` | Manual operacional completo, árvore integral dos arquivos e tetos de contexto. |
 | `mh-kit/core/` | Guias do núcleo e dos ponteiros; conteúdo copiável em `template-base/<tipo>/core/`. |
-| `mh-kit/bootstrap/` | Briefing de 6 coordenadas e prompts automáticos para ativar o Anel 1 e promover aos Anéis 2 e 3. |
+| `mh-kit/bootstrap/` | Fase 0, molde do dossiê de adoção, briefing e ativação/promoção dos Anéis. |
 | `mh-kit/configuracao/` + `template-base/configuracao/` | Explicação da proteção e instrução para a IA excluir os arquivos do Meta-Harness da reescrita automática. |
 | `template-base/<tipo>/templates/` | Moldes limpos e versionáveis para instanciar os artefatos de `.context/` em cada Anel (`anel-1/`, `anel-2/`, `anel-3/`). |
 | `template-base/<tipo>/protocols/` | Os 9 Cartões Cognitivos que definem o comportamento exato dos comandos `/...` e dos freios automáticos. |
@@ -124,6 +126,8 @@ Na raiz deste repositório (requer Node.js `>= 18`):
 O comando valida a presença de todos os arquivos, a paridade entre `template-base/<tipo>/core/AGENTS.md` e os cartões de `template-base/<tipo>/protocols/`, varredura de padrões conhecidos de literais privados, sintaxe dos scripts e o `--self-test` do auditor de fronteiras (`exit 0`).
 
 ### 2. Instancie o Anel 1
+Se houver acervo prévio relevante, conclua a [Fase 0](mh-kit/bootstrap/00-triagem-e-posicionamento.md) ou confira um dossiê anterior suficiente. Leve seu mapa de preenchimento à inspeção abaixo; o estágio do projeto é preservado.
+
 1. Inicie pela **inspeção** do cliente e de suas instruções; use [briefing](mh-kit/bootstrap/briefing-projeto.tpl.md) e [bootstrap](mh-kit/bootstrap/01-ativar-anel-1.md). Escolha desenvolvimento de sistemas ou produção editorial por escopo.
 2. Revise o **checkpoint**: fatos, lacunas, diferenças e plano de arquivos. Preserve AGENTS, decisões, fontes e personalizações; autorizações existentes valem para seu escopo.
 3. Prepare a [configuração da instalação](mh-kit/configuracao/guia-instalacao.md) e copie os arquivos completos da base escolhida conforme o [catálogo](template-base/README.md). Instale núcleo, perfil, cinco essenciais e os três artefatos do Anel 1; preencha decisões reais e preserve procedimentos, rotas e formulários. Opcionais seguem seus gatilhos.
