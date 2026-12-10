@@ -1,4 +1,4 @@
-# Presets de Árbitro Cego — TypeScript, Node.js e Rust (MH v2)
+# Presets de Árbitro Cego — TypeScript, Node.js e Rust (MH)
 
 > **Propósito:** Configurações mecânicas estritas prontas para instanciar no projeto-alvo logo no **Anel 1** e expandir nos **Anéis 2 e 3**.
 > **Regra da Hierarquia das Barreiras:** Tudo o que estiver travado aqui consome **`0 tokens`** em `.context/` e bloqueia violações deterministicamente com código de saída `!= 0`.

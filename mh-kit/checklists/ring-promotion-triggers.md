@@ -60,7 +60,7 @@ No Anel 3, a promoção é **modular**: você ativa **apenas os componentes** cu
 
 ## 4. Promoção Reversa (Simplificação / *Downsizing*)
 
-O MH v2 não é uma via de mão única. Se perceber **fadiga de auditoria** (aprovar *diffs* no piloto automático, esquecer de atualizar documentos ou gastar > 10% do tempo administrando `.context/`):
+O MH não é uma via de mão única. Se perceber **fadiga de auditoria** (aprovar *diffs* no piloto automático, esquecer de atualizar documentos ou gastar > 10% do tempo administrando `.context/`):
 
 1. Execute `/podar` imediatamente.
 2. Mova o máximo possível de regras textuais para o **Árbitro Cego** (tipos, Biome, `tsc`, Clippy, testes).

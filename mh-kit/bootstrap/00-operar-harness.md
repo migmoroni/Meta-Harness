@@ -1,6 +1,6 @@
-# Orquestrador Guiado — Operar Meta-Harness v2 em IDE (MH v2)
+# Orquestrador Guiado — Operar Meta-Harness em IDE (MH)
 
-Este é o **ponto único de entrada** para o agente de IA instalar, migrar, promover ou higienizar o **Meta-Harness v2** em um repositório-alvo usando a matriz local `<MH_KIT_DIR>`.
+Este é o **ponto único de entrada** para o agente de IA instalar, migrar, promover ou higienizar o **Meta-Harness** em um repositório-alvo usando a matriz local `<MH_KIT_DIR>`.
 
 **Não peça ao humano para copiar arquivos, preencher formulários em branco ou colar prompts.** Você lê diretamente de `<MH_KIT_DIR>`, inspeciona o projeto-alvo, conduz os checkpoints e grava apenas o que for aprovado.
 

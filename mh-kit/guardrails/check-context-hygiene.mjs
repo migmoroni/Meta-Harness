@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * check-context-hygiene.mjs — Auditor Mecânico de Higiene de Contexto (MH v2)
+ * check-context-hygiene.mjs — Auditor Mecânico de Higiene de Contexto (MH)
  *
  * Requisitos: Node.js >= 18 (ESM puro, zero dependências externas).
  * Uso:
@@ -344,7 +344,7 @@ function main() {
   }
 
   // 6. Emissão do Relatório Determinístico
-  console.log(`\n🔍 AUDITORIA DE HIGIENE DE CONTEXTO (MH v2 — Anel ${ring} detectado)\n`);
+  console.log(`\n🔍 AUDITORIA DE HIGIENE DE CONTEXTO (MH — Anel ${ring} detectado)\n`);
   for (const line of report) {
     console.log(`  ${line}`);
   }

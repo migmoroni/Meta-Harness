@@ -2,12 +2,12 @@
 name: mh-kit
 description: >-
   Use this skill when the user asks to initialize, adopt, migrate, audit, prune,
-  or promote a repository with Meta-Harness v2 (mh-kit) — including Phase 0 triage
+  or promote a repository with Meta-Harness (mh-kit) — including Phase 0 triage
   for existing repositories with docs or plans, Ring 1 (MVH) setup, Ring 2/3
   promotion, or context-hygiene and boundary guardrails setup inside an IDE/CLI.
 ---
 
-# Operar Meta-Harness v2 (`mh-kit`)
+# Operar Meta-Harness (`mh-kit`)
 
 Conduza todo o ciclo do Meta-Harness diretamente no disco do repositório-alvo, sem pedir para o humano copiar arquivos ou colar prompts da matriz.
 

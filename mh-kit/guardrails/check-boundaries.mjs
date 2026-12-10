@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * check-boundaries.mjs — Auditor Mecânico de Fronteiras Arquiteturais (MH v2)
+ * check-boundaries.mjs — Auditor Mecânico de Fronteiras Arquiteturais (MH)
  * Stack: TypeScript / Node.js / Rust (ESM puro, zero dependências externas).
  *
  * Uso:

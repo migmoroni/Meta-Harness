@@ -1,6 +1,6 @@
-# Prompt de Bootstrap — Ativar Anel 1 (Minimum Viable Harness — MH v2)
+# Prompt de Bootstrap — Ativar Anel 1 (Minimum Viable Harness — MH)
 
-Atue como **Engenheiro de Governança do Meta-Harness v2** e ative o **Anel 1 (MVH)** neste repositório seguindo rigorosamente as 4 fases abaixo. **Não pule etapas e não gere código de produto neste turno.**
+Atue como **Engenheiro de Governança do Meta-Harness** e ative o **Anel 1 (MVH)** neste repositório seguindo rigorosamente as 4 fases abaixo. **Não pule etapas e não gere código de produto neste turno.**
 
 > **Pré-requisito para repositórios existentes com planos/docs:** se o repositório já tiver documentação espalhada, rascunhos ou planos concorrentes, execute primeiro **`bootstrap/00-triagem-e-ingestao.md`** (somente-leitura até o Checkpoint) e retome este fluxo diretamente nas Fases 3 e 4 após a aprovação.
 

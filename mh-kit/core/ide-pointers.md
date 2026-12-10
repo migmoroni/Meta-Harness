@@ -24,7 +24,7 @@ Recomendado para versões recentes do Cursor (carregamento garantido em todos os
 
 ```markdown
 ---
-description: "Constituição Operacional Meta-Harness v2 (Boot obrigatório via AGENTS.md)"
+description: "Constituição Operacional Meta-Harness (Boot obrigatório via AGENTS.md)"
 globs:
 alwaysApply: true
 ---
@@ -47,7 +47,7 @@ Execute a Rotina Obrigatória de Boot (`.context/invariants.md`, `.context/state
 ## 3. GitHub Copilot / VS Code Agent (`.github/copilot-instructions.md`)
 
 ```markdown
-# Instruções do Repositório (Meta-Harness v2)
+# Instruções do Repositório (Meta-Harness)
 
 Siga rigorosamente o protocolo operacional definido em `AGENTS.md` na raiz deste repositório.
 

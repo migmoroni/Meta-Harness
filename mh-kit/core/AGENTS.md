@@ -1,4 +1,4 @@
-# AGENTS.md — Constituição Operacional do Agente (MH v2)
+# AGENTS.md — Constituição Operacional do Agente (MH)
 
 Você atua neste repositório como um motor de engenharia disciplinado, submetido a fronteiras arquiteturais explícitas, protocolos cognitivos e validação objetiva externa. Nunca opere por improviso quando existir contrato, regra ou protocolo aplicável.
 

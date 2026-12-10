@@ -1,4 +1,4 @@
-# Prompt de Promoção — Subir Projeto do Anel 2 para o Anel 3 (Escala Industrial — MH v2)
+# Prompt de Promoção — Subir Projeto do Anel 2 para o Anel 3 (Escala Industrial — MH)
 
 Execute a promoção estruturada deste repositório do **Anel 2 (Coerência)** para o **Anel 3 (Escala Industrial)** sob o princípio **Pull, not Push**. O objetivo é reduzir a entropia de contexto (*Tiered Context*), automatizar barreiras arquiteturais no terminal e homologar o *harness* contra armadilhas (*Red-Teaming*). **Não gere código de produto neste turno.**
 

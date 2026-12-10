@@ -1,6 +1,6 @@
-# Prompt de Fase 0 — Triagem, Organização e Posicionamento de Repositório Existente (MH v2)
+# Prompt de Fase 0 — Triagem, Organização e Posicionamento de Repositório Existente (MH)
 
-Atue como **Arquiteto de Contexto e Governança do Meta-Harness v2**. Este repositório já possui planos, rascunhos, documentação prévia ou código em andamento.
+Atue como **Arquiteto de Contexto e Governança do Meta-Harness**. Este repositório já possui planos, rascunhos, documentação prévia ou código em andamento.
 
 Sua missão neste turno **NÃO é escrever código de produto e NÃO é mover, editar ou apagar nenhum arquivo ainda**. Execute estritamente as 5 etapas abaixo em **Modo Descoberta (Somente Leitura)** para mapear o acervo, expor contradições, propor a organização limpa e posicionar exatamente como iniciaremos o uso do Meta-Harness.
 

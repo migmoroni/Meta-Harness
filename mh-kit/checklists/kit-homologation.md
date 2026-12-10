@@ -1,16 +1,16 @@
 # Homologação da Matriz Global (`mh-kit/`) e Roteiro dos Primeiros 15 Minutos
 
-> **Propósito:** Certificar que o repositório `mh-kit/` está completo, consistente e livre de vazamentos específicos de projeto antes de ser usado como matriz — e fornecer o roteiro operacional exato para iniciar qualquer repositório real sob o **MH v2**.
+> **Propósito:** Certificar que o repositório `mh-kit/` está completo, consistente e livre de vazamentos específicos de projeto antes de ser usado como matriz — e fornecer o roteiro operacional exato para iniciar qualquer repositório real sob o **MH**.
 
 ---
 
-## 1. Inventário Oficial do `mh-kit/` (39 Arquivos)
+## 1. Inventário Oficial do `mh-kit/` (40 Arquivos)
 
-O repositório `mh-kit/` está íntegro quando contém todos os 39 arquivos abaixo, validados automaticamente por `node guardrails/verify-mh-kit.mjs`:
+O repositório `mh-kit/` está íntegro quando contém todos os 40 arquivos abaixo, validados automaticamente por `node guardrails/verify-mh-kit.mjs`:
 
 | Pasta | Arquivos Obrigatórios | Qtd. |
 | :--- | :--- | :---: |
-| **Raiz** | `README.md` | 1 |
+| **Raiz** | `README.md`, `VERSION` | 2 |
 | **`skills/mh-kit/`** | `SKILL.md` | 1 |
 | **`core/`** | `AGENTS.md`, `ide-pointers.md` | 2 |
 | **`bootstrap/`** | `00-operar-harness.md`, `00-triagem-e-ingestao.md`, `01-ativar-anel-1.md`, `02-promover-anel-2.md`, `03-promover-anel-3.md` | 5 |
@@ -33,7 +33,7 @@ Execute os 4 passos abaixo na raiz do repositório `mh-kit/` sempre que finaliza
    ```
    *(Use `--strict` para reprovar também qualquer protocolo acima de 1.400 tokens.)*
 2. **Critérios Obrigatórios Validados pelo Script (`exit 0`):**
-   - [ ] `39 / 39` arquivos presentes e não vazios;
+   - [ ] `40 / 40` arquivos presentes e não vazios (incluindo `VERSION` em formato SemVer);
    - [ ] `skills/mh-kit/SKILL.md` com frontmatter YAML (`name: mh-kit` e `description:`) apontando para `bootstrap/00-operar-harness.md`;
    - [ ] Todos os 11 comandos (`/descobrir` até `/dialetica`) e os 9 protocolos em paridade exata entre `core/AGENTS.md`, `protocols/` e `templates/anel-3/INDEX.tpl.md`;
    - [ ] Todos os blocos de IDE em `core/ide-pointers.md` obedecendo ao padrão **Ponteiro Único** (`AGENTS.md`);
@@ -41,14 +41,14 @@ Execute os 4 passos abaixo na raiz do repositório `mh-kit/` sempre que finaliza
    - [ ] Sintaxe válida (`node --check`) de `check-context-hygiene.mjs`, `check-boundaries.mjs` e `verify-mh-kit.mjs`;
    - [ ] `--self-test` de `guardrails/check-boundaries.mjs` aprovado (`100%` detecção negativa / `0%` falsos positivos) e falha determinística quando executado sem política local configurada.
 3. **Versionamento Limpo no Git:**
-   - [ ] Repositório inicializado (`git init`) com commit inicial de homologação (ex.: `chore: initialize mh-kit v2.0.0`) e tag `v2.0.0`.
+   - [ ] Repositório versionado com commit de homologação e tag correspondente a `VERSION` (ex.: `v<versão>`).
    - [ ] Repositório mantido privado (se for seu cofre pessoal) ou público sem nenhum dado sensível.
 
 ---
 
 ## 3. Roteiro Operacional: Primeiros 15 Minutos em um Projeto Real
 
-Sempre que abrir um projeto novo (ou adotar o MH v2 em um projeto existente), deixe o agente conduzir via skill `mh-kit` ou `bootstrap/00-operar-harness.md` — **nunca copie todos os 39 arquivos do kit para o projeto-alvo**:
+Sempre que abrir um projeto novo (ou adotar o MH em um projeto existente), deixe o agente conduzir via skill `mh-kit` ou `bootstrap/00-operar-harness.md` — **nunca copie todos os 40 arquivos do kit para o projeto-alvo**:
 
 ### Minutos 0–3: Acionar o Agente no Projeto-Alvo
 1. Com o symlink de `mh-kit/skills/mh-kit` configurado na sua IDE/CLI (ou informando o caminho de `mh-kit/bootstrap/00-operar-harness.md`), peça no chat do projeto: **"Ative o meta-harness aqui"** (em projeto novo, acrescente 2–3 frases com o objetivo).
@@ -66,7 +66,7 @@ Sempre que abrir um projeto novo (ou adotar o MH v2 em um projeto existente), de
 ### Minutos 8–12: Curadoria Humana + Prova de Verde
 5. Revise `.context/invariants.md` (resolvendo qualquer `TODO(decidir):` e apagando qualquer frase genérica).
 6. Confirme no terminal que o comando único do **Árbitro Cego** (`verify:harness`) retorna **`exit 0`**.
-7. Faça o commit fundacional: `chore(harness): activate MH v2 ring 1`.
+7. Faça o commit fundacional: `chore(harness): activate MH ring 1`.
 
 ### Minutos 12–15: Primeiro Turno Real
 8. Se a arquitetura ou contratos ainda estiverem abertos, digite:

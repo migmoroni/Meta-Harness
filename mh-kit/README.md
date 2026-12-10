@@ -1,4 +1,4 @@
-# `mh-kit` — Meta-Harness v2 (Governança para Desenvolvimento Assistido por IA)
+# `mh-kit` — Meta-Harness (Governança para Desenvolvimento Assistido por IA)
 
 O **`mh-kit`** é a sua **Matriz Global** reutilizável para estruturar, governar e escalar o desenvolvimento assistido por IA em qualquer repositório — de scripts e MVPs até monorepos poliglotas (com presets dedicados a **TypeScript, Node.js e Rust**) e projetos não-código.
 
@@ -10,12 +10,12 @@ Seu objetivo é transformar modelos de linguagem probabilísticos em colaborador
 
 Nunca misture regras genéricas com decisões específicas de um projeto. O sistema opera com separação estrita entre dois espaços:
 
-- **Matriz Global (`mh-kit/`):** Este repositório (39 arquivos homologados). É agnóstico de negócio e nunca guarda segredos ou regras de um projeto privado. Reúne o motor comportamental (`AGENTS.md`), skill e orquestrador guiado para IDE, templates dos 3 Anéis, Cartões Cognitivos (`protocols/`), guardrails mecânicos e checklists de manutenção.
+- **Matriz Global (`mh-kit/`):** Este repositório (40 arquivos homologados; versão em `VERSION`). É agnóstico de negócio e nunca guarda segredos ou regras de um projeto privado. Reúne o motor comportamental (`AGENTS.md`), skill e orquestrador guiado para IDE, templates dos 3 Anéis, Cartões Cognitivos (`protocols/`), guardrails mecânicos e checklists de manutenção.
 - **Instância Local (`<projeto>/.context/` + `AGENTS.md`):** Versionada no Git junto ao código de cada projeto. Contém apenas verdades, contratos e restrições daquele repositório, crescendo exclusivamente por demanda real (*Pull, not Push*).
 
 ---
 
-## 2. Os 4 Pilares Operacionais do MH v2
+## 2. Os 4 Pilares Operacionais do MH
 
 ### 2.1 Hierarquia das Barreiras (Mecânico Primeiro)
 Nunca gaste tokens em documentação para impedir algo que a máquina consegue bloquear sozinha. Toda restrição deve seguir rigorosamente esta ordem de prioridade:
@@ -46,11 +46,12 @@ A IA nunca deve misturar exploração aberta com edição de código de produç�
 
 ---
 
-## 3. Mapa Completo do Repositório `mh-kit/` (39 Arquivos)
+## 3. Mapa Completo do Repositório `mh-kit/` (40 Arquivos)
 
 ```text
 mh-kit/
 ├── README.md                              # Este manual mestre
+├── VERSION                                # Fonte única da versão atual da matriz (SemVer)
 │
 ├── skills/
 │   └── mh-kit/
@@ -113,7 +114,7 @@ mh-kit/
 
 ## 4. Divisão Real de Trabalho (Humano vs. IA)
 
-O MH v2 foi desenhado para que o humano atue **85%–90% como orquestrador, decisor e revisor de *diffs***, e apenas **10%–15% editando arquivos diretamente**. A IA redige os rascunhos de `state.md`, ADRs, anti-padrões, configurações de linter e scripts; o humano concentra energia exclusivamente nos **3 pontos intransferíveis**:
+O MH foi desenhado para que o humano atue **85%–90% como orquestrador, decisor e revisor de *diffs***, e apenas **10%–15% editando arquivos diretamente**. A IA redige os rascunhos de `state.md`, ADRs, anti-padrões, configurações de linter e scripts; o humano concentra energia exclusivamente nos **3 pontos intransferíveis**:
 
 1. **Curadoria afiada de `.context/invariants.md`:** Cortar qualquer conselho genérico ("código limpo", "boas práticas") que a IA tente inserir.
 2. **Julgamento de valor e trade-offs:** Escolher entre as 3 alternativas geradas no `/descobrir` e priorizar prazo, risco e extensibilidade.
@@ -166,4 +167,4 @@ Antes de versionar qualquer mudança neste repositório — ou após incorporar 
 node guardrails/verify-mh-kit.mjs
 ```
 
-O comando comprova `exit 0` validando a presença dos 39 arquivos, o frontmatter da skill `skills/mh-kit/SKILL.md`, a paridade entre `core/AGENTS.md`, `protocols/` e `templates/anel-3/INDEX.tpl.md`, ausência de vazamentos privados, sintaxe dos scripts `.mjs` e o `--self-test` + bloqueio de política vazia do `check-boundaries.mjs`.
+O comando comprova `exit 0` validando a presença dos 40 arquivos, a versão em `VERSION`, o frontmatter da skill `skills/mh-kit/SKILL.md`, a paridade entre `core/AGENTS.md`, `protocols/` e `templates/anel-3/INDEX.tpl.md`, ausência de vazamentos privados, sintaxe dos scripts `.mjs` e o `--self-test` + bloqueio de política vazia do `check-boundaries.mjs`.

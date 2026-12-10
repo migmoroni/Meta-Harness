@@ -1,8 +1,8 @@
-# `mh-kit` — Meta-Harness v2
+# `mh-kit` — Meta-Harness
 
 **Governança cognitiva e mecânica para desenvolvimento assistido por IA.**
 
-O `mh-kit` é um repositório-matriz reutilizável que implementa o **Meta-Harness v2 (MH v2)**: um sistema operacional de colaboração humano–IA projetado para tirar modelos de linguagem do improviso e fazê-los operar com rigor de engenharia — **divergentes e críticos** na descoberta; **determinísticos e verificáveis** na execução.
+O `mh-kit` é um repositório-matriz reutilizável que implementa o **Meta-Harness (MH)**: um sistema operacional de colaboração humano–IA projetado para tirar modelos de linguagem do improviso e fazê-los operar com rigor de engenharia — **divergentes e críticos** na descoberta; **determinísticos e verificáveis** na execução.
 
 Não é uma biblioteca de runtime nem um plugin preso a uma única IDE. É um conjunto coeso de constituições operacionais, protocolos cognitivos, templates evolutivos e scripts de validação sem dependências que você instancia de forma progressiva em qualquer repositório.
 
@@ -82,6 +82,7 @@ O `mh-kit` não existe para transformar o desenvolvedor em redator de Markdown. 
 | :--- | :--- |
 | `README.md` | Visão geral, problema resolvido, filosofia e início rápido *(este arquivo)*. |
 | `mh-kit/README.md` | Manual operacional completo, árvore integral dos arquivos e tetos de contexto. |
+| `mh-kit/VERSION` | Fonte única da versão atual da matriz (`SemVer`). |
 | `mh-kit/core/` | Motor comportamental universal (`AGENTS.md`) e ponteiros mínimos por IDE (`ide-pointers.md`). |
 | `mh-kit/bootstrap/` | Orquestrador único (`00-operar-harness.md`), Fase 0 (repos existentes), ativação do Anel 1 e promoção aos Anéis 2 e 3. |
 | `mh-kit/skills/mh-kit/` | `SKILL.md` portável para acionar e operar a matriz diretamente de qualquer projeto na IDE/CLI. |

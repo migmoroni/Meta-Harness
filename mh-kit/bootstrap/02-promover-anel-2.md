@@ -1,4 +1,4 @@
-# Prompt de Promoção — Subir Projeto do Anel 1 para o Anel 2 (Coerência — MH v2)
+# Prompt de Promoção — Subir Projeto do Anel 1 para o Anel 2 (Coerência — MH)
 
 Execute a promoção controlada deste repositório do **Anel 1 (MVH)** para o **Anel 2 (Coerência)** seguindo o princípio **Pull, not Push** e a **Hierarquia das Barreiras**. Não altere lógica de negócio nem código de produção fora de ajustes estritamente mecânicos de validação aprovados por mim.
 

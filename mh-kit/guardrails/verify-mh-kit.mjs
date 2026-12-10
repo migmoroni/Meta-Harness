@@ -21,6 +21,7 @@ const STRICT_MODE = process.argv.includes('--strict');
 
 const EXPECTED_FILES = [
   'README.md',
+  'VERSION',
   'skills/mh-kit/SKILL.md',
   'core/AGENTS.md',
   'core/ide-pointers.md',
@@ -150,7 +151,7 @@ function main() {
   const warnings = [];
   const report = [];
 
-  // 1. Verificar completude dos 39 arquivos oficiais
+  // 1. Verificar completude dos 40 arquivos oficiais
   let presentCount = 0;
   for (const relPath of EXPECTED_FILES) {
     const content = readNormalized(relPath);
@@ -172,6 +173,16 @@ function main() {
   for (const f of actualFiles) {
     if (!expectedSet.has(f) && !ALLOWED_EXTRA_FILES.has(f)) {
       warnings.push(`Arquivo não catalogado no inventário oficial: \`${f}\`.`);
+    }
+  }
+
+  const versionRaw = readNormalized('VERSION');
+  const kitVersion = versionRaw ? versionRaw.trim() : 'desconhecida';
+  if (versionRaw !== null) {
+    if (!/^\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/.test(kitVersion)) {
+      errors.push(`\`VERSION\` inválido: "${kitVersion}". Use formato SemVer (ex.: 0.2.0).`);
+    } else {
+      report.push(`✅ Versão da matriz (\`VERSION\`): v${kitVersion}`);
     }
   }
 
@@ -343,7 +354,7 @@ function main() {
   }
 
   // 8. Relatório final
-  console.log(`\n🛡️  HOMOLOGAÇÃO DA MATRIZ GLOBAL — mh-kit (MH v2${STRICT_MODE ? ' — STRICT' : ''})\n`);
+  console.log(`\n🛡️  HOMOLOGAÇÃO DA MATRIZ GLOBAL — mh-kit v${kitVersion}${STRICT_MODE ? ' (STRICT)' : ''}\n`);
   for (const line of report) {
     console.log(`  ${line}`);
   }

@@ -10,7 +10,7 @@
 
 ```text
 <nome-do-repositorio>/
-├── AGENTS.md                     # Motor comportamental do agente (MH v2)
+├── AGENTS.md                     # Motor comportamental do agente (MH)
 ├── .context/                     # Governança, invariantes, ADRs, protocolos e estado vivo
 │   ├── invariants.md
 │   ├── directory-topology.md
