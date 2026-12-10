@@ -56,8 +56,8 @@ Sempre que abrir um projeto novo (ou adotar o MH v2 em um projeto existente), si
    - **Ou todos os 9 arquivos** se já quiser usar `/premortem`, `/auditar`, `/erro-regra` e `/dialetica` desde o Dia 1.
 
 ### Minutos 3–8: Fase 0 (se legado com docs) + Bootstrap Automático pela IA
-4. **Se o projeto já possui planos, rascunhos ou documentação prévia:** rode primeiro `mh-kit/bootstrap/00-triagem-e-ingestao.md` em modo somente-leitura para mapear o acervo, expor contradições e aprovar a organização antes de criar `.context/`.
-5. **Em projeto novo (ou após o OK da Fase 0):** preencha rapidamente `mh-kit/bootstrap/briefing-projeto.tpl.md` (6 tópicos curtos), abra o chat da sua IDE/CLI agêntica em `<projeto>/` e cole `mh-kit/bootstrap/01-ativar-anel-1.md`.
+4. **Se o projeto já possui planos, rascunhos ou documentação prévia:** rode primeiro `mh-kit/bootstrap/00-triagem-e-ingestao.md` em modo somente-leitura para mapear o acervo, expor contradições e aprovar a organização; após o OK, ela segue direto para as Fases 3 e 4 de `01-ativar-anel-1.md` (dispensando o briefing).
+5. **Em projeto novo (sem acervo prévio):** preencha opcionalmente `mh-kit/bootstrap/briefing-projeto.tpl.md` (6 tópicos curtos, ou descreva em texto livre), abra o chat da sua IDE/CLI agêntica em `<projeto>/` e cole `mh-kit/bootstrap/01-ativar-anel-1.md`.
 6. Responda apenas às eventuais perguntas de esclarecimento (máximo 5) e aprove a criação de:
    - `.context/invariants.md` (`≤ 1.000 tokens`);
    - `.context/state.md` (`≤ 1.500 tokens`);

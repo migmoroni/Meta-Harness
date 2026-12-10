@@ -105,8 +105,8 @@ O comando valida a presença de todos os arquivos, a paridade entre `core/AGENTS
 ### 2. Instancie o Anel 1 em um projeto real (~15 minutos)
 1. Copie `mh-kit/core/AGENTS.md` para a raiz do seu projeto e crie o ponteiro da sua IDE usando `mh-kit/core/ide-pointers.md`.
 2. Copie `mh-kit/protocols/` para `.context/protocols/` no projeto-alvo.
-3. **Se o repositório já tiver planos, docs ou código em andamento:** cole primeiro `mh-kit/bootstrap/00-triagem-e-ingestao.md` para fazer a triagem somente-leitura, expor contradições e aprovar a organização antes de gerar `.context/`.
-4. **Em projeto novo (ou após o OK da Fase 0):** preencha `mh-kit/bootstrap/briefing-projeto.tpl.md` e cole junto com `mh-kit/bootstrap/01-ativar-anel-1.md` no chat da sua IDE/CLI agêntica.
+3. **Se o repositório já tiver planos, docs ou código em andamento:** cole primeiro `mh-kit/bootstrap/00-triagem-e-ingestao.md` para fazer a triagem somente-leitura, expor contradições e aprovar a organização; após o OK, ela já aciona direto as Fases 3 e 4 de `01-ativar-anel-1.md` (sem precisar preencher briefing).
+4. **Em projeto novo (sem acervo prévio):** preencha opcionalmente `mh-kit/bootstrap/briefing-projeto.tpl.md` (ou descreva o projeto em texto livre) e cole junto com `mh-kit/bootstrap/01-ativar-anel-1.md` no chat da sua IDE/CLI agêntica.
 5. Aprove os arquivos gerados (`invariants.md`, `state.md` e comando do Árbitro Cego) e confirme `exit 0` no terminal.
 
 ### 3. Opere no dia a dia
