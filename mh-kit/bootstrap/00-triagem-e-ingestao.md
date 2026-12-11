@@ -43,6 +43,7 @@ A partir dos documentos classificados como vigentes ou conflitantes, extraia **a
 
 Em seguida, preencha obrigatoriamente o **Detector de Esquizofrenia de Contexto**:
 - **Contradições diretas entre documentos** (citando os dois arquivos/trechos em conflito);
+- **Divergências entre docs e código real** *(quando já houver código)*: confronte os planos com manifestos, linters, CI e implementação existente (sinalizando também convenções já consolidadas no código que não estão nos docs — sem assumir que o código revoga automaticamente um contrato aprovado);
 - **Lacunas críticas ausentes nos planos** (ex.: falta stack fechada, falta comando de Árbitro Cego, falta critério de pronto da etapa atual);
 - **Trechos obsoletos / remendos históricos** que precisam ser isolados para não confundir futuras sessões.
 
@@ -101,6 +102,7 @@ Entregue o diagnóstico usando exatamente esta estrutura e **PARE aguardando min
 
 ### 3. Contradições, Lacunas e Riscos de Contexto
 - **Contradições entre documentos:** `<"Nenhuma detectada" ou Doc A vs. Doc B — trecho em conflito>`
+- **Divergências docs vs. código real:** `<"N/A (pré-código)", "Nenhuma detectada" ou plano vs. código/manifesto/CI + convenções consolidadas fora dos docs>`
 - **Lacunas críticas antes de codar:** `<o que falta definir>`
 - **Risco de *Context Rot* / *Schizophrenia*:** `<arquivos que precisam ir para docs/archive/>`
 

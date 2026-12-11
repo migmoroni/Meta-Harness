@@ -55,7 +55,7 @@ Ao materializar após a aprovação humana, leia e copie diretamente:
 | `core/ide-pointers.md` *(somente bloco da IDE usada)* | Ponteiro da IDE (`CLAUDE.md`, `GEMINI.md`, `.cursor/rules/mh-core.mdc`, etc.) | Anel 1 |
 | `protocols/01-descobrir.md`, `03-diagnosticar.md`, `04-executar.md`, `07-fechar-e-podar.md`, `09-recusa-e-parada.md` | `.context/protocols/<arquivo>` | Anel 1 (essenciais obrigatórios) |
 | `protocols/02-premortem.md`, `05-auditar.md`, `06-erro-regra.md`, `08-pensamento-profundo.md` | `.context/protocols/<arquivo>` | Anel 2 (ou Anel 1 se solicitado) |
-| `templates/anel-1/*.tpl.md` *(molde para preencher)* | `.context/invariants.md`, `.context/state.md` (e `arbiter-guide.md` se útil) | Anel 1 |
+| `templates/anel-1/*.tpl.md` *(molde para preencher)* | `.context/invariants.md`, `.context/state.md` *(registrar versão lida de `<MH_KIT_DIR>/VERSION`)* e `arbiter-guide.md` se útil | Anel 1 |
 | `templates/anel-2/*.tpl.md` *(molde para preencher)* | `.context/anti-patterns.md`, `.context/directory-topology.md`, `.context/adr/ADR-NNN-*.md` | Anel 2 |
 | `templates/anel-3/*.tpl.md` *(molde sob gatilho)* | `.context/INDEX.md`, `glossary.md`, `skills/`, `workflows/`, `guides/` | Anel 3 (modular) |
 | `guardrails/check-context-hygiene.mjs` | `scripts/harness/check-context-hygiene.mjs` | Anel 3 (ou antes se o repo usar Node `>= 18`) |
