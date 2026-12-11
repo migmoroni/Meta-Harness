@@ -18,6 +18,7 @@
 │   ├── state.md
 │   ├── adr/
 │   └── protocols/
+├── docs/plans/<slug>/            # Planos sempre em pasta (README.md + fases/*.md opcionais; histórico em docs/archive/)
 ├── scripts/                      # Automação local e scripts do Árbitro Cego (harness/)
 │
 ├── <camada-ou-pasta-1>/          # <responsabilidade única em 1 linha>

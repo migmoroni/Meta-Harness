@@ -6,28 +6,28 @@
 
 ## 1. Como os planos são produzidos e operacionalizados no `mh-kit`?
 
-O `mh-kit` oferece **duas marchas** para planejamento (sempre gravando o plano completo em `docs/plans/`, nunca dentro de `.context/`):
+O `mh-kit` padroniza que **todo plano do projeto** — criado via `/planejar`, `/descobrir`, Fase 0 ou *Plan Mode* nativo da IDE — vive sempre em uma pasta **`docs/plans/<slug>/`** (`README.md` + `fases/01-*.md` e `contratos.md` opcionais; nunca `.md` solto em `docs/plans/` e nunca duplicando `.context/`). Para criá-los, há **duas marchas**:
 - **Modo rápido (`/planejar`, Protocolo `10-planejar.md`):** macro em **1 passada** para entregas **Claras / Complicadas** multi-etapa ou quando a direção já está decidida. Aplica extração rápida, filtro Cynefin (se detectar escopo complexo/aberto, devolve para `/descobrir`), invariantes/fronteiras primeiro, fases atômicas *Contract-First*, Árbitro Cego obrigatório por fase e mini pre-mortem de 3 riscos.
 - **Modo profundo (manual):** `/extrair` → `/sintetizar` → `/descobrir` → `/premortem` (ou `/dialetica`), seguido de `/planejar` só para fatiar a opção vencedora. Ideal para arquitetura incerta ou documentos muito extensos.
 
 O caminho depende de onde o plano vem:
 
 ### Cenário A — Você já tem um plano/doc extenso *antes* de adotar o `mh-kit`
-1. Salve o documento no repositório (ex.: `docs/plans/<plano>.md`).
+1. Salve o documento no repositório (ex.: `docs/plans/<slug>/rascunho.md` ou na pasta de documentação já existente).
 2. Acione a skill `mh-kit` (ou `mh-kit/bootstrap/00-operar-harness.md`). O agente detecta o acervo e entra automaticamente na **Fase 0** (`00-triagem-e-ingestao.md`) em modo **somente leitura**.
 3. O agente trata o documento (mesmo se gerado por outra IA) como **insumo, não como ordem cega**: extrai fatos literais com origem, cruza com outros docs **e com o código real**, aponta contradições e propõe o que fica ativo, o que vai para `docs/archive/` e o que é destilado para `.context/`.
 4. Após seu "OK" no checkpoint, ele ativa o **Anel 1** já registrando o **primeiro passo atômico** do plano em `.context/state.md`.
 
 ### Cenário B — O `mh-kit` já está ativo e você traz um documento extenso feito por outra IA (ex.: nova etapa ou feature)
-1. Salve o arquivo no acervo do projeto (ex.: `docs/plans/etapa-3-rascunho.md`). **Não** mande `/executar` direto em cima de um texto longo.
+1. Salve o arquivo dentro da pasta do plano (ex.: `docs/plans/etapa-3/rascunho.md`). **Não** mande `/executar` direto em cima de um texto longo.
 2. **Se o documento for muito extenso ou denso** (risco de *lost in the middle*), separe leitura de conclusão usando o Protocolo 08:
-   - `/extrair docs/plans/etapa-3-rascunho.md` — extrai apenas fatos, requisitos, exceções e lacunas com citação exata (`arquivo:seção`), sem opinar.
+   - `/extrair docs/plans/etapa-3/rascunho.md` — extrai apenas fatos, requisitos, exceções e lacunas com citação exata (`arquivo:seção`), sem opinar.
    - `/sintetizar` *(preferencialmente em sessão limpa)* — organiza os achados por MECE citando apenas os IDs extraídos (`F-01`, `F-02`...).
 3. **Submeta a proposta da outra IA a crítica** (sem bajulação):
    - `/descobrir` apontando para o documento — o protocolo proíbe validar a solução pronta passivamente; o agente a confronta com `.context/invariants.md`, ADRs ativas e outras 2 alternativas ortogonais.
    - `/premortem` *(se a mudança for crítica ou difícil de reverter)* — levanta as 5 causas mais prováveis de falha e 1 mitigação verificável por risco.
    - `/dialetica` *(se houver tensão forte entre dois caminhos)* — executa Tese → Antítese → Síntese.
-4. **Feche e fatie o plano:** após decidir o caminho (ou direto neste passo se o doc for curto e claro), rode **`/planejar docs/plans/etapa-3-rascunho.md`** para consolidar em `docs/plans/<slug>/` (`README.md` + `fases/01-*.md`, `02-*.md`... quando as fases forem detalhadas, e `contratos.md` opcional — sem duplicar `state.md`, `invariantes`, `protocolo-execucao`, `quality-gates` ou `adr/`, que vivem em `.context/`). Planos curtos ficam apenas com `docs/plans/<slug>/README.md`. Arquive o rascunho em `docs/archive/` se tiver ficado superado.
+4. **Feche e fatie o plano:** após decidir o caminho (ou direto neste passo se o doc for curto e claro), rode **`/planejar docs/plans/etapa-3/rascunho.md`** para consolidar em `docs/plans/<slug>/` (`README.md` + `fases/01-*.md`, `02-*.md`... quando as fases forem detalhadas, e `contratos.md` opcional — sem duplicar `state.md`, `invariantes`, `protocolo-execucao`, `quality-gates` ou `adr/`, que vivem em `.context/`). Planos curtos ficam apenas com `docs/plans/<slug>/README.md`. Arquive o rascunho em `docs/archive/` se tiver ficado superado.
 5. **Puxe um passo por vez:** após seu OK no checkpoint, o `/planejar` registra em `.context/state.md` o link para o plano e **apenas a Fase 1**. Rode o ciclo `/executar` → `/auditar` *(se sensível)* → `/fechar` (execução encadeada de fases pequenas/claras em lote é opcional sob sua autorização explícita, mantendo o Árbitro Cego e os freios em cada fase).
 
 ### Cenário C — Você quer criar o plano do zero na IDE
@@ -60,7 +60,7 @@ Doc extenso / ideia
 
 Nunca dentro de `.context/`. A separação evita misturar histórico com regra vigente (*context schizophrenia*):
 
-- **`docs/` (ou `docs/plans/`, `docs/specs/`):** acervo amplo de produto, pesquisas, roadmaps e especificações detalhadas. **Não tem teto de tokens** — é lido sob demanda quando a tarefa toca naquele assunto.
+- **`docs/` e `docs/specs/`:** acervo amplo de produto, pesquisas e especificações detalhadas. **Planos** ficam sempre em pastas `docs/plans/<slug>/` (sem arquivos `.md` soltos em `docs/plans/`). **Não tem teto de tokens** — é lido sob demanda quando a tarefa toca naquele assunto.
 - **`docs/archive/`:** rascunhos e planos superados. Sempre movidos (não apagados), apenas fora do caminho ativo da IA.
 - **`.context/`:** apenas **governança executável enxuta** (leis invioláveis, estado vivo, protocolos e, nos Anéis 2–3, topologia, anti-padrões, ADRs e `INDEX.md`).
 

@@ -12,7 +12,7 @@ Sua missão neste turno **NÃO é escrever código de produto e NÃO é mover, e
 2. **Desdobramento Progressivo (*Progressive Disclosure*):** Se houver muitos documentos ou arquivos extensos, mapeie primeiro árvore, títulos, estrutura e metadados antes de mergulhar em detalhes, evitando saturação de contexto e omissões silenciosas.
 3. **Zero Resolução Silenciosa de Conflitos:** Se o Documento A contradizer o Documento B (ex.: stack diferente, limite antigo vs. novo, escopo divergente), **nunca adivinhe qual vale**. Registre a contradição explicitamente para decisão humana.
 4. **Separação Estrita entre Acervo e Governança (`.context/`):**
-   - **Acervo amplo (`docs/`, `plans/`, `specs/`):** Guarda visão de produto, pesquisa, roadmaps longos e especificações detalhadas.
+   - **Acervo amplo (`docs/`, `docs/specs/`):** Guarda visão de produto, pesquisa e especificações detalhadas. **Planos** ficam sempre em pastas `docs/plans/<slug>/` (`README.md` + `fases/01-*.md` e `contratos.md` opcionais; sem `.md` solto na raiz de `docs/plans/` e sem duplicar `.context/`).
    - **Arquivo histórico (`docs/archive/`):** Isola planos antigos ou substituídos para que nunca contaminem a leitura automática da IA (*anti-context-schizophrenia*).
    - **Governança executável (`.context/`):** Recebe **apenas destilação cirúrgica** (leis invioláveis `≤ 1.000 tokens` no Anel 1; estado vivo `≤ 1.500 tokens`). É **proibido** copiar planos inteiros para dentro de `.context/`.
 5. **Hierarquia das Barreiras & *Pull, not Push*:** Recomende começar pelo menor Anel viável e identifique desde já quais regras presentes nos planos devem virar trava mecânica (tipo/linter/teste) em vez de texto em `.context/`.
@@ -53,7 +53,7 @@ Em seguida, preencha obrigatoriamente o **Detector de Esquizofrenia de Contexto*
 
 Proponha a reorganização mínima necessária para transformar o repositório em uma **fonte única da verdade** sem perda de histórico (se a estrutura atual já estiver limpa, proponha apenas referenciá-la):
 
-- **Manter como referência ativa (`docs/` ou `plans/`):** Quais arquivos continuam como documentação de produto/roadmap (e como serão referenciados sem poluir o Tier 0).
+- **Manter como referência ativa (`docs/` e `docs/plans/<slug>/`):** Quais arquivos continuam como documentação ativa (e como serão referenciados sem poluir o Tier 0). Para planos ativos/novos, proponha o padrão em pasta `docs/plans/<slug>/` (evitando mover planos históricos já referenciados sem aprovação).
 - **Consolidar (se houver fragmentação crítica):** Apenas se dois ou mais documentos tratarem do mesmo plano com remendos sobrepostos.
 - **Arquivar (`docs/archive/`):** Quais rascunhos/versões superadas devem sair do caminho ativo da IA (sempre movendo, nunca deletando sem autorização).
 - **Destilar para `.context/` (Governança MH):** Mapa exato do que será extraído dos planos para cada peça do harness:
