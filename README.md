@@ -136,3 +136,4 @@ ln -s /caminho/absoluto/para/mh-kit/skills/mh-kit ~/.gemini/config/skills/mh-kit
 * **[Quando Subir de Anel (`mh-kit/checklists/ring-promotion-triggers.md`)](mh-kit/checklists/ring-promotion-triggers.md):** Gatilhos objetivos para evoluir (ou simplificar) a governança do projeto.
 * **[Rotina de Higiene (`mh-kit/checklists/context-hygiene-routine.md`)](mh-kit/checklists/context-hygiene-routine.md):** Como manter `.context/` enxuto e promover aprendizados de volta para o `mh-kit/`.
 * **[Ecossistema e Comparações (`COMPARACOES.md`)](COMPARACOES.md):** Mapa de meta-harnesses, frameworks SDD e ferramentas próximas para futuras comparações.
+* **[Perguntas Frequentes (`FAQ.md`)](FAQ.md):** Como planos são criados/ingeridos, onde ficam docs longos, tetos de tokens, MCP e operação prática em IDE.

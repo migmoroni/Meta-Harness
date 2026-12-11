@@ -1,0 +1,131 @@
+# Perguntas Frequentes e Guia Prático (`FAQ`)
+
+> Documento de referência do repositório (não faz parte da matriz instalável em `mh-kit/`). Reúne respostas diretas sobre como o `mh-kit` funciona na prática em IDEs/CLIs agênticas.
+
+---
+
+## 1. Como os planos são produzidos e operacionalizados no `mh-kit`?
+
+O `mh-kit` **não** impõe um comando `/planejar` nem um molde próprio de plano (para não competir com o *Plan Mode* nativo da IDE nem duplicar ferramentas de *spec* como `OpenSpec`). Em vez disso, ele governa **a qualidade das decisões** antes do código (`Modo Descoberta`) e **a execução atômica** depois (`Modo Execução`).
+
+O caminho depende de onde o plano vem:
+
+### Cenário A — Você já tem um plano/doc extenso *antes* de adotar o `mh-kit`
+1. Salve o documento no repositório (ex.: `docs/plans/<plano>.md`).
+2. Acione a skill `mh-kit` (ou `mh-kit/bootstrap/00-operar-harness.md`). O agente detecta o acervo e entra automaticamente na **Fase 0** (`00-triagem-e-ingestao.md`) em modo **somente leitura**.
+3. O agente trata o documento (mesmo se gerado por outra IA) como **insumo, não como ordem cega**: extrai fatos literais com origem, cruza com outros docs **e com o código real**, aponta contradições e propõe o que fica ativo, o que vai para `docs/archive/` e o que é destilado para `.context/`.
+4. Após seu "OK" no checkpoint, ele ativa o **Anel 1** já registrando o **primeiro passo atômico** do plano em `.context/state.md`.
+
+### Cenário B — O `mh-kit` já está ativo e você traz um documento extenso feito por outra IA (ex.: nova etapa ou feature)
+1. Salve o arquivo no acervo do projeto (ex.: `docs/plans/etapa-3-rascunho.md`). **Não** mande `/executar` direto em cima de um texto longo.
+2. **Se o documento for muito extenso ou denso** (risco de *lost in the middle*), separe leitura de conclusão usando o Protocolo 08:
+   - `/extrair docs/plans/etapa-3-rascunho.md` — extrai apenas fatos, requisitos, exceções e lacunas com citação exata (`arquivo:seção`), sem opinar.
+   - `/sintetizar` *(preferencialmente em sessão limpa)* — organiza os achados por MECE citando apenas os IDs extraídos (`F-01`, `F-02`...).
+3. **Submeta a proposta da outra IA a crítica** (sem bajulação):
+   - `/descobrir` apontando para o documento — o protocolo proíbe validar a solução pronta passivamente; o agente a confronta com `.context/invariants.md`, ADRs ativas e outras 2 alternativas ortogonais.
+   - `/premortem` *(se a mudança for crítica ou difícil de reverter)* — levanta as 5 causas mais prováveis de falha e 1 mitigação verificável por risco.
+   - `/dialetica` *(se houver tensão forte entre dois caminhos)* — executa Tese → Antítese → Síntese.
+4. **Feche e fatie o plano:** após decidir o caminho, peça ao agente para gravar o plano consolidado e fatiado em passos pequenos (cada passo com objetivo, contrato esperado e verificação) em `docs/plans/<etapa>.md` — arquivando o rascunho em `docs/archive/` se tiver ficado superado.
+5. **Puxe um passo por vez:** registre em `.context/state.md` o link para o plano e **apenas o próximo passo atômico**. Rode o ciclo `/executar` → `/auditar` *(se sensível)* → `/fechar` (compacta o concluído em 1 linha e aponta o passo seguinte do plano).
+
+### Cenário C — Você quer criar o plano do zero na IDE
+1. Descreva o problema/contexto em texto direto e rode `/descobrir <tema>`.
+2. O protocolo classifica o risco via **Cynefin**:
+   - **Claro / Complicado:** escolha a opção e siga para contrato + `/executar` (ou grave um plano curto em `docs/plans/` se tiver múltiplas etapas).
+   - **Complexo:** valide antes com um *spike* curto e descartável.
+   - **Caótico:** estanque o incidente primeiro e organize depois.
+3. Para decisões estruturais, rode `/premortem` antes de congelar (no Anel 2+, registre o porquê em `.context/adr/`).
+4. Se a tarefa tiver várias etapas, pode combinar normalmente com o **Plan Mode** nativo da sua IDE — salvando o resultado aprovado em `docs/plans/` e mantendo só o passo imediato em `.context/state.md`.
+
+```text
+Doc extenso / ideia
+   │
+   ▼  (se muito grande)
+/extrair ─► /sintetizar
+   │
+   ▼  (crítica e escolha — sem editar código)
+/descobrir ─► [/premortem | /dialetica]
+   │
+   ├──► Plano completo aprovado ──► docs/plans/<slug>.md (acervo, sem teto)
+   ├──► Leis duráveis           ──► .context/invariants.md (≤ 1.000 tok no Anel 1)
+   ├──► Decisões irreversíveis  ──► .context/adr/ADR-NNN.md (Anel 2+)
+   └──► Só o próximo passo      ──► .context/state.md (≤ 1.500 tok)
+                                         │
+                                         ▼  (loop por passo atômico)
+                              /executar ─► [/auditar] ─► /fechar
+```
+
+---
+
+## 2. Onde ficam documentos longos, specs e planos antigos?
+
+Nunca dentro de `.context/`. A separação evita misturar histórico com regra vigente (*context schizophrenia*):
+
+- **`docs/` (ou `docs/plans/`, `docs/specs/`):** acervo amplo de produto, pesquisas, roadmaps e especificações detalhadas. **Não tem teto de tokens** — é lido sob demanda quando a tarefa toca naquele assunto.
+- **`docs/archive/`:** rascunhos e planos superados. Sempre movidos (não apagados), apenas fora do caminho ativo da IA.
+- **`.context/`:** apenas **governança executável enxuta** (leis invioláveis, estado vivo, protocolos e, nos Anéis 2–3, topologia, anti-padrões, ADRs e `INDEX.md`).
+
+---
+
+## 3. Como adoto o `mh-kit` em um projeto já começado (com código e planos)?
+
+Abra o repositório na IDE e acione a skill `mh-kit` (ou aponte para `mh-kit/bootstrap/00-operar-harness.md`). O agente:
+1. Roda a **Fase 0** em modo **estritamente somente leitura**;
+2. Inventaria docs/planos e **confronta o que está nos planos com o código, manifestos, linters e CI reais**;
+3. Apresenta um diagnóstico único com contradições, proposta não-destrutiva de organização e **no máximo 5 perguntas**;
+4. Só depois do seu "OK" organiza arquivos e instala o **Anel 1** — **sem reiniciar o estágio do produto** (o que já foi entregue entra como baseline em `state.md`).
+
+---
+
+## 4. Preciso copiar arquivos ou decorar os 11 comandos `/`?
+
+**Não.** Com a skill `mh-kit/skills/mh-kit` vinculada na IDE (symlink global), o agente lê a matriz e copia os arquivos certos direto para o repositório-alvo após sua aprovação.
+
+No dia a dia, a seção **Condução Proativa do Rito** em `AGENTS.md` instrui o agente a sugerir o comando certo no momento certo (`/descobrir` para pedidos abertos, `/erro-regra` após falha real, `/auditar` em entregas sensíveis e `/fechar` ao concluir). Para coletar suas decisões:
+- **Decisões pontuais (curtas/binárias):** o agente pergunta direto no chat.
+- **Curadoria estruturada** (ex.: `invariants.md`, topologia, `CONFIG` de `check-boundaries.mjs`): o agente pré-preenche o arquivo com `TODO(decidir):` e indica `arquivo:linha` para você editar direto na IDE.
+
+---
+
+## 5. Por que manter tetos curtos de tokens se os modelos têm janelas de 220k–475k+?
+
+Os tetos não existem por falta de espaço na janela — a janela grande fica livre para **código, diffs, logs, tool calls e `docs/` sob demanda**. Os tetos de `.context/` existem por três razões que continuam válidas em modelos grandes:
+
+1. **Decaimento de obediência:** quanto mais regras e prosa competem no prompt fixo, menor a confiabilidade com que o modelo segue cada restrição crítica ao longo de uma sessão longa.
+2. **Pressão de design:** o teto curto obriga a transformar regras verificáveis em tipo, linter ou teste (**Hierarquia das Barreiras**, `0 tokens`) em vez de transformar `.context/` em uma wiki abandonada.
+3. **Revisão humana rápida:** `invariants.md` (≤ 1.000 tok) e `state.md` (≤ 1.500 tok) podem ser revisados em 1–2 minutos sem cair no piloto automático.
+
+Se em um projeto específico um arquivo estourar o teto contendo **100% de regras legítimas e sem gordura**, ajuste a constante localmente em `scripts/harness/check-context-hygiene.mjs` (ou promova `directory-topology.md` para o Anel 2).
+
+---
+
+## 6. Preciso configurar um MCP para usar o `mh-kit`?
+
+**Não por padrão.** Em IDE local, `SKILL.md` + leitura direta de arquivos + terminal consomem menos contexto (tools de MCP injetam schemas em toda sessão; a skill só carrega quando acionada) e evitam manter um servidor rodando para servir arquivos estáticos.
+
+Um MCP só tende a se pagar em três cenários:
+1. A sandbox da IDE bloqueia com frequência a leitura de `mh-kit/` por estar fora do workspace aberto;
+2. Um time precisa consumir uma matriz centralizada/remota sem clonar localmente;
+3. Um monorepo grande no **Anel 3** precisa de introspecção estruturada (especificação opcional já disponível em `mh-kit/templates/anel-3/introspection-mcp.tpl.md`).
+
+---
+
+## 7. O `mh-kit` conflita com *Plan Mode*, *slash commands* ou formatadores da IDE?
+
+- ***Plan Mode* nativo:** complementa, não substitui. Use o *Plan Mode* para estruturar etapas e os protocolos do `mh-kit` para critérios, trade-offs, invariantes e execução com Árbitro Cego.
+- ***Slash commands* (`/`):** se a sua IDE interceptar um comando como `/executar` ou `/auditar`, peça em linguagem natural citando o protocolo (ex.: *"siga o protocolo `05-auditar.md` sobre o `git diff`"*).
+- **Formatadores e linters:** durante a ativação do Anel 1, `AGENTS.md`, `.context/`, o ponteiro da IDE e `scripts/harness/` são excluídos de ferramentas de formatação/autocorreção locais para evitar reescrita automática. O código do produto continua sob as regras normais do projeto.
+
+---
+
+## 8. O que vai para o projeto-alvo e como sei em qual Anel ficar?
+
+A instância instalada no cliente é **100% autônoma** (não depende de `mh-kit/` depois de copiada). Nunca entram no projeto-alvo: `bootstrap/`, `checklists/`, `skills/mh-kit/`, `guardrails/verify-mh-kit.mjs`, nem os arquivos da raiz deste repositório (`COMPARACOES.md`, `FAQ.md`).
+
+Todo projeto começa no **Anel 1 (MVH)** e só sobe para os Anéis 2 e 3 quando um gatilho real dispara — e pode simplificar (*downsizing*) se surgir fadiga de manutenção. Os critérios objetivos estão em `mh-kit/checklists/ring-promotion-triggers.md`.
+
+---
+
+## 9. Como atualizo um projeto quando a versão do `mh-kit` (`VERSION`) mudar?
+
+A versão usada na instalação fica registrada no cabeçalho de `.context/state.md` (`Matriz mh-kit: <versão>`). Não há atualização automática obrigatória: quando uma nova versão em `mh-kit/VERSION` trouxer algo que resolva uma dor do projeto, compare os arquivos alterados e traga apenas o delta desejado — preservando sempre `invariants.md`, `state.md`, ADRs e personalizações locais de `AGENTS.md`.
