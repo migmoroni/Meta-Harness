@@ -45,10 +45,11 @@ Nenhum projeto começa pesado. Você inicia leve e só puxa mais estrutura quand
 * **Anel 3 — Escala Industrial (`.context/` > 2.000 tokens / múltiplos módulos ou linguagens):** Ativa *Tiered Context* (`.context/INDEX.md`), `glossary.md`, `skills/` modulares, templates de turno, auditoria mecânica de fronteiras, higiene automática de tokens, CLI/MCP local e calibração adversária (*Red-Teaming*).
 
 ### 4. Dois Modos + Controle de Altitude + Cartões Cognitivos
-O kit proíbe misturar exploração aberta com edição de produção, e substitui prompts longos por **12 comandos de barra** respaldados por playbooks em `protocols/`:
+O kit separa **controles atômicos** (`protocols/`, acionados diretamente pelos **11 comandos de barra** — modo manual) de **skills compostas** (`skills/`, que encadeiam esses controles automaticamente — piloto assistido):
 
-* **Modo Descoberta (Divergente / Plano):** `/descobrir` (Cynefin + 3 opções ortogonais + *Assumptions Ledger*), `/planejar` (macro de fatiamento *Contract-First* em 1 passada para entregas claras multi-etapa), `/premortem` (Inversão), `/diagnosticar` (Ciclo OODA antes de editar), `/extrair` + `/sintetizar` (*Map-Reduce* cognitivo) e `/dialetica` (Tese → Antítese → Síntese).
+* **Modo Descoberta (Divergente):** `/descobrir` (Cynefin + 3 opções ortogonais + *Assumptions Ledger*), `/premortem` (Inversão), `/diagnosticar` (Ciclo OODA antes de editar), `/extrair` + `/sintetizar` (*Map-Reduce* cognitivo) e `/dialetica` (Tese → Antítese → Síntese).
 * **Modo Execução (Convergente):** `/executar` (*Contract-First* em 5 passos), `/auditar` (revisão adversa *Builder vs. Auditor* com veredito binário), `/erro-regra` (loop contínuo de imunização), `/fechar` (handoff compacto) e `/podar` (limpeza anti-*context rot*).
+* **Skills Compostas (IDE / CLI):** `mh-kit` (instalar, migrar via Fase 0 e evoluir Anéis), `mh-planejar` (compor `08`/`01`/`02`/`09` para gerar `docs/plans/<slug>/`) e `mh-executar-plano` (executar fases aprovadas em lote compondo `04`/`05`/`07`/`09`).
 
 ### 5. Proteções Estruturais de Sessão
 * **Árbitro Cego:** Nenhum código é considerado pronto por opinião da IA — apenas `exit 0` no terminal.
@@ -83,11 +84,11 @@ O `mh-kit` não existe para transformar o desenvolvedor em redator de Markdown. 
 | `README.md` | Visão geral, problema resolvido, filosofia e início rápido *(este arquivo)*. |
 | `mh-kit/README.md` | Manual operacional completo, árvore integral dos arquivos e tetos de contexto. |
 | `mh-kit/VERSION` | Fonte única da versão atual da matriz (`SemVer`). |
+| `mh-kit/skills/` | 3 skills portáveis (`mh-kit`, `mh-planejar`, `mh-executar-plano`) que orquestram adoção, planejamento e execução de planos na IDE/CLI. |
 | `mh-kit/core/` | Motor comportamental universal (`AGENTS.md`) e ponteiros mínimos por IDE (`ide-pointers.md`). |
 | `mh-kit/bootstrap/` | Orquestrador único (`00-operar-harness.md`), Fase 0 (repos existentes), ativação do Anel 1 e promoção aos Anéis 2 e 3. |
-| `mh-kit/skills/mh-kit/` | `SKILL.md` portável para acionar e operar a matriz diretamente de qualquer projeto na IDE/CLI. |
 | `mh-kit/templates/` | Moldes limpos e versionáveis para instanciar os artefatos de `.context/` em cada Anel (`anel-1/`, `anel-2/`, `anel-3/`). |
-| `mh-kit/protocols/` | Os 10 Cartões Cognitivos que definem o comportamento exato dos comandos `/...` e dos freios automáticos. |
+| `mh-kit/protocols/` | Os 9 Cartões Cognitivos atômicos que definem o comportamento exato dos comandos `/...` e dos freios automáticos. |
 | `mh-kit/guardrails/` | Presets TS/Node/Rust, auditor de higiene de contexto, auditor de fronteiras (`check-boundaries.mjs`), suíte *Red-Teaming* e validador deste kit. |
 | `mh-kit/checklists/` | Gatilhos de promoção de Anel, rotina de higiene contra *context rot* e guia de homologação. |
 
@@ -104,11 +105,13 @@ Na raiz deste repositório (requer Node.js `>= 18`):
 
 O comando valida a presença de todos os arquivos, a paridade entre `core/AGENTS.md` e `protocols/`, ausência de vazamentos privados, sintaxe dos scripts e o `--self-test` do auditor de fronteiras (`exit 0`).
 
-### 2. Registre a Skill global (uma única vez, opcional — recomendado)
-Crie um symlink de `mh-kit/skills/mh-kit` para a pasta global de skills da sua IDE/CLI (ex.: `~/.gemini/config/skills/mh-kit`, `~/.claude/skills/mh-kit` ou `~/.cursor/skills/mh-kit`). Como o vínculo preserva o caminho real da matriz, o agente localiza tudo automaticamente sem copiar arquivos.
+### 2. Registre as 3 Skills globais (uma única vez — recomendado)
+Crie symlinks das pastas em `mh-kit/skills/` para o diretório global de skills da sua IDE/CLI (ex.: `~/.gemini/config/skills/`, `~/.claude/skills/` ou `~/.cursor/skills/`). Os vínculos preservam o caminho real da matriz e mantêm todas as melhorias sincronizadas entre projetos.
 
 ```bash
 ln -s /caminho/absoluto/para/mh-kit/skills/mh-kit ~/.gemini/config/skills/mh-kit
+ln -s /caminho/absoluto/para/mh-kit/skills/mh-planejar ~/.gemini/config/skills/mh-planejar
+ln -s /caminho/absoluto/para/mh-kit/skills/mh-executar-plano ~/.gemini/config/skills/mh-executar-plano
 ```
 
 ### 3. Ative ou evolua em qualquer projeto (guiado pela IA)
@@ -119,8 +122,8 @@ ln -s /caminho/absoluto/para/mh-kit/skills/mh-kit ~/.gemini/config/skills/mh-kit
 
 ### 4. Opere no dia a dia
 * **Antes de codar algo aberto:** `/descobrir <tema>` e, se for crítico, `/premortem`.
-* **Para fatiar uma entrega clara multi-etapa:** `/planejar <objetivo ou doc>`.
-* **Para construir:** `/executar <próximo passo do state.md>`.
+* **Para fatiar uma entrega multi-etapa (modo assistido):** acione a skill `mh-planejar` sobre o objetivo ou doc.
+* **Para construir:** `/executar <próximo passo do state.md>` (1 fase) ou a skill `mh-executar-plano` (lote controlado de um plano aprovado).
 * **Diante de um bug difícil:** `/diagnosticar <log bruto>`.
 * **Antes de commitar algo sensível:** `/auditar` (em sessão limpa).
 * **Quando a IA errar:** `/erro-regra` para blindar o repositório.
@@ -131,7 +134,7 @@ ln -s /caminho/absoluto/para/mh-kit/skills/mh-kit ~/.gemini/config/skills/mh-kit
 ## Para Onde Ir Agora
 
 * **[Orquestrador Guiado (`mh-kit/bootstrap/00-operar-harness.md`)](mh-kit/bootstrap/00-operar-harness.md):** Ponto único de entrada para a IA instalar, migrar, promover ou podar o harness direto na IDE.
-* **[Skill Portável (`mh-kit/skills/mh-kit/SKILL.md`)](mh-kit/skills/mh-kit/SKILL.md):** Definição de skill para acionar o `mh-kit` em qualquer repositório sem copiar arquivos manualmente.
+* **[Skills Portáveis (`mh-kit/skills/`)](mh-kit/skills/mh-kit/SKILL.md):** `mh-kit` (adoção/evolução), [`mh-planejar`](mh-kit/skills/mh-planejar/SKILL.md) e [`mh-executar-plano`](mh-kit/skills/mh-executar-plano/SKILL.md).
 * **[Manual Operacional Completo (`mh-kit/README.md`)](mh-kit/README.md):** Referência completa dos 4 pilares, mapa integral de arquivos e orçamentos de tokens.
 * **[Roteiro dos Primeiros 15 Minutos (`mh-kit/checklists/kit-homologation.md`)](mh-kit/checklists/kit-homologation.md):** Passo a passo prático de bootstrap e critérios de homologação.
 * **[Quando Subir de Anel (`mh-kit/checklists/ring-promotion-triggers.md`)](mh-kit/checklists/ring-promotion-triggers.md):** Gatilhos objetivos para evoluir (ou simplificar) a governança do projeto.

@@ -6,9 +6,12 @@
 
 ## 1. Como os planos são produzidos e operacionalizados no `mh-kit`?
 
-O `mh-kit` padroniza que **todo plano do projeto** — criado via `/planejar`, `/descobrir`, Fase 0 ou *Plan Mode* nativo da IDE — vive sempre em uma pasta **`docs/plans/<slug>/`** (`README.md` + `fases/01-*.md` e `contratos.md` opcionais; nunca `.md` solto em `docs/plans/` e nunca duplicando `.context/`). Para criá-los, há **duas marchas**:
-- **Modo rápido (`/planejar`, Protocolo `10-planejar.md`):** macro em **1 passada** para entregas **Claras / Complicadas** multi-etapa ou quando a direção já está decidida. Aplica extração rápida, filtro Cynefin (se detectar escopo complexo/aberto, devolve para `/descobrir`), invariantes/fronteiras primeiro, fases atômicas *Contract-First*, Árbitro Cego obrigatório por fase e mini pre-mortem de 3 riscos.
-- **Modo profundo (manual):** `/extrair` → `/sintetizar` → `/descobrir` → `/premortem` (ou `/dialetica`), seguido de `/planejar` só para fatiar a opção vencedora. Ideal para arquitetura incerta ou documentos muito extensos.
+O `mh-kit` padroniza que **todo plano do projeto** — criado via skill `mh-planejar`, `/descobrir`, Fase 0 ou *Plan Mode* nativo da IDE — vive sempre em uma pasta **`docs/plans/<slug>/`** (`README.md` + `fases/01-*.md` e `contratos.md` opcionais; nunca `.md` solto em `docs/plans/` e nunca duplicando `.context/`).
+
+Os **9 protocolos** (`protocols/`) são os controles atômicos (**modo manual**), e as **skills compostas** (`skills/mh-planejar` e `skills/mh-executar-plano`) encadeiam esses controles localmente (**modo assistido automático**):
+
+- **Modo assistido (`mh-planejar`):** orquestra extração (`08`), filtro Cynefin (devolve escopos complexos para `01-descobrir.md` via `09-recusa-e-parada.md`), fatiamento *Contract-First*, Árbitro Cego por fase e mini pre-mortem (`02`) em **1 passada**.
+- **Modo manual (profundo):** `/extrair` → `/sintetizar` → `/descobrir` → `/premortem` (ou `/dialetica`), usando `mh-planejar` ao final só para fatiar a opção vencedora. Ideal para arquitetura incerta ou documentos muito extensos.
 
 O caminho depende de onde o plano vem:
 
@@ -27,13 +30,15 @@ O caminho depende de onde o plano vem:
    - `/descobrir` apontando para o documento — o protocolo proíbe validar a solução pronta passivamente; o agente a confronta com `.context/invariants.md`, ADRs ativas e outras 2 alternativas ortogonais.
    - `/premortem` *(se a mudança for crítica ou difícil de reverter)* — levanta as 5 causas mais prováveis de falha e 1 mitigação verificável por risco.
    - `/dialetica` *(se houver tensão forte entre dois caminhos)* — executa Tese → Antítese → Síntese.
-4. **Feche e fatie o plano:** após decidir o caminho (ou direto neste passo se o doc for curto e claro), rode **`/planejar docs/plans/etapa-3/rascunho.md`** para consolidar em `docs/plans/<slug>/` (`README.md` + `fases/01-*.md`, `02-*.md`... quando as fases forem detalhadas, e `contratos.md` opcional — sem duplicar `state.md`, `invariantes`, `protocolo-execucao`, `quality-gates` ou `adr/`, que vivem em `.context/`). Planos curtos ficam apenas com `docs/plans/<slug>/README.md`. Arquive o rascunho em `docs/archive/` se tiver ficado superado.
-5. **Puxe um passo por vez:** após seu OK no checkpoint, o `/planejar` registra em `.context/state.md` o link para o plano e **apenas a Fase 1**. Rode o ciclo `/executar` → `/auditar` *(se sensível)* → `/fechar` (execução encadeada de fases pequenas/claras em lote é opcional sob sua autorização explícita, mantendo o Árbitro Cego e os freios em cada fase).
+4. **Feche e fatie o plano:** após decidir o caminho (ou direto neste passo se o doc for curto e claro), acione a skill **`mh-planejar`** sobre `docs/plans/etapa-3/rascunho.md` para consolidar em `docs/plans/<slug>/` (`README.md` + `fases/01-*.md`, `02-*.md`... quando as fases forem detalhadas, e `contratos.md` opcional — sem duplicar `state.md`, `invariantes`, `protocolo-execucao`, `quality-gates` ou `adr/`, que vivem em `.context/`). Planos curtos ficam apenas com `docs/plans/<slug>/README.md`. Arquive o rascunho em `docs/archive/` se tiver ficado superado.
+5. **Execute manual ou em lote controlado:** após seu OK no checkpoint, a skill registra em `.context/state.md` o link do plano e **apenas a Fase 1**. Você escolhe:
+   - **Manual (1 fase por turno):** `/executar` → `/auditar` *(se sensível)* → `/fechar`.
+   - **Assistido automático (skill `mh-executar-plano`):** encadeia `04-executar` → `05-auditar` (em subagente isolado quando disponível; caso contrário pausa para sessão limpa) → `07-fechar` por até 3 fases (ou intervalo explícito), travando imediatamente em qualquer disjuntor de `09-recusa-e-parada`.
 
 ### Cenário C — Você quer criar o plano do zero na IDE
-1. Se o escopo já é **claro/complicado**, rode direto **`/planejar <objetivo>`**.
-2. Se o escopo é **aberto/complexo**, rode primeiro **`/descobrir <tema>`** (+ `/premortem` se crítico) e depois **`/planejar`** sobre a opção escolhida (ou vá direto para `/executar` se couber em 1 turno).
-3. Também combina normalmente com o **Plan Mode** nativo da sua IDE — usando o protocolo `10-planejar.md` como formato de fatiamento.
+1. Se o escopo já é **claro/complicado**, acione direto a skill **`mh-planejar`** descrevendo o objetivo.
+2. Se o escopo é **aberto/complexo**, rode primeiro **`/descobrir <tema>`** (+ `/premortem` se crítico) e depois acione **`mh-planejar`** sobre a opção escolhida (ou vá direto para `/executar` se couber em 1 turno).
+3. Também combina normalmente com o **Plan Mode** nativo da sua IDE — usando `mh-planejar` como padrão de fatiamento em `docs/plans/<slug>/`.
 
 ```text
 Doc extenso / ideia
@@ -42,15 +47,15 @@ Doc extenso / ideia
    │                                           ▼
    └── (grande/complexo) [/extrair ─► /sintetizar] ─► /descobrir ─► [/premortem]
                                                │
-                                               ▼  (fatiamento Contract-First — sem editar código)
-                                           /planejar ─► Checkpoint (OK)
+                                               ▼  (skill mh-planejar — sem editar código)
+                                      Checkpoint (OK humano)
                                                │
    ├──► Plano aprovado          ──► docs/plans/<slug>/ (README.md + fases/*.md opcional)
    ├──► Leis duráveis           ──► .context/invariants.md (≤ 1.000 tok no Anel 1)
    ├──► Decisões irreversíveis  ──► .context/adr/ADR-NNN.md (Anel 2+)
    └──► Só a Fase 1             ──► .context/state.md (≤ 1.500 tok)
                                          │
-                                         ▼  (loop por fase atômica)
+                                         ▼  (manual ou skill mh-executar-plano)
                               /executar ─► [/auditar] ─► /fechar
 ```
 
@@ -76,9 +81,9 @@ Abra o repositório na IDE e acione a skill `mh-kit` (ou aponte para `mh-kit/boo
 
 ---
 
-## 4. Preciso copiar arquivos ou decorar os 12 comandos `/`?
+## 4. Preciso copiar arquivos ou decorar os 11 comandos `/`?
 
-**Não.** Com a skill `mh-kit/skills/mh-kit` vinculada na IDE (symlink global), o agente lê a matriz e copia os arquivos certos direto para o repositório-alvo após sua aprovação.
+**Não.** Com as 3 skills de `mh-kit/skills/` vinculadas globalmente na IDE (`mh-kit`, `mh-planejar` e `mh-executar-plano`), o agente copia os arquivos da matriz, gera planos e percorre fases aprovadas automaticamente usando os controles locais do projeto.
 
 No dia a dia, a seção **Condução Proativa do Rito** em `AGENTS.md` instrui o agente a sugerir o comando certo no momento certo (`/descobrir` para pedidos abertos, `/erro-regra` após falha real, `/auditar` em entregas sensíveis e `/fechar` ao concluir). Para coletar suas decisões:
 - **Decisões pontuais (curtas/binárias):** o agente pergunta direto no chat.
@@ -119,7 +124,7 @@ Um MCP só tende a se pagar em três cenários:
 
 ## 8. O que vai para o projeto-alvo e como sei em qual Anel ficar?
 
-A instância instalada no cliente é **100% autônoma** (não depende de `mh-kit/` depois de copiada). Nunca entram no projeto-alvo: `bootstrap/`, `checklists/`, `skills/mh-kit/`, `guardrails/verify-mh-kit.mjs`, nem os arquivos da raiz deste repositório (`COMPARACOES.md`, `FAQ.md`).
+A instância instalada no cliente é **100% autônoma** (não depende de `mh-kit/` depois de copiada). Nunca entram no projeto-alvo: `bootstrap/`, `checklists/`, `skills/`, `guardrails/verify-mh-kit.mjs`, nem os arquivos da raiz deste repositório (`COMPARACOES.md`, `FAQ.md`).
 
 Todo projeto começa no **Anel 1 (MVH)** e só sobe para os Anéis 2 e 3 quando um gatilho real dispara — e pode simplificar (*downsizing*) se surgir fadiga de manutenção. Os critérios objetivos estão em `mh-kit/checklists/ring-promotion-triggers.md`.
 

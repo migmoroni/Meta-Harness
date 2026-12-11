@@ -35,7 +35,7 @@ Após minha aprovação, execute nesta ordem estrita:
    - Crie a pasta `.context/adr/` e materialize as ADRs iniciais (`ADR-001-<slug>.md`, etc.) com Contexto, Decisão, Alternativas Descartadas e Consequências.
    - Reforce a regra de imutabilidade: decisões futuras que mudem rumo criam nova ADR marcando a anterior como `Superseded by ADR-NNN`.
 5. **Protocolos Completos (`.context/protocols/`):**
-   - Garanta a presença dos protocolos complementares: `02-premortem.md`, `05-auditar.md`, `06-erro-regra.md`, `08-pensamento-profundo.md` e `10-planejar.md` (além dos protocolos do Anel 1).
+   - Garanta a presença dos protocolos de revisão e aprendizado: `02-premortem.md`, `05-auditar.md`, `06-erro-regra.md` e `08-pensamento-profundo.md` (além dos protocolos do Anel 1).
 6. **Poda e Recalibração do Tier 0:**
    - Enxugue `.context/invariants.md` movendo detalhes de topologia para `directory-topology.md` e exemplos negativos para `anti-patterns.md`.
    - Garanta que o **Tier 0 somado** (`invariants.md` + `directory-topology.md`) permaneça **≤ 2.500 tokens**.

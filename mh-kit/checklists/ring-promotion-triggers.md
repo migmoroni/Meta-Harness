@@ -34,7 +34,7 @@ Promova o projeto para o **Anel 2** somente quando **pelo menos 2 sinais** (ou 1
 1. `.context/anti-patterns.md` (somente erros reais observados).
 2. `.context/directory-topology.md` (árvore física + grafo unidirecional `TOPO-XX`).
 3. `.context/adr/` com as decisões estruturais congeladas (`ADR-001+`).
-4. Todos os protocolos em `.context/protocols/` (incluindo `02-premortem.md`, `05-auditar.md`, `06-erro-regra.md`, `08-pensamento-profundo.md` e `10-planejar.md`).
+4. Todos os protocolos em `.context/protocols/` (incluindo `02-premortem.md`, `05-auditar.md`, `06-erro-regra.md` e `08-pensamento-profundo.md`).
 5. Teto do **Tier 0** (`invariants.md` + `directory-topology.md`) sobe de `1.000` para **`2.500 tokens`**.
 
 ---

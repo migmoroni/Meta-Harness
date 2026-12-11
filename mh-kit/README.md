@@ -10,7 +10,7 @@ Seu objetivo é transformar modelos de linguagem probabilísticos em colaborador
 
 Nunca misture regras genéricas com decisões específicas de um projeto. O sistema opera com separação estrita entre dois espaços:
 
-- **Matriz Global (`mh-kit/`):** Este repositório (41 arquivos homologados; versão em `VERSION`). É agnóstico de negócio e nunca guarda segredos ou regras de um projeto privado. Reúne o motor comportamental (`AGENTS.md`), skill e orquestrador guiado para IDE, templates dos 3 Anéis, Cartões Cognitivos (`protocols/`), guardrails mecânicos e checklists de manutenção.
+- **Matriz Global (`mh-kit/`):** Este repositório (42 arquivos homologados; versão em `VERSION`). É agnóstico de negócio e nunca guarda segredos ou regras de um projeto privado. Reúne o motor comportamental (`AGENTS.md`), 3 skills compostas para IDE, orquestrador de adoção, templates dos 3 Anéis, 9 Cartões Cognitivos atômicos (`protocols/`), guardrails mecânicos e checklists de manutenção.
 - **Instância Local (`<projeto>/.context/` + `AGENTS.md`):** Versionada no Git junto ao código de cada projeto. Contém apenas verdades, contratos e restrições daquele repositório, crescendo exclusivamente por demanda real (*Pull, not Push*).
 
 ---
@@ -30,7 +30,7 @@ Não crie burocracia antecipada (*No BDUF*). Todo projeto nasce no **Anel 1** e 
 | Anel | Quando Ativar | Núcleo Ativo no Projeto | Tempo de Setup |
 | :--- | :--- | :--- | :--- |
 | **Anel 1 (MVH)** | Todo projeto novo ou legado adotando MH. | `AGENTS.md`, ponteiro da IDE, `.context/invariants.md` (`≤ 1k` tokens), `.context/state.md` (`≤ 1.5k` tokens), protocolos essenciais e 1 comando de **Árbitro Cego**. | ~15–25 min |
-| **Anel 2 (Coerência)** | Projeto > 1 semana, > 10 arquivos críticos, ou IA repetindo erros / esquecendo decisões. | + `.context/anti-patterns.md`, `.context/adr/`, `.context/directory-topology.md`, todos os 10 protocolos cognitivos e segregação **Builder vs. Auditor**. | Incremental (~5 min/peça) |
+| **Anel 2 (Coerência)** | Projeto > 1 semana, > 10 arquivos críticos, ou IA repetindo erros / esquecendo decisões. | + `.context/anti-patterns.md`, `.context/adr/`, `.context/directory-topology.md`, todos os 9 protocolos cognitivos e segregação **Builder vs. Auditor**. | Incremental (~5 min/peça) |
 | **Anel 3 (Industrial)** | `.context/` > 2.000 tokens, múltiplos módulos/linguagens ou tarefa repetida 3+ vezes. | + `.context/INDEX.md` (*Tiered Context*), `glossary.md`, `skills/`, `turn-templates.md`, `stage-evolution.md`, auditores de fronteira/higiene, CLI/MCP local e suíte *Red-Teaming*. | Sob demanda |
 
 ### 2.3 Dois Modos de Operação + Escala de Altitude
@@ -46,19 +46,20 @@ A IA nunca deve misturar exploração aberta com edição de código de produç�
 
 ---
 
-## 3. Mapa Completo do Repositório `mh-kit/` (41 Arquivos)
+## 3. Mapa Completo do Repositório `mh-kit/` (42 Arquivos)
 
 ```text
 mh-kit/
 ├── README.md                              # Este manual mestre
 ├── VERSION                                # Fonte única da versão atual da matriz (SemVer)
 │
-├── skills/
-│   └── mh-kit/
-│       └── SKILL.md                       # Skill global/portável para acionar a matriz na IDE
+├── skills/                                # 3 skills compostas (piloto assistido via IDE)
+│   ├── mh-kit/SKILL.md                    # Instalar, migrar (Fase 0), promover Anéis 1–3 e podar
+│   ├── mh-planejar/SKILL.md               # Planejamento Contract-First em docs/plans/<slug>/
+│   └── mh-executar-plano/SKILL.md         # Execução de plano aprovado em lote controlado
 │
 ├── core/
-│   ├── AGENTS.md                          # Motor comportamental universal (12 comandos /...)
+│   ├── AGENTS.md                          # Motor comportamental universal (11 comandos /...)
 │   └── ide-pointers.md                    # Ponteiro Único por IDE/CLI
 │
 ├── bootstrap/
@@ -85,7 +86,7 @@ mh-kit/
 │       ├── stage-evolution.tpl.md         # Evolução incremental de travas por estágios
 │       └── introspection-mcp.tpl.md       # Especificação de CLI local e MCP stdio (zero deps)
 │
-├── protocols/                             # 10 Cartões Cognitivos executados pelos comandos /...
+├── protocols/                             # 9 Cartões Cognitivos atômicos dos comandos /...
 │   ├── 01-descobrir.md                    # /descobrir
 │   ├── 02-premortem.md                    # /premortem
 │   ├── 03-diagnosticar.md                 # /diagnosticar
@@ -94,8 +95,7 @@ mh-kit/
 │   ├── 06-erro-regra.md                   # /erro-regra
 │   ├── 07-fechar-e-podar.md               # /fechar e /podar
 │   ├── 08-pensamento-profundo.md          # /extrair, /sintetizar, /dialetica
-│   ├── 09-recusa-e-parada.md              # Stop & Ask + Protocolo de Recusa em 3 passos
-│   └── 10-planejar.md                     # /planejar (macro de fatiamento Contract-First em 1 passada)
+│   └── 09-recusa-e-parada.md              # Stop & Ask + Protocolo de Recusa em 3 passos
 │
 ├── guardrails/
 │   ├── verify-harness-presets.md          # Presets de Árbitro Cego (TypeScript, Node.js e Rust)
@@ -168,4 +168,4 @@ Antes de versionar qualquer mudança neste repositório — ou após incorporar 
 node guardrails/verify-mh-kit.mjs
 ```
 
-O comando comprova `exit 0` validando a presença dos 41 arquivos, a versão em `VERSION`, o frontmatter da skill `skills/mh-kit/SKILL.md`, a paridade entre `core/AGENTS.md`, `protocols/` e `templates/anel-3/INDEX.tpl.md`, ausência de vazamentos privados, sintaxe dos scripts `.mjs` e o `--self-test` + bloqueio de política vazia do `check-boundaries.mjs`.
+O comando comprova `exit 0` validando a presença dos 42 arquivos, a versão em `VERSION`, o frontmatter e as referências das 3 skills em `skills/`, a paridade entre `core/AGENTS.md`, `protocols/` e `templates/anel-3/INDEX.tpl.md`, ausência de vazamentos privados, sintaxe dos scripts `.mjs` e o `--self-test` + bloqueio de política vazia do `check-boundaries.mjs`.

@@ -33,7 +33,7 @@ Somente após minha confirmação na Fase 2, leia os arquivos-base diretamente d
 2. **Base Epistemológica Enxuta (`.context/`):**
    - `.context/invariants.md` — **teto rígido de 1.000 tokens**. Pré-preencha a partir de `mh-kit/templates/anel-1/invariants.tpl.md` apenas com objetivo, não-objetivos, stack autorizada, fronteiras críticas, comando do Árbitro Cego e proibições verificáveis. Se algum detalhe estruturado precisar de curadoria humana direta na IDE, marque com `TODO(decidir): <lacuna>` e informe `arquivo:linha`. **Zero conselhos genéricos** ("escreva código limpo", "siga boas práticas").
    - `.context/state.md` — **teto rígido de 1.500 tokens**. Registre Anel ativo (`Anel 1 — MVH`), status de bootstrap, bloqueios (se houver) e o **Próximo Passo Atômico** exato.
-   - `.context/protocols/` — copie diretamente os 5 protocolos essenciais (`01-descobrir.md`, `03-diagnosticar.md`, `04-executar.md`, `07-fechar-e-podar.md`, `09-recusa-e-parada.md`) — ou todos os 10 se solicitado.
+   - `.context/protocols/` — copie diretamente os 5 protocolos essenciais (`01-descobrir.md`, `03-diagnosticar.md`, `04-executar.md`, `07-fechar-e-podar.md`, `09-recusa-e-parada.md`) — ou todos os 9 se solicitado.
 3. **Árbitro Cego (Prioridade Mecânica):**
    - Configure (ou consolide em um único comando raiz, ex.: `verify:harness` / `make check`) a verificação determinística da stack: compilador/typecheck estrito + linter sem supressões + runner de testes.
    - Se for projeto não-código, defina em `.context/invariants.md` o checklist binário de aceite que substitui o Árbitro Cego.

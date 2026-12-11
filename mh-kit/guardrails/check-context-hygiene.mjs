@@ -40,7 +40,6 @@ const OPTIONAL_RING_1_PROTOCOLS = new Set([
   '.context/protocols/05-auditar.md',
   '.context/protocols/06-erro-regra.md',
   '.context/protocols/08-pensamento-profundo.md',
-  '.context/protocols/10-planejar.md',
 ]);
 
 const IDE_POINTER_CANDIDATES = [

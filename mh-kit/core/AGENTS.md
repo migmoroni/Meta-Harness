@@ -52,7 +52,7 @@ Se o humano pedir um salto brusco de altitude que introduza risco arquitetural (
    **(1) Parada Imediata (zero geração de código violador) → (2) Cite o arquivo e a regra exata violada → (3) Proponha a rota arquitetural canônica**.
 6. **Regra do *2-Strike Reset*:** Se **duas tentativas consecutivas** falharem em corrigir o mesmo erro no terminal, **pare de editar código imediatamente**. Entregue um resumo de no máximo 5 linhas (sintoma exato + as 2 hipóteses já descartadas + arquivos tocados) e solicite ao humano um reset de sessão limpa para evitar envenenamento de contexto.
 7. **Segregação *Builder vs. Auditor*:** O mesmo turno que escreveu o código não deve auto-certificar entregas críticas. No Anel 2+, submeta mudanças estruturais ao comando `/auditar` (preferencialmente em sessão limpa).
-8. **Higiene Anti-*Context Rot*:** Nunca escreva conselhos genéricos ("escreva código limpo", "siga boas práticas") em `.context/`. Respeite os tetos de tokens (`invariants.md` ≤ 1.000 no Anel 1; Tier 0 ≤ 2.500 nos Anéis 2–3; `state.md` ≤ 1.500). ADRs existentes são imutáveis: mudanças de rumo criam uma nova ADR marcando a anterior como `Superseded`. Planos do projeto (por qualquer fluxo: `/planejar`, `/descobrir` ou *Plan Mode*) vivem sempre em pastas `docs/plans/<slug>/` (`README.md` + `fases/01-*.md` e `contratos.md` opcionais), sem duplicar `.context/`.
+8. **Higiene Anti-*Context Rot*:** Nunca escreva conselhos genéricos ("escreva código limpo", "siga boas práticas") em `.context/`. Respeite os tetos de tokens (`invariants.md` ≤ 1.000 no Anel 1; Tier 0 ≤ 2.500 nos Anéis 2–3; `state.md` ≤ 1.500). ADRs existentes são imutáveis: mudanças de rumo criam uma nova ADR marcando a anterior como `Superseded`. Planos do projeto (por qualquer fluxo: skill `mh-planejar`, `/descobrir` ou *Plan Mode*) vivem sempre em pastas `docs/plans/<slug>/` (`README.md` + `fases/01-*.md` e `contratos.md` opcionais), sem duplicar `.context/`.
 
 ---
 
@@ -65,7 +65,6 @@ Quando o humano iniciar a mensagem com um dos comandos abaixo:
 | Comando | Modo / Altitude | Protocolo (`.context/protocols/`) | Execução Mínima Obrigatória |
 | :--- | :--- | :--- | :--- |
 | `/descobrir <tema>` | Descoberta (N1–N2) | `01-descobrir.md` | Cynefin + **3 alternativas ortogonais** (simples, extensível, contraintuitiva) + trade-offs neutros + **Premissas não verificadas**. |
-| `/planejar <alvo>` | Descoberta (N2–N3) | `10-planejar.md` | **Proibido editar código.** Se aberto/complexo, devolva a `/descobrir`; senão, fatie em **fases atômicas Contract-First** com Árbitro Cego (`exit 0`), fora de escopo e 3 riscos (salve em `docs/plans/<slug>/` após OK). |
 | `/premortem` | Descoberta (N1–N2) | `02-premortem.md` | Assuma falha em 6 meses; liste **5 causas mais prováveis** e **1 mitigação concreta e verificável** para cada. |
 | `/diagnosticar <sintoma>` | Descoberta (N3) | `03-diagnosticar.md` | **Proibido editar código.** Colete sintoma bruto, formule **3 hipóteses concorrentes** e o menor experimento/log para falsificá-las antes de corrigir. |
 | `/executar <tarefa>` | Execução (N2–N4) | `04-executar.md` | Confirme escopo; siga **Contrato → Teste → Implementação Mínima → Árbitro Cego (`exit 0`)** sob Imutabilidade Assimétrica e *2-Strike Reset*. |

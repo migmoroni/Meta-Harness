@@ -12,7 +12,7 @@ Este é o **ponto único de entrada** para o agente de IA instalar, migrar, prom
 2. **Inferir Antes de Perguntar:** Inspecione árvore, manifestos, linters, testes, `AGENTS.md`/regras prévias, docs e `git log` (se houver) antes de envolver o humano.
 3. **Somente Leitura até o Checkpoint:** Diagnosticar, mapear contradições e propor o plano nunca altera o disco. Mover/arquivar docs existentes, reconciliar `AGENTS.md` prévio ou gravar regras finais exige aprovação humana explícita.
 4. **Foco em Governança:** Neste turno, não implemente features nem corrija bugs de negócio do produto.
-5. **Instância Autônoma:** O projeto-alvo nunca deve depender de `<MH_KIT_DIR>` após a instalação. Nunca copie `bootstrap/`, `checklists/`, `skills/mh-kit/` nem `guardrails/verify-mh-kit.mjs` para dentro do cliente.
+5. **Instância Autônoma:** O projeto-alvo nunca deve depender de `<MH_KIT_DIR>` após a instalação. Nunca copie `bootstrap/`, `checklists/`, `skills/` nem `guardrails/verify-mh-kit.mjs` para dentro do cliente.
 
 ---
 
@@ -54,7 +54,7 @@ Ao materializar após a aprovação humana, leia e copie diretamente:
 | `core/AGENTS.md` | `AGENTS.md` (reconciliar se já existir) | Anel 1 |
 | `core/ide-pointers.md` *(somente bloco da IDE usada)* | Ponteiro da IDE (`CLAUDE.md`, `GEMINI.md`, `.cursor/rules/mh-core.mdc`, etc.) | Anel 1 |
 | `protocols/01-descobrir.md`, `03-diagnosticar.md`, `04-executar.md`, `07-fechar-e-podar.md`, `09-recusa-e-parada.md` | `.context/protocols/<arquivo>` | Anel 1 (essenciais obrigatórios) |
-| `protocols/02-premortem.md`, `05-auditar.md`, `06-erro-regra.md`, `08-pensamento-profundo.md`, `10-planejar.md` | `.context/protocols/<arquivo>` | Anel 2 (ou Anel 1 se solicitado) |
+| `protocols/02-premortem.md`, `05-auditar.md`, `06-erro-regra.md`, `08-pensamento-profundo.md` | `.context/protocols/<arquivo>` | Anel 2 (ou Anel 1 se solicitado) |
 | `templates/anel-1/*.tpl.md` *(molde para preencher)* | `.context/invariants.md`, `.context/state.md` *(registrar versão lida de `<MH_KIT_DIR>/VERSION`)* e `arbiter-guide.md` se útil | Anel 1 |
 | `templates/anel-2/*.tpl.md` *(molde para preencher)* | `.context/anti-patterns.md`, `.context/directory-topology.md`, `.context/adr/ADR-NNN-*.md` | Anel 2 |
 | `templates/anel-3/*.tpl.md` *(molde sob gatilho)* | `.context/INDEX.md`, `glossary.md`, `skills/`, `workflows/`, `guides/` | Anel 3 (modular) |
@@ -71,5 +71,5 @@ Sempre remova comentários de preenchimento e exemplos não adotados dos arquivo
 Antes de finalizar o turno de materialização:
 1. Execute o **Árbitro Cego** declarado (`exit 0`); se ainda não houver código, confirme que o comando existe ou registre a pendência explicitamente.
 2. Execute `node scripts/harness/check-context-hygiene.mjs` (se instalado) ou informe a contagem estimada de tokens de `.context/invariants.md` (`≤ 1.000` no Anel 1; `≤ 2.500` com `directory-topology.md` nos Anéis 2–3) e `.context/state.md` (`≤ 1.500`).
-3. Confirme que os formatadores locais ignoram os arquivos do harness e que nenhum arquivo interno da matriz (`bootstrap/`, `checklists/`, `skills/mh-kit/`, `verify-mh-kit.mjs`) foi copiado para o projeto.
+3. Confirme que os formatadores locais ignoram os arquivos do harness e que nenhum arquivo interno da matriz (`bootstrap/`, `checklists/`, `skills/`, `verify-mh-kit.mjs`) foi copiado para o projeto.
 4. Reporte: arquivos criados/alterados, eventuais `TODO(decidir):` pendentes (com `arquivo:linha`), resultado real do terminal e o próximo comando sugerido (`/descobrir` ou `/executar`).

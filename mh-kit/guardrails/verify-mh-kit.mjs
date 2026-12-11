@@ -23,6 +23,8 @@ const EXPECTED_FILES = [
   'README.md',
   'VERSION',
   'skills/mh-kit/SKILL.md',
+  'skills/mh-planejar/SKILL.md',
+  'skills/mh-executar-plano/SKILL.md',
   'core/AGENTS.md',
   'core/ide-pointers.md',
   'bootstrap/00-operar-harness.md',
@@ -51,7 +53,6 @@ const EXPECTED_FILES = [
   'protocols/07-fechar-e-podar.md',
   'protocols/08-pensamento-profundo.md',
   'protocols/09-recusa-e-parada.md',
-  'protocols/10-planejar.md',
   'guardrails/verify-harness-presets.md',
   'guardrails/check-context-hygiene.mjs',
   'guardrails/check-boundaries.mjs',
@@ -65,7 +66,6 @@ const EXPECTED_FILES = [
 
 const EXPECTED_COMMANDS = [
   '/descobrir',
-  '/planejar',
   '/premortem',
   '/diagnosticar',
   '/executar',
@@ -88,7 +88,6 @@ const EXPECTED_PROTOCOLS = [
   '07-fechar-e-podar.md',
   '08-pensamento-profundo.md',
   '09-recusa-e-parada.md',
-  '10-planejar.md',
 ];
 
 const EXPECTED_IDE_MARKERS = [
@@ -154,7 +153,7 @@ function main() {
   const warnings = [];
   const report = [];
 
-  // 1. Verificar completude dos 41 arquivos oficiais
+  // 1. Verificar completude dos 42 arquivos oficiais
   let presentCount = 0;
   for (const relPath of EXPECTED_FILES) {
     const content = readNormalized(relPath);
@@ -237,20 +236,34 @@ function main() {
     }
   }
 
-  // 3b. Verificar integridade da Skill (`skills/mh-kit/SKILL.md`)
-  const skillContent = readNormalized('skills/mh-kit/SKILL.md');
-  if (skillContent !== null) {
+  // 3b. Verificar integridade das Skills portáveis (`skills/*/SKILL.md`)
+  const expectedSkills = [
+    { name: 'mh-kit', requiredRefs: ['bootstrap/00-operar-harness.md'] },
+    { name: 'mh-planejar', requiredRefs: ['01-descobrir.md', 'docs/plans/<slug>/'] },
+    {
+      name: 'mh-executar-plano',
+      requiredRefs: ['04-executar.md', '05-auditar.md', '07-fechar-e-podar.md', '09-recusa-e-parada.md'],
+    },
+  ];
+  let skillsOk = 0;
+  for (const skill of expectedSkills) {
+    const rel = `skills/${skill.name}/SKILL.md`;
+    const skillContent = readNormalized(rel);
+    if (skillContent === null) continue;
     const hasFrontmatter = /^---\n[\s\S]*?\n---\n/.test(skillContent);
-    const hasName = /^name:\s*mh-kit\s*$/m.test(skillContent);
+    const hasName = new RegExp(`^name:\\s*${skill.name}\\s*$`, 'm').test(skillContent);
     const hasDescription = /^description:\s*\S+/m.test(skillContent);
-    const refsOrchestrator = skillContent.includes('bootstrap/00-operar-harness.md');
+    const missingRefs = skill.requiredRefs.filter((ref) => !skillContent.includes(ref));
     if (!hasFrontmatter || !hasName || !hasDescription) {
-      errors.push('`skills/mh-kit/SKILL.md` deve conter frontmatter YAML válido com `name: mh-kit` e `description:`.');
-    } else if (!refsOrchestrator) {
-      errors.push('`skills/mh-kit/SKILL.md` não referencia `bootstrap/00-operar-harness.md`.');
+      errors.push(`\`${rel}\` deve conter frontmatter YAML válido com \`name: ${skill.name}\` e \`description:\`.`);
+    } else if (missingRefs.length > 0) {
+      errors.push(`\`${rel}\` não referencia: ${missingRefs.join(', ')}.`);
     } else {
-      report.push('✅ Skill portável (`skills/mh-kit/SKILL.md`): frontmatter válido e integrada ao orquestrador');
+      skillsOk += 1;
     }
+  }
+  if (skillsOk === expectedSkills.length) {
+    report.push(`✅ Skills portáveis (\`skills/*/SKILL.md\`): ${skillsOk} / ${expectedSkills.length} válidas e integradas`);
   }
 
   // 4. Orçamento de tokens dos Cartões Cognitivos (`protocols/*.md`)
