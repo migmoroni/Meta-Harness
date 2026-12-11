@@ -71,7 +71,7 @@ O `mh-kit` não existe para transformar o desenvolvedor em redator de Markdown. 
 
 ## Compatibilidade e Escopo
 
-* **Ambientes Agênticos em IDE / CLI (Padrão *Ponteiro Único* via `AGENTS.md`):** Claude Code, Cursor, GitHub Copilot / VS Code Agent, Windsurf, Gemini CLI, Antigravity, Cline e Roo Code.
+* **Ambientes Agênticos em IDE / CLI (Padrão *Ponteiro Único* via `AGENTS.md`):** OpenAI Codex e Antigravity (leem `AGENTS.md` nativamente, sem ponteiro extra), além de Claude Code, Cursor, GitHub Copilot / VS Code Agent, Windsurf, Gemini CLI, Cline e Roo Code.
 * **Guardrails Mecânicos Prontos:** Presets aprofundados para **TypeScript**, **Node.js**, **Rust** e monorepos híbridos (TS + Rust), além de adaptação formal para projetos não-código (pesquisa, estratégia, escrita).
 * **Zero Dependências nos Scripts:** Todos os auditores executáveis (`guardrails/*.mjs`) rodam em **Node.js `>= 18`** puro (ESM).
 
@@ -106,13 +106,23 @@ Na raiz deste repositório (requer Node.js `>= 18`):
 O comando valida a presença de todos os arquivos, a paridade entre `core/AGENTS.md` e `protocols/`, ausência de vazamentos privados, sintaxe dos scripts e o `--self-test` do auditor de fronteiras (`exit 0`).
 
 ### 2. Registre as 3 Skills globais (uma única vez — recomendado)
-Crie symlinks das pastas em `mh-kit/skills/` para o diretório global de skills da sua IDE/CLI (ex.: `~/.gemini/config/skills/`, `~/.claude/skills/` ou `~/.cursor/skills/`). Os vínculos preservam o caminho real da matriz e mantêm todas as melhorias sincronizadas entre projetos.
+Crie symlinks das pastas em `mh-kit/skills/` para o diretório global de skills da sua IDE/CLI. Os vínculos preservam o caminho real da matriz e mantêm todas as melhorias sincronizadas entre projetos (também compatível com `~/.claude/skills/` e `~/.cursor/skills/`):
 
 ```bash
-ln -s /caminho/absoluto/para/mh-kit/skills/mh-kit ~/.gemini/config/skills/mh-kit
-ln -s /caminho/absoluto/para/mh-kit/skills/mh-planejar ~/.gemini/config/skills/mh-planejar
-ln -s /caminho/absoluto/para/mh-kit/skills/mh-executar-plano ~/.gemini/config/skills/mh-executar-plano
+# Antigravity
+mkdir -p ~/.gemini/config/skills
+ln -sfn /caminho/absoluto/para/mh-kit/skills/mh-kit ~/.gemini/config/skills/mh-kit
+ln -sfn /caminho/absoluto/para/mh-kit/skills/mh-planejar ~/.gemini/config/skills/mh-planejar
+ln -sfn /caminho/absoluto/para/mh-kit/skills/mh-executar-plano ~/.gemini/config/skills/mh-executar-plano
+
+# OpenAI Codex (ou $CODEX_HOME/skills se sua instalação usar esse caminho; evite duplicar nos dois)
+mkdir -p ~/.agents/skills
+ln -sfn /caminho/absoluto/para/mh-kit/skills/mh-kit ~/.agents/skills/mh-kit
+ln -sfn /caminho/absoluto/para/mh-kit/skills/mh-planejar ~/.agents/skills/mh-planejar
+ln -sfn /caminho/absoluto/para/mh-kit/skills/mh-executar-plano ~/.agents/skills/mh-executar-plano
 ```
+
+> **Permissão fora do workspace:** ao rodar `mh-kit` em outro projeto, é normal a ferramenta pedir permissão de leitura para acessar o diretório desta matriz. Já `mh-planejar` e `mh-executar-plano` leem apenas o `AGENTS.md` e o `.context/` do próprio projeto aberto.
 
 ### 3. Ative ou evolua em qualquer projeto (guiado pela IA)
 1. Abra o repositório-alvo na sua IDE/CLI agêntica e peça ao agente: **"Ative o meta-harness aqui"** (usando a skill `mh-kit`) — ou aponte diretamente para `mh-kit/bootstrap/00-operar-harness.md`.

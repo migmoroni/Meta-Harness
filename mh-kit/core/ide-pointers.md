@@ -4,6 +4,8 @@ Para evitar duplicação e deriva de regras entre ferramentas diferentes, toda a
 
 Os arquivos específicos de cada IDE/CLI contêm **apenas um ponteiro curto** apontando para `AGENTS.md`. O agente deve gravar apenas o(s) bloco(s) correspondente(s) às ferramentas usadas no projeto.
 
+> **Suporte nativo (sem ponteiro extra):** **OpenAI Codex** e **Antigravity** leem `AGENTS.md` diretamente na raiz do repositório. Se o projeto usar apenas ferramentas com suporte nativo, **nenhum arquivo-ponteiro adicional** precisa ser criado.
+
 ---
 
 ## 1. Claude Code (`CLAUDE.md` na raiz)
