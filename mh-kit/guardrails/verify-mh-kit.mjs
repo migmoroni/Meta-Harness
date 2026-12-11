@@ -51,6 +51,7 @@ const EXPECTED_FILES = [
   'protocols/07-fechar-e-podar.md',
   'protocols/08-pensamento-profundo.md',
   'protocols/09-recusa-e-parada.md',
+  'protocols/10-planejar.md',
   'guardrails/verify-harness-presets.md',
   'guardrails/check-context-hygiene.mjs',
   'guardrails/check-boundaries.mjs',
@@ -64,6 +65,7 @@ const EXPECTED_FILES = [
 
 const EXPECTED_COMMANDS = [
   '/descobrir',
+  '/planejar',
   '/premortem',
   '/diagnosticar',
   '/executar',
@@ -86,6 +88,7 @@ const EXPECTED_PROTOCOLS = [
   '07-fechar-e-podar.md',
   '08-pensamento-profundo.md',
   '09-recusa-e-parada.md',
+  '10-planejar.md',
 ];
 
 const EXPECTED_IDE_MARKERS = [
@@ -151,7 +154,7 @@ function main() {
   const warnings = [];
   const report = [];
 
-  // 1. Verificar completude dos 40 arquivos oficiais
+  // 1. Verificar completude dos 41 arquivos oficiais
   let presentCount = 0;
   for (const relPath of EXPECTED_FILES) {
     const content = readNormalized(relPath);

@@ -4,9 +4,9 @@
 
 ---
 
-## 1. Inventário Oficial do `mh-kit/` (40 Arquivos)
+## 1. Inventário Oficial do `mh-kit/` (41 Arquivos)
 
-O repositório `mh-kit/` está íntegro quando contém todos os 40 arquivos abaixo, validados automaticamente por `node guardrails/verify-mh-kit.mjs`:
+O repositório `mh-kit/` está íntegro quando contém todos os 41 arquivos abaixo, validados automaticamente por `node guardrails/verify-mh-kit.mjs`:
 
 | Pasta | Arquivos Obrigatórios | Qtd. |
 | :--- | :--- | :---: |
@@ -17,7 +17,7 @@ O repositório `mh-kit/` está íntegro quando contém todos os 40 arquivos abai
 | **`templates/anel-1/`** | `invariants.tpl.md`, `state.tpl.md`, `arbiter-guide.tpl.md` | 3 |
 | **`templates/anel-2/`** | `anti-patterns.tpl.md`, `adr.tpl.md`, `directory-topology.tpl.md` | 3 |
 | **`templates/anel-3/`** | `INDEX.tpl.md`, `glossary.tpl.md`, `skill.tpl.md`, `turn-templates.tpl.md`, `stage-evolution.tpl.md`, `introspection-mcp.tpl.md` | 6 |
-| **`protocols/`** | `01-descobrir.md`, `02-premortem.md`, `03-diagnosticar.md`, `04-executar.md`, `05-auditar.md`, `06-erro-regra.md`, `07-fechar-e-podar.md`, `08-pensamento-profundo.md`, `09-recusa-e-parada.md` | 9 |
+| **`protocols/`** | `01-descobrir.md`, `02-premortem.md`, `03-diagnosticar.md`, `04-executar.md`, `05-auditar.md`, `06-erro-regra.md`, `07-fechar-e-podar.md`, `08-pensamento-profundo.md`, `09-recusa-e-parada.md`, `10-planejar.md` | 10 |
 | **`guardrails/`** | `verify-harness-presets.md`, `check-context-hygiene.mjs`, `check-boundaries.mjs`, `boundary-audit-spec.md`, `adversarial-redteam.tpl.md`, `verify-mh-kit.mjs` | 6 |
 | **`checklists/`** | `ring-promotion-triggers.md`, `context-hygiene-routine.md`, `kit-homologation.md` | 3 |
 
@@ -33,9 +33,9 @@ Execute os 4 passos abaixo na raiz do repositório `mh-kit/` sempre que finaliza
    ```
    *(Use `--strict` para reprovar também qualquer protocolo acima de 1.400 tokens.)*
 2. **Critérios Obrigatórios Validados pelo Script (`exit 0`):**
-   - [ ] `40 / 40` arquivos presentes e não vazios (incluindo `VERSION` em formato SemVer);
+   - [ ] `41 / 41` arquivos presentes e não vazios (incluindo `VERSION` em formato SemVer);
    - [ ] `skills/mh-kit/SKILL.md` com frontmatter YAML (`name: mh-kit` e `description:`) apontando para `bootstrap/00-operar-harness.md`;
-   - [ ] Todos os 11 comandos (`/descobrir` até `/dialetica`) e os 9 protocolos em paridade exata entre `core/AGENTS.md`, `protocols/` e `templates/anel-3/INDEX.tpl.md`;
+   - [ ] Todos os 12 comandos (`/descobrir`, `/planejar` até `/dialetica`) e os 10 protocolos em paridade exata entre `core/AGENTS.md`, `protocols/` e `templates/anel-3/INDEX.tpl.md`;
    - [ ] Todos os blocos de IDE em `core/ide-pointers.md` obedecendo ao padrão **Ponteiro Único** (`AGENTS.md`);
    - [ ] Zero vazamentos de projetos privados (caminhos absolutos locais, segredos ou resíduos de citação);
    - [ ] Sintaxe válida (`node --check`) de `check-context-hygiene.mjs`, `check-boundaries.mjs` e `verify-mh-kit.mjs`;
@@ -48,7 +48,7 @@ Execute os 4 passos abaixo na raiz do repositório `mh-kit/` sempre que finaliza
 
 ## 3. Roteiro Operacional: Primeiros 15 Minutos em um Projeto Real
 
-Sempre que abrir um projeto novo (ou adotar o MH em um projeto existente), deixe o agente conduzir via skill `mh-kit` ou `bootstrap/00-operar-harness.md` — **nunca copie todos os 40 arquivos do kit para o projeto-alvo**:
+Sempre que abrir um projeto novo (ou adotar o MH em um projeto existente), deixe o agente conduzir via skill `mh-kit` ou `bootstrap/00-operar-harness.md` — **nunca copie todos os 41 arquivos do kit para o projeto-alvo**:
 
 ### Minutos 0–3: Acionar o Agente no Projeto-Alvo
 1. Com o symlink de `mh-kit/skills/mh-kit` configurado na sua IDE/CLI (ou informando o caminho de `mh-kit/bootstrap/00-operar-harness.md`), peça no chat do projeto: **"Ative o meta-harness aqui"** (em projeto novo, acrescente 2–3 frases com o objetivo).
@@ -58,7 +58,7 @@ Sempre que abrir um projeto novo (ou adotar o MH em um projeto existente), deixe
 3. Responda no chat às decisões pontuais apresentadas pelo agente (máximo 5 perguntas) — em projetos existentes, aprove também a proposta de organização documental antes de qualquer movimentação.
 4. Após seu "OK", o agente copia direto da matriz e gera no projeto-alvo:
    - `AGENTS.md` (reconciliado se já existir) e o ponteiro mínimo da sua IDE;
-   - `.context/protocols/` com os 5 protocolos essenciais (`01`, `03`, `04`, `07`, `09`) — ou todos os 9 se solicitado;
+   - `.context/protocols/` com os 5 protocolos essenciais (`01`, `03`, `04`, `07`, `09`) — ou todos os 10 se solicitado;
    - `.context/invariants.md` (`≤ 1.000 tokens`) e `.context/state.md` (`≤ 1.500 tokens`), marcando eventuais lacunas estruturadas com `TODO(decidir):`;
    - Exclusão de `AGENTS.md`, `.context/`, ponteiro da IDE e `scripts/harness/` nos formatadores/linters automáticos do projeto;
    - Configuração inicial do **Árbitro Cego** (usando as receitas de `mh-kit/guardrails/verify-harness-presets.md` para TS/Node/Rust).

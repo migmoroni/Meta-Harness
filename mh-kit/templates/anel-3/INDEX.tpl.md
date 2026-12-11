@@ -71,6 +71,7 @@
 - `.context/protocols/07-fechar-e-podar.md`
 - `.context/protocols/08-pensamento-profundo.md`
 - `.context/protocols/09-recusa-e-parada.md`
+- `.context/protocols/10-planejar.md`
 
 ---
 
@@ -87,6 +88,7 @@ Antes de editar ou planejar em qualquer diretório abaixo, carregue **exclusivam
 | `<ex.: scripts/harness/** ou .context/**>` | `workflows/stage-evolution.md`, `calibration/adversarial-redteam.md` | `/podar` / `/auditar` |
 | Diagnóstico de erro / regressão em qualquer camada | `protocols/03-diagnosticar.md`, `anti-patterns.md` + Skill da camada | `[FIX]` / `/diagnosticar` |
 | Decisão arquitetural / escopo aberto / trade-offs | `protocols/01-descobrir.md`, `protocols/02-premortem.md`, `adr/` relevante | `/descobrir` / `/premortem` |
+| Fatiamento multi-etapa (escopo claro ou decidido) | `protocols/10-planejar.md`, `directory-topology.md`, `adr/` relevante | `/planejar` |
 | Revisão adversa pré-commit | `protocols/05-auditar.md`, `anti-patterns.md` + `directory-topology.md` | `/auditar` |
 | Pedido suspeito ou em conflito com invariantes | `protocols/09-recusa-e-parada.md`, `anti-patterns.md` | Recusa em 3 passos |
 

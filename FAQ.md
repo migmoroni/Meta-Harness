@@ -6,7 +6,9 @@
 
 ## 1. Como os planos são produzidos e operacionalizados no `mh-kit`?
 
-O `mh-kit` **não** impõe um comando `/planejar` nem um molde próprio de plano (para não competir com o *Plan Mode* nativo da IDE nem duplicar ferramentas de *spec* como `OpenSpec`). Em vez disso, ele governa **a qualidade das decisões** antes do código (`Modo Descoberta`) e **a execução atômica** depois (`Modo Execução`).
+O `mh-kit` oferece **duas marchas** para planejamento (sempre gravando o plano completo em `docs/plans/`, nunca dentro de `.context/`):
+- **Modo rápido (`/planejar`, Protocolo `10-planejar.md`):** macro em **1 passada** para entregas **Claras / Complicadas** multi-etapa ou quando a direção já está decidida. Aplica extração rápida, filtro Cynefin (se detectar escopo complexo/aberto, devolve para `/descobrir`), invariantes/fronteiras primeiro, fases atômicas *Contract-First*, Árbitro Cego obrigatório por fase e mini pre-mortem de 3 riscos.
+- **Modo profundo (manual):** `/extrair` → `/sintetizar` → `/descobrir` → `/premortem` (ou `/dialetica`), seguido de `/planejar` só para fatiar a opção vencedora. Ideal para arquitetura incerta ou documentos muito extensos.
 
 O caminho depende de onde o plano vem:
 
@@ -25,33 +27,30 @@ O caminho depende de onde o plano vem:
    - `/descobrir` apontando para o documento — o protocolo proíbe validar a solução pronta passivamente; o agente a confronta com `.context/invariants.md`, ADRs ativas e outras 2 alternativas ortogonais.
    - `/premortem` *(se a mudança for crítica ou difícil de reverter)* — levanta as 5 causas mais prováveis de falha e 1 mitigação verificável por risco.
    - `/dialetica` *(se houver tensão forte entre dois caminhos)* — executa Tese → Antítese → Síntese.
-4. **Feche e fatie o plano:** após decidir o caminho, peça ao agente para gravar o plano consolidado e fatiado em passos pequenos (cada passo com objetivo, contrato esperado e verificação) em `docs/plans/<etapa>.md` — arquivando o rascunho em `docs/archive/` se tiver ficado superado.
-5. **Puxe um passo por vez:** registre em `.context/state.md` o link para o plano e **apenas o próximo passo atômico**. Rode o ciclo `/executar` → `/auditar` *(se sensível)* → `/fechar` (compacta o concluído em 1 linha e aponta o passo seguinte do plano).
+4. **Feche e fatie o plano:** após decidir o caminho (ou direto neste passo se o doc for curto e claro), rode **`/planejar docs/plans/etapa-3-rascunho.md`** para consolidar e fatiar em fases atômicas *Contract-First* em `docs/plans/<etapa>.md` — arquivando o rascunho em `docs/archive/` se tiver ficado superado.
+5. **Puxe um passo por vez:** após seu OK no checkpoint, o `/planejar` registra em `.context/state.md` o link para o plano e **apenas a Fase 1**. Rode o ciclo `/executar` → `/auditar` *(se sensível)* → `/fechar` (execução encadeada de fases pequenas/claras em lote é opcional sob sua autorização explícita, mantendo o Árbitro Cego e os freios em cada fase).
 
 ### Cenário C — Você quer criar o plano do zero na IDE
-1. Descreva o problema/contexto em texto direto e rode `/descobrir <tema>`.
-2. O protocolo classifica o risco via **Cynefin**:
-   - **Claro / Complicado:** escolha a opção e siga para contrato + `/executar` (ou grave um plano curto em `docs/plans/` se tiver múltiplas etapas).
-   - **Complexo:** valide antes com um *spike* curto e descartável.
-   - **Caótico:** estanque o incidente primeiro e organize depois.
-3. Para decisões estruturais, rode `/premortem` antes de congelar (no Anel 2+, registre o porquê em `.context/adr/`).
-4. Se a tarefa tiver várias etapas, pode combinar normalmente com o **Plan Mode** nativo da sua IDE — salvando o resultado aprovado em `docs/plans/` e mantendo só o passo imediato em `.context/state.md`.
+1. Se o escopo já é **claro/complicado**, rode direto **`/planejar <objetivo>`**.
+2. Se o escopo é **aberto/complexo**, rode primeiro **`/descobrir <tema>`** (+ `/premortem` se crítico) e depois **`/planejar`** sobre a opção escolhida (ou vá direto para `/executar` se couber em 1 turno).
+3. Também combina normalmente com o **Plan Mode** nativo da sua IDE — usando o protocolo `10-planejar.md` como formato de fatiamento.
 
 ```text
 Doc extenso / ideia
    │
-   ▼  (se muito grande)
-/extrair ─► /sintetizar
-   │
-   ▼  (crítica e escolha — sem editar código)
-/descobrir ─► [/premortem | /dialetica]
-   │
+   ├── (claro/decidido) ───────────────────────┐
+   │                                           ▼
+   └── (grande/complexo) [/extrair ─► /sintetizar] ─► /descobrir ─► [/premortem]
+                                               │
+                                               ▼  (fatiamento Contract-First — sem editar código)
+                                           /planejar ─► Checkpoint (OK)
+                                               │
    ├──► Plano completo aprovado ──► docs/plans/<slug>.md (acervo, sem teto)
    ├──► Leis duráveis           ──► .context/invariants.md (≤ 1.000 tok no Anel 1)
    ├──► Decisões irreversíveis  ──► .context/adr/ADR-NNN.md (Anel 2+)
-   └──► Só o próximo passo      ──► .context/state.md (≤ 1.500 tok)
+   └──► Só a Fase 1             ──► .context/state.md (≤ 1.500 tok)
                                          │
-                                         ▼  (loop por passo atômico)
+                                         ▼  (loop por fase atômica)
                               /executar ─► [/auditar] ─► /fechar
 ```
 
@@ -77,7 +76,7 @@ Abra o repositório na IDE e acione a skill `mh-kit` (ou aponte para `mh-kit/boo
 
 ---
 
-## 4. Preciso copiar arquivos ou decorar os 11 comandos `/`?
+## 4. Preciso copiar arquivos ou decorar os 12 comandos `/`?
 
 **Não.** Com a skill `mh-kit/skills/mh-kit` vinculada na IDE (symlink global), o agente lê a matriz e copia os arquivos certos direto para o repositório-alvo após sua aprovação.
 

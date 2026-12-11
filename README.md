@@ -45,9 +45,9 @@ Nenhum projeto começa pesado. Você inicia leve e só puxa mais estrutura quand
 * **Anel 3 — Escala Industrial (`.context/` > 2.000 tokens / múltiplos módulos ou linguagens):** Ativa *Tiered Context* (`.context/INDEX.md`), `glossary.md`, `skills/` modulares, templates de turno, auditoria mecânica de fronteiras, higiene automática de tokens, CLI/MCP local e calibração adversária (*Red-Teaming*).
 
 ### 4. Dois Modos + Controle de Altitude + Cartões Cognitivos
-O kit proíbe misturar exploração aberta com edição de produção, e substitui prompts longos por **11 comandos de barra** respaldados por playbooks em `protocols/`:
+O kit proíbe misturar exploração aberta com edição de produção, e substitui prompts longos por **12 comandos de barra** respaldados por playbooks em `protocols/`:
 
-* **Modo Descoberta (Divergente):** `/descobrir` (Cynefin + 3 opções ortogonais + *Assumptions Ledger*), `/premortem` (Inversão), `/diagnosticar` (Ciclo OODA antes de editar), `/extrair` + `/sintetizar` (*Map-Reduce* cognitivo) e `/dialetica` (Tese → Antítese → Síntese).
+* **Modo Descoberta (Divergente / Plano):** `/descobrir` (Cynefin + 3 opções ortogonais + *Assumptions Ledger*), `/planejar` (macro de fatiamento *Contract-First* em 1 passada para entregas claras multi-etapa), `/premortem` (Inversão), `/diagnosticar` (Ciclo OODA antes de editar), `/extrair` + `/sintetizar` (*Map-Reduce* cognitivo) e `/dialetica` (Tese → Antítese → Síntese).
 * **Modo Execução (Convergente):** `/executar` (*Contract-First* em 5 passos), `/auditar` (revisão adversa *Builder vs. Auditor* com veredito binário), `/erro-regra` (loop contínuo de imunização), `/fechar` (handoff compacto) e `/podar` (limpeza anti-*context rot*).
 
 ### 5. Proteções Estruturais de Sessão
@@ -87,7 +87,7 @@ O `mh-kit` não existe para transformar o desenvolvedor em redator de Markdown. 
 | `mh-kit/bootstrap/` | Orquestrador único (`00-operar-harness.md`), Fase 0 (repos existentes), ativação do Anel 1 e promoção aos Anéis 2 e 3. |
 | `mh-kit/skills/mh-kit/` | `SKILL.md` portável para acionar e operar a matriz diretamente de qualquer projeto na IDE/CLI. |
 | `mh-kit/templates/` | Moldes limpos e versionáveis para instanciar os artefatos de `.context/` em cada Anel (`anel-1/`, `anel-2/`, `anel-3/`). |
-| `mh-kit/protocols/` | Os 9 Cartões Cognitivos que definem o comportamento exato dos comandos `/...` e dos freios automáticos. |
+| `mh-kit/protocols/` | Os 10 Cartões Cognitivos que definem o comportamento exato dos comandos `/...` e dos freios automáticos. |
 | `mh-kit/guardrails/` | Presets TS/Node/Rust, auditor de higiene de contexto, auditor de fronteiras (`check-boundaries.mjs`), suíte *Red-Teaming* e validador deste kit. |
 | `mh-kit/checklists/` | Gatilhos de promoção de Anel, rotina de higiene contra *context rot* e guia de homologação. |
 
@@ -119,6 +119,7 @@ ln -s /caminho/absoluto/para/mh-kit/skills/mh-kit ~/.gemini/config/skills/mh-kit
 
 ### 4. Opere no dia a dia
 * **Antes de codar algo aberto:** `/descobrir <tema>` e, se for crítico, `/premortem`.
+* **Para fatiar uma entrega clara multi-etapa:** `/planejar <objetivo ou doc>`.
 * **Para construir:** `/executar <próximo passo do state.md>`.
 * **Diante de um bug difícil:** `/diagnosticar <log bruto>`.
 * **Antes de commitar algo sensível:** `/auditar` (em sessão limpa).

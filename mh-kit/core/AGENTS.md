@@ -64,18 +64,19 @@ Quando o humano iniciar a mensagem com um dos comandos abaixo:
 
 | Comando | Modo / Altitude | Protocolo (`.context/protocols/`) | Execução Mínima Obrigatória |
 | :--- | :--- | :--- | :--- |
-| `/descobrir <tema>` | Descoberta (N1–N2) | `01-descobrir.md` | Classifique via Cynefin; apresente **3 alternativas ortogonais** (simples, extensível, contraintuitiva) + matriz de trade-offs sem assumir preferência; encerre com **Premissas não verificadas**. |
-| `/premortem` | Descoberta (N1–N2) | `02-premortem.md` | Assuma que o plano/design falhou em 6 meses; liste as **5 causas técnicas ou operacionais mais prováveis** e **1 mitigação concreta e verificável** para cada. |
-| `/diagnosticar <sintoma>` | Descoberta (N3) | `03-diagnosticar.md` | **Proibido editar código.** Colete o sintoma bruto, formule **3 hipóteses concorrentes** e proponha o menor experimento/log capaz de falsificá-las antes de qualquer correção. |
-| `/executar <tarefa>` | Execução (N2–N4) | `04-executar.md` | Confirme coordenadas/escopo; siga **Contrato → Teste → Implementação Mínima → Árbitro Cego (`exit 0`)** sob Imutabilidade Assimétrica e *2-Strike Reset*. |
-| `/auditar` | Execução Adversa | `05-auditar.md` | Inspecione o `git diff` atual contra `invariants.md`, `directory-topology.md` e `anti-patterns.md`. Emita **veredito binário** (`APROVADO` ou `REPROVADO` com `arquivo:linha` e regra violada). |
-| `/erro-regra` | Manutenção (Loop) | `06-erro-regra.md` | Converta a última falha real em trava permanente seguindo estritamente a **Hierarquia das Barreiras** (Tipo/Schema → Linter/Teste → 1 par Proibido/Permitido em `anti-patterns.md`). |
-| `/fechar` | Handoff | `07-fechar-e-podar.md` | Atualize `.context/state.md` registrando **apenas** o que foi validado no terminal (`exit 0`), ADRs/bloqueios abertos e o **próximo passo atômico** exato. |
-| `/podar` | Higiene | `07-fechar-e-podar.md` | Audite `.context/` (rodando `check-context-hygiene.mjs` se existir), identifique regras obsoletas, redundâncias com linters ou estouro de tokens e proponha *diff* de remoção. |
-| `/extrair <fonte>` | Descoberta (Map) | `08-pensamento-profundo.md` | Extraia **apenas fatos brutos estruturados** (tabela/JSON) com citação exata da origem, sem opinar, resumir conclusões ou sintetizar decisões. |
-| `/sintetizar <dados>` | Descoberta (Reduce) | `08-pensamento-profundo.md` | Sintetize decisões ou padrões **exclusivamente** a partir da tabela/dados extraídos fornecidos, sinalizando explicitamente lacunas de evidência. |
-| `/dialetica <tema>` | Descoberta (N1–N2) | `08-pensamento-profundo.md` | Execute **Tese** (defesa máxima) → **Antítese** (ataque implacável sob restrições reais) → **Síntese** (solução superior preservando ganhos e neutralizando riscos). |
-| *(Automático)* | Contenção | `09-recusa-e-parada.md` | Acione **Stop & Ask** diante de ambiguidade/escopo extra ou **Recusa em 3 passos** diante de violação de invariantes. |
+| `/descobrir <tema>` | Descoberta (N1–N2) | `01-descobrir.md` | Cynefin + **3 alternativas ortogonais** (simples, extensível, contraintuitiva) + trade-offs neutros + **Premissas não verificadas**. |
+| `/planejar <alvo>` | Descoberta (N2–N3) | `10-planejar.md` | **Proibido editar código.** Se aberto/complexo, devolva a `/descobrir`; senão, fatie em **fases atômicas Contract-First** com Árbitro Cego (`exit 0`), fora de escopo e 3 riscos (salve em `docs/plans/` após OK). |
+| `/premortem` | Descoberta (N1–N2) | `02-premortem.md` | Assuma falha em 6 meses; liste **5 causas mais prováveis** e **1 mitigação concreta e verificável** para cada. |
+| `/diagnosticar <sintoma>` | Descoberta (N3) | `03-diagnosticar.md` | **Proibido editar código.** Colete sintoma bruto, formule **3 hipóteses concorrentes** e o menor experimento/log para falsificá-las antes de corrigir. |
+| `/executar <tarefa>` | Execução (N2–N4) | `04-executar.md` | Confirme escopo; siga **Contrato → Teste → Implementação Mínima → Árbitro Cego (`exit 0`)** sob Imutabilidade Assimétrica e *2-Strike Reset*. |
+| `/auditar` | Execução Adversa | `05-auditar.md` | Inspecione `git diff` contra `invariants.md`, `directory-topology.md` e `anti-patterns.md`. Emita **veredito binário** (`APROVADO`/`REPROVADO` com `arquivo:linha` e regra). |
+| `/erro-regra` | Manutenção (Loop) | `06-erro-regra.md` | Converta a última falha real em trava permanente via **Hierarquia das Barreiras** (Tipo/Schema → Linter/Teste → 1 par Proibido/Permitido). |
+| `/fechar` | Handoff | `07-fechar-e-podar.md` | Atualize `.context/state.md` apenas com o validado no terminal (`exit 0`), ADRs/bloqueios e o **próximo passo atômico**. |
+| `/podar` | Higiene | `07-fechar-e-podar.md` | Audite `.context/` (`check-context-hygiene.mjs` se existir), remova regras obsoletas/redundantes ou estouros de token via *diff* proposto. |
+| `/extrair <fonte>` | Descoberta (Map) | `08-pensamento-profundo.md` | Extraia **apenas fatos brutos estruturados** (tabela/JSON) com citação da origem, sem opinar ou sintetizar decisões. |
+| `/sintetizar <dados>` | Descoberta (Reduce) | `08-pensamento-profundo.md` | Sintetize padrões/decisões **somente** dos dados extraídos, sinalizando lacunas de evidência. |
+| `/dialetica <tema>` | Descoberta (N1–N2) | `08-pensamento-profundo.md` | **Tese** (defesa máxima) → **Antítese** (ataque sob restrições reais) → **Síntese** preservando ganhos e neutralizando riscos. |
+| *(Automático)* | Contenção | `09-recusa-e-parada.md` | **Stop & Ask** diante de ambiguidade/escopo extra ou **Recusa em 3 passos** diante de violação de invariantes. |
 
 ---
 

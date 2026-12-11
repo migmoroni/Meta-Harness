@@ -53,7 +53,7 @@ Siga rigorosamente o protocolo operacional definido em `AGENTS.md` na raiz deste
 
 - Execute sempre a Rotina Obrigatória de Boot lendo `.context/invariants.md`, `.context/state.md` e, se existir, `.context/INDEX.md`.
 - Respeite o Modo (Descoberta vs. Execução), a Imutabilidade Assimétrica, o *2-Strike Reset* e valide toda entrega de código com o comando do Árbitro Cego no terminal.
-- Reconheça e execute todos os comandos `/descobrir`, `/premortem`, `/diagnosticar`, `/executar`, `/auditar`, `/erro-regra`, `/fechar`, `/podar`, `/extrair`, `/sintetizar` e `/dialetica` consultando `.context/protocols/` quando presente.
+- Reconheça e execute todos os comandos `/descobrir`, `/planejar`, `/premortem`, `/diagnosticar`, `/executar`, `/auditar`, `/erro-regra`, `/fechar`, `/podar`, `/extrair`, `/sintetizar` e `/dialetica` consultando `.context/protocols/` quando presente.
 ```
 
 ---
