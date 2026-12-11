@@ -41,8 +41,8 @@ A IA nunca deve misturar exploração aberta com edição de código de produç�
 - **Altitude do Turno:** `Nível 1 (Propósito/Invariantes)` | `Nível 2 (Arquitetura/Contratos)` | `Nível 3 (Fluxo/Algoritmo)` | `Nível 4 (Implementação/Sintaxe)`.
 
 ### 2.4 Loop Contínuo de Imunização e Higiene
-- **Erro-para-Regra (`/erro-regra`):** Toda falha real cometida pela IA é convertida em barreira permanente seguindo a Hierarquia das Barreiras.
-- **Higiene Anti-*Context Rot* (`/podar`):** Limpeza periódica de regras obsoletas, compactação de histórico encerrado em `state.md` e validação automática dos tetos de tokens (`guardrails/check-context-hygiene.mjs`).
+- **Erro-para-Regra (`mh:erro-regra`):** Toda falha real cometida pela IA é convertida em barreira permanente seguindo a Hierarquia das Barreiras.
+- **Higiene Anti-*Context Rot* (`mh:podar`):** Limpeza periódica de regras obsoletas, compactação de histórico encerrado em `state.md` e validação automática dos tetos de tokens (`guardrails/check-context-hygiene.mjs`).
 
 ---
 
@@ -59,7 +59,7 @@ mh-kit/
 │   └── mh-executar-plano/SKILL.md         # Execução de plano aprovado em lote controlado
 │
 ├── core/
-│   ├── AGENTS.md                          # Motor comportamental universal (11 comandos /...)
+│   ├── AGENTS.md                          # Motor comportamental universal (11 comandos mh:*)
 │   └── ide-pointers.md                    # Ponteiro Único por IDE/CLI
 │
 ├── bootstrap/
@@ -85,15 +85,15 @@ mh-kit/
 │       ├── stage-evolution.tpl.md         # Evolução incremental de travas por estágios
 │       └── introspection-mcp.tpl.md       # Especificação de CLI local e MCP stdio (zero deps)
 │
-├── protocols/                             # 9 Cartões Cognitivos atômicos dos comandos /...
-│   ├── 01-descobrir.md                    # /descobrir
-│   ├── 02-premortem.md                    # /premortem
-│   ├── 03-diagnosticar.md                 # /diagnosticar
-│   ├── 04-executar.md                     # /executar
-│   ├── 05-auditar.md                      # /auditar
-│   ├── 06-erro-regra.md                   # /erro-regra
-│   ├── 07-fechar-e-podar.md               # /fechar e /podar
-│   ├── 08-pensamento-profundo.md          # /extrair, /sintetizar, /dialetica
+├── protocols/                             # 9 Cartões Cognitivos atômicos dos comandos mh:*
+│   ├── 01-descobrir.md                    # mh:descobrir
+│   ├── 02-premortem.md                    # mh:premortem
+│   ├── 03-diagnosticar.md                 # mh:diagnosticar
+│   ├── 04-executar.md                     # mh:executar
+│   ├── 05-auditar.md                      # mh:auditar
+│   ├── 06-erro-regra.md                   # mh:erro-regra
+│   ├── 07-fechar-e-podar.md               # mh:fechar e mh:podar
+│   ├── 08-pensamento-profundo.md          # mh:extrair, mh:sintetizar, mh:dialetica
 │   └── 09-recusa-e-parada.md              # Stop & Ask + Protocolo de Recusa em 3 passos
 │
 ├── guardrails/
@@ -117,7 +117,7 @@ mh-kit/
 O MH foi desenhado para que o humano atue **85%–90% como orquestrador, decisor e revisor de *diffs***, e apenas **10%–15% editando arquivos diretamente**. A IA redige os rascunhos de `state.md`, ADRs, anti-padrões, configurações de linter e scripts; o humano concentra energia exclusivamente nos **3 pontos intransferíveis**:
 
 1. **Curadoria afiada de `.context/invariants.md`:** Cortar qualquer conselho genérico ("código limpo", "boas práticas") que a IA tente inserir.
-2. **Julgamento de valor e trade-offs:** Escolher entre as 3 alternativas geradas no `/descobrir` e priorizar prazo, risco e extensibilidade.
+2. **Julgamento de valor e trade-offs:** Escolher entre as 3 alternativas geradas no `mh:descobrir` e priorizar prazo, risco e extensibilidade.
 3. **Veto sobre testes e disparo do *2-Strike Reset*:** Garantir nos *diffs* que a IA não enfraqueceu testes/contratos para "ficar verde" e encerrar o chat após 2 falhas consecutivas no mesmo erro.
 
 ---
@@ -133,13 +133,13 @@ O roteiro completo passo a passo está em `checklists/kit-homologation.md`. Em r
    - **Ramo 2B (existente com código, planos ou docs):** inventário, confronto docs vs. código, proposta de organização não-destrutiva e posicionamento.
 3. Responda às decisões pontuais no chat (máximo 5 perguntas) ou revise eventuais `TODO(decidir):` pré-preenchidos diretamente no arquivo indicado (ex.: `.context/invariants.md`).
 4. Após o "OK", ambos os ramos convergem na **Etapa 3 (Consolidação)**: o agente aplica a organização aprovada (se 2B), copia `AGENTS.md`, ponteiro da IDE (se não nativa) e protocolos direto da matriz, configura a proteção contra formatadores locais e comprova o **Árbitro Cego** (`exit 0`).
-5. **Em projeto existente com erros recorrentes da IA:** liste os 2 ou 3 principais e peça `/erro-regra` logo após a ativação para convertê-los em travas mecânicas ou pares em `anti-patterns.md`.
+5. **Em projeto existente com erros recorrentes da IA:** liste os 2 ou 3 principais e peça `mh:erro-regra` logo após a ativação para convertê-los em travas mecânicas ou pares em `anti-patterns.md`.
 
 ### Ritmo Diário (4 Momentos)
-1. **Abertura (1 min):** A IA lê `AGENTS.md` + `invariants.md` + `state.md`. Você escolhe o modo: `/descobrir` (se incerto) ou `/executar` (se fechado).
-2. **Operação:** Use `/premortem` antes de mudanças críticas, `/diagnosticar` diante de bugs difíceis, `/extrair` + `/sintetizar` em grandes volumes e `/auditar` sobre o `git diff` antes de commitar entregas sensíveis.
-3. **Imunização (2 min, quando houver erro):** Rode `/erro-regra` para blindar o projeto contra a repetição da falha.
-4. **Fechamento (1–2 min):** Rode `/fechar`, revise o *diff* curto de `.context/state.md` e faça `git commit`.
+1. **Abertura (1 min):** A IA lê `AGENTS.md` + `invariants.md` + `state.md`. Você escolhe o modo: `mh:descobrir` (se incerto) ou `mh:executar` (se fechado).
+2. **Operação:** Use `mh:premortem` antes de mudanças críticas, `mh:diagnosticar` diante de bugs difíceis, `mh:extrair` + `mh:sintetizar` em grandes volumes e `mh:auditar` sobre o `git diff` antes de commitar entregas sensíveis.
+3. **Imunização (2 min, quando houver erro):** Rode `mh:erro-regra` para blindar o projeto contra a repetição da falha.
+4. **Fechamento (1–2 min):** Rode `mh:fechar`, revise o *diff* curto de `.context/state.md` e faça `git commit`.
 
 ---
 
@@ -151,10 +151,10 @@ Auditados automaticamente por `guardrails/check-context-hygiene.mjs` (`1 token �
 | :--- | :---: | :--- |
 | **Tier 0 — Anel 1 (`.context/invariants.md`)** | `≤ 1.000 tokens` | Apenas axiomas, fronteiras e proibições verificáveis. |
 | **Tier 0 — Anéis 2 e 3 (`invariants.md` + `directory-topology.md`)** | `≤ 2.500 tokens` | Detalhes de subdomínio migram para Tier 1/2. |
-| **Livro-Razão (`.context/state.md`)** | `≤ 1.500 tokens` | Compactar marcos encerrados em 1 linha de baseline via `/podar`. |
+| **Livro-Razão (`.context/state.md`)** | `≤ 1.500 tokens` | Compactar marcos encerrados em 1 linha de baseline via `mh:podar`. |
 | **Constituição Operacional (`AGENTS.md`)** | `≤ 2.500 tokens` | Núcleo universal; regras específicas do projeto vivem em `.context/`. |
 | **Ponteiros de IDE (`CLAUDE.md`, `.cursorrules`, etc.)** | `≤ 150 tokens` | Apenas o Ponteiro Único mínimo apontando para `AGENTS.md`. |
-| **Cartões Cognitivos (`.context/protocols/*`)** | `≤ 1.400 tokens` | Carregamento sob demanda pelo comando `/...` (teto rígido na matriz: `1.600`). |
+| **Cartões Cognitivos (`.context/protocols/*`)** | `≤ 1.400 tokens` | Carregamento sob demanda pelo comando `mh:*` (teto rígido na matriz: `1.600`). |
 | **Documentos Modulares (`skills/*`, `guides/*`, `workflows/*`, `glossary.md`)** | `≤ 1.200 tokens` | Carregamento cirúrgico sob demanda; nunca carregar todos juntos. |
 
 ---

@@ -64,17 +64,17 @@ const EXPECTED_FILES = [
 ];
 
 const EXPECTED_COMMANDS = [
-  '/descobrir',
-  '/premortem',
-  '/diagnosticar',
-  '/executar',
-  '/auditar',
-  '/erro-regra',
-  '/fechar',
-  '/podar',
-  '/extrair',
-  '/sintetizar',
-  '/dialetica',
+  'mh:descobrir',
+  'mh:premortem',
+  'mh:diagnosticar',
+  'mh:executar',
+  'mh:auditar',
+  'mh:erro-regra',
+  'mh:fechar',
+  'mh:podar',
+  'mh:extrair',
+  'mh:sintetizar',
+  'mh:dialetica',
 ];
 
 const EXPECTED_PROTOCOLS = [

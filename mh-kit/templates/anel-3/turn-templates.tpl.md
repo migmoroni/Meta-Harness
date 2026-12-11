@@ -96,13 +96,13 @@ Use para conectar módulos já testados isoladamente (ex.: wiring de adaptadores
 
 ### 2. Quality Gate de Saída
 - `<testes de integração/E2E + auditoria de fronteiras + comando global do Árbitro Cego>`
-- Revisão adversa obrigatória via `/auditar` em entregas críticas.
+- Revisão adversa obrigatória via `mh:auditar` em entregas críticas.
 ```
 
 ---
 
 ### Template 4: `[FIX]` — Correção de Bug ou Regressão (*Root-Cause First*)
-Use para corrigir falhas comprovadas. **Proibido** sair editando código antes de isolar a causa raiz via `/diagnosticar`.
+Use para corrigir falhas comprovadas. **Proibido** sair editando código antes de isolar a causa raiz via `mh:diagnosticar`.
 
 ```markdown
 ## [FIX] <Título Curto do Incidente / Sintoma>
@@ -114,12 +114,12 @@ Use para corrigir falhas comprovadas. **Proibido** sair editando código antes d
 ### 1. Evidência Bruta (Sem Interpretação)
 - **Comando / Passo de Reprodução:** `<comando exato>`
 - **Log Bruto do Erro:** `<trecho literal da falha>`
-- **Causa Raiz Comprovada:** `<preenchido apenas após falsificar hipóteses em /diagnosticar>`
+- **Causa Raiz Comprovada:** `<preenchido apenas após falsificar hipóteses em mh:diagnosticar>`
 
 ### 2. Plano de Correção e Imunização
 - **Teste de Regressão (deve falhar antes da correção):** `<arquivo de teste>`
 - **Correção Mínima:** `<mudança cirúrgica sem refatorações oportunistas>`
-- **Fechamento:** Ao ficar verde, avaliar `/erro-regra` para blindar contra recorrência.
+- **Fechamento:** Ao ficar verde, avaliar `mh:erro-regra` para blindar contra recorrência.
 
 ### 3. Quality Gate de Saída
 - `<teste de regressão passando + comando global do Árbitro Cego (exit 0)>`

@@ -6,12 +6,12 @@
 
 ## 1. Como os planos são produzidos e operacionalizados no `mh-kit`?
 
-O `mh-kit` padroniza que **todo plano do projeto** — criado via skill `mh-planejar`, `/descobrir`, triagem inicial ou *Plan Mode* nativo da IDE — vive sempre em uma pasta **`docs/plans/<slug>/`** (`README.md` + `fases/01-*.md` e `contratos.md` opcionais; nunca `.md` solto em `docs/plans/` e nunca duplicando `.context/`).
+O `mh-kit` padroniza que **todo plano do projeto** — criado via skill `mh-planejar`, `mh:descobrir`, triagem inicial ou *Plan Mode* nativo da IDE — vive sempre em uma pasta **`docs/plans/<slug>/`** (`README.md` + `fases/01-*.md` e `contratos.md` opcionais; nunca `.md` solto em `docs/plans/` e nunca duplicando `.context/`).
 
 Os **9 protocolos** (`protocols/`) são os controles atômicos (**modo manual**), e as **skills compostas** (`skills/mh-planejar` e `skills/mh-executar-plano`) encadeiam esses controles localmente (**modo assistido automático**):
 
 - **Modo assistido (`mh-planejar`):** orquestra extração (`08`), filtro Cynefin (devolve escopos complexos para `01-descobrir.md` via `09-recusa-e-parada.md`), fatiamento *Contract-First*, Árbitro Cego por fase e mini pre-mortem (`02`) em **1 passada**.
-- **Modo manual (profundo):** `/extrair` → `/sintetizar` → `/descobrir` → `/premortem` (ou `/dialetica`), usando `mh-planejar` ao final só para fatiar a opção vencedora. Ideal para arquitetura incerta ou documentos muito extensos.
+- **Modo manual (profundo):** `mh:extrair` → `mh:sintetizar` → `mh:descobrir` → `mh:premortem` (ou `mh:dialetica`), usando `mh-planejar` ao final só para fatiar a opção vencedora. Ideal para arquitetura incerta ou documentos muito extensos.
 
 O caminho depende de onde o plano vem:
 
@@ -22,22 +22,22 @@ O caminho depende de onde o plano vem:
 4. Após seu "OK" no checkpoint, ele ativa o **Anel 1** já registrando o **primeiro passo atômico** do plano em `.context/state.md`.
 
 ### Cenário B — O `mh-kit` já está ativo e você traz um documento extenso feito por outra IA (ex.: nova etapa ou feature)
-1. Salve o arquivo dentro da pasta do plano (ex.: `docs/plans/etapa-3/rascunho.md`). **Não** mande `/executar` direto em cima de um texto longo.
+1. Salve o arquivo dentro da pasta do plano (ex.: `docs/plans/etapa-3/rascunho.md`). **Não** mande `mh:executar` direto em cima de um texto longo.
 2. **Se o documento for muito extenso ou denso** (risco de *lost in the middle*), separe leitura de conclusão usando o Protocolo 08:
-   - `/extrair docs/plans/etapa-3/rascunho.md` — extrai apenas fatos, requisitos, exceções e lacunas com citação exata (`arquivo:seção`), sem opinar.
-   - `/sintetizar` *(preferencialmente em sessão limpa)* — organiza os achados por MECE citando apenas os IDs extraídos (`F-01`, `F-02`...).
+   - `mh:extrair docs/plans/etapa-3/rascunho.md` — extrai apenas fatos, requisitos, exceções e lacunas com citação exata (`arquivo:seção`), sem opinar.
+   - `mh:sintetizar` *(preferencialmente em sessão limpa)* — organiza os achados por MECE citando apenas os IDs extraídos (`F-01`, `F-02`...).
 3. **Submeta a proposta da outra IA a crítica** (sem bajulação):
-   - `/descobrir` apontando para o documento — o protocolo proíbe validar a solução pronta passivamente; o agente a confronta com `.context/invariants.md`, ADRs ativas e outras 2 alternativas ortogonais.
-   - `/premortem` *(se a mudança for crítica ou difícil de reverter)* — levanta as 5 causas mais prováveis de falha e 1 mitigação verificável por risco.
-   - `/dialetica` *(se houver tensão forte entre dois caminhos)* — executa Tese → Antítese → Síntese.
+   - `mh:descobrir` apontando para o documento — o protocolo proíbe validar a solução pronta passivamente; o agente a confronta com `.context/invariants.md`, ADRs ativas e outras 2 alternativas ortogonais.
+   - `mh:premortem` *(se a mudança for crítica ou difícil de reverter)* — levanta as 5 causas mais prováveis de falha e 1 mitigação verificável por risco.
+   - `mh:dialetica` *(se houver tensão forte entre dois caminhos)* — executa Tese → Antítese → Síntese.
 4. **Feche e fatie o plano:** após decidir o caminho (ou direto neste passo se o doc for curto e claro), acione a skill **`mh-planejar`** sobre `docs/plans/etapa-3/rascunho.md` para consolidar em `docs/plans/<slug>/` (`README.md` + `fases/01-*.md`, `02-*.md`... quando as fases forem detalhadas, e `contratos.md` opcional — sem duplicar `state.md`, `invariantes`, `protocolo-execucao`, `quality-gates` ou `adr/`, que vivem em `.context/`). Planos curtos ficam apenas com `docs/plans/<slug>/README.md`. Arquive o rascunho em `docs/archive/` se tiver ficado superado.
 5. **Execute manual ou em lote controlado:** após seu OK no checkpoint, a skill registra em `.context/state.md` o link do plano e **apenas a Fase 1**. Você escolhe:
-   - **Manual (1 fase por turno):** `/executar` → `/auditar` *(se sensível)* → `/fechar`.
+   - **Manual (1 fase por turno):** `mh:executar` → `mh:auditar` *(se sensível)* → `mh:fechar`.
    - **Assistido automático (skill `mh-executar-plano`):** encadeia `04-executar` → `05-auditar` (em subagente isolado quando disponível; caso contrário pausa para sessão limpa) → `07-fechar` por até 3 fases (ou intervalo explícito), travando imediatamente em qualquer disjuntor de `09-recusa-e-parada`.
 
 ### Cenário C — Você quer criar o plano do zero na IDE
 1. Se o escopo já é **claro/complicado**, acione direto a skill **`mh-planejar`** descrevendo o objetivo.
-2. Se o escopo é **aberto/complexo**, rode primeiro **`/descobrir <tema>`** (+ `/premortem` se crítico) e depois acione **`mh-planejar`** sobre a opção escolhida (ou vá direto para `/executar` se couber em 1 turno).
+2. Se o escopo é **aberto/complexo**, rode primeiro **`mh:descobrir <tema>`** (+ `mh:premortem` se crítico) e depois acione **`mh-planejar`** sobre a opção escolhida (ou vá direto para `mh:executar` se couber em 1 turno).
 3. Também combina normalmente com o **Plan Mode** nativo da sua IDE — usando `mh-planejar` como padrão de fatiamento em `docs/plans/<slug>/`.
 
 ```text
@@ -45,7 +45,7 @@ Doc extenso / ideia
    │
    ├── (claro/decidido) ───────────────────────┐
    │                                           ▼
-   └── (grande/complexo) [/extrair ─► /sintetizar] ─► /descobrir ─► [/premortem]
+   └── (grande/complexo) [mh:extrair ─► mh:sintetizar] ─► mh:descobrir ─► [mh:premortem]
                                                │
                                                ▼  (skill mh-planejar — sem editar código)
                                       Checkpoint (OK humano)
@@ -56,7 +56,7 @@ Doc extenso / ideia
    └──► Só a Fase 1             ──► .context/state.md (≤ 1.500 tok)
                                          │
                                          ▼  (manual ou skill mh-executar-plano)
-                              /executar ─► [/auditar] ─► /fechar
+                              mh:executar ─► [mh:auditar] ─► mh:fechar
 ```
 
 ---
@@ -81,11 +81,11 @@ Abra o repositório na IDE e acione a skill `mh-kit` (ou aponte para `mh-kit/boo
 
 ---
 
-## 4. Preciso copiar arquivos ou decorar os 11 comandos `/`?
+## 4. Preciso copiar arquivos ou decorar os 11 comandos `mh:*`?
 
 **Não.** Com as 3 skills de `mh-kit/skills/` vinculadas globalmente na IDE (`mh-kit`, `mh-planejar` e `mh-executar-plano`), o agente copia os arquivos da matriz, gera planos e percorre fases aprovadas automaticamente usando os controles locais do projeto.
 
-No dia a dia, a seção **Condução Proativa do Rito** em `AGENTS.md` instrui o agente a sugerir o comando certo no momento certo (`/descobrir` para pedidos abertos, `/erro-regra` após falha real, `/auditar` em entregas sensíveis e `/fechar` ao concluir). Para coletar suas decisões:
+No dia a dia, a seção **Condução Proativa do Rito** em `AGENTS.md` instrui o agente a sugerir o comando certo no momento certo (`mh:descobrir` para pedidos abertos, `mh:erro-regra` após falha real, `mh:auditar` em entregas sensíveis e `mh:fechar` ao concluir). Para coletar suas decisões:
 - **Decisões pontuais (curtas/binárias):** o agente pergunta direto no chat.
 - **Curadoria estruturada** (ex.: `invariants.md`, topologia, `CONFIG` de `check-boundaries.mjs`): o agente pré-preenche o arquivo com `TODO(decidir):` e indica `arquivo:linha` para você editar direto na IDE.
 
@@ -117,7 +117,7 @@ Um MCP só tende a se pagar em três cenários:
 ## 7. O `mh-kit` conflita com *Plan Mode*, *slash commands* ou formatadores da IDE?
 
 - ***Plan Mode* nativo:** complementa, não substitui. Use o *Plan Mode* para estruturar etapas e os protocolos do `mh-kit` para critérios, trade-offs, invariantes e execução com Árbitro Cego.
-- ***Slash commands* (`/`):** se a sua IDE interceptar um comando como `/executar` ou `/auditar`, peça em linguagem natural citando o protocolo (ex.: *"siga o protocolo `05-auditar.md` sobre o `git diff`"*).
+- ***Slash commands* (`/`):** os comandos manuais do `mh-kit` usam o prefixo **`mh:`** (`mh:executar`, `mh:auditar`, `mh:fechar` etc.) justamente para nunca colidir com `/` nativo das IDEs/CLIs nem com `!` de shell. Se preferir, também funciona em linguagem natural citando `.context/protocols/0X-*.md`.
 - **Formatadores e linters:** durante a ativação do Anel 1, `AGENTS.md`, `.context/`, o ponteiro da IDE e `scripts/harness/` são excluídos de ferramentas de formatação/autocorreção locais para evitar reescrita automática. O código do produto continua sob as regras normais do projeto.
 
 ---

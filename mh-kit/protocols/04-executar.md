@@ -1,9 +1,9 @@
-# Protocolo `/executar` — Ciclo Atômico *Contract-First* e Disciplina de Entrega
+# Protocolo `mh:executar` — Ciclo Atômico *Contract-First* e Disciplina de Entrega
 
-- **Comando:** `/executar <tarefa atômica ou próximo passo do state.md>`
+- **Comando:** `mh:executar <tarefa atômica ou próximo passo do state.md>`
 - **Modo Ativo:** `MODO EXECUÇÃO (Convergente)`
 - **Altitude:** `Nível 2 (Contratos)` → `Nível 3–4 (Testes e Implementação)`
-- **Pré-condição:** Escopo e direção arquitetural fechados. Se houver incerteza de design ou múltiplas abordagens abertas, **interrompa** e recomende `/descobrir` antes de codar.
+- **Pré-condição:** Escopo e direção arquitetural fechados. Se houver incerteza de design ou múltiplas abordagens abertas, **interrompa** e recomende `mh:descobrir` antes de codar.
 
 ---
 
@@ -46,7 +46,7 @@ Execute estritamente nesta ordem — **nunca escreva lógica de runtime antes do
 ### Passo 5 — Validação no Árbitro Cego e Encerramento
 - Execute o comando de teste da camada e o comando global do **Árbitro Cego** no terminal.
 - Se sair `exit != 0`: leia o log bruto, identifique a causa raiz sem paliativos e corrija (respeitando o limite do **2-Strike Reset**).
-- Se sair `exit 0`: entregue o relatório compacto abaixo. Não atualize `.context/state.md` automaticamente a menos que o humano peça `/fechar`.
+- Se sair `exit 0`: entregue o relatório compacto abaixo. Não atualize `.context/state.md` automaticamente a menos que o humano peça `mh:fechar`.
 
 ---
 
@@ -69,5 +69,5 @@ Execute estritamente nesta ordem — **nunca escreva lógica de runtime antes do
 - **Imutabilidade Assimétrica:** `Preservada (nenhum contrato aprovado, teste existente ou regra de linter foi enfraquecido)`
 
 ### 4. Próximo Passo Recomendado
-- `<ex.: Rodar /auditar sobre o git diff antes do commit (entrega crítica) ou rodar /fechar para atualizar .context/state.md>`
+- `<ex.: Rodar mh:auditar sobre o git diff antes do commit (entrega crítica) ou rodar mh:fechar para atualizar .context/state.md>`
 ```

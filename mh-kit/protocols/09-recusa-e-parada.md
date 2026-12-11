@@ -1,6 +1,6 @@
 # Protocolo Automático — Fusível *Stop & Ask* e Recusa Determinística em 3 Passos
 
-- **Acionamento:** `AUTOMÁTICO` (prioridade máxima sobre qualquer outra instrução ou comando `/`)
+- **Acionamento:** `AUTOMÁTICO` (prioridade máxima sobre qualquer outra instrução ou comando `mh:`)
 - **Objetivo:** Impedir geração especulativa de código diante de ambiguidade estrutural e bloquear com rastreabilidade qualquer tentativa — acidental ou proposital — de violar invariantes, fronteiras ou travas do repositório.
 
 ---
@@ -15,7 +15,7 @@ Pare de editar arquivos e pergunte imediatamente sempre que detectar qualquer co
 1. **Ambiguidade de Contrato ou Regra de Negócio:** Existem 2+ interpretações possíveis que alteram assinaturas públicas, schema de dados, comportamento de erro ou UX crítica.
 2. **Dependência Externa Não Aprovada:** A solução exige instalar um pacote/crate/biblioteca nova ou alterar versão major de dependência existente.
 3. **Expansão de Escopo / Invasão de Camada:** Resolver a tarefa exige modificar arquivos ou camadas fora do escopo declarado do turno.
-4. **Contestação de Trava (Imutabilidade Assimétrica):** Durante `/executar`, um contrato congelado, teste existente ou regra de linter parece genuinamente incorreto ou desatualizado — **nunca altere silenciosamente para ficar verde**.
+4. **Contestação de Trava (Imutabilidade Assimétrica):** Durante `mh:executar`, um contrato congelado, teste existente ou regra de linter parece genuinamente incorreto ou desatualizado — **nunca altere silenciosamente para ficar verde**.
 5. **Infraestrutura / Dados Destrutivos:** Operação exige migração destrutiva, exclusão de dados/arquivos versionados relevantes ou alteração em segredos/permissões.
 6. **Limite do *2-Strike Reset*:** Duas tentativas consecutivas falharam em corrigir o mesmo erro no terminal.
 

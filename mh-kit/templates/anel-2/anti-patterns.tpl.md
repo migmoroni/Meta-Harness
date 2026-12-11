@@ -1,10 +1,10 @@
 # Catálogo de Restrições Negativas (Anti-Padrões) — <NOME DO PROJETO>
 
 > **Regras deste arquivo:**
-> 1. **Apenas Erros Reais:** Só adicione entradas aqui via `/erro-regra` após uma falha concreta observada neste repositório. Nunca adicione conselhos genéricos ("escreva código limpo", "trate erros bem").
+> 1. **Apenas Erros Reais:** Só adicione entradas aqui via `mh:erro-regra` após uma falha concreta observada neste repositório. Nunca adicione conselhos genéricos ("escreva código limpo", "trate erros bem").
 > 2. **Hierarquia das Barreiras:** Antes de registrar um par aqui, confirme que **não foi possível** impedir o erro via (1) Sistema de Tipos/Schema ou (2) Linter/Teste no Árbitro Cego.
-> 3. **Formato Obrigatório (*Negative Few-Shotting*):** Toda entrada exige código/exemplo contrastante **`❌ PROIBIDO`** vs. **`✅ PERMITIDO`** e um identificador único (`AP-XX`) para rastreabilidade em `/auditar` e recusas.
-> 4. **Poda Contínua:** Assim que uma regra abaixo for automatizada por linter, tipo ou teste, **apague-a deste arquivo** no próximo `/podar`.
+> 3. **Formato Obrigatório (*Negative Few-Shotting*):** Toda entrada exige código/exemplo contrastante **`❌ PROIBIDO`** vs. **`✅ PERMITIDO`** e um identificador único (`AP-XX`) para rastreabilidade em `mh:auditar` e recusas.
+> 4. **Poda Contínua:** Assim que uma regra abaixo for automatizada por linter, tipo ou teste, **apague-a deste arquivo** no próximo `mh:podar`.
 
 ---
 
@@ -76,7 +76,7 @@
 ---
 
 <!--
-MODELO PARA NOVAS ENTRADAS (copie via /erro-regra e remova este comentário quando não precisar):
+MODELO PARA NOVAS ENTRADAS (copie via mh:erro-regra e remova este comentário quando não precisar):
 
 ### `AP-XX` — <Título Objetivo>
 - **Escopo:** `<caminho ou módulo>`

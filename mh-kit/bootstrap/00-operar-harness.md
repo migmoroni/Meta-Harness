@@ -71,4 +71,4 @@ Antes de finalizar o turno de materialização:
 1. Execute o **Árbitro Cego** declarado (`exit 0`); se ainda não houver código, confirme que o comando existe ou registre a pendência explicitamente.
 2. Execute `node scripts/harness/check-context-hygiene.mjs` (se instalado) ou informe a contagem estimada de tokens de `.context/invariants.md` (`≤ 1.000` no Anel 1; `≤ 2.500` com `directory-topology.md` nos Anéis 2–3) e `.context/state.md` (`≤ 1.500`).
 3. Confirme que os formatadores locais ignoram os arquivos do harness e que nenhum arquivo interno da matriz (`bootstrap/`, `checklists/`, `skills/`, `verify-mh-kit.mjs`) foi copiado para o projeto.
-4. Reporte: arquivos criados/alterados, eventuais `TODO(decidir):` pendentes (com `arquivo:linha`), resultado real do terminal e o próximo comando sugerido (`/descobrir` ou `/executar`).
+4. Reporte: arquivos criados/alterados, eventuais `TODO(decidir):` pendentes (com `arquivo:linha`), resultado real do terminal e o próximo comando sugerido (`mh:descobrir` ou `mh:executar`).

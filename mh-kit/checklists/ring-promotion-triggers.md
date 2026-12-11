@@ -23,11 +23,11 @@ Promova o projeto para o **Anel 2** somente quando **pelo menos 2 sinais** (ou 1
 - [ ] **Repetição de Erros da IA:** A IA cometeu o **mesmo tipo** de erro arquitetural, de contrato ou de runtime 2+ vezes e a trava não pôde ser resolvida 100% por tipo/linter (exigindo `.context/anti-patterns.md`).
 - [ ] **Amnésia de Decisões Estruturais:** Em chats novos, a IA voltou a sugerir abordagens já descartadas ou questionou escolhas difíceis de reverter (exigindo `.context/adr/`).
 - [ ] **Crescimento de Fronteiras:** O mapa de pastas e a direção permitida de imports não cabem mais em 5 linhas dentro de `.context/invariants.md` (exigindo `.context/directory-topology.md`).
-- [ ] **Risco de Autoaprovação:** Entregas críticas (segurança, persistência, contratos públicos) passaram a exigir revisão adversa separada (**Builder vs. Auditor** via `/auditar`).
+- [ ] **Risco de Autoaprovação:** Entregas críticas (segurança, persistência, contratos públicos) passaram a exigir revisão adversa separada (**Builder vs. Auditor** via `mh:auditar`).
 
 ### Quando NÃO Promover (Anti-Gatilhos)
 - O projeto é um protótipo descartável (*spike*), script curto ou utilitário de poucos arquivos.
-- Os erros recentes da IA foram resolvidos integralmente no **Nível 1 (Tipos)** ou **Nível 2 (Linter/Testes)** via `/erro-regra` — você não precisa de `anti-patterns.md` se o compilador já bloqueia o erro com `0 tokens`.
+- Os erros recentes da IA foram resolvidos integralmente no **Nível 1 (Tipos)** ou **Nível 2 (Linter/Testes)** via `mh:erro-regra` — você não precisa de `anti-patterns.md` se o compilador já bloqueia o erro com `0 tokens`.
 - `.context/invariants.md` ainda está confortável abaixo de **800 tokens** e sem conflitos.
 
 ### O que Entra na Promoção para o Anel 2
@@ -62,7 +62,7 @@ No Anel 3, a promoção é **modular**: você ativa **apenas os componentes** cu
 
 O MH não é uma via de mão única. Se perceber **fadiga de auditoria** (aprovar *diffs* no piloto automático, esquecer de atualizar documentos ou gastar > 10% do tempo administrando `.context/`):
 
-1. Execute `/podar` imediatamente.
+1. Execute `mh:podar` imediatamente.
 2. Mova o máximo possível de regras textuais para o **Árbitro Cego** (tipos, Biome, `tsc`, Clippy, testes).
 3. Arquive ou remova *Skills*, `turn-templates.md` ou `glossary.md` que não foram consultados nos últimos 30 dias.
 4. Volte o projeto a uma superfície mais leve (ex.: manter `check-boundaries.mjs` no terminal, mas reduzir `.context/` ao mínimo essencial).

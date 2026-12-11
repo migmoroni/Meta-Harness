@@ -45,10 +45,10 @@ Nenhum projeto começa pesado. Você inicia leve e só puxa mais estrutura quand
 * **Anel 3 — Escala Industrial (`.context/` > 2.000 tokens / múltiplos módulos ou linguagens):** Ativa *Tiered Context* (`.context/INDEX.md`), `glossary.md`, `skills/` modulares, templates de turno, auditoria mecânica de fronteiras, higiene automática de tokens, CLI/MCP local e calibração adversária (*Red-Teaming*).
 
 ### 4. Dois Modos + Controle de Altitude + Cartões Cognitivos
-O kit separa **controles atômicos** (`protocols/`, acionados diretamente pelos **11 comandos de barra** — modo manual) de **skills compostas** (`skills/`, que encadeiam esses controles automaticamente — piloto assistido):
+O kit separa **controles atômicos** (`protocols/`, acionados diretamente pelos **11 comandos `mh:*`** — modo manual, sem colisão com `/` nativo das IDEs) de **skills compostas** (`skills/`, que encadeiam esses controles automaticamente — piloto assistido):
 
-* **Modo Descoberta (Divergente):** `/descobrir` (Cynefin + 3 opções ortogonais + *Assumptions Ledger*), `/premortem` (Inversão), `/diagnosticar` (Ciclo OODA antes de editar), `/extrair` + `/sintetizar` (*Map-Reduce* cognitivo) e `/dialetica` (Tese → Antítese → Síntese).
-* **Modo Execução (Convergente):** `/executar` (*Contract-First* em 5 passos), `/auditar` (revisão adversa *Builder vs. Auditor* com veredito binário), `/erro-regra` (loop contínuo de imunização), `/fechar` (handoff compacto) e `/podar` (limpeza anti-*context rot*).
+* **Modo Descoberta (Divergente):** `mh:descobrir` (Cynefin + 3 opções ortogonais + *Assumptions Ledger*), `mh:premortem` (Inversão), `mh:diagnosticar` (Ciclo OODA antes de editar), `mh:extrair` + `mh:sintetizar` (*Map-Reduce* cognitivo) e `mh:dialetica` (Tese → Antítese → Síntese).
+* **Modo Execução (Convergente):** `mh:executar` (*Contract-First* em 5 passos), `mh:auditar` (revisão adversa *Builder vs. Auditor* com veredito binário), `mh:erro-regra` (loop contínuo de imunização), `mh:fechar` (handoff compacto) e `mh:podar` (limpeza anti-*context rot*).
 * **Skills Compostas (IDE / CLI):** `mh-kit` (adotar em projeto novo ou existente e evoluir Anéis), `mh-planejar` (compor `08`/`01`/`02`/`09` para gerar `docs/plans/<slug>/`) e `mh-executar-plano` (executar fases aprovadas em lote compondo `04`/`05`/`07`/`09`).
 
 ### 5. Proteções Estruturais de Sessão
@@ -88,7 +88,7 @@ O `mh-kit` não existe para transformar o desenvolvedor em redator de Markdown. 
 | `mh-kit/core/` | Motor comportamental universal (`AGENTS.md`) e ponteiros mínimos por IDE (`ide-pointers.md`). |
 | `mh-kit/bootstrap/` | Orquestrador único (`00-operar-harness.md`), adoção unificada do Anel 1 (triagem → novo ou existente → consolidação) e promoção aos Anéis 2 e 3. |
 | `mh-kit/templates/` | Moldes limpos e versionáveis para instanciar os artefatos de `.context/` em cada Anel (`anel-1/`, `anel-2/`, `anel-3/`). |
-| `mh-kit/protocols/` | Os 9 Cartões Cognitivos atômicos que definem o comportamento exato dos comandos `/...` e dos freios automáticos. |
+| `mh-kit/protocols/` | Os 9 Cartões Cognitivos atômicos que definem o comportamento exato dos comandos `mh:*` e dos freios automáticos. |
 | `mh-kit/guardrails/` | Presets TS/Node/Rust, auditor de higiene de contexto, auditor de fronteiras (`check-boundaries.mjs`), suíte *Red-Teaming* e validador deste kit. |
 | `mh-kit/checklists/` | Gatilhos de promoção de Anel, rotina de higiene contra *context rot* e guia de homologação. |
 
@@ -131,13 +131,13 @@ ln -sfn /caminho/absoluto/para/mh-kit/skills/mh-executar-plano ~/.agents/skills/
 4. Após seu "OK", o agente grava os arquivos, protege o harness contra os formatadores locais e comprova `exit 0` no Árbitro Cego.
 
 ### 4. Opere no dia a dia
-* **Antes de codar algo aberto:** `/descobrir <tema>` e, se for crítico, `/premortem`.
+* **Antes de codar algo aberto:** `mh:descobrir <tema>` e, se for crítico, `mh:premortem`.
 * **Para fatiar uma entrega multi-etapa (modo assistido):** acione a skill `mh-planejar` sobre o objetivo ou doc.
-* **Para construir:** `/executar <próximo passo do state.md>` (1 fase) ou a skill `mh-executar-plano` (lote controlado de um plano aprovado).
-* **Diante de um bug difícil:** `/diagnosticar <log bruto>`.
-* **Antes de commitar algo sensível:** `/auditar` (em sessão limpa).
-* **Quando a IA errar:** `/erro-regra` para blindar o repositório.
-* **Ao encerrar o turno:** `/fechar` e `git commit`.
+* **Para construir:** `mh:executar <próximo passo do state.md>` (1 fase) ou a skill `mh-executar-plano` (lote controlado de um plano aprovado).
+* **Diante de um bug difícil:** `mh:diagnosticar <log bruto>`.
+* **Antes de commitar algo sensível:** `mh:auditar` (em sessão limpa).
+* **Quando a IA errar:** `mh:erro-regra` para blindar o repositório.
+* **Ao encerrar o turno:** `mh:fechar` e `git commit`.
 
 ---
 

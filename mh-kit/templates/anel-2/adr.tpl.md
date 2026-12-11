@@ -19,7 +19,7 @@ Descreva de forma factual o problema arquitetural enfrentado, as restrições re
 
 - **Problema central:** `<o que precisava ser resolvido>`
 - **Restrições inegociáveis:** `<limites técnicos ou de negócio que restringem as opções>`
-- **Diagnóstico prévio:** `<opcional: referência a resultados de /descobrir, /premortem ou spike descartável>`
+- **Diagnóstico prévio:** `<opcional: referência a resultados de mh:descobrir, mh:premortem ou spike descartável>`
 
 ---
 

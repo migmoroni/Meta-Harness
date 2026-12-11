@@ -1,6 +1,6 @@
-# Protocolo `/erro-regra` — Loop Contínuo de Imunização (Hierarquia das Barreiras)
+# Protocolo `mh:erro-regra` — Loop Contínuo de Imunização (Hierarquia das Barreiras)
 
-- **Comando:** `/erro-regra [descrição do erro real recém-ocorrido]`
+- **Comando:** `mh:erro-regra [descrição do erro real recém-ocorrido]`
 - **Modo Ativo:** `MANUTENÇÃO / IMUNIZAÇÃO`
 - **Altitude:** `Nível 2–4 (Engenharia de Guardrails)`
 - **Objetivo:** Converter uma falha real e concreta cometida pela IA (ou revelada por bug) em uma **barreira permanente** que torne a repetição desse erro impossível — gastando o **mínimo possível de tokens** em `.context/`.

@@ -1,6 +1,6 @@
-# Protocolo `/premortem` — Inversão e Análise Adversa de Colapso
+# Protocolo `mh:premortem` — Inversão e Análise Adversa de Colapso
 
-- **Comando:** `/premortem [plano, arquitetura, ADR ou escopo alvo]`
+- **Comando:** `mh:premortem [plano, arquitetura, ADR ou escopo alvo]`
 - **Modo Ativo:** `MODO DESCOBERTA (Análise Adversa de Risco)`
 - **Altitude:** `Nível 1–2 (Estratégia/Arquitetura)` ou `Nível 3 (Fluxo Crítico)`
 - **Trava Absoluta:** **PROIBIDO editar código de produção.** Proibido suavizar riscos com elogios genéricos ("o plano está ótimo, apenas observe...").
@@ -58,5 +58,5 @@ Em vez de perguntar *"Como garantimos que este plano dê certo?"* (pergunta vuln
 2. `<...>`
 
 ### Checkpoint de Decisão
-- Quais dessas mitigações (ex.: `#1` e `#3`) você quer incorporar ao plano/contratos antes de entrarmos em `/executar`?
+- Quais dessas mitigações (ex.: `#1` e `#3`) você quer incorporar ao plano/contratos antes de entrarmos em `mh:executar`?
 ```

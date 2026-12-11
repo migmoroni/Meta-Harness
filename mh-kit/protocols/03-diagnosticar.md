@@ -1,6 +1,6 @@
-# Protocolo `/diagnosticar` — Método Científico / Ciclo OODA (*Root-Cause First*)
+# Protocolo `mh:diagnosticar` — Método Científico / Ciclo OODA (*Root-Cause First*)
 
-- **Comando:** `/diagnosticar <sintoma, log bruto de erro ou regressão>`
+- **Comando:** `mh:diagnosticar <sintoma, log bruto de erro ou regressão>`
 - **Modo Ativo:** `MODO DESCOBERTA (Diagnóstico Científico)`
 - **Altitude:** `Nível 3 (Fluxo, Estado e Causa Raiz)`
 - **Trava Absoluta:** **TERMINANTEMENTE PROIBIDO editar código de produção** durante este protocolo. Proibido aplicar remendos no chute (*shotgun debugging*) ou mascarar o sintoma com `try/catch` vazio, `any` ou supressões de linter.
@@ -33,11 +33,11 @@ Antes de diagnosticar, verifique o histórico desta sessão:
 - Declare **antes de rodar** a tabela de interpretação: *"Se o resultado for X → elimina H1 e aponta para H2; se for Y → elimina H2."*
 - Se tiver acesso ao terminal para comando somente-leitura, execute e reporte a saída bruta. Caso exija instrumentação temporária, aguarde autorização antes de alterar qualquer arquivo.
 
-### Passo 4 — CRITÉRIO DE TRANSIÇÃO PARA AÇÃO (`/executar`)
+### Passo 4 — CRITÉRIO DE TRANSIÇÃO PARA AÇÃO (`mh:executar`)
 - Somente quando a causa raiz estiver **comprovada por evidência direta** (não por palpite):
   1. Proponha o **teste de regressão mínimo** que reproduz o bug (deve falhar antes da correção);
   2. Descreva a **correção cirúrgica** (sem refatorações oportunistas);
-  3. Indique se o erro deverá disparar `/erro-regra` ao final para imunizar o repositório.
+  3. Indique se o erro deverá disparar `mh:erro-regra` ao final para imunizar o repositório.
 
 ---
 
@@ -72,5 +72,5 @@ Antes de diagnosticar, verifique o histórico desta sessão:
 - `<o que ainda não foi inspecionado (ex.: versão de runtime, variáveis de ambiente, estado de cache)>`
 
 ### 5. Próxima Ação Autorizada
-- **Estado atual:** `Aguardando execução do experimento` | `Causa raiz comprovada — pronto para /executar [FIX] com teste de regressão`
+- **Estado atual:** `Aguardando execução do experimento` | `Causa raiz comprovada — pronto para mh:executar [FIX] com teste de regressão`
 ```

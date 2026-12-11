@@ -1,36 +1,36 @@
-# Protocolo `/fechar` e `/podar` — Handoff Compacto e Higiene Anti-*Context Rot*
+# Protocolo `mh:fechar` e `mh:podar` — Handoff Compacto e Higiene Anti-*Context Rot*
 
-- **Comandos:** `/fechar` (fim de turno/sessão) | `/podar` (limpeza de marcos e auditoria de `.context/`)
+- **Comandos:** `mh:fechar` (fim de turno/sessão) | `mh:podar` (limpeza de marcos e auditoria de `.context/`)
 - **Modo Ativo:** `GOVERNANÇA / HIGIENE DE CONTEXTO`
 - **Altitude:** `Controle de Estado e Orçamento de Tokens`
 - **Objetivo:** Permitir troca imediata para sessões limpas sem amnésia arquitetural e impedir a degradação cognitiva causada por contexto inchado, obsoleto ou contraditório (*context rot*).
 
 ---
 
-## Parte A — Comando `/fechar` (Handoff de Fim de Turno)
+## Parte A — Comando `mh:fechar` (Handoff de Fim de Turno)
 
-### Regras Invioláveis do `/fechar`
+### Regras Invioláveis do `mh:fechar`
 1. **Verdade do Terminal:** Nunca marque uma tarefa ou fase como concluída em `.context/state.md` se ela não passou pelo comando do **Árbitro Cego** com saída real **`0`**. Trabalho em andamento ou não validado vai para **Bloqueios / Nota de Handoff**, nunca para o Baseline.
 2. **Teto Rígido de `1.500 tokens`:** Se a atualização aproximar `.context/state.md` desse teto, compacte etapas já fechadas em **1 linha** dentro de *Baseline Consolidado* antes de salvar.
 3. **Sem Prosa Narrativa:** Escreva em formato telegráfico (caminhos exatos, comandos, hashes/datas e próximo passo indivisível).
 
-### Procedimento Obrigatório (`/fechar` — 4 Passos)
+### Procedimento Obrigatório (`mh:fechar` — 4 Passos)
 1. **Conferir Realidade no Disco:** Execute `git status --short` (se disponível) e verifique o último resultado real do Árbitro Cego na sessão.
 2. **Atualizar `.context/state.md` Cirurgicamente:**
    - Atualize **Cabeçalho de Controle** (Fase, Anel ativo, Modo/Altitude sugeridos para o próximo chat e último gate verde).
    - Se um marco inteiro foi encerrado, mova os detalhes para **1 única linha** em *Baseline Consolidado*.
-   - Reescreva **Próximo Passo Atômico** com a próxima entrega indivisível, arquivos alvo, critério de pronto e comando sugerido (`/descobrir` ou `/executar`).
+   - Reescreva **Próximo Passo Atômico** com a próxima entrega indivisível, arquivos alvo, critério de pronto e comando sugerido (`mh:descobrir` ou `mh:executar`).
    - Atualize **Bloqueios/Premissas**, **Decisões Congeladas** (apontando para novas ADRs, se criadas) e **Nota do Último Handoff** (máximo 5 linhas — incluindo caminhos descartados caso tenha havido erro ou *2-Strike Reset*).
 3. **Verificar Orçamento:** Estime a contagem de tokens de `.context/state.md` (`caracteres / 4`) e confirme que está **≤ 1.500 tokens**.
 4. **Entregar Resumo de Commit:** Exiba o *diff* curto aplicado em `.context/state.md` e sugira uma mensagem objetiva de `git commit`.
 
 ---
 
-## Parte B — Comando `/podar` (Higiene e Poda Anti-*Context Rot*)
+## Parte B — Comando `mh:podar` (Higiene e Poda Anti-*Context Rot*)
 
 Execute ao concluir cada grande marco/etapa ou sempre que sentir a IA perdendo aderência às regras.
 
-### Procedimento Obrigatório (`/podar` — 5 Verificações)
+### Procedimento Obrigatório (`mh:podar` — 5 Verificações)
 1. **Auditoria Mecânica (se Anel 3):** Execute `node scripts/harness/check-context-hygiene.mjs` (ou script equivalente do projeto) e colete o relatório bruto.
 2. **Orçamentos de Tokens:** Verifique cada camada (`1 token ≈ 4 chars`):
    - `invariants.md` (Anel 1): **≤ 1.000 tokens**;
@@ -42,7 +42,7 @@ Execute ao concluir cada grande marco/etapa ou sempre que sentir a IA perdendo a
    - Procure conselhos genéricos ("código limpo", "boas práticas") e proponha exclusão imediata.
 4. **Migração para Mecânico (Redução de `anti-patterns.md`):**
    - Verifique se algum `AP-XX` já está coberto por compilador, tipo, linter ou teste automatizado. Se sim, proponha **apagá-lo** de `.context/anti-patterns.md`.
-   - Se algum `AP-XX` puder ser facilmente convertido em regra de linter/teste hoje, sinalize para `/erro-regra`.
+   - Se algum `AP-XX` puder ser facilmente convertido em regra de linter/teste hoje, sinalize para `mh:erro-regra`.
 5. **Integridade Referencial e Órfãos:**
    - Verifique se todo caminho citado em `AGENTS.md`, ponteiros de IDE e `.context/INDEX.md` existe no disco;
    - No Anel 3, sinalize qualquer arquivo em `.context/` ausente de `.context/INDEX.md`.
@@ -54,7 +54,7 @@ Execute ao concluir cada grande marco/etapa ou sempre que sentir a IA perdendo a
 
 ## Formato Obrigatório de Saída
 
-### Saída de `/fechar`
+### Saída de `mh:fechar`
 ```markdown
 ## [HANDOFF] `.context/state.md` Atualizado
 - **Validado no Terminal:** `<comando>` (`exit 0`) | `Sem alteração de código`
@@ -63,7 +63,7 @@ Execute ao concluir cada grande marco/etapa ou sempre que sentir a IA perdendo a
 - **Sugestão de Commit:** `<tipo(escopo): descrição curta>`
 ```
 
-### Saída de `/podar`
+### Saída de `mh:podar`
 ```markdown
 ## [PODA DE CONTEXTO] Diagnóstico de Higiene
 

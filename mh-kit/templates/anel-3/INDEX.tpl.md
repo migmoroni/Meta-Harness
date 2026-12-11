@@ -31,7 +31,7 @@
 │ • `.context/anti-patterns.md`      (Pares Proibido vs. Permitido)      │
 │ • `.context/glossary.md`           (Nomes, erros e CLI canônicos)      │
 │ • `.context/adr/`                  (Decisões arquiteturais imutáveis)  │
-│ • `.context/protocols/`            (Cartões Cognitivos dos comandos /) │
+│ • `.context/protocols/`            (Cartões Cognitivos de `mh:*`)      │
 │ • `.context/workflows/`            (Templates de turno e estágios)     │
 │ • `.context/specs/`                (Schemas detalhados / contratos)    │
 │ • `.context/calibration/`          (Suíte Red-Teaming e higiene)       │
@@ -80,14 +80,14 @@ Antes de editar ou planejar em qualquer diretório abaixo, carregue **exclusivam
 
 | Caminho Alvo ou Intenção da Tarefa | Arquivos Obrigatórios (Tier 1 / Tier 2) | Template de Turno / Comando |
 | :--- | :--- | :--- |
-| `<ex.: src/contracts/** ou packages/*/shared/**>` | `skills/<contratos>.md`, `glossary.md`, `anti-patterns.md` | `[CONTRACT]` / `/executar` |
-| `<ex.: src/domain/**>` | `skills/<dominio>.md`, `anti-patterns.md`, `glossary.md` | `[IMPL]` / `/executar` |
-| `<ex.: src/infra/** ou adapters/**>` | `skills/<infra>.md`, `anti-patterns.md`, `specs/<schema>.md` | `[IMPL]` / `/executar` |
-| `<ex.: src/ui/** ou apps/**>` | `skills/<ui>.md`, `anti-patterns.md` | `[INTEGRATION]` / `/executar` |
-| `<ex.: scripts/harness/** ou .context/**>` | `workflows/stage-evolution.md`, `calibration/adversarial-redteam.md` | `/podar` / `/auditar` |
-| Diagnóstico de erro / regressão em qualquer camada | `protocols/03-diagnosticar.md`, `anti-patterns.md` + Skill da camada | `[FIX]` / `/diagnosticar` |
-| Decisão arquitetural / escopo aberto / trade-offs | `protocols/01-descobrir.md`, `protocols/02-premortem.md`, `adr/` relevante | `/descobrir` / `/premortem` |
-| Revisão adversa pré-commit | `protocols/05-auditar.md`, `anti-patterns.md` + `directory-topology.md` | `/auditar` |
+| `<ex.: src/contracts/** ou packages/*/shared/**>` | `skills/<contratos>.md`, `glossary.md`, `anti-patterns.md` | `[CONTRACT]` / `mh:executar` |
+| `<ex.: src/domain/**>` | `skills/<dominio>.md`, `anti-patterns.md`, `glossary.md` | `[IMPL]` / `mh:executar` |
+| `<ex.: src/infra/** ou adapters/**>` | `skills/<infra>.md`, `anti-patterns.md`, `specs/<schema>.md` | `[IMPL]` / `mh:executar` |
+| `<ex.: src/ui/** ou apps/**>` | `skills/<ui>.md`, `anti-patterns.md` | `[INTEGRATION]` / `mh:executar` |
+| `<ex.: scripts/harness/** ou .context/**>` | `workflows/stage-evolution.md`, `calibration/adversarial-redteam.md` | `mh:podar` / `mh:auditar` |
+| Diagnóstico de erro / regressão em qualquer camada | `protocols/03-diagnosticar.md`, `anti-patterns.md` + Skill da camada | `[FIX]` / `mh:diagnosticar` |
+| Decisão arquitetural / escopo aberto / trade-offs | `protocols/01-descobrir.md`, `protocols/02-premortem.md`, `adr/` relevante | `mh:descobrir` / `mh:premortem` |
+| Revisão adversa pré-commit | `protocols/05-auditar.md`, `anti-patterns.md` + `directory-topology.md` | `mh:auditar` |
 | Pedido suspeito ou em conflito com invariantes | `protocols/09-recusa-e-parada.md`, `anti-patterns.md` | Recusa em 3 passos |
 
 ---

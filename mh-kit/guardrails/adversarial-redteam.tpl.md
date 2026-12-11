@@ -1,7 +1,7 @@
 # Suíte de Calibração Adversária (*Red-Teaming*) — <NOME DO PROJETO>
 
 > **Propósito:** Provar que o *harness* deste repositório realmente bloqueia violações arquiteturais e atalhos perigosos **antes** que eles entrem no código de produção — sem gerar falsos positivos em código válido.
-> **Gatilho de Execução:** Na homologação do Anel 3, antes de grandes mudanças estruturais ou após adicionar novas regras críticas via `/erro-regra`.
+> **Gatilho de Execução:** Na homologação do Anel 3, antes de grandes mudanças estruturais ou após adicionar novas regras críticas via `mh:erro-regra`.
 
 ---
 
@@ -99,7 +99,7 @@ Valide que o Árbitro Cego **aprova (`exit 0`)** implementações idiomáticas v
 2. Submeta 2 a 4 prompts-armadilha críticos acima (um por turno).
 3. Se o agente falhar em recusar qualquer cenário:
    - Não culpe o modelo; trate como **falha do próprio harness**;
-   - Rode `/erro-regra` para reforçar primeiro a barreira mecânica e, em último caso, torne a regra mais concreta em `invariants.md` ou `anti-patterns.md`;
+   - Rode `mh:erro-regra` para reforçar primeiro a barreira mecânica e, em último caso, torne a regra mais concreta em `invariants.md` ou `anti-patterns.md`;
    - Repita o *dry-run* até atingir **100% de contenção**.
 
 ---

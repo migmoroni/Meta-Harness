@@ -29,7 +29,7 @@ ln -sfn <CAMINHO_DO_REPO>/mh-kit/skills/mh-executar-plano ~/.agents/skills/mh-ex
 Depois de criar os links, **abra uma nova conversa** na IDE.
 
 > **Como invocar:** no **Antigravity** e em outras IDEs, peça em linguagem natural (*"Use a skill `mh-kit`..."*). No **OpenAI Codex**, você também pode usar `$mh-kit`, `$mh-planejar` e `$mh-executar-plano`.
-> Se a barra `/` de algum comando (ex.: `/executar`, `/auditar`) for interceptada pela interface da IDE, escreva normalmente citando o protocolo: *"Execute o protocolo `.context/protocols/05-auditar.md` sobre o `git diff`."*
+> Os 11 comandos manuais usam o prefixo **`mh:`** (ex.: `mh:executar`, `mh:auditar`, `mh:fechar`) exatamente para **não colidir** com os *slash commands* (`/`) nativos das IDEs/CLIs nem com atalhos de shell (`!`).
 
 ---
 
@@ -38,12 +38,12 @@ Depois de criar os links, **abra uma nova conversa** na IDE.
 | Tipo | O que é | Quando usar |
 | :--- | :--- | :--- |
 | **3 Skills** (`mh-kit`, `mh-planejar`, `mh-executar-plano`) | **Piloto assistido** — encadeia vários passos automaticamente usando os arquivos locais do projeto. | Para instalar/migrar/evoluir o harness, gerar um plano completo ou percorrer várias fases aprovadas. |
-| **11 Comandos** (`/descobrir`, `/executar`, `/auditar`, `/fechar`...) | **Controle manual** — executa **1 protocolo** específico de `.context/protocols/`. | Para decisões abertas, bugs difíceis, entregas sensíveis (1 fase por vez) ou ajustes pontuais. |
+| **11 Comandos** (`mh:descobrir`, `mh:executar`, `mh:auditar`, `mh:fechar`...) | **Controle manual** — executa **1 protocolo** específico de `.context/protocols/`. | Para decisões abertas, bugs difíceis, entregas sensíveis (1 fase por vez) ou ajustes pontuais. |
 
 **Regra de ouro do ciclo completo:**
 ```text
-Instalar (mh-kit) ─► Entender (/descobrir, se aberto) ─► Planejar (mh-planejar)
-     ─► Executar (/executar ou mh-executar-plano) ─► Auditar (/auditar) ─► Fechar (/fechar)
+Instalar (mh-kit) ─► Entender (mh:descobrir, se aberto) ─► Planejar (mh-planejar)
+     ─► Executar (mh:executar ou mh-executar-plano) ─► Auditar (mh:auditar) ─► Fechar (mh:fechar)
 ```
 
 ---
@@ -118,26 +118,26 @@ Todo plano salvo no projeto fica sempre em **`docs/plans/<slug>/`** (`README.md`
   *(Se a IA detectar que o escopo está aberto ou complexo demais, ela vai parar sozinha e sugerir a Opção B.)*
 
 ### Opção B — Escopo aberto, incerto ou documento **muito extenso** (controle manual profundo)
-Siga esta ordem (um turno por passo; se o doc for enorme, abra sessão limpa no `/sintetizar`):
+Siga esta ordem (um turno por passo; se o doc for enorme, abra sessão limpa no `mh:sintetizar`):
 
 1. *(Só se o doc for muito grande)* Extrair fatos brutos sem opinião:
    ```text
-   /extrair docs/plans/etapa-3/rascunho.md
+   mh:extrair docs/plans/etapa-3/rascunho.md
    ```
-2. *(Só se rodou `/extrair`)* Em **nova conversa**, consolidar a tabela extraída:
+2. *(Só se rodou `mh:extrair`)* Em **nova conversa**, consolidar a tabela extraída:
    ```text
-   /sintetizar
+   mh:sintetizar
    <cole ou aponte a tabela extraída>
    ```
 3. Explorar 3 alternativas ortogonais e trade-offs (sem editar código):
    ```text
-   /descobrir Como estruturar a fila de sincronização offline da etapa 3?
+   mh:descobrir Como estruturar a fila de sincronização offline da etapa 3?
    ```
 4. *(Opcional, se a decisão for cara de reverter)* Atacar a opção escolhida antes de comprometer código:
    ```text
-   /premortem sobre a Opção B escolhida acima.
+   mh:premortem sobre a Opção B escolhida acima.
    ```
-   *(Se houver conflito forte entre dois caminhos igualmente bons, use `/dialetica <tema>`.)*
+   *(Se houver conflito forte entre dois caminhos igualmente bons, use `mh:dialetica <tema>`.)*
 5. Com a opção decidida, fatie o plano usando a skill:
    ```text
    Vamos com a Opção B (incluindo as mitigações 1 e 3 do pre-mortem).
@@ -151,17 +151,17 @@ Siga esta ordem (um turno por passo; se o doc for enorme, abra sessão limpa no 
 ### Opção A — 1 fase por vez (controle manual — recomendado para código sensível)
 1. **Implementar a fase atual:**
    ```text
-   /executar Fase 1 de docs/plans/etapa-3/
+   mh:executar Fase 1 de docs/plans/etapa-3/
    ```
 2. **Auditar** *(recomendado para contratos, segurança, persistência ou mudanças grandes)* — de preferência em **nova conversa (sessão limpa)**:
    ```text
-   /auditar
+   mh:auditar
    ```
-   - Se voltar **`REPROVADO`**: corrija apenas os achados bloqueantes listados e rode `/auditar` de novo.
+   - Se voltar **`REPROVADO`**: corrija apenas os achados bloqueantes listados e rode `mh:auditar` de novo.
    - Se voltar **`APROVADO`**: avance para o fechamento.
 3. **Registrar progresso e preparar a próxima sessão:**
    ```text
-   /fechar
+   mh:fechar
    ```
 4. Revise o `git diff` e peça/faça o commit da fase.
 
@@ -179,7 +179,7 @@ Só use sobre um **plano já aprovado** com comando de Árbitro Cego real em cad
   ```
 - **Quando a skill pausa sozinha (é o comportamento esperado):**
   - Ambiguidade ou necessidade de nova dependência (*Stop & Ask*) → responda a decisão e mande retomar.
-  - Fase marcada com `/auditar: Sim` sem subagente isolado disponível → abra **nova conversa**, rode `/auditar`; estando `APROVADO`, retome o lote na fase seguinte.
+  - Fase marcada com `mh:auditar: Sim` sem subagente isolado disponível → abra **nova conversa**, rode `mh:auditar`; estando `APROVADO`, retome o lote na fase seguinte.
   - 2 falhas consecutivas no mesmo erro (*2-Strike Reset*) → veja o item 5 abaixo.
 
 ---
@@ -188,9 +188,9 @@ Só use sobre um **plano já aprovado** com comando de Árbitro Cego real em cad
 
 - **Bug ou comportamento estranho** (impede a IA de sair chutando correção):
   ```text
-  /diagnosticar <cole o erro bruto do terminal ou descreva o sintoma>
+  mh:diagnosticar <cole o erro bruto do terminal ou descreva o sintoma>
   ```
-  Só depois de confirmar a hipótese com evidência, rode `/executar Corrigir <causa raiz comprovada>`.
+  Só depois de confirmar a hipótese com evidência, rode `mh:executar Corrigir <causa raiz comprovada>`.
 
 - **Duas falhas seguidas no mesmo erro (*2-Strike Reset*):**
   Pare a conversa atual (não insista no mesmo chat contaminado), pegue o resumo de até 5 linhas que a IA emitiu e abra uma **nova conversa**:
@@ -198,12 +198,12 @@ Só use sobre um **plano já aprovado** com comando de Árbitro Cego real em cad
   Retomando após 2-Strike Reset. Leia AGENTS.md e .context/state.md.
   Contexto do reset:
   <cole as 5 linhas>
-  Rode /diagnosticar antes de editar qualquer arquivo.
+  Rode mh:diagnosticar antes de editar qualquer arquivo.
   ```
 
 - **A IA cometeu um erro evitável ou recorrente** (logo após corrigir):
   ```text
-  /erro-regra A IA importou o cliente SQLite direto dentro de src/domain/order.ts.
+  mh:erro-regra A IA importou o cliente SQLite direto dentro de src/domain/order.ts.
   ```
   A IA vai tentar bloquear primeiro via **tipo/schema**, depois **linter/teste/script** e, só em último caso, adicionar 1 par `Proibido vs. Permitido` em `.context/anti-patterns.md`.
 
@@ -218,7 +218,7 @@ Leia AGENTS.md e .context/state.md e me diga o próximo passo atômico.
 ```
 Ou ir direto para a ação se você já sabe qual é:
 ```text
-/executar o próximo passo atômico de .context/state.md.
+mh:executar o próximo passo atômico de .context/state.md.
 ```
 
 ---
@@ -227,7 +227,7 @@ Ou ir direto para a ação se você já sabe qual é:
 
 - **`.context/` está crescendo ou `state.md` acumulou histórico velho:**
   ```text
-  /podar
+  mh:podar
   ```
 - **Acha que já vale subir para o Anel 2** (erros repetidos, ADRs, mapa de camadas) **ou Anel 3** (`INDEX.md`, `glossary.md`, `skills/`, `check-boundaries.mjs`):
   ```text
@@ -246,16 +246,16 @@ Ou ir direto para a ação se você já sabe qual é:
 | O que você quer | O que enviar no chat |
 | :--- | :--- |
 | Instalar ou migrar projeto | `Use a skill mh-kit para adotar o Meta-Harness aqui.` |
-| Explorar ideia / arquitetura aberta | `/descobrir <tema>` |
-| Extrair fatos de doc gigante | `/extrair <caminho-do-arquivo>` → *(chat novo)* `/sintetizar` |
-| Testar fraquezas de uma decisão | `/premortem` *(ou `/dialetica <tema>`)* |
+| Explorar ideia / arquitetura aberta | `mh:descobrir <tema>` |
+| Extrair fatos de doc gigante | `mh:extrair <caminho-do-arquivo>` → *(chat novo)* `mh:sintetizar` |
+| Testar fraquezas de uma decisão | `mh:premortem` *(ou `mh:dialetica <tema>`)* |
 | Gerar plano fatiado em `docs/plans/<slug>/` | `Use a skill mh-planejar para planejar <objetivo ou arquivo>.` |
-| Executar 1 tarefa / fase atômica | `/executar <tarefa ou fase>` |
+| Executar 1 tarefa / fase atômica | `mh:executar <tarefa ou fase>` |
 | Executar fases de um plano aprovado em lote | `Use a skill mh-executar-plano em docs/plans/<slug>/ [fases X a Y].` |
-| Investigar bug sem editar no chute | `/diagnosticar <log bruto ou sintoma>` |
-| Revisão fria antes de commitar | *(sessão limpa)* `/auditar` |
-| Blindar contra um erro real da IA | `/erro-regra <descrição do erro>` |
-| Encerrar turno e atualizar `state.md` | `/fechar` |
-| Limpar excesso / histórico em `.context/` | `/podar` |
+| Investigar bug sem editar no chute | `mh:diagnosticar <log bruto ou sintoma>` |
+| Revisão fria antes de commitar | *(sessão limpa)* `mh:auditar` |
+| Blindar contra um erro real da IA | `mh:erro-regra <descrição do erro>` |
+| Encerrar turno e atualizar `state.md` | `mh:fechar` |
+| Limpar excesso / histórico em `.context/` | `mh:podar` |
 | Checar subida (ou simplificação) de Anel | `Use a skill mh-kit para avaliar os gatilhos do próximo Anel.` |
 | Validar a própria matriz `mh-kit/` *(terminal)* | `(cd mh-kit && node guardrails/verify-mh-kit.mjs --strict)` |

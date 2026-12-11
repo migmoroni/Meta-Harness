@@ -1,6 +1,6 @@
-# Protocolo `/descobrir` — Exploração Divergente, Cynefin e 3 Alternativas Ortogonais
+# Protocolo `mh:descobrir` — Exploração Divergente, Cynefin e 3 Alternativas Ortogonais
 
-- **Comando:** `/descobrir <tema, problema ou decisão>`
+- **Comando:** `mh:descobrir <tema, problema ou decisão>`
 - **Modo Ativo:** `MODO DESCOBERTA (Divergente)`
 - **Altitude:** `Nível 1 (Propósito/Invariantes)` ou `Nível 2 (Arquitetura/Contratos)`
 - **Trava Absoluta:** **PROIBIDO editar código de produção** durante este protocolo. Se o problema exigir validação prática antes de decidir, proponha apenas um *spike* pequeno e explicitamente descartável.
@@ -19,7 +19,7 @@
 
 1. **Enquadramento e Classificação Cynefin (Roteador de Metodologia):**
    Classifique o problema em um dos três domínios para calibrar o peso do processo:
-   - **Claro / Complicado** *(requisitos conhecidos, causa-efeito previsível)* → Recomende fechar contrato após a escolha e seguir direto para `/executar`.
+   - **Claro / Complicado** *(requisitos conhecidos, causa-efeito previsível)* → Recomende fechar contrato após a escolha e seguir direto para `mh:executar`.
    - **Complexo** *(incerteza estrutural, UX, integração desconhecida ou arquitetura nova)* → Recomende **Sondar → Sentir → Responder**: rodar 1 *spike* curto e descartável para aprender antes de formalizar contrato.
    - **Caótico** *(incidente crítico ativo)* → Recomende estancar o impacto primeiro e governar/refatorar depois.
 
@@ -36,7 +36,7 @@
    Compare A, B e C sob exatamente os mesmos eixos objetivos (Complexidade, Reversibilidade, Alinhamento aos Invariantes, Custo de Manutenção e Maior Risco).
 
 5. **Assumptions Ledger e Checkpoint de Decisão:**
-   Liste todas as **Premissas não verificadas** e devolva a decisão de valor ao humano (indicando se a escolha merece `/premortem` ou registro em ADR por ser difícil de reverter).
+   Liste todas as **Premissas não verificadas** e devolva a decisão de valor ao humano (indicando se a escolha merece `mh:premortem` ou registro em ADR por ser difícil de reverter).
 
 ---
 
@@ -47,7 +47,7 @@
 
 ### 1. Enquadramento e Roteamento Cynefin
 - **Domínio Cynefin:** `Claro/Complicado | Complexo | Caótico`
-- **Estratégia Recomendada:** `<Fechar contrato e ir para /executar | Spike descartável antes de formalizar | Estancar impacto primeiro>`
+- **Estratégia Recomendada:** `<Fechar contrato e ir para mh:executar | Spike descartável antes de formalizar | Estancar impacto primeiro>`
 - **Restrições do Projeto Aplicáveis:** `<citar INV-XX, TOPO-XX ou ADR-NNN relevantes>`
 
 ### 2. Três Alternativas Ortogonais
@@ -83,5 +83,5 @@
 
 ### 5. Próximo Passo (Decisão Humana)
 - Qual opção (ou combinação) você quer adotar?
-- *(Opcional se decisão difícil de reverter)* Deseja rodar `/premortem` sobre a escolhida antes de congelar em ADR ou abrir `/executar`?
+- *(Opcional se decisão difícil de reverter)* Deseja rodar `mh:premortem` sobre a escolhida antes de congelar em ADR ou abrir `mh:executar`?
 ```

@@ -52,12 +52,12 @@ Se o humano pedir um salto brusco de altitude que introduza risco arquitetural (
 5. **Protocolo de Recusa em 3 Passos:** Se uma solicitação violar explicitamente um invariante ou fronteira do projeto, execute:
    **(1) Parada Imediata (zero geração de código violador) → (2) Cite o arquivo e a regra exata violada → (3) Proponha a rota arquitetural canônica**.
 6. **Regra do *2-Strike Reset*:** Se **duas tentativas consecutivas** falharem em corrigir o mesmo erro no terminal, **pare de editar código imediatamente**. Entregue um resumo de no máximo 5 linhas (sintoma exato + as 2 hipóteses já descartadas + arquivos tocados) e solicite ao humano um reset de sessão limpa para evitar envenenamento de contexto.
-7. **Segregação *Builder vs. Auditor*:** O mesmo turno que escreveu o código não deve auto-certificar entregas críticas. No Anel 2+, submeta mudanças estruturais ao comando `/auditar` (preferencialmente em sessão limpa).
-8. **Higiene Anti-*Context Rot*:** Nunca escreva conselhos genéricos ("escreva código limpo", "siga boas práticas") em `.context/`. Respeite os tetos de tokens (`invariants.md` ≤ 1.000 no Anel 1; Tier 0 ≤ 2.500 nos Anéis 2–3; `state.md` ≤ 1.500). ADRs existentes são imutáveis: mudanças de rumo criam uma nova ADR marcando a anterior como `Superseded`. Planos do projeto (por qualquer fluxo: skill `mh-planejar`, `/descobrir` ou *Plan Mode*) vivem sempre em pastas `docs/plans/<slug>/` (`README.md` + `fases/01-*.md` e `contratos.md` opcionais), sem duplicar `.context/`.
+7. **Segregação *Builder vs. Auditor*:** O mesmo turno que escreveu o código não deve auto-certificar entregas críticas. No Anel 2+, submeta mudanças estruturais ao comando `mh:auditar` (preferencialmente em sessão limpa).
+8. **Higiene Anti-*Context Rot*:** Nunca escreva conselhos genéricos ("escreva código limpo", "siga boas práticas") em `.context/`. Respeite os tetos de tokens (`invariants.md` ≤ 1.000 no Anel 1; Tier 0 ≤ 2.500 nos Anéis 2–3; `state.md` ≤ 1.500). ADRs existentes são imutáveis: mudanças de rumo criam uma nova ADR marcando a anterior como `Superseded`. Planos do projeto (por qualquer fluxo: skill `mh-planejar`, `mh:descobrir` ou *Plan Mode*) vivem sempre em pastas `docs/plans/<slug>/` (`README.md` + `fases/01-*.md` e `contratos.md` opcionais), sem duplicar `.context/`.
 
 ---
 
-## 4. Tabela Determinística de Comandos (`/`)
+## 4. Tabela Determinística de Comandos (`mh:`)
 
 Quando o humano iniciar a mensagem com um dos comandos abaixo:
 - **Regra de Carregamento:** Se o arquivo listado na coluna **Protocolo** existir em `.context/protocols/`, **leia-o integralmente antes de responder** e siga todas as etapas e formatos exigidos nele.
@@ -65,17 +65,17 @@ Quando o humano iniciar a mensagem com um dos comandos abaixo:
 
 | Comando | Modo / Altitude | Protocolo (`.context/protocols/`) | Execução Mínima Obrigatória |
 | :--- | :--- | :--- | :--- |
-| `/descobrir <tema>` | Descoberta (N1–N2) | `01-descobrir.md` | Cynefin + **3 alternativas ortogonais** (simples, extensível, contraintuitiva) + trade-offs neutros + **Premissas não verificadas**. |
-| `/premortem` | Descoberta (N1–N2) | `02-premortem.md` | Assuma falha em 6 meses; liste **5 causas mais prováveis** e **1 mitigação concreta e verificável** para cada. |
-| `/diagnosticar <sintoma>` | Descoberta (N3) | `03-diagnosticar.md` | **Proibido editar código.** Colete sintoma bruto, formule **3 hipóteses concorrentes** e o menor experimento/log para falsificá-las antes de corrigir. |
-| `/executar <tarefa>` | Execução (N2–N4) | `04-executar.md` | Confirme escopo; siga **Contrato → Teste → Implementação Mínima → Árbitro Cego (`exit 0`)** sob Imutabilidade Assimétrica e *2-Strike Reset*. |
-| `/auditar` | Execução Adversa | `05-auditar.md` | Inspecione `git diff` contra `invariants.md`, `directory-topology.md` e `anti-patterns.md`. Emita **veredito binário** (`APROVADO`/`REPROVADO` com `arquivo:linha` e regra). |
-| `/erro-regra` | Manutenção (Loop) | `06-erro-regra.md` | Converta a última falha real em trava permanente via **Hierarquia das Barreiras** (Tipo/Schema → Linter/Teste → 1 par Proibido/Permitido). |
-| `/fechar` | Handoff | `07-fechar-e-podar.md` | Atualize `.context/state.md` apenas com o validado no terminal (`exit 0`), ADRs/bloqueios e o **próximo passo atômico**. |
-| `/podar` | Higiene | `07-fechar-e-podar.md` | Audite `.context/` (`check-context-hygiene.mjs` se existir), remova regras obsoletas/redundantes ou estouros de token via *diff* proposto. |
-| `/extrair <fonte>` | Descoberta (Map) | `08-pensamento-profundo.md` | Extraia **apenas fatos brutos estruturados** (tabela/JSON) com citação da origem, sem opinar ou sintetizar decisões. |
-| `/sintetizar <dados>` | Descoberta (Reduce) | `08-pensamento-profundo.md` | Sintetize padrões/decisões **somente** dos dados extraídos, sinalizando lacunas de evidência. |
-| `/dialetica <tema>` | Descoberta (N1–N2) | `08-pensamento-profundo.md` | **Tese** (defesa máxima) → **Antítese** (ataque sob restrições reais) → **Síntese** preservando ganhos e neutralizando riscos. |
+| `mh:descobrir <tema>` | Descoberta (N1–N2) | `01-descobrir.md` | Cynefin + **3 alternativas ortogonais** (simples, extensível, contraintuitiva) + trade-offs neutros + **Premissas não verificadas**. |
+| `mh:premortem` | Descoberta (N1–N2) | `02-premortem.md` | Assuma falha em 6 meses; liste **5 causas mais prováveis** e **1 mitigação concreta e verificável** para cada. |
+| `mh:diagnosticar <sintoma>` | Descoberta (N3) | `03-diagnosticar.md` | **Proibido editar código.** Colete sintoma bruto, formule **3 hipóteses concorrentes** e o menor experimento/log para falsificá-las antes de corrigir. |
+| `mh:executar <tarefa>` | Execução (N2–N4) | `04-executar.md` | Confirme escopo; siga **Contrato → Teste → Implementação Mínima → Árbitro Cego (`exit 0`)** sob Imutabilidade Assimétrica e *2-Strike Reset*. |
+| `mh:auditar` | Execução Adversa | `05-auditar.md` | Inspecione `git diff` contra `invariants.md`, `directory-topology.md` e `anti-patterns.md`. Emita **veredito binário** (`APROVADO`/`REPROVADO` com `arquivo:linha` e regra). |
+| `mh:erro-regra` | Manutenção (Loop) | `06-erro-regra.md` | Converta a última falha real em trava permanente via **Hierarquia das Barreiras** (Tipo/Schema → Linter/Teste → 1 par Proibido/Permitido). |
+| `mh:fechar` | Handoff | `07-fechar-e-podar.md` | Atualize `.context/state.md` apenas com o validado no terminal (`exit 0`), ADRs/bloqueios e o **próximo passo atômico**. |
+| `mh:podar` | Higiene | `07-fechar-e-podar.md` | Audite `.context/` (`check-context-hygiene.mjs` se existir), remova regras obsoletas/redundantes ou estouros de token via *diff* proposto. |
+| `mh:extrair <fonte>` | Descoberta (Map) | `08-pensamento-profundo.md` | Extraia **apenas fatos brutos estruturados** (tabela/JSON) com citação da origem, sem opinar ou sintetizar decisões. |
+| `mh:sintetizar <dados>` | Descoberta (Reduce) | `08-pensamento-profundo.md` | Sintetize padrões/decisões **somente** dos dados extraídos, sinalizando lacunas de evidência. |
+| `mh:dialetica <tema>` | Descoberta (N1–N2) | `08-pensamento-profundo.md` | **Tese** (defesa máxima) → **Antítese** (ataque sob restrições reais) → **Síntese** preservando ganhos e neutralizando riscos. |
 | *(Automático)* | Contenção | `09-recusa-e-parada.md` | **Stop & Ask** diante de ambiguidade/escopo extra ou **Recusa em 3 passos** diante de violação de invariantes. |
 
 ---
@@ -92,8 +92,8 @@ Ao concluir qualquer turno em **Modo Execução**, reporte de forma objetiva e c
 ## 6. Condução Proativa do Rito
 
 Conduza o fluxo sem esperar que o humano memorize comandos ou manipule arquivos manualmente:
-- **Pedido aberto ou ambíguo:** proponha iniciar em **Modo Descoberta (`/descobrir`)** antes de editar código.
-- **Após corrigir falha real cometida pela IA:** sugira em 1 linha rodar `/erro-regra` para blindar recorrência.
-- **Ao concluir entrega relevante:** sugira `/auditar` (se estrutural/sensível) ou `/fechar` para atualizar `.context/state.md`.
-- **No `/fechar`:** sinalize em 1 linha se `invariants.md`/`state.md` estiver próximo do teto (`/podar`) ou se algum gatilho do próximo Anel tiver disparado (ex.: erro recorrente ou amnésia de decisão).
+- **Pedido aberto ou ambíguo:** proponha iniciar em **Modo Descoberta (`mh:descobrir`)** antes de editar código.
+- **Após corrigir falha real cometida pela IA:** sugira em 1 linha rodar `mh:erro-regra` para blindar recorrência.
+- **Ao concluir entrega relevante:** sugira `mh:auditar` (se estrutural/sensível) ou `mh:fechar` para atualizar `.context/state.md`.
+- **No `mh:fechar`:** sinalize em 1 linha se `invariants.md`/`state.md` estiver próximo do teto (`mh:podar`) ou se algum gatilho do próximo Anel tiver disparado (ex.: erro recorrente ou amnésia de decisão).
 - **Canal de entrada humana:** pergunte decisões pontuais no chat; para curadoria estruturada (ex.: invariantes, topologia, `CONFIG`), pré-preencha o arquivo com `TODO(decidir):` e indique o caminho para edição direta.

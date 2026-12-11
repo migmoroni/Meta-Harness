@@ -30,7 +30,7 @@ Nenhuma alteração é considerada concluída sem executar o comando abaixo no t
 ```
 
 - **Regra de Validação:** Se o comando retornar saída diferente de `0`, corrija a causa raiz sem alterar contratos aprovados, sem relaxar tipagem e sem silenciar avisos do linter.
-<!-- Para projetos não-código, substitua o bloco bash por 3 a 5 critérios binários (SIM/NÃO) verificáveis em sessão limpa de /auditar. -->
+<!-- Para projetos não-código, substitua o bloco bash por 3 a 5 critérios binários (SIM/NÃO) verificáveis em sessão limpa de mh:auditar. -->
 
 ---
 
@@ -48,7 +48,7 @@ Nenhuma alteração é considerada concluída sem executar o comando abaixo no t
 
 ## 4. Leis Invioláveis (Restrições Negativas)
 
-> Use os códigos `INV-XX` para rastreabilidade em recusas (Protocolo de Recusa) e auditorias (`/auditar`).
+> Use os códigos `INV-XX` para rastreabilidade em recusas (Protocolo de Recusa) e auditorias (`mh:auditar`).
 
 1. **`INV-01` (Integridade Estática):** `<ex.: Proibido uso de any, casts inseguros (as unknown as T) ou supressões de linter (@ts-ignore, eslint-disable, biome-ignore, #[allow(...)], # noqa).>`
 2. **`INV-02` (Fronteira de Dados):** `<ex.: Toda entrada externa (HTTP, CLI, IPC, arquivo, env) deve ser validada por schema estrito na fronteira antes de alcançar a lógica de domínio.>`

@@ -35,7 +35,7 @@ Execute os 4 passos abaixo na raiz do repositório `mh-kit/` sempre que finaliza
 2. **Critérios Obrigatórios Validados pelo Script (`exit 0`):**
    - [ ] `41 / 41` arquivos presentes e não vazios (incluindo `VERSION` em formato SemVer);
    - [ ] `skills/` com as 3 skills (`mh-kit`, `mh-planejar`, `mh-executar-plano`), frontmatter YAML válido e referências obrigatórias íntegras;
-   - [ ] Todos os 11 comandos (`/descobrir` até `/dialetica`) e os 9 protocolos em paridade exata entre `core/AGENTS.md`, `protocols/` e `templates/anel-3/INDEX.tpl.md`;
+   - [ ] Todos os 11 comandos (`mh:descobrir` até `mh:dialetica`) e os 9 protocolos em paridade exata entre `core/AGENTS.md`, `protocols/` e `templates/anel-3/INDEX.tpl.md`;
    - [ ] Todos os blocos de IDE em `core/ide-pointers.md` obedecendo ao padrão **Ponteiro Único** (`AGENTS.md`);
    - [ ] Zero vazamentos de projetos privados (caminhos absolutos locais, segredos ou resíduos de citação);
    - [ ] Sintaxe válida (`node --check`) de `check-context-hygiene.mjs`, `check-boundaries.mjs` e `verify-mh-kit.mjs`;
@@ -71,13 +71,13 @@ Sempre que abrir um projeto novo (ou adotar o MH em um projeto existente), deixe
 ### Minutos 12–15: Primeiro Turno Real
 8. Se a arquitetura ou contratos ainda estiverem abertos, digite:
     ```text
-    /descobrir <problema central ou arquitetura da primeira entrega>
+    mh:descobrir <problema central ou arquitetura da primeira entrega>
     ```
 9. Se o contrato já estiver claro, digite:
     ```text
-    /executar <próximo passo atômico listado em .context/state.md>
+    mh:executar <próximo passo atômico listado em .context/state.md>
     ```
-10. Ao encerrar o bloco de trabalho, digite `/fechar`, revise o *diff* curto de `.context/state.md` e faça `git commit`.
+10. Ao encerrar o bloco de trabalho, digite `mh:fechar`, revise o *diff* curto de `.context/state.md` e faça `git commit`.
 
 ---
 

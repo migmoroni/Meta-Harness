@@ -52,8 +52,8 @@ Todos os erros emitidos em fronteiras de contrato, API, IPC ou CLI devem utiliza
 
 | Comando Oficial | Função Exata | Quando Executar |
 | :--- | :--- | :--- |
-| `<ex.: pnpm verify:harness>` | **Árbitro Cego único** (lint + tipos + testes + fronteiras + higiene) | Final de todo `/executar` e antes de `/fechar` |
-| `<ex.: node scripts/harness/check-context-hygiene.mjs>` | Auditoria de tetos de tokens, links e arquivos órfãos em `.context/` | Em `/podar` e no Árbitro Cego |
+| `<ex.: pnpm verify:harness>` | **Árbitro Cego único** (lint + tipos + testes + fronteiras + higiene) | Final de todo `mh:executar` e antes de `mh:fechar` |
+| `<ex.: node scripts/harness/check-context-hygiene.mjs>` | Auditoria de tetos de tokens, links e arquivos órfãos em `.context/` | Em `mh:podar` e no Árbitro Cego |
 | `<ex.: pnpm harness:inspect <subcomando>>` | Introspecção local de topologia e contratos (se ativo) | Antes de criar/integrar módulos |
 | `<ex.: comando de build / dev / test>` | `<descrição objetiva>` | `<contexto de uso>` |
 

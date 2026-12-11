@@ -10,7 +10,7 @@
 <COMANDO DO PROJETO check ex.: make pnpm verify:harness | ÚNICO —>
 ```
 
-- **Execução Obrigatória:** Deve rodar ao final de todo turno em **Modo Execução** (`/executar`) e antes de qualquer atualização de conclusão em `.context/state.md` (`/fechar`).
+- **Execução Obrigatória:** Deve rodar ao final de todo turno em **Modo Execução** (`mh:executar`) e antes de qualquer atualização de conclusão em `.context/state.md` (`mh:fechar`).
 - **Regra de Fail-Fast:** A esteira encadeia etapas com `&&` (ou equivalente da stack), interrompendo na primeira falha para expor o erro mais barato primeiro.
 - **Tempo Alvo (DX):** A verificação local rápida deve executar idealmente em **< 30 segundos** (testes lentos de carga/E2E podem ficar em comando secundário de CI, mas nunca removem tipos, linter e testes de contrato do comando local).
 
@@ -24,14 +24,14 @@ Ao montar ou evoluir o comando do Árbitro Cego, organize as verificações da m
 2. **Análise Estática / Linter Estrito:** bloqueia variáveis mortas, imports inválidos, supressões de regra e armadilhas da linguagem (zero warnings ignorados em regras críticas).
 3. **Compilação e Verificação Estrita de Tipos:** garante integridade de contratos sem tipagem implícita/solta (`strict`, `noImplicitAny`, `clippy -D warnings`, `pyright strict`, `TreatWarningsAsErrors`).
 4. **Testes de Contrato / Nível de Tipo:** prova que interfaces públicas rejeitam entradas inválidas (ex.: `tsd` / `test-d/`, testes de schema Zod/Pydantic, contratos de serialização).
-5. **Testes Unitários e de Regressão:** valida lógica de domínio e todas as regressões registradas via `/erro-regra`.
+5. **Testes Unitários e de Regressão:** valida lógica de domínio e todas as regressões registradas via `mh:erro-regra`.
 6. **Auditores de Fronteira e Manifestos** *(Anel 3)*: bloqueia importações ilegais entre camadas (`directory-topology.md`) e valida metadados de build.
 
 ---
 
 ## 3. Inventário das Barreiras Ativas Neste Repositório
 
-> Atualize esta tabela sempre que `/erro-regra` ou uma promoção de Anel adicionar uma nova trava mecânica.
+> Atualize esta tabela sempre que `mh:erro-regra` ou uma promoção de Anel adicionar uma nova trava mecânica.
 
 | Ordem | Etapa | Comando / Ferramenta | O que Bloqueia Mecanicamente | Nível (Hierarquia) | Status |
 | :---: | :--- | :--- | :--- | :---: | :---: |
@@ -61,4 +61,4 @@ Para impedir que a IA "trapaceie" o validador sob pressão de entregar um códig
 Quando o projeto não possui compilador ou runner de testes automatizados, o **Árbitro Cego** é materializado por dois mecanismos combinados:
 
 1. **Checklist Binário de Aceite (SIM/NÃO):** Lista de 4 a 8 critérios objetivos e verificáveis (ex.: *"Toda afirmação numérica cita fonte verificada?"*, *"Todos os trade-offs das 3 opções foram comparados sob os mesmos critérios?"*, *"Está dentro do limite de palavras?"*).
-2. **Sessão Limpa de Auditoria (`/auditar`):** Executada em um novo chat (sem o histórico de geração do *Builder*) recebendo apenas o artefato produzido + `.context/invariants.md` + este checklist, emitindo veredito binário `APROVADO` ou `REPROVADO`.
+2. **Sessão Limpa de Auditoria (`mh:auditar`):** Executada em um novo chat (sem o histórico de geração do *Builder*) recebendo apenas o artefato produzido + `.context/invariants.md` + este checklist, emitindo veredito binário `APROVADO` ou `REPROVADO`.

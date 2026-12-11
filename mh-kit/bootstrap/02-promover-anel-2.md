@@ -20,7 +20,7 @@ Apresente o diagnóstico da Fase 1 e faça **no máximo 4 perguntas objetivas** 
 1. Quais **2 a 5 erros reais** a IA cometeu recentemente que precisamos impedir para sempre?
 2. Quais **decisões arquiteturais estruturais** já foram tomadas e devem ser congeladas como ADRs iniciais (`ADR-001`, `ADR-002`...)?
 3. Quais são as **camadas/diretórios principais** e qual direção de importação deve ser estritamente proibida?
-4. Quais módulos ou entregas passam a exigir execução obrigatória de `/auditar` em sessão limpa antes de commitar?
+4. Quais módulos ou entregas passam a exigir execução obrigatória de `mh:auditar` em sessão limpa antes de commitar?
 
 Apresente também a seção **"Premissas não verificadas"** e **PARE aguardando minha aprovação**.
 

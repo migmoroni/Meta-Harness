@@ -1,6 +1,6 @@
-# Protocolo `/extrair`, `/sintetizar` e `/dialetica` — Pensamento Profundo e Grandes Volumes
+# Protocolo `mh:extrair`, `mh:sintetizar` e `mh:dialetica` — Pensamento Profundo e Grandes Volumes
 
-- **Comandos:** `/extrair <fonte>` | `/sintetizar <dados>` | `/dialetica <tema ou tese>`
+- **Comandos:** `mh:extrair <fonte>` | `mh:sintetizar <dados>` | `mh:dialetica <tema ou tese>`
 - **Modo Ativo:** `MODO DESCOBERTA (Análise Densa e Decisão Estrutural)`
 - **Altitude:** `Nível 1–2 (Conhecimento, Estratégia e Arquitetura)`
 - **Trava Absoluta:** **PROIBIDO editar código de produção.** Combate o efeito *lost in the middle*, alucinações em textos longos e decisões rasas por primeira impressão.
@@ -11,9 +11,9 @@
 
 Quando o volume de documentação, código, logs ou pesquisa for grande demais para analisar e decidir em um único turno sem omissões silenciosas, **separe obrigatoriamente em dois turnos limpos**:
 
-### 1. Comando `/extrair <fonte, arquivos ou escopo>` (Fase MAP — Sessão Descartável)
+### 1. Comando `mh:extrair <fonte, arquivos ou escopo>` (Fase MAP — Sessão Descartável)
 - **Regra Única:** Extraia **apenas fatos brutos verificáveis**, com citação exata da origem (`arquivo:linha`, seção ou trecho).
-- **Estritamente Proibido no `/extrair`:**
+- **Estritamente Proibido no `mh:extrair`:**
   - Emitir opiniões, recomendações ou vereditos;
   - Resumir descartando exceções ou condições de borda;
   - Preencher lacunas por inferência ("provavelmente significa..."). Se um dado estiver ausente ou contraditório na fonte, registre literalmente `AUSENTE NA FONTE` ou `CONFLITO ENTRE FONTES`.
@@ -30,8 +30,8 @@ Quando o volume de documentação, código, logs ou pesquisa for grande demais p
 - `<ponto ausente ou divergência literal entre F-XX e F-YY>`
 ```
 
-### 2. Comando `/sintetizar <tabela extraída ou briefing>` (Fase REDUCE — Sessão Limpa)
-- **Pré-condição:** Recebe idealmente **apenas** a saída estruturada do `/extrair` (sem o ruído do material bruto).
+### 2. Comando `mh:sintetizar <tabela extraída ou briefing>` (Fase REDUCE — Sessão Limpa)
+- **Pré-condição:** Recebe idealmente **apenas** a saída estruturada do `mh:extrair` (sem o ruído do material bruto).
 - **Procedimento:**
   1. Organize os achados por **decomposição MECE** (*Mutuamente Exclusivos e Coletivamente Exaustivos*).
   2. Toda afirmação ou conclusão da síntese deve referenciar explicitamente os IDs factuais (`[F-01, F-04]`) que a sustentam.
@@ -57,7 +57,7 @@ Quando o volume de documentação, código, logs ou pesquisa for grande demais p
 
 ---
 
-## Parte B — Comando `/dialetica <tema, proposta ou decisão>`
+## Parte B — Comando `mh:dialetica <tema, proposta ou decisão>`
 
 Ideal para decisões estratégicas, arquitetura complexa, redação de documentos críticos ou quando há tensão real entre dois valores (ex.: segurança vs. ergonomia, velocidade vs. portabilidade).
 
@@ -68,7 +68,7 @@ Ideal para decisões estratégicas, arquitetura complexa, redação de documento
 4. **Síntese (Resolução Superior):** Construa uma solução concreta que **preserve os ganhos centrais da Tese** e **neutralize (ou contenha por design) os ataques da Antítese** — sem produzir um "meio-termo frouxo" que herda o pior dos dois lados.
 5. **Assumptions Ledger:** Liste as **Premissas não verificadas** e indique se a Síntese deve virar ADR.
 
-### Formato Obrigatório de Saída (`/dialetica`)
+### Formato Obrigatório de Saída (`mh:dialetica`)
 ```markdown
 ## [DIALÉTICA] <Tema ou Decisão>
 

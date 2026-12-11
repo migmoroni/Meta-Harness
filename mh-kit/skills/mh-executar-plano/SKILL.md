@@ -27,10 +27,10 @@ Leia `AGENTS.md`, `.context/invariants.md`, `.context/state.md` e `docs/plans/<s
 
 1. **Leitura cirúrgica:** leia **apenas** `docs/plans/<slug>/fases/0N-*.md` (se o plano estiver dividido em arquivos) e os arquivos/contratos estritamente tocados pela fase `N`. Nunca carregue todas as fases futuras de uma vez.
 2. **Execução (`04-executar.md`):** siga o pipeline *Contract-First* completo (Pré-Voo → Contrato → Teste → Implementação Mínima → Árbitro Cego `exit 0`), preservando **Imutabilidade Assimétrica** e zero refatoração carona.
-3. **Auditoria adversa (`05-auditar.md`) quando a fase estiver marcada `/auditar: Sim` (ou for estrutural/crítica):**
+3. **Auditoria adversa (`05-auditar.md`) quando a fase estiver marcada `mh:auditar: Sim` (ou for estrutural/crítica):**
    - **Se o ambiente suportar subagente isolado sem histórico herdado:** delegue a auditoria do `git diff` da fase a um subagente limpo (fornecendo apenas o diff, `.context/` pertinente e os critérios da fase). Só avance se o veredito for **`APROVADO`**.
-   - **Se o ambiente não suportar subagente isolado:** execute o passo 4 abaixo (salvando progresso da fase) e **pause o lote**, pedindo ao humano para rodar `/auditar` em sessão limpa antes de continuar na fase `N + 1`.
-4. **Fechamento da fase (`07-fechar-e-podar.md` — `/fechar`):** imediatamente após o Árbitro Cego `exit 0` (e auditoria aprovada, quando executada), atualize `.context/state.md` compactando a fase `N` em **1 linha** no baseline e registrando a fase `N + 1` como *Próximo Passo Atômico*.
+   - **Se o ambiente não suportar subagente isolado:** execute o passo 4 abaixo (salvando progresso da fase) e **pause o lote**, pedindo ao humano para rodar `mh:auditar` em sessão limpa antes de continuar na fase `N + 1`.
+4. **Fechamento da fase (`07-fechar-e-podar.md` — `mh:fechar`):** imediatamente após o Árbitro Cego `exit 0` (e auditoria aprovada, quando executada), atualize `.context/state.md` compactando a fase `N` em **1 linha** no baseline e registrando a fase `N + 1` como *Próximo Passo Atômico*.
 
 ## 3. Disjuntores de parada imediata (`09-recusa-e-parada.md`)
 

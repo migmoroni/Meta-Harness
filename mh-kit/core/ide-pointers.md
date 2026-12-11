@@ -15,7 +15,7 @@ Os arquivos específicos de cada IDE/CLI contêm **apenas um ponteiro curto** ap
 
 Antes de qualquer ação neste repositório, leia e obedeça integralmente o arquivo `AGENTS.md` na raiz do projeto e execute sua Rotina Obrigatória de Boot (`.context/invariants.md`, `.context/state.md` e `.context/INDEX.md` se existir).
 
-Todas as regras de Modo, Altitude, Árbitro Cego, Imutabilidade Assimétrica, *2-Strike Reset* e comandos `/...` definidos em `AGENTS.md` são mandatórios.
+Todas as regras de Modo, Altitude, Árbitro Cego, Imutabilidade Assimétrica, *2-Strike Reset* e comandos `mh:*` definidos em `AGENTS.md` são mandatórios.
 ```
 
 ---
@@ -32,7 +32,7 @@ alwaysApply: true
 ---
 
 Leia e obedeça integralmente `AGENTS.md` na raiz deste repositório antes de planejar, responder ou editar qualquer arquivo.
-Execute obrigatoriamente a Rotina de Boot (`.context/invariants.md`, `.context/state.md` e `.context/INDEX.md` quando presente) e despache todos os comandos `/...` conforme a tabela de `AGENTS.md`.
+Execute obrigatoriamente a Rotina de Boot (`.context/invariants.md`, `.context/state.md` e `.context/INDEX.md` quando presente) e despache todos os comandos `mh:*` conforme a tabela de `AGENTS.md`.
 ```
 
 ### Cursor — Fallback Legado (`.cursorrules` na raiz)
@@ -41,7 +41,7 @@ Use caso sua versão ou ambiente ainda leia `.cursorrules`:
 
 ```markdown
 Leia e obedeça integralmente `AGENTS.md` na raiz deste repositório antes de qualquer análise ou edição.
-Execute a Rotina Obrigatória de Boot (`.context/invariants.md`, `.context/state.md` e `.context/INDEX.md` se existir) e aplique todas as leis de sessão e comandos `/...` definidos em `AGENTS.md`.
+Execute a Rotina Obrigatória de Boot (`.context/invariants.md`, `.context/state.md` e `.context/INDEX.md` se existir) e aplique todas as leis de sessão e comandos `mh:*` definidos em `AGENTS.md`.
 ```
 
 ---
@@ -55,7 +55,7 @@ Siga rigorosamente o protocolo operacional definido em `AGENTS.md` na raiz deste
 
 - Execute sempre a Rotina Obrigatória de Boot lendo `.context/invariants.md`, `.context/state.md` e, se existir, `.context/INDEX.md`.
 - Respeite o Modo (Descoberta vs. Execução), a Imutabilidade Assimétrica, o *2-Strike Reset* e valide toda entrega de código com o comando do Árbitro Cego no terminal.
-- Reconheça e execute todos os comandos `/descobrir`, `/premortem`, `/diagnosticar`, `/executar`, `/auditar`, `/erro-regra`, `/fechar`, `/podar`, `/extrair`, `/sintetizar` e `/dialetica` consultando `.context/protocols/` quando presente.
+- Reconheça e execute todos os comandos `mh:descobrir`, `mh:premortem`, `mh:diagnosticar`, `mh:executar`, `mh:auditar`, `mh:erro-regra`, `mh:fechar`, `mh:podar`, `mh:extrair`, `mh:sintetizar` e `mh:dialetica` consultando `.context/protocols/` quando presente.
 ```
 
 ---
@@ -64,7 +64,7 @@ Siga rigorosamente o protocolo operacional definido em `AGENTS.md` na raiz deste
 
 ```markdown
 Antes de propor mudanças ou editar arquivos neste repositório, leia e obedeça integralmente `AGENTS.md` na raiz do projeto.
-Execute a Rotina Obrigatória de Boot (`.context/invariants.md`, `.context/state.md` e `.context/INDEX.md` se existir) e siga todos os guardrails e comandos `/...` descritos em `AGENTS.md`.
+Execute a Rotina Obrigatória de Boot (`.context/invariants.md`, `.context/state.md` e `.context/INDEX.md` se existir) e siga todos os guardrails e comandos `mh:*` descritos em `AGENTS.md`.
 ```
 
 ---
@@ -75,7 +75,7 @@ Execute a Rotina Obrigatória de Boot (`.context/invariants.md`, `.context/state
 # GEMINI.md
 
 Siga integralmente a constituição operacional definida em `AGENTS.md` na raiz deste repositório.
-Execute a Rotina Obrigatória de Boot (`.context/invariants.md`, `.context/state.md` e `.context/INDEX.md` se existir) antes de qualquer planejamento ou escrita, respeite os guardrails de sessão e despache os comandos `/...` via `.context/protocols/`.
+Execute a Rotina Obrigatória de Boot (`.context/invariants.md`, `.context/state.md` e `.context/INDEX.md` se existir) antes de qualquer planejamento ou escrita, respeite os guardrails de sessão e despache os comandos `mh:*` via `.context/protocols/`.
 ```
 
 ---

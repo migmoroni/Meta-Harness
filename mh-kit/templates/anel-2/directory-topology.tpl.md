@@ -63,7 +63,7 @@ As dependências fluem em **uma única direção**. Dependências circulares ent
 
 ## 4. Matriz de Permissões de Importação
 
-> Use os códigos `TOPO-XX` para citar violações em `/auditar`, recusas e scripts de auditoria.
+> Use os códigos `TOPO-XX` para citar violações em `mh:auditar`, recusas e scripts de auditoria.
 
 | Código | Camada / Diretório de Origem | Pode Importar De | Proibido Importar De | Motivo Arquitetural |
 | :--- | :--- | :--- | :--- | :--- |
@@ -88,7 +88,7 @@ Liste restrições topológicas que não se resumem a imports entre pastas (deix
 
 | Código | Fiscalizado no Anel 2 (Cognitivo) | Fiscalizado no Anel 3 (Mecânico — Árbitro Cego) |
 | :--- | :--- | :--- |
-| `TOPO-01` | Boot + `/auditar` | `<ex.: scripts/harness/check-boundaries.* / eslint-plugin-boundaries>` |
-| `TOPO-02` | Boot + `/auditar` | `<ex.: scripts/harness/check-boundaries.*>` |
-| `TOPO-03` | Boot + `/auditar` | `<ex.: scripts/harness/check-boundaries.*>` |
-| `TOPO-04` | Boot + `/auditar` | `<ex.: scripts/harness/check-boundaries.*>` |
+| `TOPO-01` | Boot + `mh:auditar` | `<ex.: scripts/harness/check-boundaries.* / eslint-plugin-boundaries>` |
+| `TOPO-02` | Boot + `mh:auditar` | `<ex.: scripts/harness/check-boundaries.*>` |
+| `TOPO-03` | Boot + `mh:auditar` | `<ex.: scripts/harness/check-boundaries.*>` |
+| `TOPO-04` | Boot + `mh:auditar` | `<ex.: scripts/harness/check-boundaries.*>` |

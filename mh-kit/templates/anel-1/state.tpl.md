@@ -1,6 +1,6 @@
 # Estado Vivo — <NOME DO PROJETO>
 
-> **Regra deste arquivo:** Teto rígido de **1.500 tokens**. Atualizado exclusivamente via `/fechar` com fatos comprovados no terminal (`exit 0`). Etapas concluídas devem ser compactadas em 1 linha na seção **Baseline Consolidado**.
+> **Regra deste arquivo:** Teto rígido de **1.500 tokens**. Atualizado exclusivamente via `mh:fechar` com fatos comprovados no terminal (`exit 0`). Etapas concluídas devem ser compactadas em 1 linha na seção **Baseline Consolidado**.
 
 ---
 
@@ -9,7 +9,7 @@
 - **Fase / Marco Atual:** `<ex.: Etapa 1 — Contratos do Módulo de Autenticação>`
 - **Anel MH Ativo:** `Anel 1 (MVH)` <!-- Anel 1 (MVH) | Anel 2 (Coerência) | Anel 3 (Industrial) -->
 - **Matriz `mh-kit`:** `<versão lida de mh-kit/VERSION>`
-- **Modo Recomendado na Próxima Sessão:** `Modo Descoberta (/descobrir)` <!-- Modo Descoberta | Modo Execução (/executar) -->
+- **Modo Recomendado na Próxima Sessão:** `Modo Descoberta (mh:descobrir)` <!-- Modo Descoberta | Modo Execução (mh:executar) -->
 - **Altitude Recomendada:** `Nível 2 (Arquitetura e Contratos)` <!-- N1 Propósito | N2 Arquitetura/Contratos | N3 Fluxo/Algoritmo | N4 Implementação -->
 - **Último Gate Verde:** `<comando exato do Árbitro Cego>` — `exit 0` em `<AAAA-MM-DD>` (`<hash curto do commit ou "working tree">`)
 
@@ -32,7 +32,7 @@
   - `<caminho/exato/arquivo-ou-pasta-2>`
 - **Pré-condição / Contrato de Entrada:** `<ex.: Schema Zod definido em src/contracts/auth.ts ou "A definir antes do código">`
 - **Critério Objetivo de Pronto:** `<teste específico, comportamento observável e comando do Árbitro Cego que provam conclusão>`
-- **Comando de Abertura Sugerido:** `<ex.: /executar Implementar schema e testes unitários de validação de token>`
+- **Comando de Abertura Sugerido:** `<ex.: mh:executar Implementar schema e testes unitários de validação de token>`
 
 ---
 

@@ -63,7 +63,7 @@
 Ao concluir o Gate de um estágio e antes de escrever a primeira linha do estágio seguinte, execute rigorosamente estes 5 passos:
 
 1. **Validar Esteira Acumulada:** Execute o comando global do **Árbitro Cego** + o gate específico do estágio encerrado comprovando saída `0` em todas as barreiras anteriores e atuais.
-2. **Compactar `.context/state.md` (`/fechar`):** Condense todas as tarefas concluídas do estágio em **1 única linha** na seção *Baseline Consolidado* (mantendo `state.md ≤ 1.500 tokens`) e atualize o Estágio Ativo e a Política de Dependências.
+2. **Compactar `.context/state.md` (`mh:fechar`):** Condense todas as tarefas concluídas do estágio em **1 única linha** na seção *Baseline Consolidado* (mantendo `state.md ≤ 1.500 tokens`) e atualize o Estágio Ativo e a Política de Dependências.
 3. **Ajustar Guardrails Mecânicos:** Atualize os validadores em `scripts/harness/` (ex.: lista de dependências permitidas por diretório em `check-boundaries.*`) exclusivamente para o que o novo estágio autoriza.
-4. **Executar Higiene (`/podar`):** Rode `node scripts/harness/check-context-hygiene.mjs`, remova regras transitórias que só faziam sentido no estágio anterior e confirme zero arquivos órfãos ou links mortos.
-5. **Abrir o Novo Estágio *Contract-First*:** O primeiro turno do estágio recém-aberto deve ser um turno `[CONTRACT]` (ou `/descobrir` + `/premortem` se houver incerteza arquitetural), nunca código ad hoc de implementação.
+4. **Executar Higiene (`mh:podar`):** Rode `node scripts/harness/check-context-hygiene.mjs`, remova regras transitórias que só faziam sentido no estágio anterior e confirme zero arquivos órfãos ou links mortos.
+5. **Abrir o Novo Estágio *Contract-First*:** O primeiro turno do estágio recém-aberto deve ser um turno `[CONTRACT]` (ou `mh:descobrir` + `mh:premortem` se houver incerteza arquitetural), nunca código ad hoc de implementação.

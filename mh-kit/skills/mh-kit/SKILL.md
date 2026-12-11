@@ -28,7 +28,7 @@ Confirme que `<MH_KIT_DIR>/bootstrap/00-operar-harness.md` e `<MH_KIT_DIR>/core/
   3. Mantenha a operação **somente leitura até o Checkpoint humano** antes de mover/arquivar docs existentes, alterar `AGENTS.md` prévio ou gravar regras finais.
   4. **Canal de interação:** faça perguntas pontuais/curtas no chat (máximo 5 por checkpoint, com recomendação). Quando precisar de curadoria estruturada (ex.: `.context/invariants.md`, `directory-topology.md`, `CONFIG` de `check-boundaries.mjs`), pré-preencha o arquivo alvo com `TODO(decidir): <lacuna>` e informe `arquivo:linha` para edição direta na IDE.
   5. Antes de encerrar, execute o gate de encerramento de `00-operar-harness.md` (Árbitro Cego, orçamento de tokens, exclusão em formatadores locais e ausência de arquivos internos da matriz no projeto-alvo).
-  6. **Se o usuário pedir um comando operacional de um projeto já instalado** (ex.: `/descobrir`, `/executar`, `/auditar`, `/erro-regra`, `/fechar`, `/podar`), priorize sempre o `AGENTS.md` e o `.context/` locais do próprio projeto — não sobrescreva regras locais com a matriz.
+  6. **Se o usuário pedir um comando operacional de um projeto já instalado** (ex.: `mh:descobrir`, `mh:executar`, `mh:auditar`, `mh:erro-regra`, `mh:fechar`, `mh:podar`), priorize sempre o `AGENTS.md` e o `.context/` locais do próprio projeto — não sobrescreva regras locais com a matriz.
 
 - **Se o objetivo for alterar a própria matriz `mh-kit/`:**
   1. Preserve o foco em desenvolvimento de sistemas, a simplicidade e o agnosticismo (zero caminhos absolutos locais, segredos ou regras de projetos privados).

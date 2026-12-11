@@ -4,7 +4,7 @@ description: >-
   Use this skill when the user wants to automatically plan or slice a multi-step
   delivery into `docs/plans/<slug>/` by composing the repository's local
   Meta-Harness protocols (`08-pensamento-profundo`, `01-descobrir`,
-  `02-premortem`, `09-recusa-e-parada`). Trigger from an objective, a `/descobrir`
+  `02-premortem`, `09-recusa-e-parada`). Trigger from an objective, a `mh:descobrir`
   decision, or an external spec/document.
 ---
 
@@ -21,10 +21,10 @@ Orquestra os controles atômicos locais do Meta-Harness para produzir um plano *
 ## Pipeline guiado
 
 1. **Carregar contexto local:** leia `AGENTS.md`, `.context/invariants.md`, `.context/state.md` e, se existirem, `directory-topology.md`, `anti-patterns.md` e `adr/*`.
-2. **Ingerir documento *(quando a entrada for arquivo/spec)*:** aplique a disciplina de extração literal de `08-pensamento-profundo.md` (`/extrair`) para levantar requisitos, lacunas e conflitos com o código ou `.context/` — nunca trate proposta externa como ordem cega. Se o volume for denso a ponto de arriscar omissões, **pare e recomende** rodar `/extrair` e `/sintetizar` em sessões limpas.
+2. **Ingerir documento *(quando a entrada for arquivo/spec)*:** aplique a disciplina de extração literal de `08-pensamento-profundo.md` (`mh:extrair`) para levantar requisitos, lacunas e conflitos com o código ou `.context/` — nunca trate proposta externa como ordem cega. Se o volume for denso a ponto de arriscar omissões, **pare e recomende** rodar `mh:extrair` e `mh:sintetizar` em sessões limpas.
 3. **Filtro Cynefin (trava anti-plano-errado):**
-   - **Complexo / arquitetura aberta / ambíguo:** acione `09-recusa-e-parada.md` (*Stop & Ask*) e recomende rodar `01-descobrir.md` (`/descobrir`) antes de fatiar. Só prossiga se o humano confirmar explicitamente.
-   - **Claro / Complicado** *(ou direção já fechada no `/descobrir`)*: siga para o passo 4.
+   - **Complexo / arquitetura aberta / ambíguo:** acione `09-recusa-e-parada.md` (*Stop & Ask*) e recomende rodar `01-descobrir.md` (`mh:descobrir`) antes de fatiar. Só prossiga se o humano confirmar explicitamente.
+   - **Claro / Complicado** *(ou direção já fechada no `mh:descobrir`)*: siga para o passo 4.
 4. **Fatiar sob as 5 regras *Contract-First*:**
    - **Invariantes e fronteiras primeiro:** cite `INV-XX`, topologia e direção unidirecional de dependências aplicáveis antes das tarefas.
    - **Fases atômicas:** divida em **3 a 7 fases pequenas** (1 turno cada), na ordem de dependências, seguindo **Especificação → Contrato/Schema → Teste → Implementação Mínima → Árbitro Cego**.
@@ -44,7 +44,7 @@ Orquestra os controles atômicos locais do Meta-Harness para produzir um plano *
 - **Restrições negativas:** `<padrões/atalhos proibidos>`
 
 ### 2. Fases Atômicas (Contract-First)
-| # | Tipo | Entrega (1 turno) | Arquivos-alvo | Pré-condição | Árbitro Cego (`exit 0`) | `/auditar` |
+| # | Tipo | Entrega (1 turno) | Arquivos-alvo | Pré-condição | Árbitro Cego (`exit 0`) | `mh:auditar` |
 | :-: | :---: | :--- | :--- | :--- | :--- | :---: |
 | 1 | `CONTRACT` | `<...>` | `<caminhos>` | `<...>` | `<comando real>` | `Sim/Não` |
 | 2 | `IMPL` | `<...>` | `<caminhos>` | `Fase 1 verde` | `<comando real>` | `Sim/Não` |
@@ -66,4 +66,4 @@ Aprova gravar o plano em `docs/plans/<slug>/` e definir a **Fase 1** como próxi
    - **Estrutura fixa em pasta `docs/plans/<slug>/`:** grave `README.md` (índice, links para `.context/`, fora de escopo, tabela de fases e riscos). Se o plano for curto, mantenha **apenas `README.md`**; se as fases forem detalhadas, separe cada uma em `fases/01-<fase>.md`, `02-<fase>.md`... (e `contratos.md` opcional) para leitura cirúrgica por turno.
    - **Zero duplicação com `.context/`:** **não** crie `state.md`, `invariantes`, `protocolo-execucao`, `quality-gates` nem `adr/` dentro da pasta do plano — referencie `.context/` e registre decisões duráveis em `.context/adr/`.
    - Atualize `.context/state.md` com o **link do plano** + apenas a **Fase 1** (apontando para `fases/01-*.md` quando existir).
-   - Sugira a próxima ação: modo manual (`/executar` fase a fase) ou modo assistido em lote (skill `mh-executar-plano`).
+   - Sugira a próxima ação: modo manual (`mh:executar` fase a fase) ou modo assistido em lote (skill `mh-executar-plano`).

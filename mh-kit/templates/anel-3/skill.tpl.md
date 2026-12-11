@@ -72,7 +72,7 @@ Execute estritamente nesta ordem — **nunca pule direto para o passo 4 sem vali
 
 ## 6. Checklist Binário de Saída (Gate da Skill)
 
-Antes de encerrar o turno ou acionar `/auditar`, confirme todos os itens abaixo:
+Antes de encerrar o turno ou acionar `mh:auditar`, confirme todos os itens abaixo:
 
 - [ ] Todos os imports respeitam a Matriz de Permissões em `.context/directory-topology.md`.
 - [ ] Nenhum anti-padrão de `.context/anti-patterns.md` foi introduzido (zero supressões de linter ou tipagem solta).

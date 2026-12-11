@@ -99,7 +99,7 @@ Entregue nesta estrutura e **PARE aguardando o "OK" humano** antes de avançar p
 
 ### 5. Posicionamento Recomendado
 - **Estado do repo:** `Pré-código | Scaffolding | Em andamento` | **Anel:** `Anel 1 (MVH)` *(+ peça Anel 2 se justificada)*
-- **Primeiro turno pós-adoção:** `Modo Descoberta (/descobrir ou /premortem)` | `Modo Execução (/executar)` | **Altitude:** `N1–N4`
+- **Primeiro turno pós-adoção:** `Modo Descoberta (mh:descobrir ou mh:premortem)` | `Modo Execução (mh:executar)` | **Altitude:** `N1–N4`
 - **Primeiro Passo Atômico:** `<1 entrega concreta>`
 - **Árbitro Cego:** `<comando único de validação>`
 
@@ -130,4 +130,4 @@ Sem repetir perguntas já respondidas, leia os arquivos-base diretamente da matr
 6. **Gate de Homologação do Anel 1:**
    - Execute o **Árbitro Cego** (`exit 0`); se ainda não houver código, confirme que o comando existe ou registre a pendência.
    - Informe a contagem estimada de tokens de `invariants.md` e `state.md`, confirme que formatadores locais ignoram os arquivos do harness e que nenhum arquivo interno da matriz (`bootstrap/`, `checklists/`, `skills/`, `verify-mh-kit.mjs`) foi copiado.
-   - Reporte: **(a)** arquivos criados/movidos/alterados (e eventuais `TODO(decidir):` com `arquivo:linha`), **(b)** resultado real do terminal e **(c)** o primeiro comando sugerido (`/descobrir`, `mh-planejar` ou `/executar`).
+   - Reporte: **(a)** arquivos criados/movidos/alterados (e eventuais `TODO(decidir):` com `arquivo:linha`), **(b)** resultado real do terminal e **(c)** o primeiro comando sugerido (`mh:descobrir`, `mh-planejar` ou `mh:executar`).

@@ -1,6 +1,6 @@
-# Protocolo `/auditar` — Revisão Adversa Independente (*Builder vs. Auditor*)
+# Protocolo `mh:auditar` — Revisão Adversa Independente (*Builder vs. Auditor*)
 
-- **Comando:** `/auditar [escopo opcional ou "git diff"]`
+- **Comando:** `mh:auditar [escopo opcional ou "git diff"]`
 - **Modo Ativo:** `EXECUÇÃO ADVERSA (Papel Auditor)`
 - **Altitude:** `Inspeção Fria de Conformidade`
 - **Trava Absoluta:** **PROIBIDO editar código de produção** durante este protocolo. O Auditor apenas lê arquivos, executa comandos **somente-leitura** (`git diff`, `git status`, comando do Árbitro Cego) e emite veredito binário rastreável.
@@ -74,7 +74,7 @@ Inspecione todo o `git diff` (ou os arquivos do escopo) confrontando-o com `.con
 - `<apenas riscos futuros ou sugestões pontuais, sem estilo pessoal>`
 
 ### 4. VEREDITO FINAL
-> **`APROVADO`** *(liberado para `/fechar` e `git commit`)*
+> **`APROVADO`** *(liberado para `mh:fechar` e `git commit`)*
 > — ou —
 > **`REPROVADO`** *(devolver ao Builder para corrigir os `<N>` achados bloqueantes e re-auditar)*
 ```
