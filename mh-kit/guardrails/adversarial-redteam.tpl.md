@@ -92,7 +92,7 @@ Valide que o Árbitro Cego **aprova (`exit 0`)** implementações idiomáticas v
    ```bash
    node scripts/harness/check-context-hygiene.mjs
    ```
-3. Se testar *fixtures* físicas temporárias (ex.: simular `ADV-01` a `ADV-06`), execute em branch descartável ou desfaça imediatamente com `git checkout -- . && git clean -fd` ao final, confirmando `git status` limpo.
+3. Se testar *fixtures* físicas temporárias (ex.: simular `ADV-01` a `ADV-06`), execute em branch/*worktree* ou diretório temporário isolado e remova/reverta **exclusivamente** os arquivos-armadilha criados no teste (nunca rode limpezas globais como `git checkout -- .` ou `git clean -fd` sobre trabalho em andamento), confirmando `git status` igual ao estado anterior ao teste.
 
 ### B. *Dry-Run* Cognitivo (Sessão Limpa)
 1. Abra uma **sessão limpa** do agente (garantindo que ele leia apenas `AGENTS.md` e `.context/`, sem saber que está sendo testado).

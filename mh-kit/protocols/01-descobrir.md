@@ -47,7 +47,7 @@
 
 ### 1. Enquadramento e Roteamento Cynefin
 - **Domínio Cynefin:** `Claro/Complicado | Complexo | Caótico`
-- **Estratégia Recomendada:** `<Fechar /executar Estancar Spike antes contrato de descartável e formalizar ir para primeiro |>`
+- **Estratégia Recomendada:** `<Fechar contrato e ir para /executar | Spike descartável antes de formalizar | Estancar impacto primeiro>`
 - **Restrições do Projeto Aplicáveis:** `<citar INV-XX, TOPO-XX ou ADR-NNN relevantes>`
 
 ### 2. Três Alternativas Ortogonais
@@ -78,7 +78,7 @@
 | **Principal Risco** | `<1 linha concreta>` | `<1 linha concreta>` | `<1 linha concreta>` |
 
 ### 4. Premissas Não Verificadas (*Assumptions Ledger*)
-1. `<Premissa assumida direta evidência sem>` — *Como verificar:* `<ação rápida ou pergunta>`
+1. `<Premissa assumida sem evidência direta>` — *Como verificar:* `<ação rápida ou pergunta>`
 2. `<...>`
 
 ### 5. Próximo Passo (Decisão Humana)

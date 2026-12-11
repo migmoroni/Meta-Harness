@@ -53,7 +53,7 @@ Execute estritamente nesta ordem — **nunca escreva lógica de runtime antes do
 ## 3. Formato Obrigatório de Saída
 
 ```markdown
-## [EXECUÇÃO] <Resumo Curto Tarefa da>
+## [EXECUÇÃO] <Resumo Curto da Tarefa>
 
 ### 1. Coordenadas Resolvidas
 - **Tipo / Altitude:** `CONTRACT | IMPL | INTEGRATION | FIX` — `N2 | N3 | N4`

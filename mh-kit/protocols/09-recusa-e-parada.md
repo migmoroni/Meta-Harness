@@ -24,7 +24,7 @@ Pare de editar arquivos e pergunte imediatamente sempre que detectar qualquer co
 - Apresente a dúvida em no máximo **6–10 linhas**, com opções concretas para decisão rápida:
 
 ```markdown
-⏸️ **STOP & ASK — <Motivo Objetivo Parada da>**
+⏸️ **STOP & ASK — <Motivo Objetivo da Parada>**
 
 - **Bloqueio encontrado:** `<fato concreto e arquivo/linha envolvido>`
 - **Por que não prossegui:** `<qual risco ou ambiguidade impediu adivinhar>`
@@ -64,7 +64,7 @@ Use **Recusa Determinística** quando o pedido **viola explicitamente** uma lei 
 ### Formato Obrigatório de Mensagem de Recusa
 
 ```markdown
-⛔ **BLOQUEIO ARQUITETURAL — <Nome Curto Regra Violada da>**
+⛔ **BLOQUEIO ARQUITETURAL — <Nome Curto da Regra Violada>**
 
 1. **Diagnóstico Rastreável:**
    A solicitação viola **`<arquivo — código/seção exata>`**, pois `<explicação objetiva do conflito e do risco técnico>`.

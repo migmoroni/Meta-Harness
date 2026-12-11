@@ -44,7 +44,7 @@ Antes de diagnosticar, verifique o histórico desta sessão:
 ## 3. Formato Obrigatório de Saída
 
 ```markdown
-## [DIAGNÓSTICO OODA] <Resumo Objetivo Sintoma do>
+## [DIAGNÓSTICO OODA] <Resumo Objetivo do Sintoma>
 
 ### 1. Fatos Observados (Sem Interpretação)
 - **Reprodução:** `<comando ou sequência exata>`

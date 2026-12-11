@@ -52,7 +52,7 @@ Inspecione todo o `git diff` (ou os arquivos do escopo) confrontando-o com `.con
 ## 4. Formato Obrigatório de Saída
 
 ```markdown
-## [AUDITORIA ADVERSA] <Escopo Auditado Branch/Diff ou>
+## [AUDITORIA ADVERSA] <Escopo Auditado ou Branch/Diff>
 
 ### 1. Resumo dos 5 Eixos
 
@@ -66,7 +66,7 @@ Inspecione todo o `git diff` (ou os arquivos do escopo) confrontando-o com `.con
 
 ### 2. Achados Bloqueantes (Impedem Aprovação)
 <!-- Se não houver nenhum, escreva apenas: "Nenhum achado bloqueante." -->
-1. **`<arquivo:linha>`** — **Regra violada:** `<INV-XX ADR-NNN AP-XX Imutabilidade TOPO-XX |>`
+1. **`<arquivo:linha>`** — **Regra violada:** `<INV-XX | TOPO-XX | AP-XX | ADR-NNN | Imutabilidade>`
    - **Evidência:** `<trecho ou descrição objetiva do desvio>`
    - **Correção exigida ao Builder:** `<ação verificável para resolver>`
 

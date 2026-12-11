@@ -63,7 +63,7 @@ Antes de escrever qualquer texto em `.context/`, avalie obrigatoriamente os trê
 ## 3. Formato Obrigatório de Saída
 
 ```markdown
-## [ERRO-PARA-REGRA] <Título Curto Falha Imunizada da>
+## [ERRO-PARA-REGRA] <Título Curto da Falha Imunizada>
 
 ### 1. Diagnóstico do Incidente
 - **Erro real observado:** `<descrição factual em 1–2 linhas>`

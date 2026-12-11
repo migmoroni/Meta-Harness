@@ -39,7 +39,7 @@ Quando o volume de documentação, código, logs ou pesquisa for grande demais p
   4. Encerre com **Decisões / Ações Derivadas** e **Premissas não verificadas**.
 
 ```markdown
-## [SÍNTESE — REDUCE] <Objetivo Análise da>
+## [SÍNTESE — REDUCE] <Objetivo da Análise>
 
 ### 1. Padrões e Conclusões Sustentadas por Evidência (MECE)
 - **Eixo 1 — `<Nome>`:** `<conclusão objetiva>` *(Base: `F-01`, `F-03`)*
@@ -70,7 +70,7 @@ Ideal para decisões estratégicas, arquitetura complexa, redação de documento
 
 ### Formato Obrigatório de Saída (`/dialetica`)
 ```markdown
-## [DIALÉTICA] <Tema Decisão ou>
+## [DIALÉTICA] <Tema ou Decisão>
 
 ### 1. Primeiros Princípios (Verdades Irredutíveis)
 - `<restrição física, técnica ou de negócio inviolável>`

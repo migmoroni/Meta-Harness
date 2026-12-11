@@ -32,7 +32,7 @@ quality_gate: "<comando exato do Árbitro Cego ou teste específico que valida o
 Use para definir ou evoluir portas, DTOs, schemas de fronteira, tipos públicos e códigos de erro **antes** de qualquer implementação executável.
 
 ```markdown
-## [CONTRACT] <Nome Contrato Domínio Objetivo do ou>
+## [CONTRACT] <Nome do Contrato ou Objetivo de Domínio>
 
 - **Camada Alvo:** `<ex.: src/contracts/<dominio> ou packages/core-<dominio>/shared>`
 - **Altitude:** `N2 (Arquitetura e Contratos)`
@@ -57,7 +57,7 @@ Use para definir ou evoluir portas, DTOs, schemas de fronteira, tipos públicos 
 Use somente após o contrato correspondente estar aprovado e verde.
 
 ```markdown
-## [IMPL] <Nome / Caso Driver Unidade Uso da de>
+## [IMPL] <Nome da Unidade / Caso de Uso / Driver>
 
 - **Camada Alvo:** `<ex.: src/domain/<modulo> ou src/infra/<driver>>`
 - **Contrato de Referência (Imutável):** `<caminho do contrato e testes de contrato>`
@@ -83,7 +83,7 @@ Use somente após o contrato correspondente estar aprovado e verde.
 Use para conectar módulos já testados isoladamente (ex.: wiring de adaptadores, telas consumindo fachada pública, pipelines de build).
 
 ```markdown
-## [INTEGRATION] <Nome Fluxo Integração Ponta a da ou>
+## [INTEGRATION] <Nome do Fluxo ou Integração Ponta a Ponta>
 
 - **Camada Alvo:** `<ex.: src/ui/<feature>, apps/<app> ou wiring de adapters>`
 - **Contratos / Módulos Consumidos:** `<apenas fachadas/portas permitidas em directory-topology.md>`
@@ -105,7 +105,7 @@ Use para conectar módulos já testados isoladamente (ex.: wiring de adaptadores
 Use para corrigir falhas comprovadas. **Proibido** sair editando código antes de isolar a causa raiz via `/diagnosticar`.
 
 ```markdown
-## [FIX] <Título / Curto Incidente Sintoma do>
+## [FIX] <Título Curto do Incidente / Sintoma>
 
 - **Camada Alvo:** `<arquivo(s) isolado(s) após diagnóstico>`
 - **Altitude:** `N3 (Diagnóstico) -> N4 (Correção Mínima)`
