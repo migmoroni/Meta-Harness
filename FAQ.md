@@ -6,7 +6,7 @@
 
 ## 1. Como os planos são produzidos e operacionalizados no `mh-kit`?
 
-O `mh-kit` padroniza que **todo plano do projeto** — criado via skill `mh-planejar`, `/descobrir`, Fase 0 ou *Plan Mode* nativo da IDE — vive sempre em uma pasta **`docs/plans/<slug>/`** (`README.md` + `fases/01-*.md` e `contratos.md` opcionais; nunca `.md` solto em `docs/plans/` e nunca duplicando `.context/`).
+O `mh-kit` padroniza que **todo plano do projeto** — criado via skill `mh-planejar`, `/descobrir`, triagem inicial ou *Plan Mode* nativo da IDE — vive sempre em uma pasta **`docs/plans/<slug>/`** (`README.md` + `fases/01-*.md` e `contratos.md` opcionais; nunca `.md` solto em `docs/plans/` e nunca duplicando `.context/`).
 
 Os **9 protocolos** (`protocols/`) são os controles atômicos (**modo manual**), e as **skills compostas** (`skills/mh-planejar` e `skills/mh-executar-plano`) encadeiam esses controles localmente (**modo assistido automático**):
 
@@ -17,7 +17,7 @@ O caminho depende de onde o plano vem:
 
 ### Cenário A — Você já tem um plano/doc extenso *antes* de adotar o `mh-kit`
 1. Salve o documento no repositório (ex.: `docs/plans/<slug>/rascunho.md` ou na pasta de documentação já existente).
-2. Acione a skill `mh-kit` (ou `mh-kit/bootstrap/00-operar-harness.md`). O agente detecta o acervo e entra automaticamente na **Fase 0** (`00-triagem-e-ingestao.md`) em modo **somente leitura**.
+2. Acione a skill `mh-kit` (ou `mh-kit/bootstrap/00-operar-harness.md`). Em `01-ativar-anel-1.md`, a triagem detecta o acervo e entra automaticamente no **Ramo 2B (Projeto Existente)** em modo **somente leitura**.
 3. O agente trata o documento (mesmo se gerado por outra IA) como **insumo, não como ordem cega**: extrai fatos literais com origem, cruza com outros docs **e com o código real**, aponta contradições e propõe o que fica ativo, o que vai para `docs/archive/` e o que é destilado para `.context/`.
 4. Após seu "OK" no checkpoint, ele ativa o **Anel 1** já registrando o **primeiro passo atômico** do plano em `.context/state.md`.
 
@@ -74,7 +74,7 @@ Nunca dentro de `.context/`. A separação evita misturar histórico com regra v
 ## 3. Como adoto o `mh-kit` em um projeto já começado (com código e planos)?
 
 Abra o repositório na IDE e acione a skill `mh-kit` (ou aponte para `mh-kit/bootstrap/00-operar-harness.md`). O agente:
-1. Roda a **Fase 0** em modo **estritamente somente leitura**;
+1. Executa `01-ativar-anel-1.md` pelo **Ramo 2B (Projeto Existente)** em modo **estritamente somente leitura**;
 2. Inventaria docs/planos e **confronta o que está nos planos com o código, manifestos, linters e CI reais**;
 3. Apresenta um diagnóstico único com contradições, proposta não-destrutiva de organização e **no máximo 5 perguntas**;
 4. Só depois do seu "OK" organiza arquivos e instala o **Anel 1** — **sem reiniciar o estágio do produto** (o que já foi entregue entra como baseline em `state.md`).

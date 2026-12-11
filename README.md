@@ -49,7 +49,7 @@ O kit separa **controles atômicos** (`protocols/`, acionados diretamente pelos 
 
 * **Modo Descoberta (Divergente):** `/descobrir` (Cynefin + 3 opções ortogonais + *Assumptions Ledger*), `/premortem` (Inversão), `/diagnosticar` (Ciclo OODA antes de editar), `/extrair` + `/sintetizar` (*Map-Reduce* cognitivo) e `/dialetica` (Tese → Antítese → Síntese).
 * **Modo Execução (Convergente):** `/executar` (*Contract-First* em 5 passos), `/auditar` (revisão adversa *Builder vs. Auditor* com veredito binário), `/erro-regra` (loop contínuo de imunização), `/fechar` (handoff compacto) e `/podar` (limpeza anti-*context rot*).
-* **Skills Compostas (IDE / CLI):** `mh-kit` (instalar, migrar via Fase 0 e evoluir Anéis), `mh-planejar` (compor `08`/`01`/`02`/`09` para gerar `docs/plans/<slug>/`) e `mh-executar-plano` (executar fases aprovadas em lote compondo `04`/`05`/`07`/`09`).
+* **Skills Compostas (IDE / CLI):** `mh-kit` (adotar em projeto novo ou existente e evoluir Anéis), `mh-planejar` (compor `08`/`01`/`02`/`09` para gerar `docs/plans/<slug>/`) e `mh-executar-plano` (executar fases aprovadas em lote compondo `04`/`05`/`07`/`09`).
 
 ### 5. Proteções Estruturais de Sessão
 * **Árbitro Cego:** Nenhum código é considerado pronto por opinião da IA — apenas `exit 0` no terminal.
@@ -86,7 +86,7 @@ O `mh-kit` não existe para transformar o desenvolvedor em redator de Markdown. 
 | `mh-kit/VERSION` | Fonte única da versão atual da matriz (`SemVer`). |
 | `mh-kit/skills/` | 3 skills portáveis (`mh-kit`, `mh-planejar`, `mh-executar-plano`) que orquestram adoção, planejamento e execução de planos na IDE/CLI. |
 | `mh-kit/core/` | Motor comportamental universal (`AGENTS.md`) e ponteiros mínimos por IDE (`ide-pointers.md`). |
-| `mh-kit/bootstrap/` | Orquestrador único (`00-operar-harness.md`), Fase 0 (repos existentes), ativação do Anel 1 e promoção aos Anéis 2 e 3. |
+| `mh-kit/bootstrap/` | Orquestrador único (`00-operar-harness.md`), adoção unificada do Anel 1 (triagem → novo ou existente → consolidação) e promoção aos Anéis 2 e 3. |
 | `mh-kit/templates/` | Moldes limpos e versionáveis para instanciar os artefatos de `.context/` em cada Anel (`anel-1/`, `anel-2/`, `anel-3/`). |
 | `mh-kit/protocols/` | Os 9 Cartões Cognitivos atômicos que definem o comportamento exato dos comandos `/...` e dos freios automáticos. |
 | `mh-kit/guardrails/` | Presets TS/Node/Rust, auditor de higiene de contexto, auditor de fronteiras (`check-boundaries.mjs`), suíte *Red-Teaming* e validador deste kit. |
@@ -126,7 +126,7 @@ ln -sfn /caminho/absoluto/para/mh-kit/skills/mh-executar-plano ~/.agents/skills/
 
 ### 3. Ative ou evolua em qualquer projeto (guiado pela IA)
 1. Abra o repositório-alvo na sua IDE/CLI agêntica e peça ao agente: **"Ative o meta-harness aqui"** (usando a skill `mh-kit`) — ou aponte diretamente para `mh-kit/bootstrap/00-operar-harness.md`.
-2. O agente inspeciona o projeto sozinho, decide automaticamente entre **Fase 0** (se já houver planos/docs espalhados) e **Anel 1** (se for projeto novo), lê os arquivos direto da matriz e para no **Checkpoint**.
+2. O agente faz a triagem somente-leitura (`01-ativar-anel-1.md`), escolhe automaticamente o **Ramo 2A** (projeto novo) ou **Ramo 2B** (projeto existente com código/docs) e para no **Checkpoint** único.
 3. Responda apenas às decisões pontuais no chat (ou ajuste eventuais `TODO(decidir):` pré-preenchidos direto no arquivo indicado, como `.context/invariants.md`).
 4. Após seu "OK", o agente grava os arquivos, protege o harness contra os formatadores locais e comprova `exit 0` no Árbitro Cego.
 

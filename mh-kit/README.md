@@ -10,7 +10,7 @@ Seu objetivo é transformar modelos de linguagem probabilísticos em colaborador
 
 Nunca misture regras genéricas com decisões específicas de um projeto. O sistema opera com separação estrita entre dois espaços:
 
-- **Matriz Global (`mh-kit/`):** Este repositório (42 arquivos homologados; versão em `VERSION`). É agnóstico de negócio e nunca guarda segredos ou regras de um projeto privado. Reúne o motor comportamental (`AGENTS.md`), 3 skills compostas para IDE, orquestrador de adoção, templates dos 3 Anéis, 9 Cartões Cognitivos atômicos (`protocols/`), guardrails mecânicos e checklists de manutenção.
+- **Matriz Global (`mh-kit/`):** Este repositório (41 arquivos homologados; versão em `VERSION`). É agnóstico de negócio e nunca guarda segredos ou regras de um projeto privado. Reúne o motor comportamental (`AGENTS.md`), 3 skills compostas para IDE, orquestrador de adoção, templates dos 3 Anéis, 9 Cartões Cognitivos atômicos (`protocols/`), guardrails mecânicos e checklists de manutenção.
 - **Instância Local (`<projeto>/.context/` + `AGENTS.md`):** Versionada no Git junto ao código de cada projeto. Contém apenas verdades, contratos e restrições daquele repositório, crescendo exclusivamente por demanda real (*Pull, not Push*).
 
 ---
@@ -46,7 +46,7 @@ A IA nunca deve misturar exploração aberta com edição de código de produç�
 
 ---
 
-## 3. Mapa Completo do Repositório `mh-kit/` (42 Arquivos)
+## 3. Mapa Completo do Repositório `mh-kit/` (41 Arquivos)
 
 ```text
 mh-kit/
@@ -54,7 +54,7 @@ mh-kit/
 ├── VERSION                                # Fonte única da versão atual da matriz (SemVer)
 │
 ├── skills/                                # 3 skills compostas (piloto assistido via IDE)
-│   ├── mh-kit/SKILL.md                    # Instalar, migrar (Fase 0), promover Anéis 1–3 e podar
+│   ├── mh-kit/SKILL.md                    # Instalar/migrar (Anel 1), promover Anéis 2–3 e podar
 │   ├── mh-planejar/SKILL.md               # Planejamento Contract-First em docs/plans/<slug>/
 │   └── mh-executar-plano/SKILL.md         # Execução de plano aprovado em lote controlado
 │
@@ -63,9 +63,8 @@ mh-kit/
 │   └── ide-pointers.md                    # Ponteiro Único por IDE/CLI
 │
 ├── bootstrap/
-│   ├── 00-operar-harness.md               # Orquestrador único IDE-first (roteia Fase 0 e Anéis 1–3)
-│   ├── 00-triagem-e-ingestao.md           # Fase 0 (somente-leitura): triagem de projetos existentes
-│   ├── 01-ativar-anel-1.md                # Ativação do Anel 1 (MVH)
+│   ├── 00-operar-harness.md               # Orquestrador único IDE-first (roteia Anéis 1–3 e poda)
+│   ├── 01-ativar-anel-1.md                # Adoção unificada: triagem → 2A (novo) | 2B (existente) → consolidação
 │   ├── 02-promover-anel-2.md              # Promoção controlada para o Anel 2
 │   └── 03-promover-anel-3.md              # Promoção modular para o Anel 3
 │
@@ -129,11 +128,11 @@ O roteiro completo passo a passo está em `checklists/kit-homologation.md`. Em r
 
 ### Fluxo Único em IDE / CLI (Projeto Novo ou Existente)
 1. Com a skill `skills/mh-kit/SKILL.md` vinculada na IDE (ou apontando direto para `bootstrap/00-operar-harness.md`), peça ao agente para **ativar o meta-harness** no repositório-alvo.
-2. O agente inspeciona o projeto em modo somente-leitura e escolhe a rota automaticamente:
-   - **Existente com planos/docs:** executa `bootstrap/00-triagem-e-ingestao.md` para mapear o acervo, expor contradições e propor organização antes de gravar `.context/`.
-   - **Novo ou acervo mínimo:** segue direto para `bootstrap/01-ativar-anel-1.md`.
-3. Responda apenas às decisões pontuais no chat (máximo 5 perguntas) ou revise eventuais `TODO(decidir):` pré-preenchidos diretamente no arquivo indicado (ex.: `.context/invariants.md`).
-4. Após o "OK", o agente copia `AGENTS.md`, ponteiro da IDE e protocolos direto da matriz, configura a proteção contra formatadores locais e comprova o **Árbitro Cego** (`exit 0`).
+2. O agente executa `bootstrap/01-ativar-anel-1.md` em modo somente-leitura e escolhe o ramo após a triagem:
+   - **Ramo 2A (novo / só boilerplate):** diagnóstico rápido + até 5 perguntas no chat.
+   - **Ramo 2B (existente com código, planos ou docs):** inventário, confronto docs vs. código, proposta de organização não-destrutiva e posicionamento.
+3. Responda às decisões pontuais no chat (máximo 5 perguntas) ou revise eventuais `TODO(decidir):` pré-preenchidos diretamente no arquivo indicado (ex.: `.context/invariants.md`).
+4. Após o "OK", ambos os ramos convergem na **Etapa 3 (Consolidação)**: o agente aplica a organização aprovada (se 2B), copia `AGENTS.md`, ponteiro da IDE (se não nativa) e protocolos direto da matriz, configura a proteção contra formatadores locais e comprova o **Árbitro Cego** (`exit 0`).
 5. **Em projeto existente com erros recorrentes da IA:** liste os 2 ou 3 principais e peça `/erro-regra` logo após a ativação para convertê-los em travas mecânicas ou pares em `anti-patterns.md`.
 
 ### Ritmo Diário (4 Momentos)
@@ -168,4 +167,4 @@ Antes de versionar qualquer mudança neste repositório — ou após incorporar 
 node guardrails/verify-mh-kit.mjs
 ```
 
-O comando comprova `exit 0` validando a presença dos 42 arquivos, a versão em `VERSION`, o frontmatter e as referências das 3 skills em `skills/`, a paridade entre `core/AGENTS.md`, `protocols/` e `templates/anel-3/INDEX.tpl.md`, ausência de vazamentos privados, sintaxe dos scripts `.mjs` e o `--self-test` + bloqueio de política vazia do `check-boundaries.mjs`.
+O comando comprova `exit 0` validando a presença dos 41 arquivos, a versão em `VERSION`, o frontmatter e as referências das 3 skills em `skills/`, a paridade entre `core/AGENTS.md`, `protocols/` e `templates/anel-3/INDEX.tpl.md`, ausência de vazamentos privados, sintaxe dos scripts `.mjs` e o `--self-test` + bloqueio de política vazia do `check-boundaries.mjs`.

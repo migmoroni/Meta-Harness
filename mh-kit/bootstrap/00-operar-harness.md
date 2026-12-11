@@ -35,8 +35,7 @@ Inspecione o repositório-alvo (ignorando `.git`, `node_modules`, `dist`, `targe
 
 | Estado detectado no repositório-alvo | Roteiro a ler em `<MH_KIT_DIR>/` |
 | :--- | :--- |
-| **Sem `.context/`**, com planos, specs, rascunhos ou docs prévios relevantes | Execute `bootstrap/00-triagem-e-ingestao.md` (somente-leitura até o Checkpoint). Após o OK humano, siga direto para as Fases 3 e 4 de `bootstrap/01-ativar-anel-1.md`. |
-| **Sem `.context/`**, projeto novo ou acervo mínimo sem docs concorrentes | Execute `bootstrap/01-ativar-anel-1.md` usando o contexto informado pelo humano no chat e o que foi inferido do repositório. |
+| **Sem `.context/`** (projeto novo ou existente) | Execute `bootstrap/01-ativar-anel-1.md` (a Etapa 1 escolhe automaticamente o **Ramo 2A** para projeto novo ou **Ramo 2B** para existente; ambos convergem no Checkpoint único e na Etapa 3). |
 | **Com `.context/` (Anel 1)** — pedido de evolução/checagem | Avalie `checklists/ring-promotion-triggers.md` (§ 2). Se houver gatilho real ativo, execute `bootstrap/02-promover-anel-2.md`; caso contrário, recomende permanecer no Anel 1. |
 | **Com `.context/` (Anel 2)** — pedido de evolução/checagem | Avalie `checklists/ring-promotion-triggers.md` (§ 3). Ative **apenas** os módulos com gatilho real seguindo `bootstrap/03-promover-anel-3.md`. |
 | **Pedido de poda, revisão de higiene ou retorno à matriz** | Execute `protocols/07-fechar-e-podar.md` (e `checklists/context-hygiene-routine.md` quando o objetivo for promover aprendizados genéricos de volta para `<MH_KIT_DIR>/`). |

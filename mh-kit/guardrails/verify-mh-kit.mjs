@@ -28,7 +28,6 @@ const EXPECTED_FILES = [
   'core/AGENTS.md',
   'core/ide-pointers.md',
   'bootstrap/00-operar-harness.md',
-  'bootstrap/00-triagem-e-ingestao.md',
   'bootstrap/01-ativar-anel-1.md',
   'bootstrap/02-promover-anel-2.md',
   'bootstrap/03-promover-anel-3.md',
@@ -153,7 +152,7 @@ function main() {
   const warnings = [];
   const report = [];
 
-  // 1. Verificar completude dos 42 arquivos oficiais
+  // 1. Verificar completude dos 41 arquivos oficiais
   let presentCount = 0;
   for (const relPath of EXPECTED_FILES) {
     const content = readNormalized(relPath);

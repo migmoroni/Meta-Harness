@@ -4,16 +4,16 @@
 
 ---
 
-## 1. Inventário Oficial do `mh-kit/` (42 Arquivos)
+## 1. Inventário Oficial do `mh-kit/` (41 Arquivos)
 
-O repositório `mh-kit/` está íntegro quando contém todos os 42 arquivos abaixo, validados automaticamente por `node guardrails/verify-mh-kit.mjs`:
+O repositório `mh-kit/` está íntegro quando contém todos os 41 arquivos abaixo, validados automaticamente por `node guardrails/verify-mh-kit.mjs`:
 
 | Pasta | Arquivos Obrigatórios | Qtd. |
 | :--- | :--- | :---: |
 | **Raiz** | `README.md`, `VERSION` | 2 |
 | **`skills/`** | `mh-kit/SKILL.md`, `mh-planejar/SKILL.md`, `mh-executar-plano/SKILL.md` | 3 |
 | **`core/`** | `AGENTS.md`, `ide-pointers.md` | 2 |
-| **`bootstrap/`** | `00-operar-harness.md`, `00-triagem-e-ingestao.md`, `01-ativar-anel-1.md`, `02-promover-anel-2.md`, `03-promover-anel-3.md` | 5 |
+| **`bootstrap/`** | `00-operar-harness.md`, `01-ativar-anel-1.md`, `02-promover-anel-2.md`, `03-promover-anel-3.md` | 4 |
 | **`templates/anel-1/`** | `invariants.tpl.md`, `state.tpl.md`, `arbiter-guide.tpl.md` | 3 |
 | **`templates/anel-2/`** | `anti-patterns.tpl.md`, `adr.tpl.md`, `directory-topology.tpl.md` | 3 |
 | **`templates/anel-3/`** | `INDEX.tpl.md`, `glossary.tpl.md`, `skill.tpl.md`, `turn-templates.tpl.md`, `stage-evolution.tpl.md`, `introspection-mcp.tpl.md` | 6 |
@@ -33,7 +33,7 @@ Execute os 4 passos abaixo na raiz do repositório `mh-kit/` sempre que finaliza
    ```
    *(Use `--strict` para reprovar também qualquer protocolo acima de 1.400 tokens.)*
 2. **Critérios Obrigatórios Validados pelo Script (`exit 0`):**
-   - [ ] `42 / 42` arquivos presentes e não vazios (incluindo `VERSION` em formato SemVer);
+   - [ ] `41 / 41` arquivos presentes e não vazios (incluindo `VERSION` em formato SemVer);
    - [ ] `skills/` com as 3 skills (`mh-kit`, `mh-planejar`, `mh-executar-plano`), frontmatter YAML válido e referências obrigatórias íntegras;
    - [ ] Todos os 11 comandos (`/descobrir` até `/dialetica`) e os 9 protocolos em paridade exata entre `core/AGENTS.md`, `protocols/` e `templates/anel-3/INDEX.tpl.md`;
    - [ ] Todos os blocos de IDE em `core/ide-pointers.md` obedecendo ao padrão **Ponteiro Único** (`AGENTS.md`);
@@ -48,11 +48,11 @@ Execute os 4 passos abaixo na raiz do repositório `mh-kit/` sempre que finaliza
 
 ## 3. Roteiro Operacional: Primeiros 15 Minutos em um Projeto Real
 
-Sempre que abrir um projeto novo (ou adotar o MH em um projeto existente), deixe o agente conduzir via skill `mh-kit` ou `bootstrap/00-operar-harness.md` — **nunca copie todos os 42 arquivos do kit para o projeto-alvo**:
+Sempre que abrir um projeto novo (ou adotar o MH em um projeto existente), deixe o agente conduzir via skill `mh-kit` ou `bootstrap/00-operar-harness.md` — **nunca copie todos os 41 arquivos do kit para o projeto-alvo**:
 
 ### Minutos 0–3: Acionar o Agente no Projeto-Alvo
 1. Com o symlink de `mh-kit/skills/mh-kit` configurado na sua IDE/CLI (ou informando o caminho de `mh-kit/bootstrap/00-operar-harness.md`), peça no chat do projeto: **"Ative o meta-harness aqui"** (em projeto novo, acrescente 2–3 frases com o objetivo).
-2. O agente inspeciona o repositório em modo somente-leitura e escolhe automaticamente a rota (**Fase 0** se houver planos/docs prévios; **Anel 1** direto se o repo for novo/limpo).
+2. O agente executa `bootstrap/01-ativar-anel-1.md` em modo somente-leitura: a **Etapa 1 (Triagem)** encaminha automaticamente para o **Ramo 2A** (projeto novo) ou **Ramo 2B** (projeto existente com código/docs).
 
 ### Minutos 3–8: Checkpoint + Materialização pela IA
 3. Responda no chat às decisões pontuais apresentadas pelo agente (máximo 5 perguntas) — em projetos existentes, aprove também a proposta de organização documental antes de qualquer movimentação.

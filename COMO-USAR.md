@@ -58,7 +58,7 @@ Você **não** precisa copiar nenhum arquivo manualmente nem apagar docs antigos
    Use a skill mh-kit para adotar o Meta-Harness neste repositório.
    ```
    *(Se a ferramenta pedir permissão de leitura para acessar a pasta `mh-kit/` fora do workspace, autorize — isso só ocorre na instalação/promoção.)*
-3. **O que a IA vai fazer (somente leitura):** ela entra na **Fase 0**, inventaria seus docs, cruza os planos com o código/manifestos/CI reais e entrega um diagnóstico com:
+3. **O que a IA vai fazer (somente leitura):** ela faz a triagem em `01-ativar-anel-1.md`, entra automaticamente no **Ramo 2B (Projeto Existente)**, inventaria seus docs, cruza os planos com o código/manifestos/CI reais e entrega um diagnóstico com:
    - tabela de arquivos (vigente, rascunho, conflitante, obsoleto);
    - contradições entre docs e divergências docs vs. código;
    - proposta não-destrutiva de organização (ex.: mover antigos para `docs/archive/`);
