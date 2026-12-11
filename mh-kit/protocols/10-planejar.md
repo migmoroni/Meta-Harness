@@ -2,7 +2,7 @@
 
 - **Comando:** `/planejar <objetivo, decisão do /descobrir ou caminho de doc/spec>`
 - **Modo / Altitude:** `MODO DESCOBERTA (Convergência de Plano)` — `Nível 2–3`
-- **Trava Absoluta:** **PROIBIDO editar código de produção.** Apenas leia o repo, proponha o plano e — **somente após aprovação no Checkpoint** — grave `docs/plans/<slug>.md` e atualize `.context/state.md` com o link e a **Fase 1**.
+- **Trava Absoluta:** **PROIBIDO editar código de produção.** Apenas leia o repo, proponha o plano e — **somente após aprovação no Checkpoint** — grave em `docs/plans/<slug>/` e atualize `.context/state.md` com o link e a **Fase 1**.
 
 > **Uso (automático vs. manual):** condensa extração, checagem rápida de risco e fatiamento em **1 passada** para entregas **Claras / Complicadas** multi-etapa. *Trade-off:* menor exploração divergente que o fluxo manual (`/extrair` → `/sintetizar` → `/descobrir` → `/premortem`), que permanece obrigatório para decisões complexas ou docs muito extensos.
 
@@ -35,7 +35,7 @@ Entregue o plano abaixo e **PARE aguardando aprovação** antes de gravar no dis
 ```markdown
 ## [PLANO] <Nome da Entrega>
 
-- **Destino:** `docs/plans/<slug>.md` | **Cynefin:** `Claro | Complicado` | **Origem:** `<pedido/arquivo>`
+- **Destino:** `docs/plans/<slug>/` | **Cynefin:** `Claro | Complicado` | **Origem:** `<pedido/arquivo>`
 
 ### 1. Invariantes, Fronteiras e Fora de Escopo
 - **Regras / dependências:** `<INV-XX, TOPO-XX, AP-XX, ADR-NNN e camadas afetadas>`
@@ -58,13 +58,14 @@ Entregue o plano abaixo e **PARE aguardando aprovação** antes de gravar no dis
 - **Divergências / premissas não verificadas:** `<...>`
 
 ### 5. Checkpoint
-Aprova gravar `docs/plans/<slug>.md` e colocar a **Fase 1** em `.context/state.md`?
+Aprova gravar o plano em `docs/plans/<slug>/` e colocar a **Fase 1** em `.context/state.md`?
 ```
 
 ---
 
-## 4. Pós-Aprovação e Execução
+## 4. Estrutura em Disco, Pós-Aprovação e Execução
 
-1. Com o "OK", grave `docs/plans/<slug>.md` (nunca dentro de `.context/`) e registre em `.context/state.md` o **link do plano** + apenas a **Fase 1**.
-2. **Padrão:** execute **1 fase por turno** (`/executar` → `/auditar` em sessão limpa se marcado `Sim` → `/fechar`).
-3. **Lote (opcional):** só se autorizado explicitamente para fases pequenas/claras, mantendo em **cada fase** Imutabilidade Assimétrica, Árbitro Cego (`exit 0`), *Stop & Ask* e *2-Strike Reset* — pausando antes de fases críticas.
+1. **Estrutura fixa `docs/plans/<slug>/`:** todo plano vive em pasta própria com `README.md` (índice, links para `.context/`, fora de escopo, tabela de fases e riscos). Se o plano for curto, mantenha **apenas `README.md`**; se as fases forem detalhadas, separe em `fases/01-<fase>.md`, `02-<fase>.md`... (e `contratos.md` opcional) para leitura cirúrgica por turno.
+2. **Zero duplicação com `.context/`:** **não** crie `state.md`, `invariantes`, `protocolo-execucao`, `quality-gates` nem `adr/` dentro da pasta do plano — referencie `.context/` e registre apenas o delta da entrega (decisões duráveis vão para `.context/adr/`).
+3. **Pós-aprovação:** após o "OK", grave `docs/plans/<slug>/` (nunca dentro de `.context/`) e registre em `.context/state.md` o **link do plano** + apenas a **Fase 1** (apontando para `fases/01-*.md` quando existir).
+4. **Padrão de execução:** rode **1 fase por turno** (`/executar` → `/auditar` em sessão limpa se marcado `Sim` → `/fechar`). Lote de fases pequenas/claras só com autorização explícita, mantendo em **cada fase** Imutabilidade Assimétrica, Árbitro Cego (`exit 0`), *Stop & Ask* e *2-Strike Reset*.

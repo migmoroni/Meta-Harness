@@ -27,7 +27,7 @@ O caminho depende de onde o plano vem:
    - `/descobrir` apontando para o documento — o protocolo proíbe validar a solução pronta passivamente; o agente a confronta com `.context/invariants.md`, ADRs ativas e outras 2 alternativas ortogonais.
    - `/premortem` *(se a mudança for crítica ou difícil de reverter)* — levanta as 5 causas mais prováveis de falha e 1 mitigação verificável por risco.
    - `/dialetica` *(se houver tensão forte entre dois caminhos)* — executa Tese → Antítese → Síntese.
-4. **Feche e fatie o plano:** após decidir o caminho (ou direto neste passo se o doc for curto e claro), rode **`/planejar docs/plans/etapa-3-rascunho.md`** para consolidar e fatiar em fases atômicas *Contract-First* em `docs/plans/<etapa>.md` — arquivando o rascunho em `docs/archive/` se tiver ficado superado.
+4. **Feche e fatie o plano:** após decidir o caminho (ou direto neste passo se o doc for curto e claro), rode **`/planejar docs/plans/etapa-3-rascunho.md`** para consolidar em `docs/plans/<slug>/` (`README.md` + `fases/01-*.md`, `02-*.md`... quando as fases forem detalhadas, e `contratos.md` opcional — sem duplicar `state.md`, `invariantes`, `protocolo-execucao`, `quality-gates` ou `adr/`, que vivem em `.context/`). Planos curtos ficam apenas com `docs/plans/<slug>/README.md`. Arquive o rascunho em `docs/archive/` se tiver ficado superado.
 5. **Puxe um passo por vez:** após seu OK no checkpoint, o `/planejar` registra em `.context/state.md` o link para o plano e **apenas a Fase 1**. Rode o ciclo `/executar` → `/auditar` *(se sensível)* → `/fechar` (execução encadeada de fases pequenas/claras em lote é opcional sob sua autorização explícita, mantendo o Árbitro Cego e os freios em cada fase).
 
 ### Cenário C — Você quer criar o plano do zero na IDE
@@ -45,7 +45,7 @@ Doc extenso / ideia
                                                ▼  (fatiamento Contract-First — sem editar código)
                                            /planejar ─► Checkpoint (OK)
                                                │
-   ├──► Plano completo aprovado ──► docs/plans/<slug>.md (acervo, sem teto)
+   ├──► Plano aprovado          ──► docs/plans/<slug>/ (README.md + fases/*.md opcional)
    ├──► Leis duráveis           ──► .context/invariants.md (≤ 1.000 tok no Anel 1)
    ├──► Decisões irreversíveis  ──► .context/adr/ADR-NNN.md (Anel 2+)
    └──► Só a Fase 1             ──► .context/state.md (≤ 1.500 tok)
