@@ -143,6 +143,7 @@ ln -sfn /caminho/absoluto/para/mh-kit/skills/mh-executar-plano ~/.agents/skills/
 
 ## Para Onde Ir Agora
 
+* **[Como Usar no Dia a Dia (`COMO-USAR.md`)](COMO-USAR.md):** Guia passo a passo com frases prontas para o chat, ordem do fluxo, uso das 3 skills, comandos e cola rápida.
 * **[Orquestrador Guiado (`mh-kit/bootstrap/00-operar-harness.md`)](mh-kit/bootstrap/00-operar-harness.md):** Ponto único de entrada para a IA instalar, migrar, promover ou podar o harness direto na IDE.
 * **[Skills Portáveis (`mh-kit/skills/`)](mh-kit/skills/mh-kit/SKILL.md):** `mh-kit` (adoção/evolução), [`mh-planejar`](mh-kit/skills/mh-planejar/SKILL.md) e [`mh-executar-plano`](mh-kit/skills/mh-executar-plano/SKILL.md).
 * **[Manual Operacional Completo (`mh-kit/README.md`)](mh-kit/README.md):** Referência completa dos 4 pilares, mapa integral de arquivos e orçamentos de tokens.
