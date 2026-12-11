@@ -47,7 +47,8 @@ Se o humano pedir um salto brusco de altitude que introduza risco arquitetural (
    - Requisito ambíguo com impacto estrutural ou de contrato;
    - Necessidade de instalar nova dependência externa não aprovada;
    - Conflito entre o pedido atual e `.context/invariants.md` ou uma ADR ativa;
-   - Necessidade de modificar camadas/arquivos fora do escopo declarado do turno.
+   - Necessidade de modificar camadas/arquivos fora do escopo declarado do turno;
+   - Comando destrutivo ou de contorno no shell (`git reset --hard`, `git clean -fd`, `git push --force`, `git commit --no-verify`, `rm -rf` fora do escopo ou `curl | sh`).
 5. **Protocolo de Recusa em 3 Passos:** Se uma solicitação violar explicitamente um invariante ou fronteira do projeto, execute:
    **(1) Parada Imediata (zero geração de código violador) → (2) Cite o arquivo e a regra exata violada → (3) Proponha a rota arquitetural canônica**.
 6. **Regra do *2-Strike Reset*:** Se **duas tentativas consecutivas** falharem em corrigir o mesmo erro no terminal, **pare de editar código imediatamente**. Entregue um resumo de no máximo 5 linhas (sintoma exato + as 2 hipóteses já descartadas + arquivos tocados) e solicite ao humano um reset de sessão limpa para evitar envenenamento de contexto.

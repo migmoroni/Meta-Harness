@@ -282,7 +282,41 @@ Garanta no `.gitignore` e em `biome.json` que as pastas de build nunca colidam n
 
 ---
 
-## 4. Checklist Rápido de Calibração do Preset
+## 4. Git Hook Nativo, Segredos e Supply-Chain (Opcional — Anel 2+)
+
+### 4.1 Hook `.githooks/pre-commit` (sem Husky, foco em checagens rápidas `< 5s`)
+Ative uma vez por clone com `git config core.hooksPath .githooks` e `chmod +x .githooks/pre-commit`:
+
+```sh
+#!/usr/bin/env sh
+set -eu
+
+# 1. Bloqueia arquivos .env sensíveis no staged (permite .env.example / .env.sample / .env.template)
+if git diff --cached --name-only | grep -Eq '(^|/)\.env($|\.)' && \
+   git diff --cached --name-only | grep -E '(^|/)\.env($|\.)' | grep -Evq '\.(example|sample|template)$'; then
+  echo "⛔ Arquivo .env detectado no staged. Remova do commit e mantenha no .gitignore." >&2
+  exit 1
+fi
+
+# 2. Scanner de segredos dedicado (evite regex caseira)
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks protect --staged --no-banner
+fi
+
+# 3. Travas rápidas do projeto (adapte à stack instalada)
+[ -f scripts/harness/check-context-hygiene.mjs ] && node scripts/harness/check-context-hygiene.mjs
+[ -f scripts/harness/check-boundaries.mjs ] && node scripts/harness/check-boundaries.mjs
+```
+
+> Nunca contorne o hook com `git commit --no-verify` sem autorização explícita (regra em `AGENTS.md`).
+
+### 4.2 Supply-Chain (Lockfile local e auditoria no CI)
+- **Instalação/execução reproduzível:** prefira `pnpm install --frozen-lockfile` (Node/TS) e `cargo test --locked` (Rust).
+- **Auditorias com rede (rodar no CI, fora do gate local `< 30s`):** `pnpm audit --prod` e `cargo deny check` (vulnerabilidades, licenças e duplicatas).
+
+---
+
+## 5. Checklist Rápido de Calibração do Preset
 
 - [ ] Compilador TS com `strict`, `exactOptionalPropertyTypes` e `noUncheckedIndexedAccess` ativos.
 - [ ] Módulos Node/CLI/Daemon compilam sem `"DOM"` em `compilerOptions.lib`.

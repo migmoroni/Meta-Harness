@@ -113,6 +113,24 @@ const SELF_TEST_CONFIG = {
       { label: '#[allow(clippy::...)]', regex: /#\[allow\(\s*clippy::/, skipInTypeTests: false },
     ],
   },
+
+  /**
+   * 5. Bloqueio de atalhos / trapaça em testes (Imutabilidade Assimétrica)
+   * Em TS/JS varre arquivos de teste; em Rust varre todo `.rs` (cobre `#[cfg(test)]` inline).
+   * Exige justificativa explícita `mh-allow:` na mesma linha caso uma exceção seja indispensável.
+   */
+  testCheating: {
+    enabled: true,
+    sourcePrefixes: ['src/', 'packages/', 'apps/', 'crates/', 'tests/'],
+    escapeHatchMarker: 'mh-allow:',
+    patterns: [
+      { label: '.skip(', regex: /\.(?:skip)\s*\(/, lang: 'ts' },
+      { label: '.only(', regex: /\.(?:only)\s*\(/, lang: 'ts' },
+      { label: 'xit(/xtest(/xdescribe(', regex: /\bx(?:it|test|describe)\s*\(/, lang: 'ts' },
+      { label: 'it.todo(/test.todo(', regex: /\b(?:it|test)\.todo\s*\(/, lang: 'ts' },
+      { label: '#[ignore]', regex: /#\[\s*ignore\b/, lang: 'rust' },
+    ],
+  },
 };
 
 // Configuração do cliente: preencha somente com regras decididas no projeto.
@@ -123,6 +141,7 @@ const CONFIG = {
   requiredInSubdirs: [],
   layerRules: [],
   guardrailEvasion: { enabled: false },
+  testCheating: { enabled: false },
 };
 
 function validateLocalPolicy(config) {
@@ -133,7 +152,12 @@ function validateLocalPolicy(config) {
     if (!Array.isArray(config[key])) throw new Error(`Política local inválida: ${key} deve ser uma lista.`);
   }
   const evasionActive = config.guardrailEvasion?.enabled === true && config.guardrailEvasion.patterns?.length > 0;
-  if (config.forbiddenDirs.length + config.requiredInSubdirs.length + config.layerRules.length === 0 && !evasionActive) {
+  const testCheatingActive = config.testCheating?.enabled === true && config.testCheating.patterns?.length > 0;
+  if (
+    config.forbiddenDirs.length + config.requiredInSubdirs.length + config.layerRules.length === 0 &&
+    !evasionActive &&
+    !testCheatingActive
+  ) {
     throw new Error('Política local sem regra ativa: não há cobertura de fronteiras configurada.');
   }
 }
@@ -307,6 +331,34 @@ export function auditFileContent(relPathPosix, content, config = CONFIG) {
     }
   }
 
+  // 3. Detecção de atalhos / trapaça em testes (.skip, .only, xit, it.todo, #[ignore])
+  if (
+    config.testCheating?.enabled &&
+    ((isTsJs && isTestFile) || isRust) &&
+    config.testCheating.sourcePrefixes.some((p) => relPathPosix.startsWith(p))
+  ) {
+    const rawLines = content.split('\n');
+    const cleanLines = stripComments(content).split('\n');
+    const marker = config.testCheating.escapeHatchMarker;
+    for (let i = 0; i < rawLines.length; i += 1) {
+      const rawLine = rawLines[i] ?? '';
+      const cleanLine = cleanLines[i] ?? '';
+      if (!cleanLine || (marker && rawLine.includes(marker))) continue;
+
+      for (const pat of config.testCheating.patterns) {
+        if (pat.lang === 'ts' && !isTsJs) continue;
+        if (pat.lang === 'rust' && !isRust) continue;
+        if (pat.regex.test(cleanLine)) {
+          violations.push({
+            rule: 'Imutabilidade Assimétrica (Teste Ignorado / Focado)',
+            file: `${relPathPosix}:${i + 1}`,
+            detail: `Diretiva "${pat.label}" proibida sem justificativa rastreável (${marker}).`,
+          });
+        }
+      }
+    }
+  }
+
   return violations;
 }
 
@@ -361,9 +413,27 @@ function runSelfTest() {
       expectViolation: true,
     },
     {
-      name: 'POS-01: Comentário mencionando window e infra (deve passar — 0% falso positivo)',
-      file: 'src/domain/pure.ts',
-      code: "// Nunca importar infra/ nem usar window.alert aqui\nexport const ok = (n: number) => n + 1;",
+      name: 'NEG-04: Teste TS usando it.skip sem mh-allow (deve falhar)',
+      file: 'src/domain/user.test.ts',
+      code: "it.skip('valida email', () => {});",
+      expectViolation: true,
+    },
+    {
+      name: 'NEG-05: Teste Rust usando #[ignore] sem mh-allow (deve falhar)',
+      file: 'crates/domain/src/lib.rs',
+      code: '#[test]\n#[ignore]\nfn skipped() {}',
+      expectViolation: true,
+    },
+    {
+      name: 'POS-01: Comentário mencionando window, infra e it.skip (deve passar — 0% falso positivo)',
+      file: 'src/domain/pure.test.ts',
+      code: "// Nunca importar infra/, usar window.alert ou deixar it.skip() aqui\nexport const ok = (n: number) => n + 1;",
+      expectViolation: false,
+    },
+    {
+      name: 'POS-02: Teste TS com it.skip justificado via mh-allow (deve passar)',
+      file: 'src/domain/user.test.ts',
+      code: "it.skip('aguarda fixture', () => {}); // mh-allow: issue-42",
       expectViolation: false,
     },
   ];
@@ -381,7 +451,7 @@ function runSelfTest() {
     console.error(`\n⛔ Self-test falhou em ${failed} caso(s).`);
     process.exit(1);
   }
-  console.log('\n✅ Self-test aprovado para os quatro casos da suíte; não certifica a política do cliente.');
+  console.log(`\n✅ Self-test aprovado para os ${cases.length} casos da suíte; não certifica a política do cliente.`);
 }
 
 function main() {

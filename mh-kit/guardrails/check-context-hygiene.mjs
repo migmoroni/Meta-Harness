@@ -255,13 +255,20 @@ function main() {
   const allContextMd = walkMarkdownFiles(CONTEXT_DIR).map((abs) => toPosix(relative(ROOT_DIR, abs)));
 
   for (const relPath of allContextMd) {
+    const content = readFileSync(join(ROOT_DIR, relPath), 'utf8');
+    const todoMatches = stripCodeFences(content).match(/TODO\(decidir\):/gi);
+    if (todoMatches && todoMatches.length > 0) {
+      warnings.push(
+        `Marcador pendente \`TODO(decidir):\` em \`${relPath}\` (${todoMatches.length} ocorrência(s)). Resolva e remova o marcador.`,
+      );
+    }
+
     const isModular =
       relPath === '.context/glossary.md' || modularPrefixes.some((prefix) => relPath.startsWith(prefix));
     if (!isModular) continue;
 
     const isProtocol = relPath.startsWith('.context/protocols/');
     const maxTokens = isProtocol ? BUDGETS.PROTOCOL_DOC_MAX : BUDGETS.MODULAR_DOC_MAX;
-    const content = readFileSync(join(ROOT_DIR, relPath), 'utf8');
     const tokens = estimateTokens(content);
     if (tokens > maxTokens) {
       const label = isProtocol ? 'Protocolo' : 'Documento modular';

@@ -17,8 +17,9 @@ Ao instanciar `scripts/harness/check-boundaries.mjs` no projeto-alvo (Anel 3), c
 2. **Isolamento de Arquétipos e APIs Proibidas (`INV-XX`):**
    - Bloqueia referências a `window.`, `document.`, `HTMLElement` ou frameworks de UI dentro de CLIs, serviços *headless*, daemons ou camadas de domínio puro.
    - Permite bloquear padrões de alto risco por diretório (ex.: SQL perigoso, acesso direto a disco/rede fora da camada de infraestrutura).
-3. **Proteção contra Evasão de Guardrails (Imutabilidade Assimétrica):**
+3. **Proteção contra Evasão de Guardrails e Trapaça em Testes (Imutabilidade Assimétrica):**
    - Bloqueia supressões silenciosas adicionadas pela IA para "forçar verde": `@ts-ignore`, `@ts-nocheck`, `biome-ignore`, `eslint-disable`, `#[allow(clippy::...)]`, `#[allow(warnings)]`.
+   - Bloqueia atalhos em testes via `testCheating`: `.skip(`, `.only(`, `xit(`, `xtest(`, `xdescribe(`, `it.todo(`, `test.todo(` (arquivos de teste TS/JS) e `#[ignore]` (arquivos `.rs`).
    - Permite exceções rastreáveis **somente** se explicitamente marcadas com justificativa padronizada (ex.: `// mh-allow: ADR-003`) ou arquivos de teste de tipo (`*.test-d.ts` usando `@ts-expect-error`).
 4. **Topologia Estrutural de Diretórios:**
    - Bloqueia diretórios aposentados por ADR (ex.: pastas legadas proibidas).
